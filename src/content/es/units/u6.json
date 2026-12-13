@@ -1,6 +1,8 @@
 {
+  "$schema": "../../schema/unit.schema.json",
   "id": "u6",
   "title": "Visión por computadora",
+  "subtitle": "Píxeles, convoluciones y detección",
   "lessons": [
     {
       "id": "u6l1",
@@ -25,14 +27,25 @@
           "sim": "pixels",
           "prompt": "Dibuja una «T» encendiendo píxeles (1 = blanco).",
           "hint": "La fila de arriba entera en blanco y una columna blanca en el centro.",
-          "target": ["11111", "00100", "00100", "00100", "00100"],
+          "target": [
+            "11111",
+            "00100",
+            "00100",
+            "00100",
+            "00100"
+          ],
           "explain": "Para la computadora tu dibujo es solo esta matriz de 0 y 1. Las redes de visión aprenden a reconocer patrones en matrices así, solo que mucho más grandes."
         },
         {
           "id": "u6l1e2",
           "type": "mc",
           "prompt": "¿Cuántos números tiene una imagen en color RGB de 10 × 10 píxeles?",
-          "options": ["300", "100", "30", "1 000"],
+          "options": [
+            "300",
+            "100",
+            "30",
+            "1 000"
+          ],
           "answer": 0,
           "explain": "10 · 10 píxeles · 3 canales = 300 números."
         },
@@ -41,10 +54,22 @@
           "type": "match",
           "prompt": "Empareja el color con su valor RGB (0–255).",
           "pairs": [
-            ["Rojo puro", "(255, 0, 0)"],
-            ["Blanco", "(255, 255, 255)"],
-            ["Negro", "(0, 0, 0)"],
-            ["Amarillo", "(255, 255, 0)"]
+            [
+              "Rojo puro",
+              "(255, 0, 0)"
+            ],
+            [
+              "Blanco",
+              "(255, 255, 255)"
+            ],
+            [
+              "Negro",
+              "(0, 0, 0)"
+            ],
+            [
+              "Amarillo",
+              "(255, 255, 0)"
+            ]
           ],
           "explain": "Los colores de pantalla se forman sumando luz: rojo + verde = amarillo; los tres al máximo = blanco."
         },
@@ -59,7 +84,11 @@
           "id": "u6l1e5",
           "type": "fill",
           "prompt": "Los tres canales de una imagen en color son rojo, verde y ___.",
-          "options": ["azul", "amarillo", "negro"],
+          "options": [
+            "azul",
+            "amarillo",
+            "negro"
+          ],
           "answer": "azul",
           "explain": "RGB: *Red, Green, Blue*."
         }
@@ -89,9 +118,30 @@
           "prompt": "Prueba los filtros sobre la casa y elige el que DESENFOCA la imagen.",
           "hint": "El desenfoque hace la media de cada píxel con sus vecinos: todos sus pesos son iguales y positivos.",
           "editable": false,
-          "presets": ["identity", "blur", "sharpen", "vertical", "horizontal"],
-          "goal": { "preset": "blur" },
-          "image": ["000000000000", "000009900000", "000099990000", "000999999000", "009999999900", "000666666000", "000666666000", "000660066000", "000660066000", "000660066000", "000000000000", "000000000000"],
+          "presets": [
+            "identity",
+            "blur",
+            "sharpen",
+            "vertical",
+            "horizontal"
+          ],
+          "goal": {
+            "preset": "blur"
+          },
+          "image": [
+            "000000000000",
+            "000009900000",
+            "000099990000",
+            "000999999000",
+            "009999999900",
+            "000666666000",
+            "000666666000",
+            "000660066000",
+            "000660066000",
+            "000660066000",
+            "000000000000",
+            "000000000000"
+          ],
           "explain": "El desenfoque tiene nueve pesos de 1/9: cada píxel pasa a ser la media de su vecindario. El filtro de bordes, en cambio, tiene pesos positivos y negativos: responde donde hay cambios bruscos."
         },
         {
@@ -101,16 +151,38 @@
           "prompt": "Diseña tú un filtro que detecte BORDES VERTICALES: que responda a cambios de izquierda a derecha y dé 0 en zonas lisas y en bordes horizontales.",
           "hint": "Pon pesos negativos en una columna y positivos en la opuesta, dejando la columna central a 0. Que los pesos sumen 0.",
           "editable": true,
-          "presets": ["identity"],
-          "goal": { "edges": "vertical" },
-          "image": ["000000000000", "000009900000", "000099990000", "000999999000", "009999999900", "000666666000", "000666666000", "000660066000", "000660066000", "000660066000", "000000000000", "000000000000"],
+          "presets": [
+            "identity"
+          ],
+          "goal": {
+            "edges": "vertical"
+          },
+          "image": [
+            "000000000000",
+            "000009900000",
+            "000099990000",
+            "000999999000",
+            "009999999900",
+            "000666666000",
+            "000666666000",
+            "000660066000",
+            "000660066000",
+            "000660066000",
+            "000000000000",
+            "000000000000"
+          ],
           "explain": "Por ejemplo, columna izquierda −1, centro 0, derecha +1 (el filtro de Sobel usa −1, −2, −1 y 1, 2, 1). Como los pesos suman 0, las zonas lisas dan 0. En una red convolucional estos pesos no se diseñan a mano: se aprenden."
         },
         {
           "id": "u6l2e3",
           "type": "mc",
           "prompt": "Filtro [[0,0,0],[0,1,0],[0,0,0]] sobre una imagen. ¿Qué resultado da?",
-          "options": ["La misma imagen", "Una imagen negra", "Los bordes", "La imagen desenfocada"],
+          "options": [
+            "La misma imagen",
+            "Una imagen negra",
+            "Los bordes",
+            "La imagen desenfocada"
+          ],
           "answer": 0,
           "explain": "Solo el centro pesa 1: cada píxel se copia tal cual. Es el filtro identidad."
         },
@@ -118,7 +190,12 @@
           "id": "u6l2e4",
           "type": "mc",
           "prompt": "Zona de 3×3 píxeles todos con valor 2 y filtro con todos los pesos a 1. ¿Cuánto vale la salida?",
-          "options": ["18", "2", "9", "6"],
+          "options": [
+            "18",
+            "2",
+            "9",
+            "6"
+          ],
           "answer": 0,
           "explain": "9 multiplicaciones de 2 · 1 = 2, sumadas: 18. Por eso el desenfoque usa pesos de 1/9: así obtiene la media, 2."
         },
@@ -152,7 +229,12 @@
           "id": "u6l3e1",
           "type": "mc",
           "prompt": "Max pooling 2×2 sobre el bloque [[1, 3], [2, 0]]. ¿Qué valor queda?",
-          "options": ["3", "1,5", "6", "0"],
+          "options": [
+            "3",
+            "1,5",
+            "6",
+            "0"
+          ],
           "answer": 0,
           "explain": "Max pooling se queda con el valor máximo del bloque: 3. (Average pooling daría la media: 1,5.)"
         },
@@ -160,7 +242,13 @@
           "id": "u6l3e2",
           "type": "order",
           "prompt": "Ordena las capas típicas de una CNN sencilla.",
-          "items": ["Imagen de entrada", "Convolución + ReLU", "Pooling", "Capas densas", "Probabilidad de cada clase"],
+          "items": [
+            "Imagen de entrada",
+            "Convolución + ReLU",
+            "Pooling",
+            "Capas densas",
+            "Probabilidad de cada clase"
+          ],
           "explain": "El bloque convolución + pooling suele repetirse varias veces antes de las capas densas finales."
         },
         {
@@ -187,7 +275,11 @@
           "id": "u6l3e5",
           "type": "fill",
           "prompt": "La operación que reduce el tamaño de un mapa de características quedándose con el máximo de cada bloque se llama max ___.",
-          "options": ["pooling", "padding", "dropout"],
+          "options": [
+            "pooling",
+            "padding",
+            "dropout"
+          ],
           "answer": "pooling",
           "explain": "Reduce el cálculo y hace la red más tolerante a pequeños desplazamientos."
         }
@@ -214,13 +306,32 @@
           "id": "u6l4e1",
           "type": "classify",
           "prompt": "¿Qué tarea de visión es cada caso?",
-          "categories": ["Clasificación", "Detección", "Segmentación"],
+          "categories": [
+            "Clasificación",
+            "Detección",
+            "Segmentación"
+          ],
           "items": [
-            { "text": "¿La radiografía muestra neumonía: sí o no?", "cat": 0 },
-            { "text": "Dibujar cajas alrededor de cada auto de la calle", "cat": 1 },
-            { "text": "Colorear exactamente los píxeles del tumor", "cat": 2 },
-            { "text": "Contar personas en una foto marcando dónde está cada una", "cat": 1 },
-            { "text": "Separar el fondo para una videollamada", "cat": 2 }
+            {
+              "text": "¿La radiografía muestra neumonía: sí o no?",
+              "cat": 0
+            },
+            {
+              "text": "Dibujar cajas alrededor de cada auto de la calle",
+              "cat": 1
+            },
+            {
+              "text": "Colorear exactamente los píxeles del tumor",
+              "cat": 2
+            },
+            {
+              "text": "Contar personas en una foto marcando dónde está cada una",
+              "cat": 1
+            },
+            {
+              "text": "Separar el fondo para una videollamada",
+              "cat": 2
+            }
           ],
           "explain": "Una etiqueta por imagen = clasificación; cajas = detección; píxel a píxel = segmentación."
         },
@@ -262,10 +373,22 @@
           "type": "match",
           "prompt": "Empareja.",
           "pairs": [
-            ["Caja delimitadora", "Rectángulo que marca dónde está un objeto"],
-            ["Máscara", "Píxeles que pertenecen a un objeto"],
-            ["Transferencia de aprendizaje", "Reutilizar un modelo ya entrenado"],
-            ["Aumento de datos", "Variar las imágenes de entrenamiento"]
+            [
+              "Caja delimitadora",
+              "Rectángulo que marca dónde está un objeto"
+            ],
+            [
+              "Máscara",
+              "Píxeles que pertenecen a un objeto"
+            ],
+            [
+              "Transferencia de aprendizaje",
+              "Reutilizar un modelo ya entrenado"
+            ],
+            [
+              "Aumento de datos",
+              "Variar las imágenes de entrenamiento"
+            ]
           ],
           "explain": "Estos términos aparecen en casi cualquier proyecto de visión por computadora."
         }
@@ -275,7 +398,9 @@
       "id": "u6l5",
       "title": "Desafío: visión",
       "icon": "trophy",
-      "summary": ["¡Unidad completada! Sabes cómo «ve» una computadora y cómo las convoluciones encuentran patrones."],
+      "summary": [
+        "¡Unidad completada! Sabes cómo «ve» una computadora y cómo las convoluciones encuentran patrones."
+      ],
       "steps": [
         {
           "id": "u6l5e1",
@@ -284,16 +409,38 @@
           "prompt": "Reto final: construye un filtro que detecte BORDES HORIZONTALES (cambios de arriba abajo).",
           "hint": "Gira la idea del filtro vertical: una fila negativa arriba, la del medio a 0 y una positiva abajo.",
           "editable": true,
-          "presets": ["identity"],
-          "goal": { "edges": "horizontal" },
-          "image": ["000000000000", "000009900000", "000099990000", "000999999000", "009999999900", "000666666000", "000666666000", "000660066000", "000660066000", "000660066000", "000000000000", "000000000000"],
+          "presets": [
+            "identity"
+          ],
+          "goal": {
+            "edges": "horizontal"
+          },
+          "image": [
+            "000000000000",
+            "000009900000",
+            "000099990000",
+            "000999999000",
+            "009999999900",
+            "000666666000",
+            "000666666000",
+            "000660066000",
+            "000660066000",
+            "000660066000",
+            "000000000000",
+            "000000000000"
+          ],
           "explain": "Fila superior negativa e inferior positiva: responde donde el brillo cambia en vertical, como el borde del tejado o la base de la casa."
         },
         {
           "id": "u6l5e2",
           "type": "mc",
           "prompt": "¿Cuántos pesos tiene un filtro de 3×3 aplicado a una imagen RGB (3 canales), sin contar el sesgo?",
-          "options": ["27", "9", "3", "12"],
+          "options": [
+            "27",
+            "9",
+            "3",
+            "12"
+          ],
           "answer": 0,
           "explain": "En imágenes en color, cada filtro tiene 3 × 3 pesos por canal: 3 · 3 · 3 = 27."
         },
@@ -301,12 +448,27 @@
           "id": "u6l5e3",
           "type": "classify",
           "prompt": "¿Lo aprende la red o lo decidimos nosotros?",
-          "categories": ["Lo aprende", "Lo decidimos"],
+          "categories": [
+            "Lo aprende",
+            "Lo decidimos"
+          ],
           "items": [
-            { "text": "Los pesos de los filtros", "cat": 0 },
-            { "text": "El tamaño de los filtros (3×3, 5×5…)", "cat": 1 },
-            { "text": "Cuántos filtros tiene cada capa", "cat": 1 },
-            { "text": "Los sesgos de las neuronas", "cat": 0 }
+            {
+              "text": "Los pesos de los filtros",
+              "cat": 0
+            },
+            {
+              "text": "El tamaño de los filtros (3×3, 5×5…)",
+              "cat": 1
+            },
+            {
+              "text": "Cuántos filtros tiene cada capa",
+              "cat": 1
+            },
+            {
+              "text": "Los sesgos de las neuronas",
+              "cat": 0
+            }
           ],
           "explain": "La arquitectura (tamaños y número de filtros) son hiperparámetros; los valores de los pesos y sesgos se aprenden."
         },
@@ -321,7 +483,11 @@
           "id": "u6l5e5",
           "type": "order",
           "prompt": "Ordena de la tarea menos a la más detallada.",
-          "items": ["Clasificación", "Detección de objetos", "Segmentación"],
+          "items": [
+            "Clasificación",
+            "Detección de objetos",
+            "Segmentación"
+          ],
           "explain": "Una etiqueta por imagen → una caja por objeto → una etiqueta por píxel."
         }
       ]

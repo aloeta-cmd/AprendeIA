@@ -1,0 +1,347 @@
+{
+  "app": {
+    "homeLabel": "AprendeIA, home",
+    "streakTitle": "Day streak",
+    "streakSr": {
+      "one": "day streak",
+      "other": "day streak"
+    },
+    "energyNext": "+1 in {mins} min",
+    "energyFull": "Energy full",
+    "energySr": "energy",
+    "energyNextSr": ", +1 in {mins} minutes",
+    "skip": "Skip to content",
+    "update": "New version available",
+    "updateBtn": "Update"
+  },
+  "tabs": {
+    "path": "Path",
+    "review": "Review",
+    "progress": "Progress",
+    "profile": "Profile",
+    "nav": "Main",
+    "pending": "due"
+  },
+  "titles": {
+    "path": "Path",
+    "review": "Review",
+    "progress": "Progress",
+    "profile": "Profile",
+    "lesson": "Lesson"
+  },
+  "loading": {
+    "lesson": "Loading lesson…",
+    "review": "Preparing your review…",
+    "errorTitle": "Couldn't load",
+    "errorBody": "Something went wrong while loading the content. Please try again.",
+    "offline": "You seem to be offline and this unit isn't saved on this device yet.",
+    "retry": "Try again",
+    "back": "Back to the path"
+  },
+  "mascot": {
+    "label": "Nodo, the AprendeIA mascot"
+  },
+  "mastery": {
+    "none": "Not started",
+    "novice": "Beginner",
+    "apprentice": "Apprentice",
+    "competent": "Competent",
+    "expert": "Advanced",
+    "master": "Mastery"
+  },
+  "path": {
+    "h1": "Learning path",
+    "noEnergy": "Out of energy. 1 recharges in {min} min, or do a review to get 1 back.",
+    "goalDone": "Today's goal reached!",
+    "keepGoing": "Let's keep going!",
+    "hello": "Hi! I'm Nodo.",
+    "goalLine": "Daily goal: {today} / {goal} XP",
+    "intro": "Learn AI in 5 minutes a day. Start with the first lesson.",
+    "goal": "Daily goal",
+    "goalValue": "{today} of {goal} XP",
+    "continue": "Continue",
+    "start": "Start",
+    "unit": "Unit {n}",
+    "notTranslated": "Only available in Spanish for now",
+    "mastery": "Mastery: {level}",
+    "done": "completed",
+    "available": "available",
+    "locked": "locked",
+    "soon": "Coming soon"
+  },
+  "review": {
+    "title": "Review",
+    "empty": "Nothing to review yet. Finish a lesson and your exercises will show up here to reinforce them at the right time.",
+    "due": {
+      "one": "You have 1 exercise due. What you miss comes back soon; what you master, later and later.",
+      "other": "You have {n} exercises due. What you miss comes back soon; what you master, later and later."
+    },
+    "nothingDue": "Nothing due today. You can practise your weakest exercises.",
+    "free": "Reviews don't use energy, and you get 1 back when you finish.",
+    "start": "Start review",
+    "practice": "Free practice"
+  },
+  "lesson": {
+    "praise": "Well done!|Exactly!|Great!|That's it!|Perfect synapse!",
+    "oops": "Almost…|Not quite|Oops, not yet",
+    "empty": "Nothing here",
+    "confirmExit": "Leave the lesson? You'll lose this session's progress.",
+    "h1": "Lesson: {title}",
+    "exit": "Leave lesson",
+    "progress": "Lesson progress",
+    "retry": "Another try",
+    "tfPrompt": "Is this statement correct?",
+    "fillPrompt": "Complete the sentence",
+    "correctAnswer": "Correct answer:",
+    "comesBack": "It will come back at the end of the lesson.",
+    "keepTrying": "Keep trying",
+    "continue": "Continue",
+    "check": "Check",
+    "noEnergyTitle": "You're out of energy",
+    "noEnergyBody": "Energy recharges on its own (1 every 30 minutes). You can also do a review: it uses no energy and gives you 1 back.",
+    "goReview": "Go to review",
+    "energySr": "Energy: {n}"
+  },
+  "result": {
+    "review": "Review complete!",
+    "perfect": "Perfect lesson!",
+    "done": "Lesson complete!",
+    "accuracy": "Correct",
+    "streakUp": "{n}-day streak! Keep it up.",
+    "goalMet": "Daily goal reached! Come back tomorrow to keep your streak.",
+    "reviewEnergy": "+1 energy for reviewing.",
+    "achievement": "Achievement unlocked: {title}",
+    "learned": "What you learned"
+  },
+  "ach": {
+    "first-lesson": {
+      "title": "First spark",
+      "desc": "Finish your first lesson."
+    },
+    "perfect": {
+      "title": "Flawless",
+      "desc": "Finish a lesson without mistakes."
+    },
+    "streak-3": {
+      "title": "Warming up",
+      "desc": "Reach a 3-day streak."
+    },
+    "streak-7": {
+      "title": "Neural week",
+      "desc": "Reach a 7-day streak."
+    },
+    "xp-100": {
+      "title": "A hundred volts",
+      "desc": "Earn 100 XP."
+    },
+    "xp-500": {
+      "title": "High voltage",
+      "desc": "Earn 500 XP."
+    },
+    "lab-3": {
+      "title": "Scientific mind",
+      "desc": "Solve 3 mini simulations."
+    },
+    "review-1": {
+      "title": "Practice makes perfect",
+      "desc": "Complete a review session."
+    },
+    "lab-15": {
+      "title": "Your own lab",
+      "desc": "Solve 15 mini simulations."
+    },
+    "goal-1": {
+      "title": "Goal reached",
+      "desc": "Reach your daily goal."
+    },
+    "course": {
+      "title": "Course complete",
+      "desc": "Finish every lesson in the course."
+    },
+    "unit-u1": {
+      "title": "Foundations"
+    },
+    "unit-u2": {
+      "title": "Data tamer"
+    },
+    "unit-u3": {
+      "title": "Straight lines"
+    },
+    "unit-u4": {
+      "title": "Neural architecture"
+    },
+    "unit-u5": {
+      "title": "Patient trainer"
+    },
+    "unit-u6": {
+      "title": "Hawk eye"
+    },
+    "unit-u7": {
+      "title": "Full attention"
+    },
+    "unit-u8": {
+      "title": "Model whisperer"
+    },
+    "unit-u9": {
+      "title": "From noise to art"
+    },
+    "unit-u10": {
+      "title": "Ethical compass"
+    },
+    "unit-u11": {
+      "title": "Ready for production"
+    },
+    "unitDesc": "Complete unit {n}."
+  },
+  "goals": {
+    "20": "Relaxed",
+    "40": "Steady",
+    "70": "Intense",
+    "100": "Unstoppable"
+  },
+  "profile": {
+    "dow": "S|M|T|W|T|F|S",
+    "level": "Level {n}",
+    "xpLine": "{xp} XP in total · {left} XP to level {next}",
+    "streak": {
+      "one": "Streak: 1 day",
+      "other": "Streak: {n} days"
+    },
+    "best": "Best streak: {n}. Finish at least one lesson or review a day.",
+    "week": "Activity in the last 7 days",
+    "active": " active",
+    "inactive": " no activity",
+    "perDay": "{xp} XP/day",
+    "mastery": "Mastery by topic",
+    "masteryOf": "Mastery of {title}",
+    "masteryHint": "Mastery grows when you get exercises right in spaced reviews over several days.",
+    "achievements": "Achievements",
+    "got": "Unlocked",
+    "pending": "Locked",
+    "settings": "Settings",
+    "sound": "Soft sounds",
+    "language": "Language",
+    "languageNote": "English is in beta: unit 1 is translated; the other units are still in Spanish.",
+    "local": "Your progress is saved only on this device.",
+    "resetConfirm": "Delete all your progress? This can't be undone.",
+    "reset": "Delete progress"
+  },
+  "stats": {
+    "title": "Your progress",
+    "xpPerDay": "XP per day",
+    "chartLabel": "XP earned on each of the last 14 days; the following table has the values",
+    "goalLine": "daily goal: {goal} XP",
+    "day": "Day",
+    "streak": "Streak: {n} · best {best}",
+    "calLabel": "Activity in the last 5 weeks",
+    "dowMon": "M|T|W|T|F|S|S",
+    "future": "future",
+    "none": "no activity",
+    "double": "goal ×2",
+    "xpTotal": "total XP",
+    "lessons": "lessons",
+    "answers": "answers",
+    "firstTry": "right first time",
+    "sims": "simulations",
+    "reviews": "reviews"
+  },
+  "kind": {
+    "mc": "Choose the answer",
+    "tf": "True or false",
+    "order": "Put in order",
+    "match": "Match",
+    "fill": "Fill in",
+    "classify": "Sort",
+    "sim": "Lab",
+    "spot": "Spot the hallucination"
+  },
+  "ex": {
+    "options": "Options",
+    "true": "True",
+    "false": "False",
+    "orderEmpty": "Tap the tiles in order",
+    "orderTray": "Your order",
+    "orderBank": "Available tiles",
+    "orderRemove": "{n}. {item}. Remove",
+    "words": "Words",
+    "concepts": "Concepts",
+    "definitions": "Definitions",
+    "matchPick": "Choose the match for “{item}”.",
+    "matchHint": "Tap a concept, then its definition.",
+    "pairedWith": "{a}, matched with {b}",
+    "spotGroup": "Assistant's answer: tap the false sentences",
+    "spotWho": "Assistant (simulated)",
+    "spotHint": "Tap every sentence that is false or made up. There may be one or several.",
+    "wasFalse": " (it was false)",
+    "wasTrue": " (it was true)",
+    "question": "Question:",
+    "classOk": " (sorted correctly)",
+    "classBad": " (wrong; it was {cat})",
+    "markOk": " (correct)",
+    "markBad": " (incorrect)",
+    "noSim": "Simulation not available.",
+    "emptyBlank": "empty blank"
+  },
+  "sim": {
+    "output": "output",
+    "truthTable": "Truth table: inputs, sum, neuron output and desired output",
+    "sum": "sum",
+    "target": "target",
+    "bias": "bias",
+    "boundaryLabel": "Chart with {n} points and the decision boundary. Accuracy {acc}%.",
+    "rotate": "rotate",
+    "move": "shift",
+    "accuracy": "Accuracy: {acc}% (target {target}%)",
+    "nextWordProbs": "Probability of each next word",
+    "tempShort": "temp.",
+    "temperature": "temperature",
+    "sample5": "Sample 5 times",
+    "sampleHint": "Try sampling at different temperatures.",
+    "boundaryLegend": "Amber area = the model says “{pos}”. ● {pos} · ■ {neg} · red outline = misclassified.",
+    "rowsOk": "{ok} of {n} rows correct"
+  },
+  "fig": {
+    "see": "See",
+    "seeSub": "recognise images",
+    "understand": "Understand",
+    "understandSub": "language and speech",
+    "predict": "Predict",
+    "predictSub": "from data",
+    "decide": "Decide",
+    "decideSub": "and plan",
+    "aiTasksLabel": "Four AI capabilities: see, understand, predict and decide",
+    "ai": "AI",
+    "narrowLabel": "Narrow AI masters one task; general AI would cover them all",
+    "narrow": "Narrow AI",
+    "narrowSub": "one task, very well",
+    "general": "General AI",
+    "generalSub": "any task (hypothetical)",
+    "rulesLabel": "Classic programming: rules and data give answers. Machine learning: data and answers give rules.",
+    "classic": "Classic programming",
+    "rules": "Rules",
+    "data": "Data",
+    "program": "Program",
+    "answers": "Answers",
+    "ml": "Machine learning",
+    "algorithm": "Algorithm",
+    "rulesModel": "Rules (model)",
+    "nestedLabel": "Nested circles: AI contains machine learning, which contains deep learning",
+    "aiFull": "Artificial intelligence",
+    "deep1": "Deep",
+    "deep2": "learning",
+    "perceptron": "Perceptron",
+    "timelineLabel": "Timeline: 1950 Turing, 1956 Dartmouth, 1958 perceptron, 1997 Deep Blue, 2012 AlexNet, 2017 Transformer",
+    "winters": "AI winters",
+    "perceptronLabel": "Perceptron: inputs multiplied by weights, summed with the bias, and a step function produces the output",
+    "plusBias": "+ bias b",
+    "sunny": "sunny",
+    "cloudy": "cloudy",
+    "cold": "cold",
+    "nextLabel": "The model reads “Today it is a” and assigns probabilities to the next token: sunny 62%, cloudy 25%, cold 10%",
+    "prompt": "Today it is a…",
+    "model": "Model"
+  },
+  "fmt": {
+    "quote": "“{text}”"
+  }
+}

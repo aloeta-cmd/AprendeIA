@@ -3,19 +3,15 @@ import { useState } from 'preact/hooks';
 import { allLessons } from '../content/index.js';
 import { currentStreak, dayKey } from '../lib/scoring.js';
 import { Icon } from '../components/Icon.jsx';
+import { fmtPct, lang, t } from '../i18n/index.js';
 
 const DAY = 86400000;
-const WEEKDAY = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-
-function fmtDay(ts) {
-  const d = new Date(ts);
-  return `${WEEKDAY[d.getDay()]} ${d.getDate()}`;
-}
+const fmtDay = (ts) => new Date(ts).toLocaleDateString(lang, { weekday: 'short', day: 'numeric' });
 
 function XpChart({ state, now }) {
   const days = Array.from({ length: 14 }, (_, i) => {
-    const t = now - (13 - i) * DAY;
-    return { t, xp: state.xpByDay[dayKey(t)] ?? 0 };
+    const ts = now - (13 - i) * DAY;
+    return { t: ts, xp: state.xpByDay[dayKey(ts)] ?? 0 };
   });
   const [hover, setHover] = useState(null);
   const max = Math.max(state.dailyGoal, ...days.map((d) => d.xp));
@@ -24,12 +20,12 @@ function XpChart({ state, now }) {
   const goalY = y(state.dailyGoal);
   return (
     <figure class="card chart" style="margin:0">
-      <figcaption><h2 style="margin:0 0 6px">XP por día</h2></figcaption>
+      <figcaption><h2 style="margin:0 0 6px">{t('stats.xpPerDay')}</h2></figcaption>
       <div style="position:relative">
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="XP ganados en cada uno de los últimos 14 días; la tabla siguiente tiene los valores">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('stats.chartLabel')}>
           <line x1={L} x2={W} y1={H - B} y2={H - B} stroke="var(--line)" stroke-width="1" />
           <line x1={L} x2={W} y1={goalY} y2={goalY} stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="3 4" />
-          <text x={L + 2} y={goalY - 4} font-size="10" fill="var(--ink-soft)">meta diaria: {state.dailyGoal} XP</text>
+          <text x={L + 2} y={goalY - 4} font-size="10" fill="var(--ink-soft)">{t('stats.goalLine', { goal: state.dailyGoal })}</text>
           {days.map((d, i) => {
             const x = L + i * bw + 1;
             const w = bw - 2; // 2px de separación entre barras
@@ -60,8 +56,8 @@ function XpChart({ state, now }) {
         )}
       </div>
       <table class="sr-only">
-        <caption>XP por día</caption>
-        <thead><tr><th>Día</th><th>XP</th></tr></thead>
+        <caption>{t('stats.xpPerDay')}</caption>
+        <thead><tr><th>{t('stats.day')}</th><th>XP</th></tr></thead>
         <tbody>{days.map((d) => <tr><td>{fmtDay(d.t)}</td><td>{d.xp}</td></tr>)}</tbody>
       </table>
     </figure>
@@ -74,21 +70,21 @@ function StreakCalendar({ state, now }) {
   const mondayOffset = (today.getDay() + 6) % 7;
   const start = now - (mondayOffset + 28) * DAY;
   const cells = Array.from({ length: 35 }, (_, i) => {
-    const t = start + i * DAY;
-    return { t, xp: t > now ? null : state.xpByDay[dayKey(t)] ?? 0 };
+    const ts = start + i * DAY;
+    return { t: ts, xp: ts > now ? null : state.xpByDay[dayKey(ts)] ?? 0 };
   });
   const level = (xp) => (xp === null ? 'future' : xp === 0 ? 'l0' : xp < state.dailyGoal ? 'l1' : xp < state.dailyGoal * 2 ? 'l2' : 'l3');
   return (
     <section class="card" aria-labelledby="h-cal">
-      <h2 id="h-cal" class="row"><Icon name="flame" width="22" height="22" style="color:var(--amber)" /> Racha: {currentStreak(state.streak, dayKey(now))} · mejor {state.streak.best}</h2>
-      <div class="cal" role="group" aria-label="Actividad de las últimas 5 semanas">
-        {['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => <span class="cal-h" aria-hidden="true">{d}</span>)}
+      <h2 id="h-cal" class="row"><Icon name="flame" width="22" height="22" style="color:var(--amber)" /> {t('stats.streak', { n: currentStreak(state.streak, dayKey(now)), best: state.streak.best })}</h2>
+      <div class="cal" role="group" aria-label={t('stats.calLabel')}>
+        {t('stats.dowMon').split('|').map((d) => <span class="cal-h" aria-hidden="true">{d}</span>)}
         {cells.map((c) => (
-          <span class={`cal-c ${level(c.xp)} ${dayKey(c.t) === dayKey(now) ? 'today' : ''}`} role="gridcell" title={c.xp === null ? '' : `${fmtDay(c.t)}: ${c.xp} XP`} aria-label={c.xp === null ? 'futuro' : `${fmtDay(c.t)}: ${c.xp} XP`} />
+          <span class={`cal-c ${level(c.xp)} ${dayKey(c.t) === dayKey(now) ? 'today' : ''}`} role="img" title={c.xp === null ? '' : `${fmtDay(c.t)}: ${c.xp} XP`} aria-label={c.xp === null ? t('stats.future') : `${fmtDay(c.t)}: ${c.xp} XP`} />
         ))}
       </div>
       <div class="cal-legend" aria-hidden="true">
-        <span>sin actividad</span><i class="cal-c l0" /><i class="cal-c l1" /><i class="cal-c l2" /><i class="cal-c l3" /><span>meta ×2</span>
+        <span>{t('stats.none')}</span><i class="cal-c l0" /><i class="cal-c l1" /><i class="cal-c l2" /><i class="cal-c l3" /><span>{t('stats.double')}</span>
       </div>
     </section>
   );
@@ -97,16 +93,16 @@ function StreakCalendar({ state, now }) {
 export function Stats({ state, now }) {
   const acc = state.stats.answered ? Math.round((state.stats.firstTryCorrect / state.stats.answered) * 100) : null;
   const tiles = [
-    ['bolt', state.xp, 'XP en total'],
-    ['map', `${Object.keys(state.completed).length}/${allLessons.length}`, 'lecciones'],
-    ['check', state.stats.answered, 'respuestas'],
-    ['target', acc === null ? '—' : `${acc} %`, 'acierto a la primera'],
-    ['flask', state.stats.simsSolved, 'simulaciones'],
-    ['loop', state.stats.reviews, 'repasos'],
+    ['bolt', state.xp, t('stats.xpTotal')],
+    ['map', `${Object.keys(state.completed).length}/${allLessons.length}`, t('stats.lessons')],
+    ['check', state.stats.answered, t('stats.answers')],
+    ['target', acc === null ? '—' : fmtPct(acc / 100), t('stats.firstTry')],
+    ['flask', state.stats.simsSolved, t('stats.sims')],
+    ['loop', state.stats.reviews, t('stats.reviews')],
   ];
   return (
     <div class="stack">
-      <h1>Tu progreso</h1>
+      <h1>{t('stats.title')}</h1>
       <div class="tiles">
         {tiles.map(([icon, v, label]) => (
           <div class="tile-stat">

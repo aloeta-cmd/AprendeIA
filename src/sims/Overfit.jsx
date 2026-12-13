@@ -1,10 +1,11 @@
 // Mini simulación: complejidad del modelo (grado del polinomio) y regularización frente al sobreajuste.
+import { lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { fitErrors, polyval } from '../lib/fit.js';
 import { Slider } from './Slider.jsx';
 
 const SUP = { '-': '⁻', ',': '˙', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
-const sup = (v) => [...v.toLocaleString('es')].map((c) => SUP[c] ?? c).join('');
+const sup = (v) => [...v.toLocaleString(lang)].map((c) => SUP[c] ?? c).join('');
 
 const W = 300;
 const H = 200;
@@ -18,7 +19,7 @@ export function OverfitSim({ ex, value, onChange, locked }) {
   const sx = (x) => P + x * (W - 2 * P);
   const sy = (y) => H - P - Math.max(-0.3, Math.min(1.3, y)) * (H - 2 * P) * 0.75 - 20;
   const curve = Array.from({ length: 121 }, (_, i) => `${sx(i / 120)},${sy(polyval(coef, i / 120))}`).join(' ');
-  const f4 = (v) => v.toLocaleString('es', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  const f4 = (v) => v.toLocaleString(lang, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
   const ok = val <= ex.target;
   const maxE = Math.max(0.03, train, val);
   const bar = (v) => `${Math.max(2, Math.min(100, (v / maxE) * 100))}%`;

@@ -1,6 +1,7 @@
 // Emparejar conceptos: tocar uno de la izquierda y luego su pareja de la derecha.
 import { useMemo, useState } from 'preact/hooks';
 import { shuffledIndices } from '../lib/checker.js';
+import { t } from '../i18n/index.js';
 
 const PAIR_COLORS = ['#7c5cff', '#ffb547', '#2bb3a0', '#ff6f91', '#4c8dff', '#b46cff'];
 
@@ -34,7 +35,7 @@ export function Match({ ex, value, onChange, locked }) {
 
   return (
     <div class="match">
-      <div class="col" role="group" aria-label="Conceptos">
+      <div class="col" role="group" aria-label={t('ex.concepts')}>
         {ex.pairs.map(([a], l) => {
           const paired = map[l] !== null;
           return (
@@ -45,7 +46,7 @@ export function Match({ ex, value, onChange, locked }) {
               aria-pressed={active === l}
               disabled={locked}
               onClick={() => pickLeft(l)}
-              aria-label={paired ? `${a}, emparejado con ${ex.pairs[map[l]][1]}` : a}
+              aria-label={paired ? t('ex.pairedWith', { a, b: ex.pairs[map[l]][1] }) : a}
             >
               {paired ? <span class="pairno" aria-hidden="true">{l + 1}</span> : <span class="dot" />}
               {a}
@@ -53,7 +54,7 @@ export function Match({ ex, value, onChange, locked }) {
           );
         })}
       </div>
-      <div class="col" role="group" aria-label="Definiciones">
+      <div class="col" role="group" aria-label={t('ex.definitions')}>
         {right.map((r) => {
           const owner = pairOfRight(r);
           return (
@@ -63,7 +64,7 @@ export function Match({ ex, value, onChange, locked }) {
               style={owner >= 0 ? `--pair:${PAIR_COLORS[owner % PAIR_COLORS.length]}` : ''}
               disabled={locked}
               aria-disabled={active === null && owner < 0 ? 'true' : undefined}
-              aria-label={owner >= 0 ? `${ex.pairs[r][1]}, emparejada con ${ex.pairs[owner][0]}` : undefined}
+              aria-label={owner >= 0 ? t('ex.pairedWith', { a: ex.pairs[r][1], b: ex.pairs[owner][0] }) : undefined}
               onClick={() => (active !== null || owner >= 0) && pickRight(r)}
             >
               {owner >= 0 ? <span class="pairno" aria-hidden="true">{owner + 1}</span> : <span class="dot" />}
@@ -73,7 +74,7 @@ export function Match({ ex, value, onChange, locked }) {
         })}
       </div>
       <p class="hint" style="grid-column:1/-1;margin:4px 0 0" aria-live="polite">
-        {active !== null ? `Elige la pareja de «${ex.pairs[active][0]}».` : 'Toca un concepto y después su definición.'}
+        {active !== null ? t('ex.matchPick', { item: ex.pairs[active][0] }) : t('ex.matchHint')}
       </p>
     </div>
   );

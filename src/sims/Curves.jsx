@@ -1,4 +1,5 @@
 // Mini simulación: curvas de aprendizaje y parada temprana.
+import { lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { learningCurves } from '../lib/fit.js';
 import { Slider } from './Slider.jsx';
@@ -15,7 +16,7 @@ export function CurvesSim({ ex, value, onChange, locked }) {
   const sy = (v) => H - 22 - (v / maxL) * (H - 34);
   const line = (k) => pts.map((p, e) => `${sx(e)},${sy(p[k])}`).join(' ');
   const cur = pts[st.epoch];
-  const f3 = (v) => v.toLocaleString('es', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const f3 = (v) => v.toLocaleString(lang, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   return (
     <div class="sim">
       <svg viewBox={`0 0 ${W} ${H}`} class="figure" role="img" aria-label={`Curvas de pérdida. En la época ${st.epoch}: entrenamiento ${f3(cur.train)}, validación ${f3(cur.val)}.`}>

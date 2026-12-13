@@ -1,6 +1,8 @@
 {
+  "$schema": "../../schema/unit.schema.json",
   "id": "u8",
   "title": "Modelos de lenguaje (LLMs)",
+  "subtitle": "Tokens, contexto, prompting, temperatura, RAG y agentes",
   "lessons": [
     {
       "id": "u8l1",
@@ -46,8 +48,13 @@
           "prompt": "Los LLM cobran y limitan por tokens. Escribe una pregunta de al menos 6 palabras que ocupe 10 tokens o menos.",
           "hint": "Palabras corrientes = menos tokens. Evita nombres raros y palabras muy largas.",
           "placeholder": "Tu pregunta…",
-          "initial": { "text": "" },
-          "goal": { "minWords": 6, "maxTokens": 10 },
+          "initial": {
+            "text": ""
+          },
+          "goal": {
+            "minWords": 6,
+            "maxTokens": 10
+          },
           "example": "qué tiempo hace hoy en mi ciudad",
           "explain": "Las APIs de modelos cobran por tokens de entrada y de salida, así que escribir de forma clara y concisa también ahorra."
         },
@@ -67,7 +74,11 @@
           "id": "u8l1e5",
           "type": "fill",
           "prompt": "Un modelo no sabe nada de lo ocurrido después de su fecha de ___, salvo que se le dé esa información en el contexto.",
-          "options": ["corte", "inicio", "contexto"],
+          "options": [
+            "corte",
+            "inicio",
+            "contexto"
+          ],
           "answer": "corte",
           "explain": "Lo aprendido se fija al entrenar. Para datos actuales hay que dárselos (por ejemplo, con búsqueda o RAG)."
         },
@@ -119,13 +130,31 @@
           "id": "u8l2e2",
           "type": "classify",
           "prompt": "¿Mejora o empeora el prompt?",
-          "categories": ["Mejora", "Empeora"],
+          "categories": [
+            "Mejora",
+            "Empeora"
+          ],
           "items": [
-            { "text": "Indicar el formato de salida deseado", "cat": 0 },
-            { "text": "Mezclar varias peticiones sin relación en una frase", "cat": 1 },
-            { "text": "Dar un ejemplo de respuesta ideal", "cat": 0 },
-            { "text": "Ser ambiguo para «dejarle libertad»", "cat": 1 },
-            { "text": "Explicar el contexto y el objetivo", "cat": 0 }
+            {
+              "text": "Indicar el formato de salida deseado",
+              "cat": 0
+            },
+            {
+              "text": "Mezclar varias peticiones sin relación en una frase",
+              "cat": 1
+            },
+            {
+              "text": "Dar un ejemplo de respuesta ideal",
+              "cat": 0
+            },
+            {
+              "text": "Ser ambiguo para «dejarle libertad»",
+              "cat": 1
+            },
+            {
+              "text": "Explicar el contexto y el objetivo",
+              "cat": 0
+            }
           ],
           "explain": "Claridad, contexto, formato y ejemplos. Si necesitas creatividad, dilo explícitamente en vez de ser ambiguo."
         },
@@ -133,7 +162,11 @@
           "id": "u8l2e3",
           "type": "fill",
           "prompt": "Incluir algunos ejemplos de entrada y salida en el prompt se llama prompting ___.",
-          "options": ["few-shot", "zero-shot", "random"],
+          "options": [
+            "few-shot",
+            "zero-shot",
+            "random"
+          ],
           "answer": "few-shot",
           "explain": "*Few-shot* = pocos ejemplos. *Zero-shot* = sin ejemplos, solo la instrucción."
         },
@@ -148,12 +181,29 @@
           "id": "u8l2e5",
           "type": "classify",
           "prompt": "¿Qué parte de un prompt bien estructurado es cada frase?",
-          "categories": ["Contexto", "Tarea", "Formato", "Ejemplo"],
+          "categories": [
+            "Contexto",
+            "Tarea",
+            "Formato",
+            "Ejemplo"
+          ],
           "items": [
-            { "text": "«Soy profesora de ciencias de secundaria.»", "cat": 0 },
-            { "text": "«Crea 5 preguntas sobre fotosíntesis.»", "cat": 1 },
-            { "text": "«Opción múltiple con 4 respuestas y la correcta marcada.»", "cat": 2 },
-            { "text": "«Pregunta 1: ¿Qué gas absorben las plantas? …»", "cat": 3 }
+            {
+              "text": "«Soy profesora de ciencias de secundaria.»",
+              "cat": 0
+            },
+            {
+              "text": "«Crea 5 preguntas sobre fotosíntesis.»",
+              "cat": 1
+            },
+            {
+              "text": "«Opción múltiple con 4 respuestas y la correcta marcada.»",
+              "cat": 2
+            },
+            {
+              "text": "«Pregunta 1: ¿Qué gas absorben las plantas? …»",
+              "cat": 3
+            }
           ],
           "explain": "Separar contexto, tarea, formato y ejemplos hace el prompt claro y fácil de mantener. El orden no es una regla rígida."
         },
@@ -196,11 +246,36 @@
           "prompt": "Ajusta top-p para que solo queden 2 candidatos posibles.",
           "hint": "Con p = 1 entran todos. Baja p poco a poco y mira cuántos quedan dentro.",
           "context": "Mañana el día estará…",
-          "tokens": ["soleado", "nublado", "lluvioso", "ventoso", "nevado", "tormentoso"],
-          "logits": [2.2, 1.8, 1.2, 0.6, -0.5, -1.0],
-          "range": { "T": [0.1, 2] },
-          "initial": { "T": 1, "p": 1 },
-          "goal": { "min": 2, "max": 2 },
+          "tokens": [
+            "soleado",
+            "nublado",
+            "lluvioso",
+            "ventoso",
+            "nevado",
+            "tormentoso"
+          ],
+          "logits": [
+            2.2,
+            1.8,
+            1.2,
+            0.6,
+            -0.5,
+            -1.0
+          ],
+          "range": {
+            "T": [
+              0.1,
+              2
+            ]
+          },
+          "initial": {
+            "T": 1,
+            "p": 1
+          },
+          "goal": {
+            "min": 2,
+            "max": 2
+          },
           "explain": "Con T = 1, «soleado» tiene ~43 % y «nublado» ~29 %: juntos ~71 %. Con p entre 0,45 y 0,70 solo esos dos entran en el núcleo."
         },
         {
@@ -210,23 +285,64 @@
           "prompt": "Con temperatura alta aparecen opciones raras. Sin tocar la temperatura, ajusta top-p para que queden entre 3 y 4 candidatos y «tormentoso» quede fuera.",
           "hint": "La temperatura alta aplana las probabilidades. Baja top-p hasta descartar la cola de opciones improbables.",
           "context": "Mañana el día estará…",
-          "tokens": ["soleado", "nublado", "lluvioso", "ventoso", "nevado", "tormentoso"],
-          "logits": [2.2, 1.8, 1.2, 0.6, -0.5, -1.0],
-          "range": { "T": [0.1, 2] },
-          "initial": { "T": 1.8, "p": 1 },
-          "goal": { "min": 3, "max": 4, "exclude": 5 },
+          "tokens": [
+            "soleado",
+            "nublado",
+            "lluvioso",
+            "ventoso",
+            "nevado",
+            "tormentoso"
+          ],
+          "logits": [
+            2.2,
+            1.8,
+            1.2,
+            0.6,
+            -0.5,
+            -1.0
+          ],
+          "range": {
+            "T": [
+              0.1,
+              2
+            ]
+          },
+          "initial": {
+            "T": 1.8,
+            "p": 1
+          },
+          "goal": {
+            "min": 3,
+            "max": 4,
+            "exclude": 5
+          },
           "explain": "Top-p corta la «cola» de tokens improbables aunque la temperatura sea alta: así se gana variedad sin elegir opciones muy improbables."
         },
         {
           "id": "u8l3e3",
           "type": "classify",
           "prompt": "¿Temperatura baja o alta?",
-          "categories": ["Baja", "Alta"],
+          "categories": [
+            "Baja",
+            "Alta"
+          ],
           "items": [
-            { "text": "Extraer datos de una factura a JSON", "cat": 0 },
-            { "text": "Lluvia de ideas para nombres de una tienda", "cat": 1 },
-            { "text": "Responder preguntas sobre un manual", "cat": 0 },
-            { "text": "Escribir poemas con variaciones", "cat": 1 }
+            {
+              "text": "Extraer datos de una factura a JSON",
+              "cat": 0
+            },
+            {
+              "text": "Lluvia de ideas para nombres de una tienda",
+              "cat": 1
+            },
+            {
+              "text": "Responder preguntas sobre un manual",
+              "cat": 0
+            },
+            {
+              "text": "Escribir poemas con variaciones",
+              "cat": 1
+            }
           ],
           "explain": "Precisión y repetibilidad → baja. Creatividad y variedad → más alta."
         },
@@ -274,10 +390,23 @@
           "prompt": "Encuentra el error en la respuesta.",
           "question": "Háblame de la Torre Eiffel.",
           "segments": [
-            { "text": "La Torre Eiffel está en París.", "wrong": false },
-            { "text": "Se inauguró en 1889 para la Exposición Universal.", "wrong": false },
-            { "text": "Mide unos 3 kilómetros de altura.", "wrong": true, "why": "mide unos 330 metros" },
-            { "text": "La construyó la empresa del ingeniero Gustave Eiffel.", "wrong": false }
+            {
+              "text": "La Torre Eiffel está en París.",
+              "wrong": false
+            },
+            {
+              "text": "Se inauguró en 1889 para la Exposición Universal.",
+              "wrong": false
+            },
+            {
+              "text": "Mide unos 3 kilómetros de altura.",
+              "wrong": true,
+              "why": "mide unos 330 metros"
+            },
+            {
+              "text": "La construyó la empresa del ingeniero Gustave Eiffel.",
+              "wrong": false
+            }
           ],
           "explain": "La torre mide unos 330 metros (con antenas). Un error de magnitud así es típico: la frase «suena» bien, pero el dato es inventado."
         },
@@ -287,10 +416,23 @@
           "prompt": "Encuentra el error en la respuesta.",
           "question": "¿Qué sabes del agua?",
           "segments": [
-            { "text": "Al nivel del mar, el agua hierve a 100 °C.", "wrong": false },
-            { "text": "Su fórmula química es H₂O.", "wrong": false },
-            { "text": "Cada molécula tiene dos átomos de oxígeno y uno de hidrógeno.", "wrong": true, "why": "son dos de hidrógeno y uno de oxígeno" },
-            { "text": "El hielo flota porque es menos denso que el agua líquida.", "wrong": false }
+            {
+              "text": "Al nivel del mar, el agua hierve a 100 °C.",
+              "wrong": false
+            },
+            {
+              "text": "Su fórmula química es H₂O.",
+              "wrong": false
+            },
+            {
+              "text": "Cada molécula tiene dos átomos de oxígeno y uno de hidrógeno.",
+              "wrong": true,
+              "why": "son dos de hidrógeno y uno de oxígeno"
+            },
+            {
+              "text": "El hielo flota porque es menos denso que el agua líquida.",
+              "wrong": false
+            }
           ],
           "explain": "H₂O: dos átomos de hidrógeno (H₂) y uno de oxígeno (O). El error contradice incluso la frase anterior: las alucinaciones pueden ser incoherentes."
         },
@@ -300,11 +442,28 @@
           "prompt": "Aquí puede haber más de un error. Encuéntralos todos.",
           "question": "¿Quién fue Marie Curie?",
           "segments": [
-            { "text": "Marie Curie nació en Varsovia.", "wrong": false },
-            { "text": "Fue la primera mujer en ganar un Premio Nobel.", "wrong": false },
-            { "text": "Ganó el Nobel de Física y el de Química.", "wrong": false },
-            { "text": "También descubrió la penicilina en 1928.", "wrong": true, "why": "fue Alexander Fleming" },
-            { "text": "Además fue la primera persona en ganar el Nobel de Matemáticas.", "wrong": true, "why": "no existe un Nobel de Matemáticas" }
+            {
+              "text": "Marie Curie nació en Varsovia.",
+              "wrong": false
+            },
+            {
+              "text": "Fue la primera mujer en ganar un Premio Nobel.",
+              "wrong": false
+            },
+            {
+              "text": "Ganó el Nobel de Física y el de Química.",
+              "wrong": false
+            },
+            {
+              "text": "También descubrió la penicilina en 1928.",
+              "wrong": true,
+              "why": "fue Alexander Fleming"
+            },
+            {
+              "text": "Además fue la primera persona en ganar el Nobel de Matemáticas.",
+              "wrong": true,
+              "why": "no existe un Nobel de Matemáticas"
+            }
           ],
           "explain": "La penicilina la descubrió Alexander Fleming en 1928, y no existe un Premio Nobel de Matemáticas. Mezclar datos ciertos con inventados hace que lo falso parezca creíble."
         },
@@ -312,13 +471,31 @@
           "id": "u8l4e4",
           "type": "classify",
           "prompt": "¿Ayuda a reducir el riesgo de alucinaciones?",
-          "categories": ["Ayuda", "No ayuda"],
+          "categories": [
+            "Ayuda",
+            "No ayuda"
+          ],
           "items": [
-            { "text": "Darle los documentos relevantes y pedir que responda solo con ellos", "cat": 0 },
-            { "text": "Permitirle decir «no lo sé»", "cat": 0 },
-            { "text": "Subir mucho la temperatura", "cat": 1 },
-            { "text": "Pedir citas que puedas comprobar y comprobarlas", "cat": 0 },
-            { "text": "Creerlo porque suena muy seguro", "cat": 1 }
+            {
+              "text": "Darle los documentos relevantes y pedir que responda solo con ellos",
+              "cat": 0
+            },
+            {
+              "text": "Permitirle decir «no lo sé»",
+              "cat": 0
+            },
+            {
+              "text": "Subir mucho la temperatura",
+              "cat": 1
+            },
+            {
+              "text": "Pedir citas que puedas comprobar y comprobarlas",
+              "cat": 0
+            },
+            {
+              "text": "Creerlo porque suena muy seguro",
+              "cat": 1
+            }
           ],
           "explain": "Contexto fiable, permiso para la incertidumbre y verificación humana reducen el problema; no lo eliminan del todo."
         },
@@ -404,10 +581,22 @@
           "type": "match",
           "prompt": "Empareja.",
           "pairs": [
-            ["RAG", "Recupera documentos y responde con ellos"],
-            ["Herramienta", "Función externa que el modelo puede pedir"],
-            ["Agente", "Planifica y actúa en varios pasos"],
-            ["Ventana de contexto", "Lo que el modelo puede leer a la vez"]
+            [
+              "RAG",
+              "Recupera documentos y responde con ellos"
+            ],
+            [
+              "Herramienta",
+              "Función externa que el modelo puede pedir"
+            ],
+            [
+              "Agente",
+              "Planifica y actúa en varios pasos"
+            ],
+            [
+              "Ventana de contexto",
+              "Lo que el modelo puede leer a la vez"
+            ]
           ],
           "explain": "Muchas aplicaciones combinan las tres primeras: un agente que usa la búsqueda (RAG) como una de sus herramientas."
         },
@@ -430,7 +619,9 @@
       "id": "u8l6",
       "title": "Desafío: LLMs",
       "icon": "trophy",
-      "summary": ["¡Unidad completada! Sabes cómo funcionan los LLM por dentro, cómo pedirles las cosas y cuándo desconfiar."],
+      "summary": [
+        "¡Unidad completada! Sabes cómo funcionan los LLM por dentro, cómo pedirles las cosas y cuándo desconfiar."
+      ],
       "steps": [
         {
           "id": "u8l6e1",
@@ -438,9 +629,19 @@
           "prompt": "Última ronda: encuentra el error.",
           "question": "Dame tres datos de astronomía.",
           "segments": [
-            { "text": "La Luna está a unos 384 000 km de la Tierra.", "wrong": false },
-            { "text": "La luz del Sol tarda unos 8 minutos en llegar a la Tierra.", "wrong": false },
-            { "text": "La Gran Muralla China se ve a simple vista desde la Luna.", "wrong": true, "why": "es un mito: no se distingue" }
+            {
+              "text": "La Luna está a unos 384 000 km de la Tierra.",
+              "wrong": false
+            },
+            {
+              "text": "La luz del Sol tarda unos 8 minutos en llegar a la Tierra.",
+              "wrong": false
+            },
+            {
+              "text": "La Gran Muralla China se ve a simple vista desde la Luna.",
+              "wrong": true,
+              "why": "es un mito: no se distingue"
+            }
           ],
           "explain": "Es un mito muy repetido, y por eso un modelo puede reproducirlo: aprende lo que aparece mucho en los textos, sea cierto o no."
         },
@@ -450,10 +651,23 @@
           "prompt": "Encuentra el error.",
           "question": "¿Qué es Python?",
           "segments": [
-            { "text": "Python es un lenguaje de programación creado por Guido van Rossum.", "wrong": false },
-            { "text": "Su primera versión pública apareció en 1991.", "wrong": false },
-            { "text": "Su nombre viene de una serpiente pitón que Guido tenía como mascota.", "wrong": true, "why": "viene del grupo cómico Monty Python" },
-            { "text": "Hoy es muy usado en ciencia de datos e inteligencia artificial.", "wrong": false }
+            {
+              "text": "Python es un lenguaje de programación creado por Guido van Rossum.",
+              "wrong": false
+            },
+            {
+              "text": "Su primera versión pública apareció en 1991.",
+              "wrong": false
+            },
+            {
+              "text": "Su nombre viene de una serpiente pitón que Guido tenía como mascota.",
+              "wrong": true,
+              "why": "viene del grupo cómico Monty Python"
+            },
+            {
+              "text": "Hoy es muy usado en ciencia de datos e inteligencia artificial.",
+              "wrong": false
+            }
           ],
           "explain": "El nombre homenajea a Monty Python, el grupo de humor británico. La «explicación» de la mascota es una invención plausible."
         },
@@ -474,7 +688,11 @@
           "id": "u8l6e4",
           "type": "fill",
           "prompt": "La técnica de recuperar documentos y añadirlos al contexto se llama ___.",
-          "options": ["RAG", "top-p", "few-shot"],
+          "options": [
+            "RAG",
+            "top-p",
+            "few-shot"
+          ],
           "answer": "RAG",
           "explain": "Retrieval-Augmented Generation: generación aumentada por recuperación."
         },
@@ -482,12 +700,27 @@
           "id": "u8l6e5",
           "type": "classify",
           "prompt": "¿Lo controla el prompt o la configuración de muestreo?",
-          "categories": ["Prompt", "Muestreo"],
+          "categories": [
+            "Prompt",
+            "Muestreo"
+          ],
           "items": [
-            { "text": "El formato de la respuesta", "cat": 0 },
-            { "text": "La temperatura", "cat": 1 },
-            { "text": "Los ejemplos few-shot", "cat": 0 },
-            { "text": "El top-p", "cat": 1 }
+            {
+              "text": "El formato de la respuesta",
+              "cat": 0
+            },
+            {
+              "text": "La temperatura",
+              "cat": 1
+            },
+            {
+              "text": "Los ejemplos few-shot",
+              "cat": 0
+            },
+            {
+              "text": "El top-p",
+              "cat": 1
+            }
           ],
           "explain": "El prompt dice qué hacer; los parámetros de muestreo, cuánto azar usar al elegir cada token."
         },

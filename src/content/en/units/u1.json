@@ -1,0 +1,785 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "id": "u1",
+  "title": "What is AI?",
+  "subtitle": "Concepts, types and history",
+  "lessons": [
+    {
+      "id": "u1l1",
+      "title": "Intelligence… artificial?",
+      "icon": "spark",
+      "summary": [
+        "AI builds systems that perform tasks we associate with intelligence: perceiving, understanding language, predicting and deciding.",
+        "All the AI we use today is narrow AI: very good at specific tasks.",
+        "General AI (able to do any human intellectual task) is still a research goal."
+      ],
+      "steps": [
+        {
+          "id": "u1l1i1",
+          "type": "info",
+          "title": "What is artificial intelligence?",
+          "figure": "ai-tasks",
+          "body": "**Artificial intelligence (AI)** is the field of computer science that builds systems able to perform tasks we usually associate with human intelligence: **recognising** images or voices, **understanding** and generating language, **predicting** and **making decisions**.\n\nIt isn't magic or a mind: they are programs that process data in very sophisticated ways."
+        },
+        {
+          "id": "u1l1e1",
+          "type": "mc",
+          "prompt": "Which sentence best describes artificial intelligence?",
+          "options": [
+            "Systems that perform tasks we associate with human intelligence",
+            "Human-shaped robots",
+            "Any computer program",
+            "Machines that have their own consciousness"
+          ],
+          "answer": 0,
+          "explain": "AI is defined by the tasks it solves (perceiving, reasoning, predicting…), not by having a human shape or consciousness. And not every program is AI: a calculator follows fixed rules."
+        },
+        {
+          "id": "u1l1e2",
+          "type": "classify",
+          "prompt": "AI or not? Sort each example.",
+          "categories": [
+            "Uses AI",
+            "Doesn't use AI"
+          ],
+          "items": [
+            {
+              "text": "A spam filter that learns from the emails you flag",
+              "cat": 0
+            },
+            {
+              "text": "A pocket calculator",
+              "cat": 1
+            },
+            {
+              "text": "Series recommendations based on what you have watched",
+              "cat": 0
+            },
+            {
+              "text": "An alarm set for 7:00",
+              "cat": 1
+            },
+            {
+              "text": "Unlocking your phone by recognising your face",
+              "cat": 0
+            },
+            {
+              "text": "A traffic light that changes every 60 seconds",
+              "cat": 1
+            }
+          ],
+          "explain": "The AI examples recognise patterns or adapt based on data. The others follow a fixed rule written in advance: useful, but not AI."
+        },
+        {
+          "id": "u1l1i2",
+          "type": "info",
+          "title": "Narrow AI and general AI",
+          "figure": "narrow-general",
+          "body": "**Narrow AI** (or weak AI) specialises in one task or a limited set of tasks: playing chess, translating, spotting tumours in X-rays. It is the kind that exists and we use every day.\n\n**General AI** (AGI) would be able to learn and perform any intellectual task a person can. It is a research goal, and there is a lot of debate about when or how it might be achieved."
+        },
+        {
+          "id": "u1l1e3",
+          "type": "tf",
+          "statement": "The AI systems we use today think and feel just like a person.",
+          "answer": false,
+          "explain": "Current systems process data and detect patterns, sometimes impressively, but there is no evidence that they have experiences or feelings like people do."
+        },
+        {
+          "id": "u1l1e4",
+          "type": "fill",
+          "prompt": "A program that can only play chess is an example of ___ AI.",
+          "options": [
+            "narrow",
+            "general",
+            "conscious"
+          ],
+          "answer": "narrow",
+          "explain": "It specialises in a single task, so it is narrow AI, even if it plays better than any human."
+        },
+        {
+          "id": "u1l1e5",
+          "type": "tf",
+          "statement": "A narrow AI can beat the best humans at its specific task.",
+          "answer": true,
+          "explain": "Yes: Deep Blue beat the world chess champion in 1997 and AlphaGo beat champion Lee Sedol at Go in 2016. Beating humans at one task does not make it general AI."
+        },
+        {
+          "id": "u1l1e6",
+          "type": "match",
+          "prompt": "Match each concept with its definition.",
+          "pairs": [
+            [
+              "Narrow AI",
+              "Specialised in specific tasks"
+            ],
+            [
+              "General AI",
+              "Hypothetical: any human intellectual task"
+            ],
+            [
+              "Algorithm",
+              "A sequence of steps to solve a problem"
+            ],
+            [
+              "Model",
+              "What results from training on data and makes predictions"
+            ]
+          ],
+          "explain": "A learning algorithm, applied to some data, produces a model. That model is what then makes predictions."
+        }
+      ]
+    },
+    {
+      "id": "u1l2",
+      "title": "Rules or examples",
+      "icon": "branch",
+      "summary": [
+        "Classic programming: we write the rules by hand.",
+        "Machine learning: the system discovers the rules from examples.",
+        "AI ⊃ machine learning ⊃ deep learning."
+      ],
+      "steps": [
+        {
+          "id": "u1l2i1",
+          "type": "info",
+          "title": "Two ways to program",
+          "figure": "rules-vs-ml",
+          "body": "In **classic programming**, a person writes the rules: *if the email contains X, it is spam*.\n\nIn **machine learning**, we give the system many **examples with their answers** (emails marked as spam or not) and an algorithm **discovers the rules by itself**. The result is a **model**."
+        },
+        {
+          "id": "u1l2e1",
+          "type": "mc",
+          "prompt": "What does a machine learning system do?",
+          "options": [
+            "Runs rules a programmer wrote one by one",
+            "Learns patterns from examples to make predictions",
+            "Looks up the answer in a fixed table",
+            "Copies what a person does in real time"
+          ],
+          "answer": 1,
+          "explain": "The key to machine learning is that the rules are not written by hand: they are learned from data."
+        },
+        {
+          "id": "u1l2e2",
+          "type": "classify",
+          "prompt": "Hand-written rules or learned from examples?",
+          "categories": [
+            "Hand-written rules",
+            "Learns from examples"
+          ],
+          "items": [
+            {
+              "text": "“If the email says FREE three times, it is spam”",
+              "cat": 0
+            },
+            {
+              "text": "A model trained on thousands of labelled emails",
+              "cat": 1
+            },
+            {
+              "text": "Calculating sales tax with a fixed percentage",
+              "cat": 0
+            },
+            {
+              "text": "Recognising cats after seeing 10,000 labelled photos",
+              "cat": 1
+            },
+            {
+              "text": "A model that learns house prices from past sales",
+              "cat": 1
+            }
+          ],
+          "explain": "When the rules are clear and stable, they are written by hand. When they are hard to describe (what makes a photo a cat?), it is better to learn them from examples."
+        },
+        {
+          "id": "u1l2e3",
+          "type": "sim",
+          "sim": "boundary",
+          "prompt": "You are the algorithm: move the boundary to separate spam (●) from normal emails (■).",
+          "hint": "Rotate the line and shift it until every point is on its side.",
+          "xLabel": "No. of links",
+          "yLabel": "Words in CAPITALS",
+          "classNames": [
+            "Normal",
+            "Spam"
+          ],
+          "target": 1,
+          "initial": {
+            "angle": 180,
+            "offset": 0.2
+          },
+          "points": [
+            {
+              "x": 0.1,
+              "y": 0.15,
+              "label": 0
+            },
+            {
+              "x": 0.25,
+              "y": 0.1,
+              "label": 0
+            },
+            {
+              "x": 0.15,
+              "y": 0.4,
+              "label": 0
+            },
+            {
+              "x": 0.35,
+              "y": 0.3,
+              "label": 0
+            },
+            {
+              "x": 0.45,
+              "y": 0.15,
+              "label": 0
+            },
+            {
+              "x": 0.2,
+              "y": 0.55,
+              "label": 0
+            },
+            {
+              "x": 0.55,
+              "y": 0.1,
+              "label": 0
+            },
+            {
+              "x": 0.3,
+              "y": 0.45,
+              "label": 0
+            },
+            {
+              "x": 0.7,
+              "y": 0.6,
+              "label": 1
+            },
+            {
+              "x": 0.85,
+              "y": 0.45,
+              "label": 1
+            },
+            {
+              "x": 0.6,
+              "y": 0.8,
+              "label": 1
+            },
+            {
+              "x": 0.9,
+              "y": 0.85,
+              "label": 1
+            },
+            {
+              "x": 0.5,
+              "y": 0.75,
+              "label": 1
+            },
+            {
+              "x": 0.8,
+              "y": 0.7,
+              "label": 1
+            },
+            {
+              "x": 0.75,
+              "y": 0.5,
+              "label": 1
+            },
+            {
+              "x": 0.95,
+              "y": 0.3,
+              "label": 1
+            }
+          ],
+          "explain": "A line that leaves spam on one side and normal emails on the other is a classifier. A learning algorithm does exactly this, but adjusts the boundary automatically from the examples."
+        },
+        {
+          "id": "u1l2i2",
+          "type": "info",
+          "title": "Russian dolls",
+          "figure": "nested",
+          "body": "**AI** is the broadest field. Inside it is **machine learning** (systems that learn from data). And inside that, **deep learning**, which uses **neural networks** with many layers.\n\nThere is also AI without learning: for example, the rule-based *expert systems* of the 1980s."
+        },
+        {
+          "id": "u1l2e4",
+          "type": "order",
+          "prompt": "Order from the broadest concept to the most specific.",
+          "items": [
+            "Artificial intelligence",
+            "Machine learning",
+            "Deep learning"
+          ],
+          "explain": "Deep learning is a kind of machine learning, which in turn is a way of doing AI."
+        },
+        {
+          "id": "u1l2e5",
+          "type": "tf",
+          "statement": "Every AI system uses machine learning.",
+          "answer": false,
+          "explain": "False. An expert system with rules written by specialists, or a chess program that searches for moves, is also AI, and neither learns from data."
+        },
+        {
+          "id": "u1l2e6",
+          "type": "fill",
+          "prompt": "In ___ learning, the model learns from examples that already come with the correct answer (labels).",
+          "options": [
+            "supervised",
+            "unsupervised",
+            "reinforcement"
+          ],
+          "answer": "supervised",
+          "explain": "“Supervised” because each example comes with its label, like a teacher marking: this photo is a cat, this email is spam."
+        },
+        {
+          "id": "u1l2e7",
+          "type": "match",
+          "prompt": "Match each type of learning with what it does.",
+          "pairs": [
+            [
+              "Supervised",
+              "Learns from labelled examples"
+            ],
+            [
+              "Unsupervised",
+              "Finds groups or structure without labels"
+            ],
+            [
+              "Reinforcement",
+              "Learns by acting and receiving rewards"
+            ]
+          ],
+          "explain": "Supervised: predict labels. Unsupervised: discover structure (for example, grouping similar customers). Reinforcement: learn by trial and error with rewards (for example, games or robotics)."
+        }
+      ]
+    },
+    {
+      "id": "u1l3",
+      "title": "A short history of AI",
+      "icon": "clock",
+      "summary": [
+        "1950 Turing · 1956 Dartmouth · 1958 perceptron.",
+        "There were “AI winters” after unmet expectations.",
+        "2012 AlexNet boosts deep learning; 2017 the Transformer arrives."
+      ],
+      "steps": [
+        {
+          "id": "u1l3i1",
+          "type": "info",
+          "title": "70 years in a minute",
+          "figure": "timeline",
+          "body": "In **1950** Alan Turing asks whether machines can think and proposes his famous test. In **1956** the **Dartmouth** workshop takes place; its proposal (from 1955, signed by John McCarthy and others) names the field “artificial intelligence”.\n\nThen came periods of enthusiasm and **AI winters**: times with less funding when promises were not met."
+        },
+        {
+          "id": "u1l3e1",
+          "type": "mc",
+          "prompt": "Which 1956 event gave the field of “artificial intelligence” its name?",
+          "options": [
+            "The Dartmouth workshop",
+            "ELIZA at MIT",
+            "Deep Blue at IBM",
+            "AlphaGo at Google"
+          ],
+          "answer": 0,
+          "explain": "The proposal for the Dartmouth workshop (written in 1955 by John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon) used the term “artificial intelligence”; the workshop was held in 1956."
+        },
+        {
+          "id": "u1l3e2",
+          "type": "tf",
+          "statement": "“AI winters” were periods of less interest and funding after unmet expectations.",
+          "answer": true,
+          "explain": "They happened mainly in the mid-1970s and the late 1980s. AI advanced in cycles of optimism and disappointment."
+        },
+        {
+          "id": "u1l3i2",
+          "type": "info",
+          "title": "The perceptron (1958)",
+          "figure": "perceptron",
+          "body": "Frank Rosenblatt introduced the **perceptron**, an artificial neuron: it multiplies each input by a **weight**, adds everything together with a **bias** and, if the result is above 0, it “fires” (output 1).\n\nLearning means **adjusting the weights**. Try it yourself!"
+        },
+        {
+          "id": "u1l3e3",
+          "type": "sim",
+          "sim": "neuron",
+          "prompt": "Adjust the weights and bias so the neuron works like an “AND” gate: it only fires if both inputs are 1.",
+          "hint": "With positive weights and a large enough negative bias, only the sum of both inputs crosses the threshold.",
+          "inputs": [
+            "x₁",
+            "x₂"
+          ],
+          "rows": [
+            {
+              "x": [
+                0,
+                0
+              ],
+              "y": 0
+            },
+            {
+              "x": [
+                0,
+                1
+              ],
+              "y": 0
+            },
+            {
+              "x": [
+                1,
+                0
+              ],
+              "y": 0
+            },
+            {
+              "x": [
+                1,
+                1
+              ],
+              "y": 1
+            }
+          ],
+          "range": {
+            "w": [
+              -2,
+              2
+            ],
+            "b": [
+              -3,
+              3
+            ],
+            "step": 0.5
+          },
+          "initial": {
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "bias": 0
+          },
+          "explain": "For example w₁ = 1, w₂ = 1 and bias = −1.5: only with (1,1) is the sum (1 + 1 − 1.5 = 0.5) positive. Training a network means finding values like these automatically."
+        },
+        {
+          "id": "u1l3e4",
+          "type": "mc",
+          "prompt": "In 1969, Minsky and Papert showed that a single-layer perceptron CANNOT learn…",
+          "options": [
+            "The XOR function (exclusive or)",
+            "The AND function",
+            "The OR function",
+            "To add numbers"
+          ],
+          "answer": 0,
+          "explain": "XOR cannot be separated with a single line, so a simple perceptron cannot represent it. You need several layers: one of the reasons for the later interest in multi-layer networks."
+        },
+        {
+          "id": "u1l3e5",
+          "type": "order",
+          "prompt": "Order these milestones from oldest to most recent.",
+          "items": [
+            "Turing proposes his test",
+            "Dartmouth workshop",
+            "Rosenblatt's perceptron",
+            "Deep Blue beats Kasparov",
+            "AlexNet wins ImageNet",
+            "The Transformer is published"
+          ],
+          "explain": "1950 · 1956 · 1958 · 1997 · 2012 · 2017. The Transformer (“Attention Is All You Need”) is the basis of today's large language models."
+        },
+        {
+          "id": "u1l3e6",
+          "type": "fill",
+          "prompt": "In 2012, the ___ network greatly reduced the error in the ImageNet challenge and popularised deep learning.",
+          "options": [
+            "AlexNet",
+            "Deep Blue",
+            "ELIZA"
+          ],
+          "answer": "AlexNet",
+          "explain": "AlexNet, a convolutional neural network trained on GPUs, beat the other image recognition methods by a wide margin."
+        },
+        {
+          "id": "u1l3e7",
+          "type": "match",
+          "prompt": "Match each system with its achievement.",
+          "pairs": [
+            [
+              "ELIZA (1966)",
+              "Chatbot that imitated a therapist using rules"
+            ],
+            [
+              "Deep Blue (1997)",
+              "Beat the world chess champion"
+            ],
+            [
+              "AlphaGo (2016)",
+              "Beat Lee Sedol at Go"
+            ],
+            [
+              "Transformer (2017)",
+              "Architecture based on attention"
+            ]
+          ],
+          "explain": "ELIZA used text patterns without learning anything; AlphaGo combined neural networks, search and reinforcement learning."
+        }
+      ]
+    },
+    {
+      "id": "u1l4",
+      "title": "AI today",
+      "icon": "chat",
+      "summary": [
+        "Major areas: vision, language and content generation.",
+        "A language model generates text by predicting the next token, again and again.",
+        "Temperature controls how predictable or varied the output is. Hallucinations happen: verify."
+      ],
+      "steps": [
+        {
+          "id": "u1l4e1",
+          "type": "classify",
+          "prompt": "Which area does each application belong to?",
+          "categories": [
+            "Vision",
+            "Language",
+            "Image generation"
+          ],
+          "items": [
+            {
+              "text": "Detecting pedestrians from a car",
+              "cat": 0
+            },
+            {
+              "text": "Translating a text into Spanish",
+              "cat": 1
+            },
+            {
+              "text": "Creating an illustration from a description",
+              "cat": 2
+            },
+            {
+              "text": "Reading licence plates in a car park",
+              "cat": 0
+            },
+            {
+              "text": "Summarising a long document",
+              "cat": 1
+            }
+          ],
+          "explain": "Computer vision interprets images; natural language processing (NLP) works with text; generative image models create new images."
+        },
+        {
+          "id": "u1l4i1",
+          "type": "info",
+          "title": "How does a language model write?",
+          "figure": "next-token",
+          "body": "A **large language model** (LLM) receives a text and calculates the **probability of each possible next piece** (a **token**: a word or part of a word).\n\nIt picks one, adds it to the text and repeats. That way, token by token, it writes complete answers."
+        },
+        {
+          "id": "u1l4e2",
+          "type": "mc",
+          "prompt": "What does a language model do at each step when generating text?",
+          "options": [
+            "Searches the internet for the exact answer",
+            "Predicts probabilities for the next token and picks one",
+            "Copies a text it memorised in full",
+            "Translates the text into code and runs it"
+          ],
+          "answer": 1,
+          "explain": "Generating means repeating “predict the next token → pick → append”. Some systems can also use tools such as search engines, but the model itself predicts tokens."
+        },
+        {
+          "id": "u1l4i2",
+          "type": "info",
+          "title": "Temperature",
+          "body": "When picking the next token, the **temperature** changes how the probabilities are spread:\n\n**Low** → the most likely option dominates: predictable, repeatable answers.\n**High** → the probabilities even out: more varied (and riskier) answers."
+        },
+        {
+          "id": "u1l4e3",
+          "type": "sim",
+          "sim": "temperature",
+          "prompt": "Complete “The sky today is…”. Adjust the temperature until “clear” has at least a 75% probability.",
+          "hint": "For the favourite option to dominate, the temperature has to go down.",
+          "context": "The sky today is…",
+          "tokens": [
+            "clear",
+            "cloudy",
+            "grey",
+            "blue",
+            "purple"
+          ],
+          "logits": [
+            2.0,
+            1.6,
+            1.0,
+            0.8,
+            -1.0
+          ],
+          "range": {
+            "T": [
+              0.1,
+              2
+            ],
+            "step": 0.1
+          },
+          "initial": {
+            "T": 1
+          },
+          "goal": {
+            "token": 0,
+            "op": "min",
+            "value": 0.75
+          },
+          "explain": "With a low temperature the distribution “sharpens” towards the most likely token. With a high temperature it “flattens” and odd options like “purple” appear."
+        },
+        {
+          "id": "u1l4e4",
+          "type": "fill",
+          "prompt": "For more predictable, repeatable answers, it is best to use a ___ temperature.",
+          "options": [
+            "low",
+            "high",
+            "negative"
+          ],
+          "answer": "low",
+          "explain": "Low temperature = less randomness. It is useful for extracting data or answering precisely; a higher one helps with creative ideas."
+        },
+        {
+          "id": "u1l4e5",
+          "type": "tf",
+          "statement": "If a language model answers very confidently, its answer is correct.",
+          "answer": false,
+          "explain": "Models can generate false information with total confidence: these are called **hallucinations**. Check important facts in reliable sources."
+        },
+        {
+          "id": "u1l4e6",
+          "type": "mc",
+          "prompt": "What is a “hallucination” in a language model?",
+          "options": [
+            "A plausible but false or made-up answer",
+            "An internet connection error",
+            "An image generated by mistake",
+            "When the model refuses to answer"
+          ],
+          "answer": 0,
+          "explain": "The model generates likely text, not necessarily true text. That is why it can invent quotes, dates or references that sound believable."
+        }
+      ]
+    },
+    {
+      "id": "u1l5",
+      "title": "Unit challenge",
+      "icon": "trophy",
+      "summary": [
+        "Unit 1 complete! You now know what AI is, how it relates to machine learning and where it comes from."
+      ],
+      "steps": [
+        {
+          "id": "u1l5e1",
+          "type": "mc",
+          "prompt": "Which is an example of supervised learning?",
+          "options": [
+            "Training on X-rays labelled “healthy” or “fractured”",
+            "Grouping similar customers without knowing the groups in advance",
+            "A robot that learns to walk through rewards",
+            "A program with fixed rules to calculate payroll"
+          ],
+          "answer": 0,
+          "explain": "There are labels (healthy / fractured), so it is supervised. Grouping without labels is unsupervised, and the robot with rewards is reinforcement learning."
+        },
+        {
+          "id": "u1l5e2",
+          "type": "order",
+          "prompt": "Order the typical steps of a machine learning project.",
+          "items": [
+            "Collect data",
+            "Clean and label the data",
+            "Train the model",
+            "Evaluate it on data it has not seen",
+            "Put it into use"
+          ],
+          "explain": "Without good data there is no good model, and without evaluating on new data we do not know if it really generalises."
+        },
+        {
+          "id": "u1l5e3",
+          "type": "tf",
+          "statement": "A model should be evaluated on data it did not see during training.",
+          "answer": true,
+          "explain": "If we evaluate it on the same data, it might have memorised them and look better than it is. That is why a test set is kept aside."
+        },
+        {
+          "id": "u1l5e4",
+          "type": "fill",
+          "prompt": "The perceptron computes a ___ sum of its inputs and then applies a threshold.",
+          "options": [
+            "weighted",
+            "random",
+            "squared"
+          ],
+          "answer": "weighted",
+          "explain": "Each input is multiplied by its weight: that is a weighted sum. Then the bias is added and the result is compared with 0."
+        },
+        {
+          "id": "u1l5e5",
+          "type": "mc",
+          "prompt": "If you raise a language model's temperature a lot, its answers will be…",
+          "options": [
+            "More varied and unpredictable",
+            "Always identical",
+            "Shorter",
+            "More correct"
+          ],
+          "answer": 0,
+          "explain": "A high temperature spreads probability across more tokens, so the output varies more between runs."
+        },
+        {
+          "id": "u1l5e6",
+          "type": "classify",
+          "prompt": "Narrow AI or general AI?",
+          "categories": [
+            "Narrow AI",
+            "General AI"
+          ],
+          "items": [
+            {
+              "text": "An automatic translator",
+              "cat": 0
+            },
+            {
+              "text": "A system that learns any human intellectual task",
+              "cat": 1
+            },
+            {
+              "text": "A card fraud detector",
+              "cat": 0
+            },
+            {
+              "text": "A champion Go program",
+              "cat": 0
+            }
+          ],
+          "explain": "All the real systems in the list are narrow AI. General AI is still hypothetical."
+        },
+        {
+          "id": "u1l5e7",
+          "type": "match",
+          "prompt": "Quick review: match.",
+          "pairs": [
+            [
+              "Token",
+              "Piece of text a model processes"
+            ],
+            [
+              "Weight",
+              "Importance of an input in a neuron"
+            ],
+            [
+              "Label",
+              "Correct answer for an example"
+            ],
+            [
+              "Hallucination",
+              "Made-up answer that sounds believable"
+            ]
+          ],
+          "explain": "These four concepts will come back in the next units: neural networks, data and language models."
+        }
+      ]
+    }
+  ]
+}

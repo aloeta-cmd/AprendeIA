@@ -1,4 +1,5 @@
 // Mini simulación: explorar a qué palabras «presta atención» cada palabra (pesos ilustrativos).
+import { fmtPct } from '../i18n/index.js';
 import { useState } from 'preact/hooks';
 
 export function AttentionSim({ ex, value, onChange, locked }) {
@@ -7,7 +8,7 @@ export function AttentionSim({ ex, value, onChange, locked }) {
   const [matrix, setMatrix] = useState(false);
   const row = ex.weights[focus];
   const n = ex.tokens.length;
-  const pct = (v) => `${Math.round(v * 100)} %`;
+  const pct = (v) => fmtPct(v);
   return (
     <div class="sim">
       <p class="hint">Toca una palabra para ver su atención. Cuanto más intenso el fondo, más atención presta «{ex.tokens[focus]}» a esa palabra.</p>

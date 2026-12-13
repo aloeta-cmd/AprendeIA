@@ -1,5 +1,6 @@
 // Registra el service worker y avisa cuando hay una versión nueva esperando.
 import { useEffect, useState } from 'preact/hooks';
+import { t } from '../i18n/index.js';
 
 export function UpdateBanner({ top = false }) {
   const [waiting, setWaiting] = useState(null);
@@ -33,9 +34,9 @@ export function UpdateBanner({ top = false }) {
   if (!waiting) return null;
   return (
     <div class={`update ${top ? 'top' : ''}`} role="alert">
-      <span>Nueva versión disponible</span>
+      <span>{t('app.update')}</span>
       <button type="button" class="btn amber small" onClick={() => waiting.postMessage('SKIP_WAITING')}>
-        Actualizar
+        {t('app.updateBtn')}
       </button>
     </div>
   );

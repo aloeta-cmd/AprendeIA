@@ -1,6 +1,7 @@
 // Reproductor de sesiones: lecciones (con energía) y repasos (sin coste de energía).
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { getLesson, getStep, isGraded } from '../content/index.js';
+import { getLesson, getStep, isGraded, lessonOfStep, units } from '../content/index.js';
+import { fmtPct, lang, t } from '../i18n/index.js';
 import { checkAnswer, correctAnswerText, hashString } from '../lib/checker.js';
 import { applyAnswer, finishSession } from '../lib/progress.js';
 import { loseHeart, regenHearts } from '../lib/scoring.js';
@@ -12,11 +13,13 @@ import { Icon } from '../components/Icon.jsx';
 import { Mascot } from '../components/Mascot.jsx';
 import { Rich, plain } from '../components/Rich.jsx';
 import { Confetti } from '../components/Confetti.jsx';
-import { ACHIEVEMENTS } from '../lib/achievements.js';
+import { ACHIEVEMENTS, achTitle } from '../lib/achievements.js';
 import { navigate } from '../router.js';
 
-const PRAISE = ['¡Bien hecho!', '¡Exacto!', '¡Muy bien!', '¡Eso es!', '¡Sinapsis perfecta!'];
-const OOPS = ['Casi…', 'No exactamente', 'Ups, todavía no'];
+const PRAISE = () => t('lesson.praise').split('|');
+const OOPS = () => t('lesson.oops').split('|');
+/** Idioma del contenido de un paso (puede diferir del de la interfaz si falta la traducción). */
+const stepLang = (id) => units.find((u) => u.id === lessonOfStep(id)?.unitId)?.lang ?? lang;
 
 export function LessonPlayer({ lessonId, reviewIds }) {
   const review = !lessonId;
@@ -75,15 +78,15 @@ export function LessonPlayer({ lessonId, reviewIds }) {
       <div class="lesson">
         <div class="lesson-body result">
           <Mascot mood="think" className="big" />
-          <h1>No hay nada aquí</h1>
-          <a class="btn" href="#/">Volver a la ruta</a>
+          <h1>{t('lesson.empty')}</h1>
+          <a class="btn" href="#/">{t('loading.back')}</a>
         </div>
       </div>
     );
   }
 
   const exit = () => {
-    if (idx === 0 || phase === 'done' || confirm('¿Salir de la lección? Perderás el progreso de esta sesión.')) navigate('/');
+    if (idx === 0 || phase === 'done' || confirm(t('lesson.confirmExit'))) navigate('/');
   };
 
   const check = () => {
@@ -107,7 +110,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     // Los fallos (salvo en simulaciones, que se reintentan en el sitio) vuelven al final de la cola.
     if (!correct && step.type !== 'sim') setQueue((q) => [...q, step.id]);
     play(correct ? 'correct' : 'wrong', getState().settings.sound);
-    const list = correct ? PRAISE : OOPS;
+    const list = correct ? PRAISE() : OOPS();
     setLast({ correct, msg: list[Math.floor(Math.random() * list.length)] });
     setPhase('feedback');
   };
@@ -152,11 +155,11 @@ export function LessonPlayer({ lessonId, reviewIds }) {
       <div class="lesson">
         <div class="lesson-body result">
           <Mascot mood="sleepy" className="big" />
-          <FocusH1>Te quedaste sin energía</FocusH1>
-          <p class="muted">La energía se recarga sola (1 cada 30 minutos). También puedes hacer un repaso: no gasta energía y recuperas 1.</p>
+          <FocusH1>{t('lesson.noEnergyTitle')}</FocusH1>
+          <p class="muted">{t('lesson.noEnergyBody')}</p>
           <div class="stack">
-            <a class="btn block" href="#/repaso">Ir al repaso</a>
-            <a class="btn ghost block" href="#/">Volver a la ruta</a>
+            <a class="btn block" href="#/repaso">{t('lesson.goReview')}</a>
+            <a class="btn ghost block" href="#/">{t('loading.back')}</a>
           </div>
         </div>
       </div>
@@ -169,30 +172,30 @@ export function LessonPlayer({ lessonId, reviewIds }) {
 
   return (
     <div class="lesson">
-      <h1 class="sr-only">{review ? 'Repaso' : `Lección: ${lesson.title}`}</h1>
+      <h1 class="sr-only">{review ? t('review.title') : t('lesson.h1', { title: lesson.title })}</h1>
       <div class="lesson-top">
-        <button type="button" class="icon-btn" onClick={exit} aria-label="Salir de la lección">
+        <button type="button" class="icon-btn" onClick={exit} aria-label={t('lesson.exit')}>
           <Icon name="close" />
         </button>
-        <div class="progress" role="progressbar" aria-label="Progreso de la lección" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressPct}>
+        <div class="progress" role="progressbar" aria-label={t('lesson.progress')} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressPct}>
           <span style={{ width: `${progressPct}%` }} />
         </div>
         {!review && <EnergyMini />}
       </div>
 
-      <section class="lesson-body" aria-labelledby="step-title">
+      <section class="lesson-body" aria-labelledby="step-title" lang={stepLang(step.id) !== lang ? stepLang(step.id) : undefined}>
         {step.type === 'info' ? (
           <div class="info">
-            <p class="kind">{review ? 'Repaso' : lesson.title}</p>
+            <p class="kind">{review ? t('review.title') : lesson.title}</p>
             <h2 id="step-title" tabIndex={-1} ref={headRef}>{step.title}</h2>
             {step.figure && <Figure name={step.figure} />}
             <Rich text={step.body} />
           </div>
         ) : (
           <div class={last && !last.correct && phase === 'feedback' ? 'shake' : ''}>
-            <p class="kind">{isRetry ? 'Otra oportunidad · ' : ''}{step.kindLabel ?? KIND_LABEL[step.type]}</p>
+            <p class="kind">{isRetry ? t('lesson.retry') + ' · ' : ''}{step.kindLabel ?? KIND_LABEL()[step.type]}</p>
             <h2 id="step-title" class="prompt" tabIndex={-1} ref={headRef}>
-              {step.type === 'tf' ? '¿Es correcta esta afirmación?' : step.type === 'fill' ? 'Completa la frase' : step.prompt}
+              {step.type === 'tf' ? t('lesson.tfPrompt') : step.type === 'fill' ? t('lesson.fillPrompt') : step.prompt}
             </h2>
             <Exercise ex={step} value={response} onChange={setResponse} locked={phase !== 'answer'} seed={seed} result={last?.correct} />
           </div>
@@ -215,27 +218,27 @@ export function LessonPlayer({ lessonId, reviewIds }) {
             <>
               {!last.correct && correctAnswerText(step) && (
                 <p>
-                  Respuesta correcta: <span class="answer">{correctAnswerText(step)}</span>
+                  {t('lesson.correctAnswer')} <span class="answer">{correctAnswerText(step)}</span>
                 </p>
               )}
               <p>{plain(step.explain)}</p>
-              {!last.correct && <p class="muted">Volverá a salir al final de la lección.</p>}
+              {!last.correct && <p class="muted">{t('lesson.comesBack')}</p>}
             </>
           )}
           </div>
           <button type="button" ref={primaryRef} class={`btn block ${last.correct ? 'ok' : 'bad'}`} onClick={next}>
-            {!last.correct && step.type === 'sim' ? 'Seguir intentando' : 'Continuar'}
+            {!last.correct && step.type === 'sim' ? t('lesson.keepTrying') : t('lesson.continue')}
           </button>
         </div>
       ) : (
         <div class="lesson-foot">
           {step.type === 'info' ? (
             <button type="button" ref={primaryRef} class="btn block" onClick={next}>
-              Continuar
+              {t('lesson.continue')}
             </button>
           ) : (
             <button type="button" ref={primaryRef} class="btn block" disabled={!isComplete(step, response)} onClick={check}>
-              Comprobar
+              {t('lesson.check')}
             </button>
           )}
         </div>
@@ -257,7 +260,7 @@ function EnergyMini() {
   return (
     <span class="chip energy">
       <Icon name="bolt" /> <span aria-hidden="true">{hearts}</span>
-      <span class="sr-only">Energía: {hearts}</span>
+      <span class="sr-only">{t('lesson.energySr', { n: hearts })}</span>
     </span>
   );
 }
@@ -273,34 +276,34 @@ function Result({ outcome, tally, lesson, review }) {
       <Confetti />
       <div class="lesson-body result">
         <Mascot mood="cheer" anim={anim} className="big" />
-        <FocusH1>{review ? '¡Repaso completado!' : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</FocusH1>
+        <FocusH1>{review ? t('result.review') : perfect ? t('result.perfect') : t('result.done')}</FocusH1>
         <div class="stats">
           <div class="stat"><b>+{outcome.gained}</b><span>XP</span></div>
-          <div class="stat"><b>{acc} %</b><span>Aciertos</span></div>
-          <div class="stat"><b>{s.streak.count}</b><span>{s.streak.count === 1 ? 'día de racha' : 'días de racha'}</span></div>
+          <div class="stat"><b>{fmtPct(acc / 100)}</b><span>{t('result.accuracy')}</span></div>
+          <div class="stat"><b>{s.streak.count}</b><span>{t('app.streakSr', { n: s.streak.count })}</span></div>
         </div>
         {outcome.streakUp && s.streak.count > 1 && (
-          <div class="toast streak-up"><Icon name="flame" /> ¡Racha de {s.streak.count} días! Sigue así.</div>
+          <div class="toast streak-up"><Icon name="flame" /> {t('result.streakUp', { n: s.streak.count })}</div>
         )}
         {outcome.goalJustMet && (
-          <div class="toast"><Icon name="target" /> ¡Meta diaria cumplida! Vuelve mañana para mantener la racha.</div>
+          <div class="toast"><Icon name="target" /> {t('result.goalMet')}</div>
         )}
-        {review && <div class="toast"><Icon name="bolt" /> +1 de energía por repasar.</div>}
+        {review && <div class="toast"><Icon name="bolt" /> {t('result.reviewEnergy')}</div>}
         {outcome.newAchievements.map((id) => {
           const a = ACHIEVEMENTS.find((x) => x.id === id);
           return (
-            <div class="toast"><Icon name={a.icon} /> Logro desbloqueado: {a.title}</div>
+            <div class="toast"><Icon name={a.icon} /> {t('result.achievement', { title: achTitle(a) })}</div>
           );
         })}
         {lesson?.summary && (
-          <div class="card summary">
-            <h2>Lo que aprendiste</h2>
-            <ul>{lesson.summary.map((t) => <li>{t}</li>)}</ul>
+          <div class="card summary" lang={stepLang(lesson.steps[0].id) !== lang ? stepLang(lesson.steps[0].id) : undefined}>
+            <h2>{t('result.learned')}</h2>
+            <ul>{lesson.summary.map((line) => <li>{line}</li>)}</ul>
           </div>
         )}
         <div style="margin-top:20px">
           <button type="button" ref={btn} class="btn block amber" onClick={() => navigate('/')}>
-            Continuar
+            {t('lesson.continue')}
           </button>
         </div>
       </div>

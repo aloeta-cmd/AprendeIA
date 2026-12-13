@@ -1,6 +1,8 @@
 {
+  "$schema": "../../schema/unit.schema.json",
   "id": "u2",
   "title": "Datos y aprendizaje automático",
+  "subtitle": "Datasets, etiquetas, entrenamiento y prueba",
   "lessons": [
     {
       "id": "u2l1",
@@ -23,7 +25,12 @@
           "id": "u2l1e1",
           "type": "mc",
           "prompt": "En un dataset de casas para predecir su precio, ¿qué es el precio?",
-          "options": ["La etiqueta", "Una característica", "El modelo", "El algoritmo"],
+          "options": [
+            "La etiqueta",
+            "Una característica",
+            "El modelo",
+            "El algoritmo"
+          ],
           "answer": 0,
           "explain": "El precio es lo que queremos predecir: la etiqueta. Los metros, las habitaciones o el barrio son características que usamos como pistas."
         },
@@ -31,12 +38,27 @@
           "id": "u2l1e2",
           "type": "classify",
           "prompt": "Queremos predecir si un correo es spam. ¿Característica o etiqueta?",
-          "categories": ["Característica", "Etiqueta"],
+          "categories": [
+            "Característica",
+            "Etiqueta"
+          ],
           "items": [
-            { "text": "Número de enlaces del correo", "cat": 0 },
-            { "text": "«Es spam» / «No es spam»", "cat": 1 },
-            { "text": "Si el remitente está en tus contactos", "cat": 0 },
-            { "text": "Longitud del asunto", "cat": 0 }
+            {
+              "text": "Número de enlaces del correo",
+              "cat": 0
+            },
+            {
+              "text": "«Es spam» / «No es spam»",
+              "cat": 1
+            },
+            {
+              "text": "Si el remitente está en tus contactos",
+              "cat": 0
+            },
+            {
+              "text": "Longitud del asunto",
+              "cat": 0
+            }
           ],
           "explain": "Las características describen cada correo; la etiqueta es la respuesta correcta que el modelo intentará predecir."
         },
@@ -51,7 +73,11 @@
           "id": "u2l1e4",
           "type": "fill",
           "prompt": "Cada fila de un dataset es un ___ y cada columna, una característica.",
-          "options": ["ejemplo", "modelo", "algoritmo"],
+          "options": [
+            "ejemplo",
+            "modelo",
+            "algoritmo"
+          ],
           "answer": "ejemplo",
           "explain": "Filas = ejemplos (también llamados muestras u observaciones). Columnas = características."
         },
@@ -65,7 +91,12 @@
           "id": "u2l1e5",
           "type": "mc",
           "prompt": "¿Cómo se representaría el color «azul» con codificación one-hot si los colores posibles son [rojo, azul, verde]?",
-          "options": ["[0, 1, 0]", "[2]", "[1, 1, 0]", "«azul»"],
+          "options": [
+            "[0, 1, 0]",
+            "[2]",
+            "[1, 1, 0]",
+            "«azul»"
+          ],
           "answer": 0,
           "explain": "One-hot usa una posición por categoría y pone un 1 solo en la que corresponde. Codificar con números (rojo = 1, azul = 2, verde = 3) sugeriría un orden entre colores que no existe."
         },
@@ -74,10 +105,22 @@
           "type": "match",
           "prompt": "Empareja cada término con su significado.",
           "pairs": [
-            ["Dataset", "Colección de ejemplos"],
-            ["Característica", "Dato que describe a un ejemplo"],
-            ["Etiqueta", "Respuesta que queremos predecir"],
-            ["Normalizar", "Llevar las características a escalas parecidas"]
+            [
+              "Dataset",
+              "Colección de ejemplos"
+            ],
+            [
+              "Característica",
+              "Dato que describe a un ejemplo"
+            ],
+            [
+              "Etiqueta",
+              "Respuesta que queremos predecir"
+            ],
+            [
+              "Normalizar",
+              "Llevar las características a escalas parecidas"
+            ]
           ],
           "explain": "Con este vocabulario puedes leer casi cualquier descripción de un proyecto de aprendizaje automático."
         }
@@ -155,7 +198,11 @@
           "id": "u2l2e5",
           "type": "fill",
           "prompt": "Cuando un modelo memoriza el entrenamiento y falla con datos nuevos, decimos que hay ___.",
-          "options": ["sobreajuste", "normalización", "etiquetado"],
+          "options": [
+            "sobreajuste",
+            "normalización",
+            "etiquetado"
+          ],
           "answer": "sobreajuste",
           "explain": "Sobreajuste (*overfitting*): el modelo aprende el ruido y los detalles de los ejemplos en lugar del patrón general."
         },
@@ -163,12 +210,27 @@
           "id": "u2l2e6",
           "type": "classify",
           "prompt": "¿Buena o mala práctica?",
-          "categories": ["Buena práctica", "Mala práctica"],
+          "categories": [
+            "Buena práctica",
+            "Mala práctica"
+          ],
           "items": [
-            { "text": "Separar la prueba antes de explorar los datos", "cat": 0 },
-            { "text": "Repetir el entrenamiento hasta que la prueba salga bien", "cat": 1 },
-            { "text": "Usar validación para elegir hiperparámetros", "cat": 0 },
-            { "text": "Incluir ejemplos de prueba en el entrenamiento", "cat": 1 }
+            {
+              "text": "Separar la prueba antes de explorar los datos",
+              "cat": 0
+            },
+            {
+              "text": "Repetir el entrenamiento hasta que la prueba salga bien",
+              "cat": 1
+            },
+            {
+              "text": "Usar validación para elegir hiperparámetros",
+              "cat": 0
+            },
+            {
+              "text": "Incluir ejemplos de prueba en el entrenamiento",
+              "cat": 1
+            }
           ],
           "explain": "Si ajustas mirando la prueba una y otra vez, acabas sobreajustando a la prueba y su resultado deja de ser fiable."
         }
@@ -194,13 +256,32 @@
           "id": "u2l3e1",
           "type": "classify",
           "prompt": "¿Qué problema de datos describe cada caso?",
-          "categories": ["Valores faltantes", "Desbalanceo", "Muestra no representativa"],
+          "categories": [
+            "Valores faltantes",
+            "Desbalanceo",
+            "Muestra no representativa"
+          ],
           "items": [
-            { "text": "El 30 % de las fichas no tiene la edad", "cat": 0 },
-            { "text": "Solo el 1 % de las transacciones son fraude", "cat": 1 },
-            { "text": "Un reconocedor de voz entrenado solo con voces de adultos", "cat": 2 },
-            { "text": "Encuestas hechas solo a usuarios de una app", "cat": 2 },
-            { "text": "Muchas filas con el campo «ingresos» vacío", "cat": 0 }
+            {
+              "text": "El 30 % de las fichas no tiene la edad",
+              "cat": 0
+            },
+            {
+              "text": "Solo el 1 % de las transacciones son fraude",
+              "cat": 1
+            },
+            {
+              "text": "Un reconocedor de voz entrenado solo con voces de adultos",
+              "cat": 2
+            },
+            {
+              "text": "Encuestas hechas solo a usuarios de una app",
+              "cat": 2
+            },
+            {
+              "text": "Muchas filas con el campo «ingresos» vacío",
+              "cat": 0
+            }
           ],
           "explain": "Faltantes: huecos en los datos. Desbalanceo: una clase es muy rara. No representativa: los datos no se parecen a las situaciones donde se usará el modelo."
         },
@@ -208,7 +289,12 @@
           "id": "u2l3e2",
           "type": "mc",
           "prompt": "Con un 99 % de transacciones legítimas, un modelo que SIEMPRE dice «legítima» tiene una exactitud del…",
-          "options": ["99 %, aunque no detecta ningún fraude", "50 %", "1 %", "100 %"],
+          "options": [
+            "99 %, aunque no detecta ningún fraude",
+            "50 %",
+            "1 %",
+            "100 %"
+          ],
           "answer": 0,
           "explain": "Acierta el 99 % de las veces sin servir para nada. Con clases desbalanceadas, la exactitud engaña: veremos métricas mejores en la unidad 3."
         },
@@ -235,7 +321,11 @@
           "id": "u2l3e5",
           "type": "fill",
           "prompt": "La regla «basura entra, basura ___» resume por qué los datos importan tanto.",
-          "options": ["sale", "aprende", "mejora"],
+          "options": [
+            "sale",
+            "aprende",
+            "mejora"
+          ],
           "answer": "sale",
           "explain": "En inglés, *garbage in, garbage out*: ningún algoritmo arregla unos datos malos."
         },
@@ -277,26 +367,95 @@
           "sim": "knn",
           "prompt": "¿Le gustará esta película a Lucía? Cerca de la ★ hay una valoración rara. Elige un k que no se deje engañar por ella.",
           "hint": "Con k = 1 manda un único vecino, aunque sea una excepción. Prueba con más vecinos.",
-          "classNames": ["No le gusta", "Le gusta"],
-          "query": { "x": 0.55, "y": 0.55 },
-          "ks": [1, 3, 5, 7],
-          "initial": { "k": 1 },
+          "classNames": [
+            "No le gusta",
+            "Le gusta"
+          ],
+          "query": {
+            "x": 0.55,
+            "y": 0.55
+          },
+          "ks": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "initial": {
+            "k": 1
+          },
           "goal": 1,
           "points": [
-            { "x": 0.57, "y": 0.53, "label": 0 },
-            { "x": 0.60, "y": 0.62, "label": 1 },
-            { "x": 0.50, "y": 0.62, "label": 1 },
-            { "x": 0.64, "y": 0.50, "label": 1 },
-            { "x": 0.70, "y": 0.70, "label": 1 },
-            { "x": 0.75, "y": 0.60, "label": 1 },
-            { "x": 0.62, "y": 0.78, "label": 1 },
-            { "x": 0.82, "y": 0.80, "label": 1 },
-            { "x": 0.20, "y": 0.25, "label": 0 },
-            { "x": 0.30, "y": 0.18, "label": 0 },
-            { "x": 0.15, "y": 0.40, "label": 0 },
-            { "x": 0.32, "y": 0.35, "label": 0 },
-            { "x": 0.25, "y": 0.10, "label": 0 },
-            { "x": 0.40, "y": 0.25, "label": 0 }
+            {
+              "x": 0.57,
+              "y": 0.53,
+              "label": 0
+            },
+            {
+              "x": 0.6,
+              "y": 0.62,
+              "label": 1
+            },
+            {
+              "x": 0.5,
+              "y": 0.62,
+              "label": 1
+            },
+            {
+              "x": 0.64,
+              "y": 0.5,
+              "label": 1
+            },
+            {
+              "x": 0.7,
+              "y": 0.7,
+              "label": 1
+            },
+            {
+              "x": 0.75,
+              "y": 0.6,
+              "label": 1
+            },
+            {
+              "x": 0.62,
+              "y": 0.78,
+              "label": 1
+            },
+            {
+              "x": 0.82,
+              "y": 0.8,
+              "label": 1
+            },
+            {
+              "x": 0.2,
+              "y": 0.25,
+              "label": 0
+            },
+            {
+              "x": 0.3,
+              "y": 0.18,
+              "label": 0
+            },
+            {
+              "x": 0.15,
+              "y": 0.4,
+              "label": 0
+            },
+            {
+              "x": 0.32,
+              "y": 0.35,
+              "label": 0
+            },
+            {
+              "x": 0.25,
+              "y": 0.1,
+              "label": 0
+            },
+            {
+              "x": 0.4,
+              "y": 0.25,
+              "label": 0
+            }
           ],
           "explain": "Con k = 1 la predicción depende solo del vecino más cercano: aquí, una valoración atípica. Con k = 3 o más, la mayoría de la zona decide «Le gusta»."
         },
@@ -324,7 +483,11 @@
           "id": "u2l4e4",
           "type": "fill",
           "prompt": "Un valor que elegimos antes de entrenar, como la k de k-NN, se llama ___.",
-          "options": ["hiperparámetro", "etiqueta", "característica"],
+          "options": [
+            "hiperparámetro",
+            "etiqueta",
+            "característica"
+          ],
           "answer": "hiperparámetro",
           "explain": "Los parámetros los aprende el modelo; los hiperparámetros los elegimos nosotros, idealmente comparando resultados en validación."
         },
@@ -333,10 +496,22 @@
           "type": "match",
           "prompt": "Empareja.",
           "pairs": [
-            ["k = 1", "Muy sensible a ejemplos raros"],
-            ["k enorme", "Casi siempre predice la clase más común"],
-            ["Distancia", "Mide lo parecidos que son dos ejemplos"],
-            ["Votación", "Decide la clase por mayoría"]
+            [
+              "k = 1",
+              "Muy sensible a ejemplos raros"
+            ],
+            [
+              "k enorme",
+              "Casi siempre predice la clase más común"
+            ],
+            [
+              "Distancia",
+              "Mide lo parecidos que son dos ejemplos"
+            ],
+            [
+              "Votación",
+              "Decide la clase por mayoría"
+            ]
           ],
           "explain": "Elegir k es buscar el equilibrio entre fijarse en el ruido (k pequeño) y no ver los detalles (k demasiado grande)."
         }
@@ -346,13 +521,20 @@
       "id": "u2l5",
       "title": "Desafío: datos",
       "icon": "trophy",
-      "summary": ["¡Unidad 2 completada! Ya sabes cómo se preparan los datos y por qué se separan entrenamiento, validación y prueba."],
+      "summary": [
+        "¡Unidad 2 completada! Ya sabes cómo se preparan los datos y por qué se separan entrenamiento, validación y prueba."
+      ],
       "steps": [
         {
           "id": "u2l5e1",
           "type": "mc",
           "prompt": "Un hospital quiere predecir si un paciente reingresará en 30 días. ¿Qué es la etiqueta?",
-          "options": ["Si reingresó o no en 30 días", "La edad del paciente", "El número de visitas previas", "El hospital"],
+          "options": [
+            "Si reingresó o no en 30 días",
+            "La edad del paciente",
+            "El número de visitas previas",
+            "El hospital"
+          ],
           "answer": 0,
           "explain": "La etiqueta es el resultado a predecir. Edad o visitas previas son características."
         },
@@ -367,12 +549,27 @@
           "id": "u2l5e3",
           "type": "classify",
           "prompt": "¿Parámetro (lo aprende el modelo) o hiperparámetro (lo elegimos)?",
-          "categories": ["Parámetro", "Hiperparámetro"],
+          "categories": [
+            "Parámetro",
+            "Hiperparámetro"
+          ],
           "items": [
-            { "text": "Los pesos de una neurona", "cat": 0 },
-            { "text": "La k de k-NN", "cat": 1 },
-            { "text": "La pendiente aprendida de una recta", "cat": 0 },
-            { "text": "Cuántas vueltas de entrenamiento hacer", "cat": 1 }
+            {
+              "text": "Los pesos de una neurona",
+              "cat": 0
+            },
+            {
+              "text": "La k de k-NN",
+              "cat": 1
+            },
+            {
+              "text": "La pendiente aprendida de una recta",
+              "cat": 0
+            },
+            {
+              "text": "Cuántas vueltas de entrenamiento hacer",
+              "cat": 1
+            }
           ],
           "explain": "Pesos y pendientes salen del entrenamiento. k o el número de vueltas (épocas) los fijamos antes."
         },
@@ -393,14 +590,22 @@
           "id": "u2l5e5",
           "type": "order",
           "prompt": "Ordena los conjuntos según cuándo se usan.",
-          "items": ["Entrenamiento", "Validación", "Prueba"],
+          "items": [
+            "Entrenamiento",
+            "Validación",
+            "Prueba"
+          ],
           "explain": "Aprender → decidir → evaluar una vez al final."
         },
         {
           "id": "u2l5e6",
           "type": "fill",
           "prompt": "Usar sin querer información del futuro para entrenar se llama fuga de ___.",
-          "options": ["datos", "memoria", "energía"],
+          "options": [
+            "datos",
+            "memoria",
+            "energía"
+          ],
           "answer": "datos",
           "explain": "La fuga de datos produce resultados de prueba demasiado buenos para ser verdad."
         }

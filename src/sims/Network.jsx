@@ -1,4 +1,5 @@
 // Mini simulación: una red pequeña entrenando en vivo. Muestra pesos, gradientes
+import { lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 // (retropropagación), el mapa de decisión y la curva de pérdida.
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -50,7 +51,7 @@ export function NetworkSim({ ex, value, onChange, locked }) {
   const L = loss(p, ex.data);
   const g = gradients(p, ex.data);
   const H = ex.hidden;
-  const fmt = (n, d = 3) => n.toLocaleString('es', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const fmt = (n, d = 3) => n.toLocaleString(lang, { maximumFractionDigits: d, minimumFractionDigits: d });
 
   // Geometría del diagrama de red
   const inY = [55, 125];

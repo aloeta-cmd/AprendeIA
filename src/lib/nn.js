@@ -1,6 +1,6 @@
 // Red neuronal mínima 2 → H → 1 (tanh en la capa oculta, sigmoide en la salida),
 // entrenada con descenso del gradiente por lotes y retropropagación. Sin dependencias.
-import { rng } from './checker.js';
+import { rng } from './random.js';
 
 export const sigmoid = (z) => 1 / (1 + Math.exp(-z));
 

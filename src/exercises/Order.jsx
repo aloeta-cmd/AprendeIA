@@ -1,13 +1,14 @@
 // Ordenar pasos: se tocan las fichas en el orden correcto; tocar una ficha colocada la devuelve.
 import { useMemo } from 'preact/hooks';
 import { shuffledIndices } from '../lib/checker.js';
+import { t } from '../i18n/index.js';
 
 export function Order({ ex, value = [], onChange, locked }) {
   const bank = useMemo(() => shuffledIndices(ex.items.length, ex.id.length * 7 + ex.items.length), [ex.id]);
   const chosen = value ?? [];
   return (
     <>
-      <ol class="tray" data-empty="Toca las fichas en orden" aria-label="Tu orden">
+      <ol class="tray" data-empty={t('ex.orderEmpty')} aria-label={t('ex.orderTray')}>
         {chosen.map((orig, pos) => (
           <li style="list-style:none">
             <button type="button" class="tile" disabled={locked} onClick={(e) => {
@@ -17,13 +18,13 @@ export function Order({ ex, value = [], onChange, locked }) {
                   const btns = tray.querySelectorAll('button');
                   (btns[Math.min(pos, btns.length - 1)] ?? tray.nextElementSibling?.querySelector('button:not(:disabled)'))?.focus();
                 }, 0);
-              }} aria-label={`${pos + 1}. ${ex.items[orig]}. Quitar`}>
+              }} aria-label={t('ex.orderRemove', { n: pos + 1, item: ex.items[orig] })}>
               <span class="num">{pos + 1}</span> {ex.items[orig]}
             </button>
           </li>
         ))}
       </ol>
-      <div class="bank" role="group" aria-label="Fichas disponibles">
+      <div class="bank" role="group" aria-label={t('ex.orderBank')}>
         {bank.map((orig) => {
           const used = chosen.includes(orig);
           return (

@@ -1,6 +1,8 @@
 {
+  "$schema": "../../schema/unit.schema.json",
   "id": "u7",
   "title": "Lenguaje: embeddings y transformers",
+  "subtitle": "Vectores de palabras y atención",
   "lessons": [
     {
       "id": "u7l1",

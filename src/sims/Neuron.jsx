@@ -1,4 +1,5 @@
 // Mini simulación: ajustar los pesos y el sesgo de una neurona con activación escalón.
+import { lang, t } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { neuronOutput } from '../lib/sims.js';
 import { Slider } from './Slider.jsx';
@@ -9,7 +10,7 @@ export function NeuronSim({ ex, value, onChange, locked }) {
   const set = (patch) => onChange({ ...st, ...patch });
   const rows = ex.rows.map((r) => ({ ...r, out: neuronOutput(st.weights, st.bias, r.x) }));
   const ok = rows.filter((r) => r.out.y === r.y).length;
-  const fmt = (n) => n.toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const fmt = (n) => n.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
     <div class="sim">
@@ -30,17 +31,17 @@ export function NeuronSim({ ex, value, onChange, locked }) {
         <text x="172" y="71" text-anchor="middle" font-size="18" class="w">Σ</text>
         <text x="172" y="112" text-anchor="middle" font-size="11" class="m">b={fmt(st.bias)}</text>
         <line x1="198" y1="65" x2="250" y2="65" class="sa" stroke-width="2.5" />
-        <text x="276" y="70" text-anchor="middle" font-size="12">salida</text>
+        <text x="276" y="70" text-anchor="middle" font-size="12">{t('sim.output')}</text>
       </svg>
       <div>
         <Slider label="w₁" min={w[0]} max={w[1]} step={step} value={st.weights[0]} disabled={locked} onInput={(v) => set({ weights: [v, st.weights[1]] })} />
         <Slider label="w₂" min={w[0]} max={w[1]} step={step} value={st.weights[1]} disabled={locked} onInput={(v) => set({ weights: [st.weights[0], v] })} />
-        <Slider label="sesgo" min={b[0]} max={b[1]} step={step} value={st.bias} disabled={locked} onInput={(v) => set({ bias: v })} />
+        <Slider label={t('sim.bias')} min={b[0]} max={b[1]} step={step} value={st.bias} disabled={locked} onInput={(v) => set({ bias: v })} />
       </div>
       <table class="truth">
-        <caption class="sr-only">Tabla de verdad: entradas, suma, salida de la neurona y salida deseada</caption>
+        <caption class="sr-only">{t('sim.truthTable')}</caption>
         <thead>
-          <tr><th>{ex.inputs[0]}</th><th>{ex.inputs[1]}</th><th>suma</th><th>salida</th><th>objetivo</th></tr>
+          <tr><th>{ex.inputs[0]}</th><th>{ex.inputs[1]}</th><th>{t('sim.sum')}</th><th>{t('sim.output')}</th><th>{t('sim.target')}</th></tr>
         </thead>
         <tbody>
           {rows.map((r) => (
@@ -54,7 +55,7 @@ export function NeuronSim({ ex, value, onChange, locked }) {
           ))}
         </tbody>
       </table>
-      <Meter>{ok} de {rows.length} filas correctas</Meter>
+      <Meter>{t('sim.rowsOk', { ok, n: rows.length })}</Meter>
     </div>
   );
 }

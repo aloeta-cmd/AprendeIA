@@ -1,15 +1,54 @@
 {
+  "$schema": "./schema/course.schema.json",
+  "defaultLocale": "es",
+  "locales": [
+    "es",
+    "en"
+  ],
   "units": [
-    { "id": "u1", "title": "¿Qué es la IA?", "subtitle": "Conceptos, tipos e historia", "hue": 262, "ready": true },
-    { "id": "u2", "title": "Datos y aprendizaje automático", "subtitle": "Datasets, etiquetas, entrenamiento y prueba", "hue": 32, "ready": true },
-    { "id": "u3", "title": "Regresión y clasificación", "subtitle": "Predecir números y categorías", "hue": 200, "ready": true },
-    { "id": "u4", "title": "Redes neuronales", "subtitle": "Perceptrón, capas, activaciones y retropropagación", "hue": 300, "ready": true },
-    { "id": "u5", "title": "Entrenamiento", "subtitle": "Pérdida, gradiente y sobreajuste", "hue": 12, "ready": true },
-    { "id": "u6", "title": "Visión por computadora", "subtitle": "Píxeles, convoluciones y detección", "hue": 185, "ready": true },
-    { "id": "u7", "title": "Lenguaje: embeddings y transformers", "subtitle": "Vectores de palabras y atención", "hue": 235, "ready": true },
-    { "id": "u8", "title": "Modelos de lenguaje (LLMs)", "subtitle": "Tokens, contexto, prompting, temperatura, RAG y agentes", "hue": 280, "ready": true },
-    { "id": "u9", "title": "IA generativa de imágenes", "subtitle": "Del ruido a la imagen: difusión", "hue": 330, "ready": true },
-    { "id": "u10", "title": "Ética, sesgos y seguridad", "subtitle": "Usar la IA con responsabilidad", "hue": 45, "ready": true },
-    { "id": "u11", "title": "IA en la práctica", "subtitle": "Usar modelos mediante APIs", "hue": 210, "ready": true }
+    {
+      "id": "u1",
+      "hue": 262
+    },
+    {
+      "id": "u2",
+      "hue": 32
+    },
+    {
+      "id": "u3",
+      "hue": 200
+    },
+    {
+      "id": "u4",
+      "hue": 300
+    },
+    {
+      "id": "u5",
+      "hue": 12
+    },
+    {
+      "id": "u6",
+      "hue": 185
+    },
+    {
+      "id": "u7",
+      "hue": 235
+    },
+    {
+      "id": "u8",
+      "hue": 280
+    },
+    {
+      "id": "u9",
+      "hue": 330
+    },
+    {
+      "id": "u10",
+      "hue": 45
+    },
+    {
+      "id": "u11",
+      "hue": 210
+    }
   ]
 }

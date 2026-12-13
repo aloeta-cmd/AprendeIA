@@ -1,6 +1,8 @@
 {
+  "$schema": "../../schema/unit.schema.json",
   "id": "u9",
   "title": "IA generativa de imágenes",
+  "subtitle": "Del ruido a la imagen: difusión",
   "lessons": [
     {
       "id": "u9l1",

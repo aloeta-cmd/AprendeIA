@@ -4,38 +4,29 @@ Aprende Inteligencia Artificial en 5 minutos al día: lecciones cortas, práctic
 
 Mascota: **Nodo**, una neurona con dendritas y un axón que brilla.
 
+En español, con la interfaz y la unidad 1 también en inglés (beta).
+
 ## Desarrollo
 
 ```bash
 npm install
 npm run dev      # servidor de desarrollo
-npm test         # pruebas (Vitest)
-npm run build    # build de producción en dist/
+npm test         # pruebas (Vitest): lógica, esquema del contenido, traducciones
+npm run build    # compilación de producción en dist/
+npm run budget   # presupuesto de tamaño de la compilación
+npm run e2e      # prueba de humo en Chrome headless (requiere `npx vite preview --port 4391`)
+npm run lhci     # Lighthouse CI con umbrales
 npm run icons    # regenera los iconos PNG de la PWA
 ```
 
-## Estructura
+## Documentación
 
-- `src/content/course.json` — índice de unidades. `src/content/units/uN.json` — lecciones de cada unidad.
-- `src/lib/` — lógica pura y probada: repaso espaciado (`srs.js`), puntuación/racha/energía (`scoring.js`), corrector (`checker.js`), simulaciones (`sims.js`), progreso (`progress.js`), logros.
-- `src/exercises/` y `src/sims/` — componentes de cada tipo de ejercicio y mini simulación.
-- `scripts/vite-version-plugin.js` — versión visible, `dist/version.json` y service worker con caché versionada.
+- [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md): estructura del código y **cómo añadir una lección, una unidad, un idioma o una simulación** sin tocar el motor.
+- [`CHANGELOG.md`](CHANGELOG.md): historial de versiones.
 
-## Añadir contenido
+## En resumen
 
-Crea `src/content/units/uN.json` con `{ id, title, lessons: [...] }` y marca la unidad como `"ready": true` en `course.json`.
-Cada lección tiene `id`, `title`, `icon`, `summary` y `steps`. Tipos de paso:
-
-| tipo | campos |
-| --- | --- |
-| `info` | `title`, `body` (admite `**negrita**` y `*cursiva*`), `figure` opcional |
-| `mc` | `prompt`, `options`, `answer` (índice) |
-| `tf` | `statement`, `answer` (booleano) |
-| `order` | `prompt`, `items` (en el orden correcto) |
-| `match` | `prompt`, `pairs` (`[concepto, definición]`) |
-| `fill` | `prompt` con `___`, `options`, `answer`, `accept` opcional |
-| `classify` | `prompt`, `categories`, `items` (`{ text, cat }`) |
-| `spot` | «Detecta la alucinación»: `question`, `segments` (`{ text, wrong, why }`); opcionales `kindLabel`, `who`, `spotHint`, `groupLabel` para otros usos (p. ej. inyección de instrucciones) |
-| `sim` | `sim`: `neuron`, `boundary`, `temperature`, `regression`, `knn`, `gradient`, `network`, `tokenizer`, `attention`, `topp`, `overfit`, `curves`, `pixels`, `convolution`, `diffusion`, `fairness` o `apicost` + sus parámetros (ver ejemplos en `src/content/units/`) |
-
-Todo ejercicio lleva `explain` (el porqué). Las figuras disponibles están en `src/components/Figures.jsx`. `npm test` valida la estructura de todo el contenido y comprueba que cada simulación tenga solución.
+- **Contenido** en `src/content/<idioma>/units/uN.json`, validado por `src/content/schema/unit.schema.json`. Se carga por unidad, bajo demanda.
+- **Lógica pura y probada** en `src/lib/`: repaso espaciado, puntuación, corrector y simulaciones.
+- **Interfaz** en Preact: `src/screens/`, `src/exercises/`, `src/sims/`, `src/components/`. Textos en `src/i18n/`.
+- **CI** en cada pull request: pruebas, compilación, presupuesto de tamaño, prueba de humo y Lighthouse.

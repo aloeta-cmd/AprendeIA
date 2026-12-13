@@ -1,17 +1,19 @@
 // Ilustraciones/diagramas de las explicaciones. SVG en línea que respeta tema claro/oscuro.
+// Las figuras de la unidad 1 están traducidas (src/i18n → «fig»); el resto, por ahora, solo en español.
+import { fmtPct, t } from '../i18n/index.js';
 const T = (props) => <text text-anchor="middle" font-size="12" {...props} />;
 
 function AiTasks() {
   const items = [
-    ['Ver', 'reconocer imágenes'],
-    ['Entender', 'lenguaje y voz'],
-    ['Predecir', 'a partir de datos'],
-    ['Decidir', 'y planificar'],
+    [t('fig.see'), t('fig.seeSub')],
+    [t('fig.understand'), t('fig.understandSub')],
+    [t('fig.predict'), t('fig.predictSub')],
+    [t('fig.decide'), t('fig.decideSub')],
   ];
   return (
-    <svg viewBox="0 0 320 150" role="img" aria-label="Cuatro capacidades de la IA: ver, entender, predecir y decidir">
+    <svg viewBox="0 0 320 150" role="img" aria-label={t('fig.aiTasksLabel')}>
       <circle cx="160" cy="75" r="26" class="fv" />
-      <T x="160" y="80" class="w" font-size="14">IA</T>
+      <T x="160" y="80" class="w" font-size="14">{t('fig.ai')}</T>
       {items.map(([a, b], i) => {
         const x = i % 2 ? 250 : 70;
         const y = i < 2 ? 38 : 112;
@@ -30,18 +32,18 @@ function AiTasks() {
 
 function NarrowGeneral() {
   return (
-    <svg viewBox="0 0 320 140" role="img" aria-label="La IA estrecha domina una tarea; la IA general abarcaría todas">
+    <svg viewBox="0 0 320 140" role="img" aria-label={t('fig.narrowLabel')}>
       <rect x="10" y="20" width="140" height="100" rx="14" class="fs" />
-      <T x="80" y="40">IA estrecha</T>
+      <T x="80" y="40">{t('fig.narrow')}</T>
       <rect x="60" y="56" width="40" height="40" rx="8" class="fa" />
       <T x="80" y="81" class="d">♞</T>
-      <T x="80" y="112" class="m" font-size="10">una tarea, muy bien</T>
+      <T x="80" y="112" class="m" font-size="10">{t('fig.narrowSub')}</T>
       <rect x="170" y="20" width="140" height="100" rx="14" class="fs" />
-      <T x="240" y="40">IA general</T>
+      <T x="240" y="40">{t('fig.general')}</T>
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <rect x={188 + (i % 3) * 36} y={52 + Math.floor(i / 3) * 26} width="30" height="20" rx="6" class="fvs" />
       ))}
-      <T x="240" y="112" class="m" font-size="10">cualquier tarea (hipotética)</T>
+      <T x="240" y="112" class="m" font-size="10">{t('fig.generalSub')}</T>
     </svg>
   );
 }
@@ -54,20 +56,20 @@ function RulesVsMl() {
     </g>
   );
   return (
-    <svg viewBox="0 0 320 190" role="img" aria-label="Programación clásica: reglas y datos dan respuestas. Aprendizaje automático: datos y respuestas dan reglas.">
-      <T x="160" y="16" class="m" font-size="11">Programación clásica</T>
-      {box(10, 26, 'Reglas')}
-      {box(10, 62, 'Datos')}
+    <svg viewBox="0 0 320 190" role="img" aria-label={t('fig.rulesLabel')}>
+      <T x="160" y="16" class="m" font-size="11">{t('fig.classic')}</T>
+      {box(10, 26, t('fig.rules'))}
+      {box(10, 62, t('fig.data'))}
       <rect x="120" y="38" width="80" height="42" rx="10" class="fs" />
-      <T x="160" y="63" font-size="11">Programa</T>
-      {box(222, 44, 'Respuestas', 'fas', 94)}
+      <T x="160" y="63" font-size="11">{t('fig.program')}</T>
+      {box(222, 44, t('fig.answers'), 'fas', 94)}
       <path d="M90 41 L118 52 M90 77 L118 66 M202 59 L220 59" class="si" stroke-width="2" />
-      <T x="160" y="112" class="m" font-size="11">Aprendizaje automático</T>
-      {box(10, 122, 'Datos')}
-      {box(10, 158, 'Respuestas')}
+      <T x="160" y="112" class="m" font-size="11">{t('fig.ml')}</T>
+      {box(10, 122, t('fig.data'))}
+      {box(10, 158, t('fig.answers'))}
       <rect x="120" y="134" width="80" height="42" rx="10" class="fs" />
-      <T x="160" y="159" font-size="11">Algoritmo</T>
-      {box(222, 140, 'Reglas (modelo)', 'fas', 94)}
+      <T x="160" y="159" font-size="11">{t('fig.algorithm')}</T>
+      {box(222, 140, t('fig.rulesModel'), 'fas', 94)}
       <path d="M90 137 L118 148 M90 173 L118 162 M202 155 L220 155" class="si" stroke-width="2" />
     </svg>
   );
@@ -75,14 +77,14 @@ function RulesVsMl() {
 
 function Nested() {
   return (
-    <svg viewBox="0 0 320 200" role="img" aria-label="Círculos anidados: la IA contiene al aprendizaje automático, que contiene al aprendizaje profundo">
+    <svg viewBox="0 0 320 200" role="img" aria-label={t('fig.nestedLabel')}>
       <ellipse cx="160" cy="100" rx="150" ry="92" class="fvs" />
       <ellipse cx="175" cy="115" rx="105" ry="66" class="fs" />
       <ellipse cx="190" cy="130" rx="60" ry="38" class="fv" />
-      <T x="88" y="44">Inteligencia artificial</T>
-      <T x="150" y="76">Aprendizaje automático</T>
-      <T x="190" y="128" class="w" font-size="11">Aprendizaje</T>
-      <T x="190" y="143" class="w" font-size="11">profundo</T>
+      <T x="88" y="44">{t('fig.aiFull')}</T>
+      <T x="150" y="76">{t('fig.ml')}</T>
+      <T x="190" y="128" class="w" font-size="11">{t('fig.deep1')}</T>
+      <T x="190" y="143" class="w" font-size="11">{t('fig.deep2')}</T>
     </svg>
   );
 }
@@ -91,17 +93,17 @@ function Timeline() {
   const ev = [
     [1950, 'Turing'],
     [1956, 'Dartmouth'],
-    [1958, 'Perceptrón'],
+    [1958, t('fig.perceptron')],
     [1997, 'Deep Blue'],
     [2012, 'AlexNet'],
     [2017, 'Transformer'],
   ];
   const x = (y) => 20 + ((y - 1950) / (2017 - 1950)) * 280;
   return (
-    <svg viewBox="0 0 320 130" role="img" aria-label="Línea de tiempo: 1950 Turing, 1956 Dartmouth, 1958 perceptrón, 1997 Deep Blue, 2012 AlexNet, 2017 Transformer">
+    <svg viewBox="0 0 320 130" role="img" aria-label={t('fig.timelineLabel')}>
       <rect x={x(1974)} y="52" width={x(1980) - x(1974)} height="14" rx="4" class="fs" />
       <rect x={x(1987)} y="52" width={x(1993) - x(1987)} height="14" rx="4" class="fs" />
-      <T x={(x(1974) + x(1993)) / 2} y="90" class="m" font-size="10">inviernos de la IA</T>
+      <T x={(x(1974) + x(1993)) / 2} y="90" class="m" font-size="10">{t('fig.winters')}</T>
       <line x1="14" y1="59" x2="306" y2="59" class="sv" stroke-width="3" />
       {ev.map(([y, n], i) => (
         <g>
@@ -116,7 +118,7 @@ function Timeline() {
 
 function Perceptron() {
   return (
-    <svg viewBox="0 0 320 150" role="img" aria-label="Perceptrón: entradas multiplicadas por pesos, sumadas con el sesgo, y una función escalón produce la salida">
+    <svg viewBox="0 0 320 150" role="img" aria-label={t('fig.perceptronLabel')}>
       {[40, 110].map((y, i) => (
         <g>
           <circle cx="30" cy={y} r="16" class="fvs" />
@@ -127,7 +129,7 @@ function Perceptron() {
       ))}
       <circle cx="170" cy="75" r="26" class="fv" />
       <T x="170" y="81" class="w" font-size="18">Σ</T>
-      <T x="170" y="124" class="m" font-size="10">+ sesgo b</T>
+      <T x="170" y="124" class="m" font-size="10">{t('fig.plusBias')}</T>
       <line x1="196" y1="75" x2="226" y2="75" class="sv" stroke-width="2" />
       <rect x="226" y="55" width="40" height="40" rx="8" class="fs" />
       <path d="M232 85 L246 85 L246 65 L260 65" class="sa" stroke-width="2.5" />
@@ -140,23 +142,23 @@ function Perceptron() {
 
 function NextToken() {
   const opts = [
-    ['soleado', 0.62],
-    ['nublado', 0.25],
-    ['frío', 0.1],
+    [t('fig.sunny'), 0.62],
+    [t('fig.cloudy'), 0.25],
+    [t('fig.cold'), 0.1],
   ];
   return (
-    <svg viewBox="0 0 320 140" role="img" aria-label="El modelo lee 'Hoy hace un día' y asigna probabilidades al siguiente token: soleado 62 %, nublado 25 %, frío 10 %">
+    <svg viewBox="0 0 320 140" role="img" aria-label={t('fig.nextLabel')}>
       <rect x="8" y="14" width="140" height="34" rx="10" class="fs" />
-      <T x="78" y="36">Hoy hace un día…</T>
+      <T x="78" y="36">{t('fig.prompt')}</T>
       <path d="M78 50 L78 70" class="si" stroke-width="2" />
       <rect x="40" y="70" width="76" height="30" rx="10" class="fv" />
-      <T x="78" y="90" class="w" font-size="11">Modelo</T>
+      <T x="78" y="90" class="w" font-size="11">{t('fig.model')}</T>
       {opts.map(([w, p], i) => (
         <g>
           <path d={`M118 85 L170 ${30 + i * 38}`} class="si" stroke-width="1.5" />
           <rect x="174" y={16 + i * 38} width={130 * p + 10} height="26" rx="6" class={i ? 'fvs' : 'fa'} />
           <text x="180" y={34 + i * 38} font-size="11" class={i ? '' : 'd'}>
-            {w} {Math.round(p * 100)} %
+            {w} {fmtPct(p)}
           </text>
         </g>
       ))}
@@ -360,10 +362,10 @@ function AttentionFig() {
       {xs.slice(0, 4).map((x, i) => (
         <path d={`M280 80 Q ${(280 + x) / 2} ${80 - 30 - (280 - x) / 5} ${x} 80`} class="sv" stroke-width={1 + w[i] * 12} opacity={0.3 + w[i]} />
       ))}
-      {toks.map((t, i) => (
+      {toks.map((tok, i) => (
         <g>
           <rect x={xs[i] - 28} y="82" width="56" height="26" rx="8" class={i === 4 ? 'fa' : 'fvs'} />
-          <T x={xs[i]} y="99" font-size="11" class={i === 4 ? 'd' : ''}>{t}</T>
+          <T x={xs[i]} y="99" font-size="11" class={i === 4 ? 'd' : ''}>{tok}</T>
         </g>
       ))}
     </svg>
@@ -564,14 +566,14 @@ function ApiCallFig() {
     <svg viewBox="0 0 320 170" role="img" aria-label="Tu programa envía una petición con clave, modelo, mensajes y parámetros; la API devuelve el texto, el motivo de parada y los tokens usados">
       <rect x="6" y="10" width="140" height="150" rx="12" class="fs" />
       <T x="76" y="28" font-size="11">petición</T>
-      {['🔑 clave (cabecera)', 'model', 'messages', 'max_tokens', 'temperature'].map((t, i) => (
-        <g><rect x="16" y={38 + i * 23} width="120" height="18" rx="5" class="fvs" /><text x="24" y={51 + i * 23} font-size="10">{t}</text></g>
+      {['🔑 clave (cabecera)', 'model', 'messages', 'max_tokens', 'temperature'].map((lbl, i) => (
+        <g><rect x="16" y={38 + i * 23} width="120" height="18" rx="5" class="fvs" /><text x="24" y={51 + i * 23} font-size="10">{lbl}</text></g>
       ))}
       <path d="M150 60 H170" class="sv" stroke-width="2" />
       <rect x="170" y="10" width="144" height="150" rx="12" class="fs" />
       <T x="242" y="28" font-size="11">respuesta</T>
-      {['texto generado', 'motivo de parada', 'tokens de entrada', 'tokens de salida'].map((t, i) => (
-        <g><rect x="180" y={38 + i * 23} width="124" height="18" rx="5" class={i === 0 ? 'fa' : 'fvs'} opacity={i === 0 ? 0.8 : 1} /><text x="188" y={51 + i * 23} font-size="10">{t}</text></g>
+      {['texto generado', 'motivo de parada', 'tokens de entrada', 'tokens de salida'].map((lbl, i) => (
+        <g><rect x="180" y={38 + i * 23} width="124" height="18" rx="5" class={i === 0 ? 'fa' : 'fvs'} opacity={i === 0 ? 0.8 : 1} /><text x="188" y={51 + i * 23} font-size="10">{lbl}</text></g>
       ))}
       <T x="242" y="148" class="m" font-size="9">el uso de tokens decide el costo</T>
     </svg>

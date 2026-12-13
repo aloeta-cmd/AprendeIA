@@ -1,4 +1,5 @@
 // Mini simulación: temperatura + top-p (muestreo de núcleo).
+import { fmtPct, lang } from '../i18n/index.js';
 import { useState } from 'preact/hooks';
 import { nucleus, sampleIndex, softmax } from '../lib/sims.js';
 import { Slider } from './Slider.jsx';
@@ -9,8 +10,8 @@ export function TopPSim({ ex, value, onChange, locked }) {
   const keep = nucleus(probs, st.p);
   const mass = keep.reduce((a, i) => a + probs[i], 0);
   const [samples, setSamples] = useState([]);
-  const pct = (v) => `${Math.round(v * 100)} %`;
-  const f1 = (v) => v.toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+  const pct = (v) => fmtPct(v);
+  const f1 = (v) => v.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
   const sample = () => {
     const renorm = keep.map((i) => probs[i] / mass);
     setSamples(Array.from({ length: 5 }, () => ex.tokens[keep[sampleIndex(renorm, Math.random())]]));
@@ -24,7 +25,7 @@ export function TopPSim({ ex, value, onChange, locked }) {
           return (
             <div class={`bar ${inside ? '' : 'out'}`} role="listitem" aria-label={`${tok}: ${pct(probs[i])}${inside ? '' : ', descartado por top-p'}`}>
               <span>{tok}</span>
-              <div class="track" aria-hidden="true"><div class="fill" style={{ width: pct(probs[i]) }} /></div>
+              <div class="track" aria-hidden="true"><div class="fill" style={{ width: `${probs[i] * 100}%` }} /></div>
               <output>{inside ? pct(probs[i]) : 'fuera'}</output>
             </div>
           );

@@ -2,7 +2,9 @@
 // contenido (la UI puede barajar la presentación, pero traduce antes de corregir).
 import { simSolved } from './sims.js';
 
-export const GRADED_TYPES = ['mc', 'tf', 'order', 'match', 'fill', 'classify', 'sim', 'spot'];
+export { GRADED_TYPES } from '../content/types.js';
+import { GRADED_TYPES } from '../content/types.js';
+import { t } from '../i18n/index.js';
 
 export function normalize(s) {
   return String(s ?? '')
@@ -59,7 +61,7 @@ export function correctAnswerText(ex) {
     case 'mc':
       return ex.options[ex.answer];
     case 'tf':
-      return ex.answer ? 'Verdadero' : 'Falso';
+      return ex.answer ? t('ex.true') : t('ex.false');
     case 'order':
       return ex.items.join(' → ');
     case 'match':
@@ -77,17 +79,8 @@ export function correctAnswerText(ex) {
   }
 }
 
-/** Baraja determinista (Mulberry32) para que la misma semilla dé el mismo orden. */
-export function rng(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { rng } from './random.js';
+export { rng };
 
 /** Devuelve una permutación de 0..n-1 que nunca es la identidad (si n > 1). */
 export function shuffledIndices(n, seed) {

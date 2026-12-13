@@ -1,13 +1,16 @@
 // Valida que todo el contenido tenga una estructura correcta y que las simulaciones tengan solución.
 import { describe, expect, it } from 'vitest';
 import { allLessons, isLessonUnlocked, units } from '../src/content/index.js';
+import { lessonsOf, unitFiles } from './helpers/content.js';
 import { checkAnswer } from '../src/lib/checker.js';
 import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
 import { gdStep, initNet, loss, step } from '../src/lib/nn.js';
 import { FIGURE_NAMES } from '../src/components/Figures.jsx';
 import { KERNELS } from '../src/lib/vision.js';
 
-const steps = allLessons.flatMap((l) => l.steps.map((s) => ({ ...s, lesson: l.id })));
+// Lecciones completas de todos los idiomas (las traducciones se validan igual que el original).
+const fullLessons = [...new Set(unitFiles.map((f) => f.locale))].flatMap(lessonsOf);
+const steps = fullLessons.flatMap((l) => l.steps.map((s) => ({ ...s, lesson: l.id, key: `${l.locale}:${s.id}` })));
 
 function solveSim(s) {
   if (s.sim === 'neuron') {
@@ -112,17 +115,20 @@ describe('contenido', () => {
     expect(units[0].lessons.length).toBeGreaterThanOrEqual(4);
   });
   it('los ids son únicos', () => {
-    const ids = [...allLessons.map((l) => l.id), ...steps.map((s) => s.id)];
-    expect(new Set(ids).size).toBe(ids.length);
+    for (const loc of new Set(fullLessons.map((l) => l.locale))) {
+      const ls = fullLessons.filter((l) => l.locale === loc);
+      const ids = [...ls.map((l) => l.id), ...ls.flatMap((l) => l.steps.map((s) => s.id))];
+      expect(new Set(ids).size, loc).toBe(ids.length);
+    }
   });
   it('cada lección tiene título, resumen y al menos 5 ejercicios corregibles', () => {
-    for (const l of allLessons) {
+    for (const l of fullLessons) {
       expect(l.title).toBeTruthy();
       expect(l.summary?.length).toBeGreaterThan(0);
       expect(l.steps.filter((s) => s.type !== 'info').length).toBeGreaterThanOrEqual(5);
     }
   });
-  it.each(steps.map((s) => [s.id, s]))('%s es válido', (_, s) => {
+  it.each(steps.map((s) => [s.key, s]))('%s es válido', (_, s) => {
     if (s.type === 'info') {
       expect(s.title && s.body).toBeTruthy();
       return;

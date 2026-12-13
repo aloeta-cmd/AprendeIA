@@ -1,4 +1,5 @@
 // Mini simulación de equidad: un umbral de aprobación por grupo y sus tasas de acierto.
+import { fmtPct, lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { fairnessReport } from '../lib/fairness.js';
 import { Slider } from './Slider.jsx';
@@ -8,7 +9,7 @@ const W = 300;
 function Strip({ people, t, name }) {
   const sx = (s) => 10 + s * (W - 20);
   return (
-    <svg viewBox={`0 0 ${W} 54`} class="figure" role="img" aria-label={`${name}: umbral ${t.toLocaleString('es')}. Puntos rellenos: personas que cumplen el requisito; huecos: que no lo cumplen.`}>
+    <svg viewBox={`0 0 ${W} 54`} class="figure" role="img" aria-label={`${name}: umbral ${t.toLocaleString(lang)}. Puntos rellenos: personas que cumplen el requisito; huecos: que no lo cumplen.`}>
       <rect x={sx(t)} y="4" width={sx(1) - sx(t)} height="38" rx="6" class="fvs" opacity="0.7" />
       <line x1="10" y1="23" x2={W - 10} y2="23" class="si" stroke-width="1" />
       {people.map((p, i) => (
@@ -24,7 +25,7 @@ function Strip({ people, t, name }) {
 export function FairnessSim({ ex, value, onChange, locked }) {
   const st = value ?? ex.initial;
   const r = fairnessReport(ex.groups, st.thresholds);
-  const pct = (v) => `${Math.round(v * 100)} %`;
+  const pct = (v) => fmtPct(v);
   const set = (i, v) => onChange({ thresholds: st.thresholds.map((t, j) => (j === i ? v : t)) });
   return (
     <div class="sim">

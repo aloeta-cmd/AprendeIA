@@ -1,4 +1,5 @@
 // Mini simulación: aplicar un filtro 3×3 (convolución) a una imagen pequeña.
+import { lang } from '../i18n/index.js';
 import { convolve, KERNELS, parseImage } from '../lib/vision.js';
 
 const CYCLE = [0, 1, 2, -2, -1];
@@ -31,7 +32,7 @@ export function ConvolutionSim({ ex, value, onChange, locked }) {
     k[i][j] = CYCLE[(CYCLE.indexOf(CYCLE.includes(cur) ? cur : 0) + 1) % CYCLE.length];
     onChange({ kernel: k, preset: null });
   };
-  const fmt = (v) => (Number.isInteger(v) ? String(v) : v.toLocaleString('es', { maximumFractionDigits: 2 }));
+  const fmt = (v) => (Number.isInteger(v) ? String(v) : v.toLocaleString(lang, { maximumFractionDigits: 2 }));
   return (
     <div class="sim">
       <div class="conv-row">

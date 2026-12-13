@@ -1,10 +1,11 @@
 // Enrutado por hash (funciona en GitHub Pages sin configuración y sin conexión).
 import { useEffect, useState } from 'preact/hooks';
+import { t } from './i18n/index.js';
 
 export const currentPath = () => location.hash.replace(/^#/, '') || '/';
 
-const TITLES = { '/': 'Ruta', '/repaso': 'Repaso', '/repaso/empezar': 'Repaso', '/progreso': 'Progreso', '/perfil': 'Perfil' };
-export const titleFor = (p) => TITLES[p] ?? (p.startsWith('/leccion/') ? 'Lección' : 'AprendeIA');
+const TITLES = { '/': 'path', '/repaso': 'review', '/repaso/empezar': 'review', '/progreso': 'progress', '/perfil': 'profile' };
+export const titleFor = (p) => (TITLES[p] ? t(`titles.${TITLES[p]}`) : p.startsWith('/leccion/') ? t('titles.lesson') : 'AprendeIA');
 
 export function navigate(path) {
   location.hash = path;

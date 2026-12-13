@@ -1,6 +1,6 @@
 // Difusión simplificada: añadir ruido gaussiano a una imagen y quitarlo paso a paso.
 // x_t = √ᾱ_t · x_0 + √(1 − ᾱ_t) · ε, con un calendario coseno de ᾱ_t.
-import { rng } from './checker.js';
+import { rng } from './random.js';
 
 /** Fracción de señal que queda en el paso t (1 en t = 0; 0 en t = T). */
 export function alphaBar(t, T) {

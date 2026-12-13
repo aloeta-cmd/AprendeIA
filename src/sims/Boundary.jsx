@@ -1,4 +1,5 @@
 // Mini simulación: mover la frontera de decisión de un clasificador lineal.
+import { t } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { boundaryAccuracy, boundarySide } from '../lib/sims.js';
 import { Slider } from './Slider.jsx';
@@ -13,8 +14,8 @@ export function BoundarySim({ ex, value, onChange, locked }) {
   const py = (y) => PAD + (1 - y) * S;
 
   // Recta: puntos p con n·(p - c) = offset. Dirección d = (-sin, cos).
-  const t = (line.angle * Math.PI) / 180;
-  const n = [Math.cos(t), Math.sin(t)];
+  const th = (line.angle * Math.PI) / 180;
+  const n = [Math.cos(th), Math.sin(th)];
   const c = [0.5 + n[0] * line.offset, 0.5 + n[1] * line.offset];
   const d = [-n[1], n[0]];
   const a = [c[0] - d[0] * 2, c[1] - d[1] * 2];
@@ -27,7 +28,7 @@ export function BoundarySim({ ex, value, onChange, locked }) {
 
   return (
     <div class="sim">
-      <svg viewBox={`0 0 ${S + PAD * 2} ${S + PAD * 2}`} class="figure" role="img" aria-label={`Gráfico con ${ex.points.length} correos y la frontera de decisión. Exactitud ${Math.round(acc * 100)} %.`}>
+      <svg viewBox={`0 0 ${S + PAD * 2} ${S + PAD * 2}`} class="figure" role="img" aria-label={t('sim.boundaryLabel', { n: ex.points.length, acc: Math.round(acc * 100) })}>
         <defs>
           <clipPath id="plot"><rect x={PAD} y={PAD} width={S} height={S} /></clipPath>
         </defs>
@@ -46,13 +47,13 @@ export function BoundarySim({ ex, value, onChange, locked }) {
         <text x="14" y={PAD + S / 2} text-anchor="middle" font-size="12" class="m" transform={`rotate(-90 14 ${PAD + S / 2})`}>{ex.yLabel} →</text>
       </svg>
       <p class="hint">
-        Zona ámbar = el modelo dice «{ex.classNames[1]}». ● {ex.classNames[1]} · ■ {ex.classNames[0]} · borde rojo = mal clasificado.
+        {t('sim.boundaryLegend', { pos: ex.classNames[1], neg: ex.classNames[0] })}
       </p>
       <div>
-        <Slider label="giro" min={0} max={355} step={5} value={line.angle} disabled={locked} format={(v) => `${v}°`} onInput={(v) => onChange({ ...line, angle: v })} />
-        <Slider label="mover" min={-0.5} max={0.5} step={0.02} value={line.offset} disabled={locked} onInput={(v) => onChange({ ...line, offset: v })} />
+        <Slider label={t('sim.rotate')} min={0} max={355} step={5} value={line.angle} disabled={locked} format={(v) => `${v}°`} onInput={(v) => onChange({ ...line, angle: v })} />
+        <Slider label={t('sim.move')} min={-0.5} max={0.5} step={0.02} value={line.offset} disabled={locked} onInput={(v) => onChange({ ...line, offset: v })} />
       </div>
-      <Meter>Exactitud: {Math.round(acc * 100)} % (objetivo {Math.round((ex.target ?? 1) * 100)} %)</Meter>
+      <Meter>{t('sim.accuracy', { acc: Math.round(acc * 100), target: Math.round((ex.target ?? 1) * 100) })}</Meter>
     </div>
   );
 }

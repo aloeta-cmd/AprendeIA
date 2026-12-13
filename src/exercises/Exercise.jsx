@@ -13,6 +13,8 @@ import { NetworkSim } from '../sims/Network.jsx';
 import { GradientSim } from '../sims/Gradient.jsx';
 import { TokenizerSim } from '../sims/Tokenizer.jsx';
 import { AttentionSim } from '../sims/Attention.jsx';
+import { t } from '../i18n/index.js';
+import { GRADED_TYPES } from '../content/types.js';
 import { TopPSim } from '../sims/TopP.jsx';
 import { Spot } from './Spot.jsx';
 import { OverfitSim } from '../sims/Overfit.jsx';
@@ -23,18 +25,12 @@ import { DiffusionSim } from '../sims/Diffusion.jsx';
 import { FairnessSim } from '../sims/Fairness.jsx';
 import { ApiCostSim } from '../sims/ApiCost.jsx';
 
-export const KIND_LABEL = {
-  mc: 'Elige la respuesta',
-  tf: 'Verdadero o falso',
-  order: 'Ordena',
-  match: 'Empareja',
-  fill: 'Completa',
-  classify: 'Clasifica',
-  sim: 'Laboratorio',
-  spot: 'Detecta la alucinación',
-};
+/** Etiqueta de cada tipo de ejercicio en el idioma activo. */
+export const KIND_LABEL = () => Object.fromEntries(GRADED_TYPES.map((k) => [k, t(`kind.${k}`)]));
 
 const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim, network: NetworkSim, gradient: GradientSim, tokenizer: TokenizerSim, attention: AttentionSim, topp: TopPSim, overfit: OverfitSim, curves: CurvesSim, pixels: PixelsSim, convolution: ConvolutionSim, diffusion: DiffusionSim, fairness: FairnessSim, apicost: ApiCostSim };
+/** Simulaciones registradas (deben coincidir con el esquema de contenido). */
+export const SIM_NAMES = Object.keys(SIMS);
 
 /** ¿La respuesta está completa como para poder comprobarla? */
 export function isComplete(ex, v) {
@@ -79,7 +75,7 @@ export function Exercise(props) {
       return <Spot {...props} />;
     case 'sim': {
       const Sim = SIMS[ex.sim];
-      return Sim ? <Sim {...props} /> : <p>Simulación no disponible.</p>;
+      return Sim ? <Sim {...props} /> : <p>{t('ex.noSim')}</p>;
     }
     default:
       return null;

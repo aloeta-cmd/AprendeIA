@@ -1,29 +1,26 @@
-// Carga el temario y ofrece consultas sobre él.
-import course from './course.json';
-import { GRADED_TYPES } from '../lib/checker.js';
+// API del temario. El índice (unidades, lecciones, ids corregibles) está siempre disponible;
+// el contenido completo de cada unidad se carga bajo demanda, en un fragmento JS propio.
+import courseIndex from 'virtual:course-index';
+import { GRADED_TYPES } from './types.js';
+import { getLocale } from '../i18n/locale.js';
 
-const files = import.meta.glob('./units/*.json', { eager: true, import: 'default' });
-const unitData = Object.fromEntries(Object.values(files).map((u) => [u.id, u]));
+export const locale = getLocale() in courseIndex.locales ? getLocale() : courseIndex.defaultLocale;
 
-export const units = course.units.map((u, index) => ({
-  ...u,
-  index,
-  lessons: u.ready && unitData[u.id] ? unitData[u.id].lessons : [],
-}));
-
+/** Unidades del idioma activo, solo con metadatos de lecciones (sin pasos). */
+export const units = courseIndex.locales[locale];
 export const allLessons = units.flatMap((u) => u.lessons.map((l) => ({ ...l, unitId: u.id })));
 
-const stepIndex = new Map();
-for (const l of allLessons) for (const s of l.steps) stepIndex.set(s.id, { step: s, lesson: l });
+const lessonById = new Map(allLessons.map((l) => [l.id, l]));
+const lessonOfStepId = new Map(allLessons.flatMap((l) => l.graded.map((s) => [s, l])));
 
-export const getLesson = (id) => allLessons.find((l) => l.id === id);
-export const getStep = (id) => stepIndex.get(id)?.step;
-export const lessonOfStep = (id) => stepIndex.get(id)?.lesson;
+export const getLessonMeta = (id) => lessonById.get(id);
+export const unitOfLesson = (id) => lessonById.get(id)?.unitId;
 export const isGraded = (s) => GRADED_TYPES.includes(s.type);
+/** ¿Este id de ejercicio existe en el temario actual? (sin cargar la unidad) */
+export const stepExists = (id) => lessonOfStepId.has(id);
 
 export function gradedIdsOfUnit(unitId) {
-  const u = units.find((x) => x.id === unitId);
-  return (u?.lessons ?? []).flatMap((l) => l.steps.filter(isGraded).map((s) => s.id));
+  return (units.find((u) => u.id === unitId)?.lessons ?? []).flatMap((l) => l.graded);
 }
 
 /** Una lección se desbloquea al completar la anterior en el orden del temario. */
@@ -36,3 +33,44 @@ export function isLessonUnlocked(lessonId, completed) {
 export function nextLessonId(completed) {
   return allLessons.find((l) => !completed[l.id])?.id ?? null;
 }
+
+// --- Carga diferida -------------------------------------------------------
+const loaders = import.meta.glob('./*/units/*.json', { import: 'default' });
+const loaded = new Map(); // unitId -> unidad completa
+const pending = new Map();
+const stepIndex = new Map(); // stepId -> { step, lesson }
+
+function indexUnit(unit) {
+  loaded.set(unit.id, unit);
+  for (const l of unit.lessons) for (const s of l.steps) stepIndex.set(s.id, { step: s, lesson: { ...l, unitId: unit.id } });
+  return unit;
+}
+
+/** Carga (una sola vez) el contenido completo de una unidad, en el idioma activo o el de reserva. */
+export function loadUnit(unitId) {
+  if (loaded.has(unitId)) return Promise.resolve(loaded.get(unitId));
+  if (pending.has(unitId)) return pending.get(unitId);
+  const meta = units.find((u) => u.id === unitId);
+  const load = meta && loaders[`./${meta.lang}/units/${unitId}.json`];
+  if (!load) return Promise.reject(new Error(`Unidad desconocida: ${unitId}`));
+  const p = load()
+    .then(indexUnit)
+    .finally(() => pending.delete(unitId));
+  pending.set(unitId, p);
+  return p;
+}
+
+export const loadUnits = (ids) => Promise.all([...new Set(ids)].map(loadUnit));
+export const unitOfStep = (stepId) => lessonOfStepId.get(stepId)?.unitId;
+
+/** Carga las unidades que contienen estos ejercicios. */
+export const loadStepsOf = (stepIds) => loadUnits(stepIds.map(unitOfStep).filter(Boolean));
+
+/** Lección completa (solo si su unidad ya está cargada). */
+export function getLesson(id) {
+  const meta = lessonById.get(id);
+  return meta ? loaded.get(meta.unitId)?.lessons.find((l) => l.id === id) : undefined;
+}
+export const getStep = (id) => stepIndex.get(id)?.step;
+export const lessonOfStep = (id) => stepIndex.get(id)?.lesson;
+export const isUnitLoaded = (id) => loaded.has(id);

@@ -1,4 +1,5 @@
 // Mini simulación de difusión: añadir ruido paso a paso (proceso directo) o quitarlo guiado por un texto (proceso inverso).
+import { lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { alphaBar, gaussianNoise, noisy, toDisplay } from '../lib/diffusion.js';
 import { parseImage } from '../lib/vision.js';
@@ -7,7 +8,7 @@ import { Slider } from './Slider.jsx';
 
 function Meters({ a }) {
   const pct = (v) => `${Math.round(v * 100)}%`;
-  const fmt = (v) => v.toLocaleString('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmt = (v) => v.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (
     <div class="bars">
       <div class="bar"><span>señal</span><div class="track"><div class="fill" style={{ width: pct(Math.sqrt(a)) }} /></div><output>{fmt(Math.sqrt(a))}</output></div>
@@ -16,7 +17,7 @@ function Meters({ a }) {
   );
 }
 
-const f2 = (v) => v.toLocaleString('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const f2 = (v) => v.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function DiffusionSim({ ex, value, onChange, locked }) {
   const T = ex.T;

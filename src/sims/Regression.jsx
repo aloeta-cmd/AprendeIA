@@ -1,4 +1,5 @@
 // Mini simulación: ajustar una recta a los puntos viendo el error cuadrático medio en vivo.
+import { lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { mse } from '../lib/sims.js';
 import { Slider } from './Slider.jsx';
@@ -13,7 +14,7 @@ export function RegressionSim({ ex, value, onChange, locked }) {
   const sx = (x) => PAD + (x / ex.xMax) * (W - PAD - 10);
   const sy = (y) => H - PAD - (y / ex.yMax) * (H - PAD - 10);
   const f = (x) => st.m * x + st.b;
-  const fmt = (n, d = 2) => n.toLocaleString('es', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (n, d = 2) => n.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
   const ok = err <= ex.target;
   // barra de error: escala logarítmica suave para que se note la mejora
   const barPct = Math.max(2, Math.min(100, (Math.log10(1 + err) / Math.log10(1 + (ex.worst ?? 10))) * 100));

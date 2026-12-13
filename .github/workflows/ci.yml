@@ -1,0 +1,60 @@
+name: CI
+
+# En cada pull request (y a mano): pruebas, compilación, presupuesto de tamaño,
+# prueba de humo en Chrome y Lighthouse CI. Todo con herramientas gratuitas.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Pruebas, compilación y humo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Presupuesto de tamaño
+        run: npm run budget
+      - name: Prueba de humo (Chrome headless)
+        run: |
+          npx vite preview --port 4391 --strictPort &
+          for i in $(seq 30); do curl -sf http://localhost:4391/AprendeIA/ >/dev/null && break; sleep 1; done
+          npm run e2e
+
+  lighthouse:
+    name: Lighthouse CI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compilar en la raíz para el servidor estático de LHCI
+        run: npm run build
+        env:
+          BASE: /
+      - run: npx --yes @lhci/cli@0.17 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: .lighthouseci

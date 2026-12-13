@@ -447,3 +447,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 .mark { font-weight: 900; margin-inline-start: 6px; }
 .pairno { display: inline-grid; place-items: center; min-width: 1.4em; height: 1.4em; border-radius: 999px; background: var(--pair, var(--violet)); color: #fff; font-size: 0.75rem; font-weight: 800; margin-inline-end: 6px; }
 .tile[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+
+/* Estados de carga y error */
+.state-screen { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
+.state-screen .stack { width: min(320px, 100%); }
+.skeleton-bar, .skeleton-line { width: min(320px, 80vw); height: 12px; border-radius: 999px; background: linear-gradient(90deg, var(--line) 0%, var(--violet-soft) 50%, var(--line) 100%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+.skeleton-bar { height: 10px; }
+.skeleton-line.short { width: min(200px, 50vw); }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-bar, .skeleton-line { animation: none; } }
+.unit-head .unit-lang { font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
+.setting-title { font-size: 1rem; margin: 16px 0 8px; }

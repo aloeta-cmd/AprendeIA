@@ -1,0 +1,347 @@
+{
+  "app": {
+    "homeLabel": "AprendeIA, inicio",
+    "streakTitle": "Racha de días",
+    "streakSr": {
+      "one": "día de racha",
+      "other": "días de racha"
+    },
+    "energyNext": "+1 en {mins} min",
+    "energyFull": "Energía completa",
+    "energySr": "de energía",
+    "energyNextSr": ", +1 en {mins} minutos",
+    "skip": "Saltar al contenido",
+    "update": "Nueva versión disponible",
+    "updateBtn": "Actualizar"
+  },
+  "tabs": {
+    "path": "Ruta",
+    "review": "Repaso",
+    "progress": "Progreso",
+    "profile": "Perfil",
+    "nav": "Principal",
+    "pending": "pendientes"
+  },
+  "titles": {
+    "path": "Ruta",
+    "review": "Repaso",
+    "progress": "Progreso",
+    "profile": "Perfil",
+    "lesson": "Lección"
+  },
+  "loading": {
+    "lesson": "Cargando la lección…",
+    "review": "Preparando tu repaso…",
+    "errorTitle": "No se pudo cargar",
+    "errorBody": "Algo falló al cargar el contenido. Inténtalo de nuevo.",
+    "offline": "Parece que no hay conexión y esta unidad aún no está guardada en el dispositivo.",
+    "retry": "Reintentar",
+    "back": "Volver a la ruta"
+  },
+  "mascot": {
+    "label": "Nodo, la mascota de AprendeIA"
+  },
+  "mastery": {
+    "none": "Sin empezar",
+    "novice": "Inicial",
+    "apprentice": "Aprendiz",
+    "competent": "Competente",
+    "expert": "Avanzado",
+    "master": "Maestría"
+  },
+  "path": {
+    "h1": "Ruta de aprendizaje",
+    "noEnergy": "Sin energía. Se recarga 1 en {min} min, o haz un repaso para recuperar 1.",
+    "goalDone": "¡Meta de hoy cumplida!",
+    "keepGoing": "¡Sigamos!",
+    "hello": "¡Hola! Soy Nodo.",
+    "goalLine": "Meta diaria: {today} / {goal} XP",
+    "intro": "Aprende IA en 5 minutos al día. Empieza por la primera lección.",
+    "goal": "Meta diaria",
+    "goalValue": "{today} de {goal} XP",
+    "continue": "Continuar",
+    "start": "Empezar",
+    "unit": "Unidad {n}",
+    "notTranslated": "Disponible solo en español por ahora",
+    "mastery": "Dominio: {level}",
+    "done": "completada",
+    "available": "disponible",
+    "locked": "bloqueada",
+    "soon": "Próximamente"
+  },
+  "review": {
+    "title": "Repaso",
+    "empty": "Todavía no hay nada que repasar. Completa una lección y aquí aparecerán tus ejercicios para reforzarlos en el momento justo.",
+    "due": {
+      "one": "Tienes 1 ejercicio pendiente. Lo que fallas vuelve pronto; lo que dominas, cada vez más tarde.",
+      "other": "Tienes {n} ejercicios pendientes. Lo que fallas vuelve pronto; lo que dominas, cada vez más tarde."
+    },
+    "nothingDue": "No hay nada pendiente hoy. Puedes practicar tus ejercicios más débiles.",
+    "free": "El repaso no gasta energía y al terminar recuperas 1.",
+    "start": "Empezar repaso",
+    "practice": "Práctica libre"
+  },
+  "lesson": {
+    "praise": "¡Bien hecho!|¡Exacto!|¡Muy bien!|¡Eso es!|¡Sinapsis perfecta!",
+    "oops": "Casi…|No exactamente|Ups, todavía no",
+    "empty": "No hay nada aquí",
+    "confirmExit": "¿Salir de la lección? Perderás el progreso de esta sesión.",
+    "h1": "Lección: {title}",
+    "exit": "Salir de la lección",
+    "progress": "Progreso de la lección",
+    "retry": "Otra oportunidad",
+    "tfPrompt": "¿Es correcta esta afirmación?",
+    "fillPrompt": "Completa la frase",
+    "correctAnswer": "Respuesta correcta:",
+    "comesBack": "Volverá a salir al final de la lección.",
+    "keepTrying": "Seguir intentando",
+    "continue": "Continuar",
+    "check": "Comprobar",
+    "noEnergyTitle": "Te quedaste sin energía",
+    "noEnergyBody": "La energía se recarga sola (1 cada 30 minutos). También puedes hacer un repaso: no gasta energía y recuperas 1.",
+    "goReview": "Ir al repaso",
+    "energySr": "Energía: {n}"
+  },
+  "result": {
+    "review": "¡Repaso completado!",
+    "perfect": "¡Lección perfecta!",
+    "done": "¡Lección completada!",
+    "accuracy": "Aciertos",
+    "streakUp": "¡Racha de {n} días! Sigue así.",
+    "goalMet": "¡Meta diaria cumplida! Vuelve mañana para mantener la racha.",
+    "reviewEnergy": "+1 de energía por repasar.",
+    "achievement": "Logro desbloqueado: {title}",
+    "learned": "Lo que aprendiste"
+  },
+  "ach": {
+    "first-lesson": {
+      "title": "Primera chispa",
+      "desc": "Completa tu primera lección."
+    },
+    "perfect": {
+      "title": "Sin un fallo",
+      "desc": "Termina una lección sin errores."
+    },
+    "streak-3": {
+      "title": "Calentando motores",
+      "desc": "Alcanza una racha de 3 días."
+    },
+    "streak-7": {
+      "title": "Semana neuronal",
+      "desc": "Alcanza una racha de 7 días."
+    },
+    "xp-100": {
+      "title": "Cien voltios",
+      "desc": "Consigue 100 XP."
+    },
+    "xp-500": {
+      "title": "Alta tensión",
+      "desc": "Consigue 500 XP."
+    },
+    "lab-3": {
+      "title": "Mente científica",
+      "desc": "Resuelve 3 mini simulaciones."
+    },
+    "review-1": {
+      "title": "Repetir es aprender",
+      "desc": "Completa una sesión de repaso."
+    },
+    "lab-15": {
+      "title": "Laboratorio propio",
+      "desc": "Resuelve 15 mini simulaciones."
+    },
+    "goal-1": {
+      "title": "Meta cumplida",
+      "desc": "Cumple tu meta diaria."
+    },
+    "course": {
+      "title": "Curso completado",
+      "desc": "Completa todas las lecciones del curso."
+    },
+    "unit-u1": {
+      "title": "Fundamentos"
+    },
+    "unit-u2": {
+      "title": "Doma de datos"
+    },
+    "unit-u3": {
+      "title": "Trazos rectos"
+    },
+    "unit-u4": {
+      "title": "Arquitectura neuronal"
+    },
+    "unit-u5": {
+      "title": "Paciencia de entrenador"
+    },
+    "unit-u6": {
+      "title": "Ojo de halcón"
+    },
+    "unit-u7": {
+      "title": "Atención total"
+    },
+    "unit-u8": {
+      "title": "Diálogo con modelos"
+    },
+    "unit-u9": {
+      "title": "Del ruido al arte"
+    },
+    "unit-u10": {
+      "title": "Brújula ética"
+    },
+    "unit-u11": {
+      "title": "Listo para producción"
+    },
+    "unitDesc": "Completa la unidad {n}."
+  },
+  "goals": {
+    "20": "Tranquila",
+    "40": "Constante",
+    "70": "Intensa",
+    "100": "Imparable"
+  },
+  "profile": {
+    "dow": "D|L|M|X|J|V|S",
+    "level": "Nivel {n}",
+    "xpLine": "{xp} XP en total · {left} XP para el nivel {next}",
+    "streak": {
+      "one": "Racha: 1 día",
+      "other": "Racha: {n} días"
+    },
+    "best": "Mejor racha: {n}. Completa al menos una lección o repaso al día.",
+    "week": "Actividad de los últimos 7 días",
+    "active": " activo",
+    "inactive": " sin actividad",
+    "perDay": "{xp} XP/día",
+    "mastery": "Dominio por tema",
+    "masteryOf": "Dominio de {title}",
+    "masteryHint": "El dominio sube al acertar en repasos espaciados a lo largo de los días.",
+    "achievements": "Logros",
+    "got": "Conseguido",
+    "pending": "Pendiente",
+    "settings": "Ajustes",
+    "sound": "Sonidos suaves",
+    "language": "Idioma",
+    "languageNote": "",
+    "local": "Tu progreso se guarda solo en este dispositivo.",
+    "resetConfirm": "¿Borrar todo tu progreso? No se puede deshacer.",
+    "reset": "Borrar progreso"
+  },
+  "stats": {
+    "title": "Tu progreso",
+    "xpPerDay": "XP por día",
+    "chartLabel": "XP ganados en cada uno de los últimos 14 días; la tabla siguiente tiene los valores",
+    "goalLine": "meta diaria: {goal} XP",
+    "day": "Día",
+    "streak": "Racha: {n} · mejor {best}",
+    "calLabel": "Actividad de las últimas 5 semanas",
+    "dowMon": "L|M|X|J|V|S|D",
+    "future": "futuro",
+    "none": "sin actividad",
+    "double": "meta ×2",
+    "xpTotal": "XP en total",
+    "lessons": "lecciones",
+    "answers": "respuestas",
+    "firstTry": "acierto a la primera",
+    "sims": "simulaciones",
+    "reviews": "repasos"
+  },
+  "kind": {
+    "mc": "Elige la respuesta",
+    "tf": "Verdadero o falso",
+    "order": "Ordena",
+    "match": "Empareja",
+    "fill": "Completa",
+    "classify": "Clasifica",
+    "sim": "Laboratorio",
+    "spot": "Detecta la alucinación"
+  },
+  "ex": {
+    "options": "Opciones",
+    "true": "Verdadero",
+    "false": "Falso",
+    "orderEmpty": "Toca las fichas en orden",
+    "orderTray": "Tu orden",
+    "orderBank": "Fichas disponibles",
+    "orderRemove": "{n}. {item}. Quitar",
+    "words": "Palabras",
+    "concepts": "Conceptos",
+    "definitions": "Definiciones",
+    "matchPick": "Elige la pareja de «{item}».",
+    "matchHint": "Toca un concepto y después su definición.",
+    "pairedWith": "{a}, emparejado con {b}",
+    "spotGroup": "Respuesta del asistente: toca las frases falsas",
+    "spotWho": "Asistente (simulado)",
+    "spotHint": "Toca todas las frases que sean falsas o inventadas. Pueden ser una o varias.",
+    "wasFalse": " (era falsa)",
+    "wasTrue": " (era verdadera)",
+    "question": "Pregunta:",
+    "classOk": " (bien clasificado)",
+    "classBad": " (mal clasificado; era {cat})",
+    "markOk": " (correcta)",
+    "markBad": " (incorrecta)",
+    "noSim": "Simulación no disponible.",
+    "emptyBlank": "hueco vacío"
+  },
+  "sim": {
+    "output": "salida",
+    "truthTable": "Tabla de verdad: entradas, suma, salida de la neurona y salida deseada",
+    "sum": "suma",
+    "target": "objetivo",
+    "bias": "sesgo",
+    "boundaryLabel": "Gráfico con {n} puntos y la frontera de decisión. Exactitud {acc} %.",
+    "rotate": "giro",
+    "move": "mover",
+    "accuracy": "Exactitud: {acc} % (objetivo {target} %)",
+    "nextWordProbs": "Probabilidad de cada siguiente palabra",
+    "tempShort": "temp.",
+    "temperature": "temperatura",
+    "sample5": "Generar 5 veces",
+    "sampleHint": "Prueba a muestrear con distintas temperaturas.",
+    "boundaryLegend": "Zona ámbar = el modelo dice «{pos}». ● {pos} · ■ {neg} · borde rojo = mal clasificado.",
+    "rowsOk": "{ok} de {n} filas correctas"
+  },
+  "fig": {
+    "see": "Ver",
+    "seeSub": "reconocer imágenes",
+    "understand": "Entender",
+    "understandSub": "lenguaje y voz",
+    "predict": "Predecir",
+    "predictSub": "a partir de datos",
+    "decide": "Decidir",
+    "decideSub": "y planificar",
+    "aiTasksLabel": "Cuatro capacidades de la IA: ver, entender, predecir y decidir",
+    "ai": "IA",
+    "narrowLabel": "La IA estrecha domina una tarea; la IA general abarcaría todas",
+    "narrow": "IA estrecha",
+    "narrowSub": "una tarea, muy bien",
+    "general": "IA general",
+    "generalSub": "cualquier tarea (hipotética)",
+    "rulesLabel": "Programación clásica: reglas y datos dan respuestas. Aprendizaje automático: datos y respuestas dan reglas.",
+    "classic": "Programación clásica",
+    "rules": "Reglas",
+    "data": "Datos",
+    "program": "Programa",
+    "answers": "Respuestas",
+    "ml": "Aprendizaje automático",
+    "algorithm": "Algoritmo",
+    "rulesModel": "Reglas (modelo)",
+    "nestedLabel": "Círculos anidados: la IA contiene al aprendizaje automático, que contiene al aprendizaje profundo",
+    "aiFull": "Inteligencia artificial",
+    "deep1": "Aprendizaje",
+    "deep2": "profundo",
+    "perceptron": "Perceptrón",
+    "timelineLabel": "Línea de tiempo: 1950 Turing, 1956 Dartmouth, 1958 perceptrón, 1997 Deep Blue, 2012 AlexNet, 2017 Transformer",
+    "winters": "inviernos de la IA",
+    "perceptronLabel": "Perceptrón: entradas multiplicadas por pesos, sumadas con el sesgo, y una función escalón produce la salida",
+    "plusBias": "+ sesgo b",
+    "sunny": "soleado",
+    "cloudy": "nublado",
+    "cold": "frío",
+    "nextLabel": "El modelo lee «Hoy hace un día» y asigna probabilidades al siguiente token: soleado 62 %, nublado 25 %, frío 10 %",
+    "prompt": "Hoy hace un día…",
+    "model": "Modelo"
+  },
+  "fmt": {
+    "quote": "«{text}»"
+  }
+}

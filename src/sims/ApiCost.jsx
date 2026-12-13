@@ -1,4 +1,5 @@
 // Mini simulación: elegir modelo, contexto y longitud de respuesta para cumplir requisitos y presupuesto.
+import { lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { apiChecks, callCost, inputTokens, monthlyCost } from '../lib/apicost.js';
 import { Slider } from './Slider.jsx';
@@ -10,8 +11,8 @@ export function ApiCostSim({ ex, value, onChange, locked }) {
   const per = callCost(model, inTok, st.outTokens);
   const month = monthlyCost(ex, st);
   const ok = apiChecks(ex, st);
-  const money = (v, d = 2) => `${v.toLocaleString('es', { minimumFractionDigits: d, maximumFractionDigits: d })} $`;
-  const n = (v) => v.toLocaleString('es');
+  const money = (v, d = 2) => `${v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d })} $`;
+  const n = (v) => v.toLocaleString(lang);
   const Check = ({ pass, children }) => <li class={pass ? 'ok' : 'bad'}><span aria-hidden="true">{pass ? '✓' : '✗'}</span> {children}<span class="sr-only">{pass ? ' (cumple)' : ' (no cumple)'}</span></li>;
   return (
     <div class="sim">

@@ -1,0 +1,131 @@
+// Prueba de humo de extremo a extremo (sin dependencias): abre la app compilada en Chrome headless
+// mediante el protocolo DevTools y juega la primera lección en cada idioma.
+//   npm run build && npx vite preview --port 4391 --strictPort &   (o cualquier servidor estático)
+//   node e2e/smoke.mjs [url]
+// Variables: CHROME (ruta del navegador), SMOKE_URL. Sale con código ≠ 0 si algo falla.
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const URL_BASE = process.argv[2] || process.env.SMOKE_URL || 'http://localhost:4391/AprendeIA/';
+const PORT = 9300 + Math.floor(Math.random() * 600);
+const CANDIDATES = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'];
+const CHROME = CANDIDATES.find((p) => p && existsSync(p));
+if (!CHROME) throw new Error('No se encontró Chrome; define CHROME=/ruta/al/navegador');
+
+// Presupuestos medidos en un navegador real (Lighthouse CI añade LCP, TBT y CLS).
+const MIN_FPS = 45;
+const MAX_LOAD_MS = 1500;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const profile = mkdtempSync(join(tmpdir(), 'aprendeia-smoke-'));
+const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--no-sandbox', 'about:blank'], { stdio: 'ignore' });
+const failures = [];
+const cleanup = () => { chrome.kill(); try { rmSync(profile, { recursive: true, force: true }); } catch {} };
+process.on('exit', cleanup);
+
+async function connect() {
+  for (let i = 0; i < 50; i++) {
+    try {
+      const page = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find((t) => t.type === 'page');
+      if (page) return page.webSocketDebuggerUrl;
+    } catch {}
+    await sleep(200);
+  }
+  throw new Error('Chrome no respondió');
+}
+const ws = new WebSocket(await connect());
+await new Promise((r) => (ws.onopen = r));
+let seq = 0;
+const pending = new Map();
+const errors = [];
+ws.onmessage = (m) => {
+  const d = JSON.parse(m.data);
+  if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); }
+  if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text);
+  if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errors.push(d.params.args.map((a) => a.value ?? a.description).join(' '));
+};
+const send = (method, params = {}) => new Promise((r) => { const id = ++seq; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+async function ev(expression) {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? 'error al evaluar');
+  return r.result?.result?.value;
+}
+async function waitFor(expr, ms = 8000) {
+  for (let t = 0; t < ms; t += 100) { if (await ev(`!!(${expr})`)) return; await sleep(100); }
+  throw new Error('Tiempo agotado esperando: ' + expr);
+}
+function check(cond, msg) { if (!cond) failures.push(msg); console.log(`${cond ? '✓' : '✗'} ${msg}`); }
+
+await send('Runtime.enable');
+await send('Page.enable');
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+
+const HELPERS = `
+  window.$label = (b) => [...b.childNodes].filter((n) => !(n.classList && n.classList.contains('key'))).map((n) => n.textContent).join('').trim().replace(/\\s+/g, ' ');
+  window.$click = (text, sel = '.lesson-body button') => {
+    const b = [...document.querySelectorAll(sel)].filter((x) => !x.disabled).find((x) => $label(x).replace(/^\\d /, '') === text);
+    if (!b) throw new Error('No hay botón: ' + text); b.click();
+  };
+  true`;
+
+async function answer(s, ui) {
+  const q = JSON.stringify;
+  if (s.type === 'mc') await ev(`$click(${q(s.options[s.answer])})`);
+  else if (s.type === 'tf') await ev(`$click(${q(s.answer ? ui.ex.true : ui.ex.false)})`);
+  else if (s.type === 'fill') await ev(`$click(${q(s.answer)})`);
+  else if (s.type === 'order') for (const it of s.items) { await ev(`$click(${q(it)}, '.bank button')`); await sleep(80); }
+  else if (s.type === 'classify') for (let i = 0; i < s.items.length; i++) await ev(`document.querySelectorAll('.classify .item')[${i}].querySelectorAll('button')[${s.items[i].cat}].click()`);
+  else if (s.type === 'match') for (const [a, b] of s.pairs) { await ev(`$click(${q(a)}, '.match .col:first-child button')`); await sleep(80); await ev(`$click(${q(b)}, '.match .col:nth-child(2) button')`); await sleep(80); }
+  else throw new Error('Tipo no soportado en la prueba de humo: ' + s.type);
+}
+
+for (const locale of ['es', 'en']) {
+  console.log(`\n— ${locale} —`);
+  const ui = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url)));
+  const unit = JSON.parse(readFileSync(new URL(`../src/content/${locale}/units/u1.json`, import.meta.url)));
+  const lesson = unit.lessons[0];
+  errors.length = 0;
+  await send('Page.navigate', { url: URL_BASE });
+  await waitFor(`document.querySelector('#app')?.children.length`);
+  await ev(`localStorage.clear(); localStorage.setItem('aprendeia:locale', '${locale}'); true`);
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.unit')`);
+  const load = await ev(`Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)`);
+  check(load <= MAX_LOAD_MS, `carga rápida: DOMContentLoaded en ${load} ms (máximo ${MAX_LOAD_MS})`);
+  check((await ev(`document.documentElement.lang`)) === locale, `el documento declara lang="${locale}"`);
+  check((await ev(`document.body.textContent`)).includes(unit.title), `el mapa muestra «${unit.title}»`);
+
+  await ev(`location.hash = '/leccion/${lesson.id}'`);
+  await waitFor(`document.querySelector('.lesson-foot .btn')`);
+  await ev(HELPERS);
+  for (const s of lesson.steps) {
+    await sleep(120);
+    if (s.type !== 'info') await answer(s, ui);
+    await ev(`document.querySelector('.lesson-foot .btn').click()`);
+    if (s.type === 'info') continue;
+    await waitFor(`document.querySelector('.feedback')`);
+    if (!(await ev(`!!document.querySelector('.feedback.ok')`))) failures.push(`${locale}: respuesta marcada como incorrecta en ${s.id}`);
+    await ev(`document.querySelector('.feedback .btn').click()`);
+  }
+  await waitFor(`document.querySelector('.result h1')`);
+  const title = await ev(`document.querySelector('.result h1').textContent`);
+  if (locale === 'es') {
+    // FPS durante la celebración (confeti + animación de Nodo): fotogramas pintados en 1 s.
+    const fps = await ev(`new Promise((ok) => { let n = 0; const t0 = performance.now(); const f = (t) => { n++; t - t0 < 1000 ? requestAnimationFrame(f) : ok(Math.round((n * 1000) / (t - t0))); }; requestAnimationFrame(f); })`);
+    check(fps >= MIN_FPS, `animación fluida: ${fps} fps (mínimo ${MIN_FPS})`);
+  }
+  check(title === ui.result.perfect, `lección completa: «${title}»`);
+  const progress = await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1'))`);
+  check(progress?.completed?.[lesson.id] && progress.xp > 0, 'el progreso se guarda (XP y lección completada)');
+  check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
+}
+
+await send('Page.navigate', { url: URL_BASE });
+await waitFor(`document.querySelector('.unit')`);
+check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el service worker queda activo (modo sin conexión)');
+
+ws.close();
+cleanup();
+if (failures.length) { console.error(`\n${failures.length} fallo(s):\n- ${failures.join('\n- ')}`); process.exit(1); }
+console.log('\nPrueba de humo superada.');

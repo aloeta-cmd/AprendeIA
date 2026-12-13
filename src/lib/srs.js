@@ -51,12 +51,12 @@ export function masteryOf(cards, ids) {
 }
 
 export const MASTERY_LEVELS = [
-  { min: 0, name: 'Sin empezar' },
-  { min: 0.01, name: 'Novato' },
-  { min: 0.25, name: 'Aprendiz' },
-  { min: 0.5, name: 'Competente' },
-  { min: 0.75, name: 'Experto' },
-  { min: 1, name: 'Maestro' },
+  { min: 0, name: 'Sin empezar', key: 'none' },
+  { min: 0.01, name: 'Novato', key: 'novice' },
+  { min: 0.25, name: 'Aprendiz', key: 'apprentice' },
+  { min: 0.5, name: 'Competente', key: 'competent' },
+  { min: 0.75, name: 'Experto', key: 'expert' },
+  { min: 1, name: 'Maestro', key: 'master' },
 ];
 
 export function masteryLevel(m) {

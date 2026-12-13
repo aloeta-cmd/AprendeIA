@@ -1,4 +1,5 @@
 // Mini simulación: tokenizar una frase y ver cuántos tokens produce.
+import { lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { tokenId, tokenize, wordCount } from '../lib/tokenizer.js';
 
@@ -8,7 +9,7 @@ export function TokenizerSim({ ex, value, onChange, locked }) {
   const st = value ?? { text: ex.initial?.text ?? '' };
   const toks = tokenize(st.text);
   const words = wordCount(st.text);
-  const ratio = words ? (toks.length / words).toLocaleString('es', { maximumFractionDigits: 2 }) : '—';
+  const ratio = words ? (toks.length / words).toLocaleString(lang, { maximumFractionDigits: 2 }) : '—';
   return (
     <div class="sim">
       <label class="hint" for={`tok-${ex.id}`}>Escribe aquí:</label>

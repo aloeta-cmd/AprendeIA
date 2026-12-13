@@ -1,6 +1,7 @@
 // Completar el hueco con un banco de palabras.
 import { useMemo } from 'preact/hooks';
 import { shuffledIndices } from '../lib/checker.js';
+import { t } from '../i18n/index.js';
 
 export function Fill({ ex, value, onChange, locked }) {
   const order = useMemo(() => shuffledIndices(ex.options.length, ex.id.length * 13), [ex.id]);
@@ -10,12 +11,12 @@ export function Fill({ ex, value, onChange, locked }) {
       <p class="sentence">
         {before}
         <span class={`blank ${value ? '' : 'empty'}`} aria-live="polite">
-          {value || <span class="sr-only">hueco vacío</span>}
+          {value || <span class="sr-only">{t('ex.emptyBlank')}</span>}
           {!value && '____'}
         </span>
         {after}
       </p>
-      <div class="bank" role="radiogroup" aria-label="Palabras">
+      <div class="bank" role="radiogroup" aria-label={t('ex.words')}>
         {order.map((i) => {
           const w = ex.options[i];
           return (

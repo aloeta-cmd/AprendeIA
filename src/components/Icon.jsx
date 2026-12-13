@@ -36,6 +36,9 @@ const P = {
   refresh: 'M20 11A8 8 0 104 13M20 4v7h-7',
 };
 
+/** Iconos disponibles (las lecciones los referencian por nombre en su JSON). */
+export const ICON_NAMES = Object.keys(P);
+
 export function Icon({ name, title, ...rest }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined} {...rest}>

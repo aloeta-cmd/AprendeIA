@@ -2,11 +2,12 @@
 import { useMemo } from 'preact/hooks';
 import { shuffledIndices } from '../lib/checker.js';
 import { Mark } from '../components/Mark.jsx';
+import { t } from '../i18n/index.js';
 
 export function MultipleChoice({ ex, value, onChange, locked, seed, result }) {
   const order = useMemo(() => shuffledIndices(ex.options.length, seed), [ex.id, seed]);
   return (
-    <div class="options" role="radiogroup" aria-label="Opciones">
+    <div class="options" role="radiogroup" aria-label={t('ex.options')}>
       {order.map((orig, i) => {
         const selected = value === orig;
         let cls = '';
@@ -36,10 +37,10 @@ export function TrueFalse({ ex, value, onChange, locked, result }) {
   return (
     <>
       <p class="statement">{ex.statement}</p>
-      <div class="options tf" role="radiogroup" aria-label="Verdadero o falso">
+      <div class="options tf" role="radiogroup" aria-label={t('kind.tf')}>
         {[
-          [true, 'Verdadero'],
-          [false, 'Falso'],
+          [true, t('ex.true')],
+          [false, t('ex.false')],
         ].map(([v, label], i) => {
           const selected = value === v;
           const cls = locked && selected ? (result ? 'correct' : 'wrong') : '';

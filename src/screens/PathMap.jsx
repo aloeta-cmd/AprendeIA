@@ -7,6 +7,7 @@ import { xpToday } from '../lib/progress.js';
 import { Icon } from '../components/Icon.jsx';
 import { Mascot } from '../components/Mascot.jsx';
 import { navigate } from '../router.js';
+import { lang, t } from '../i18n/index.js';
 
 const ZIGZAG = [0, 54, 76, 54, 0, -54, -76, -54];
 
@@ -20,7 +21,7 @@ export function PathMap({ state, now }) {
   const open = (lessonId) => {
     if (hearts <= 0) {
       const min = Math.ceil((nextInMs ?? 0) / 60000);
-      setMsg(`Sin energía. Se recarga 1 en ${min} min, o haz un repaso para recuperar 1.`);
+      setMsg(t('path.noEnergy', { min }));
       return;
     }
     navigate(`/leccion/${lessonId}`);
@@ -30,22 +31,22 @@ export function PathMap({ state, now }) {
 
   return (
     <>
-      <h1 class="sr-only">Ruta de aprendizaje</h1>
+      <h1 class="sr-only">{t('path.h1')}</h1>
       <div class="hero">
-        <Mascot mood={goalPct >= 100 ? 'cheer' : 'happy'} label="Nodo, la mascota de AprendeIA" />
+        <Mascot mood={goalPct >= 100 ? 'cheer' : 'happy'} label={t('mascot.label')} />
         <div class="card">
-          <strong>{started ? (goalPct >= 100 ? '¡Meta de hoy cumplida!' : '¡Sigamos!') : '¡Hola! Soy Nodo.'}</strong>
+          <strong>{started ? (goalPct >= 100 ? t('path.goalDone') : t('path.keepGoing')) : t('path.hello')}</strong>
           <div class="muted" style="font-size:0.92rem">
-            {started ? `Meta diaria: ${today} / ${state.dailyGoal} XP` : 'Aprende IA en 5 minutos al día. Empieza por la primera lección.'}
+            {started ? t('path.goalLine', { today, goal: state.dailyGoal }) : t('path.intro')}
           </div>
-          <div class="goalbar" role="progressbar" aria-label="Meta diaria" aria-valuemin="0" aria-valuemax={state.dailyGoal} aria-valuenow={Math.min(today, state.dailyGoal)} aria-valuetext={`${today} de ${state.dailyGoal} XP`}>
+          <div class="goalbar" role="progressbar" aria-label={t('path.goal')} aria-valuemin="0" aria-valuemax={state.dailyGoal} aria-valuenow={Math.min(today, state.dailyGoal)} aria-valuetext={t('path.goalValue', { today, goal: state.dailyGoal })}>
             <span style={{ width: `${goalPct}%` }} />
           </div>
         </div>
       </div>
       {current && (
         <button type="button" class="btn block" onClick={() => open(current)}>
-          <Icon name="play" width="20" height="20" /> {started ? 'Continuar' : 'Empezar'}
+          <Icon name="play" width="20" height="20" /> {started ? t('path.continue') : t('path.start')}
         </button>
       )}
       <p role="alert" class="muted" style="text-align:center;min-height:1.5em;margin:8px 0 0">{msg}</p>
@@ -57,11 +58,12 @@ export function PathMap({ state, now }) {
         return (
           <section class={`unit ${u.ready ? '' : 'locked'}`} style={{ '--hue': u.hue }} aria-labelledby={`h-${u.id}`}>
             <div class="unit-head">
-              <h2 id={`h-${u.id}`}>Unidad {u.index + 1} · {u.title}</h2>
-              <p>{u.subtitle}</p>
+              <h2 id={`h-${u.id}`} lang={u.lang !== lang ? u.lang : undefined}>{t('path.unit', { n: u.index + 1 })} · {u.title}</h2>
+              <p lang={u.lang !== lang ? u.lang : undefined}>{u.subtitle}</p>
+              {u.lang !== lang && <p class="unit-lang">{t('path.notTranslated')}</p>}
               {u.ready && (
                 <div class="mastery">
-                  <span>Dominio: {level.name}</span>
+                  <span>{t('path.mastery', { level: t(`mastery.${level.key}`) })}</span>
                   <div class="goalbar" aria-hidden="true"><span style={{ width: `${Math.round(m * 100)}%` }} /></div>
                 </div>
               )}
@@ -72,7 +74,7 @@ export function PathMap({ state, now }) {
                   const done = !!state.completed[l.id];
                   const unlocked = isLessonUnlocked(l.id, state.completed);
                   const isCur = l.id === current;
-                  const status = done ? 'completada' : unlocked ? 'disponible' : 'bloqueada';
+                  const status = done ? t('path.done') : unlocked ? t('path.available') : t('path.locked');
                   return (
                     <li style={{ '--x': `${ZIGZAG[i % ZIGZAG.length]}px` }}>
                       <button
@@ -85,13 +87,13 @@ export function PathMap({ state, now }) {
                       >
                         <Icon name={unlocked ? l.icon : 'lock'} />
                       </button>
-                      <span class="node-label" aria-hidden="true">{l.title}</span>
+                      <span class="node-label" aria-hidden="true" lang={u.lang !== lang ? u.lang : undefined}>{l.title}</span>
                     </li>
                   );
                 })}
               </ol>
             ) : (
-              <p class="soon muted">Próximamente</p>
+              <p class="soon muted">{t('path.soon')}</p>
             )}
           </section>
         );

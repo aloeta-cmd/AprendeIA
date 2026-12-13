@@ -1,10 +1,12 @@
-import { getLesson } from './content/index.js';
+import { getLessonMeta, loadUnit, unitOfLesson } from './content/index.js';
 import { currentStreak, dayKey, regenHearts } from './lib/scoring.js';
 import { dueIds } from './lib/srs.js';
 import { useNow, useStore } from './lib/store.js';
 import { useRoute } from './router.js';
+import { t } from './i18n/index.js';
 import { Icon } from './components/Icon.jsx';
 import { UpdateBanner } from './components/UpdateBanner.jsx';
+import { Async } from './components/Async.jsx';
 import { PathMap } from './screens/PathMap.jsx';
 import { LessonPlayer } from './screens/LessonPlayer.jsx';
 import { Review } from './screens/Review.jsx';
@@ -17,16 +19,16 @@ function TopBar({ state, now }) {
   const mins = nextInMs ? Math.ceil(nextInMs / 60000) : 0;
   return (
     <header class="topbar">
-      <a class="brand" href="#/" aria-label="AprendeIA, inicio">
+      <a class="brand" href="#/" aria-label={t('app.homeLabel')}>
         Aprende<b>IA</b>
       </a>
-      <span class={`chip streak ${streak ? '' : 'off'}`} title="Racha de días">
+      <span class={`chip streak ${streak ? '' : 'off'}`} title={t('app.streakTitle')}>
         <Icon name="flame" /> {streak}
-        <span class="sr-only"> días de racha</span>
+        <span class="sr-only"> {t('app.streakSr', { n: streak })}</span>
       </span>
-      <span class={`chip energy ${hearts ? '' : 'off'}`} title={nextInMs ? `+1 en ${mins} min` : 'Energía completa'}>
+      <span class={`chip energy ${hearts ? '' : 'off'}`} title={nextInMs ? t('app.energyNext', { mins }) : t('app.energyFull')}>
         <Icon name="bolt" /> {hearts}
-        <span class="sr-only"> de energía{nextInMs ? `, +1 en ${mins} minutos` : ''}</span>
+        <span class="sr-only"> {t('app.energySr')}{nextInMs ? t('app.energyNextSr', { mins }) : ''}</span>
       </span>
     </header>
   );
@@ -34,14 +36,14 @@ function TopBar({ state, now }) {
 
 function TabBar({ path, due }) {
   const tabs = [
-    ['/', 'map', 'Ruta'],
-    ['/repaso', 'loop', 'Repaso'],
-    ['/progreso', 'chart', 'Progreso'],
-    ['/perfil', 'user', 'Perfil'],
+    ['/', 'map', t('tabs.path')],
+    ['/repaso', 'loop', t('tabs.review')],
+    ['/progreso', 'chart', t('tabs.progress')],
+    ['/perfil', 'user', t('tabs.profile')],
   ];
   return (
     <div class="tabbar">
-      <nav aria-label="Principal">
+      <nav aria-label={t('tabs.nav')}>
         {tabs.map(([href, icon, label]) => (
           <a href={`#${href}`} aria-current={path === href ? 'page' : undefined}>
             <Icon name={icon} />
@@ -49,7 +51,7 @@ function TabBar({ path, due }) {
             {href === '/repaso' && due > 0 && (
               <span class="badge">
                 {due}
-                <span class="sr-only"> pendientes</span>
+                <span class="sr-only"> {t('tabs.pending')}</span>
               </span>
             )}
           </a>
@@ -59,16 +61,25 @@ function TabBar({ path, due }) {
   );
 }
 
+/** Lección: carga su unidad (fragmento aparte) y después la muestra. */
+function LessonRoute({ id }) {
+  return (
+    <Async key={id} load={() => loadUnit(unitOfLesson(id))} label={t('loading.lesson')}>
+      {() => <LessonPlayer key={id} lessonId={id} />}
+    </Async>
+  );
+}
+
 export function App() {
   const state = useStore();
   const now = useNow(30000);
   const path = useRoute();
 
   const lessonMatch = path.match(/^\/leccion\/([\w-]+)$/);
-  if (lessonMatch && getLesson(lessonMatch[1])) {
+  if (lessonMatch && getLessonMeta(lessonMatch[1])) {
     return (
       <>
-        <LessonPlayer key={lessonMatch[1]} lessonId={lessonMatch[1]} />
+        <LessonRoute id={lessonMatch[1]} />
         <UpdateBanner top />
       </>
     );
@@ -92,7 +103,7 @@ export function App() {
   return (
     <div class="app">
       <a class="skip" href="#contenido" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus(); }}>
-        Saltar al contenido
+        {t('app.skip')}
       </a>
       <TopBar state={state} now={now} />
       <main id="contenido" tabIndex={-1}>{screen}</main>

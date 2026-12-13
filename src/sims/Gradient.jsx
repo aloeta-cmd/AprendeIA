@@ -1,4 +1,5 @@
 // Mini simulación: descenso del gradiente en 1D. El tamaño de paso es la tasa de aprendizaje.
+import { lang } from '../i18n/index.js';
 import { Meter } from '../components/Meter.jsx';
 import { gdStep, parabola, parabolaGrad } from '../lib/nn.js';
 import { Slider } from './Slider.jsx';
@@ -17,7 +18,7 @@ export function GradientSim({ ex, value, onChange, locked }) {
     const w = w0 + ((w1 - w0) * i) / 80;
     return `${sx(w)},${sy(parabola(f, w))}`;
   }).join(' ');
-  const fmt = (n, d = 2) => (Number.isFinite(n) ? n.toLocaleString('es', { maximumFractionDigits: d }) : '∞');
+  const fmt = (n, d = 2) => (Number.isFinite(n) ? n.toLocaleString(lang, { maximumFractionDigits: d }) : '∞');
   const out = st.w < w0 || st.w > w1 || !Number.isFinite(st.w);
   const doStep = () => {
     const w = gdStep(f, st.w, st.lr);
