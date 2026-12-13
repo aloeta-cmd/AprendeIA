@@ -1,0 +1,78 @@
+// Emparejar conceptos: tocar uno de la izquierda y luego su pareja de la derecha.
+import { useMemo, useState } from 'preact/hooks';
+import { shuffledIndices } from '../lib/checker.js';
+
+const PAIR_COLORS = ['#7c5cff', '#ffb547', '#2bb3a0', '#ff6f91', '#4c8dff', '#b46cff'];
+
+export function Match({ ex, value, onChange, locked }) {
+  const n = ex.pairs.length;
+  const right = useMemo(() => shuffledIndices(n, ex.id.length * 31 + n), [ex.id]);
+  const map = value ?? Array(n).fill(null);
+  const [active, setActive] = useState(null);
+
+  const pairOfRight = (r) => map.indexOf(r);
+  const pickLeft = (l) => {
+    if (map[l] !== null) {
+      const next = [...map];
+      next[l] = null;
+      onChange(next);
+      setActive(l);
+      return;
+    }
+    setActive(active === l ? null : l);
+  };
+  const pickRight = (r) => {
+    const owner = pairOfRight(r);
+    const next = [...map];
+    if (owner >= 0) next[owner] = null;
+    if (active !== null) {
+      next[active] = r;
+      setActive(null);
+    }
+    onChange(next);
+  };
+
+  return (
+    <div class="match">
+      <div class="col" aria-label="Conceptos">
+        {ex.pairs.map(([a], l) => {
+          const paired = map[l] !== null;
+          return (
+            <button
+              type="button"
+              class={`tile ${paired ? 'paired' : ''}`}
+              style={paired ? `--pair:${PAIR_COLORS[l % PAIR_COLORS.length]}` : ''}
+              aria-pressed={active === l}
+              disabled={locked}
+              onClick={() => pickLeft(l)}
+              aria-label={paired ? `${a}, emparejado con ${ex.pairs[map[l]][1]}` : a}
+            >
+              <span class="dot" />
+              {a}
+            </button>
+          );
+        })}
+      </div>
+      <div class="col" aria-label="Definiciones">
+        {right.map((r) => {
+          const owner = pairOfRight(r);
+          return (
+            <button
+              type="button"
+              class={`tile ${owner >= 0 ? 'paired' : ''}`}
+              style={owner >= 0 ? `--pair:${PAIR_COLORS[owner % PAIR_COLORS.length]}` : ''}
+              disabled={locked || active === null && owner < 0}
+              onClick={() => pickRight(r)}
+            >
+              <span class="dot" />
+              {ex.pairs[r][1]}
+            </button>
+          );
+        })}
+      </div>
+      <p class="hint" style="grid-column:1/-1;margin:4px 0 0" aria-live="polite">
+        {active !== null ? `Elige la pareja de «${ex.pairs[active][0]}».` : 'Toca un concepto y después su definición.'}
+      </p>
+    </div>
+  );
+}

@@ -1,0 +1,67 @@
+// Despacha cada tipo de paso a su componente.
+import { MultipleChoice, TrueFalse } from './Choice.jsx';
+import { Order } from './Order.jsx';
+import { Fill } from './Fill.jsx';
+import { Match } from './Match.jsx';
+import { Classify } from './Classify.jsx';
+import { NeuronSim } from '../sims/Neuron.jsx';
+import { BoundarySim } from '../sims/Boundary.jsx';
+import { TemperatureSim } from '../sims/Temperature.jsx';
+
+export const KIND_LABEL = {
+  mc: 'Elige la respuesta',
+  tf: 'Verdadero o falso',
+  order: 'Ordena',
+  match: 'Empareja',
+  fill: 'Completa',
+  classify: 'Clasifica',
+  sim: 'Laboratorio',
+};
+
+const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim };
+
+/** ¿La respuesta está completa como para poder comprobarla? */
+export function isComplete(ex, v) {
+  switch (ex.type) {
+    case 'mc':
+      return typeof v === 'number';
+    case 'tf':
+      return typeof v === 'boolean';
+    case 'order':
+      return Array.isArray(v) && v.length === ex.items.length;
+    case 'match':
+      return Array.isArray(v) && v.every((x) => x !== null);
+    case 'fill':
+      return !!v;
+    case 'classify':
+      return Array.isArray(v) && v.length === ex.items.length && v.every((x) => x !== null);
+    case 'sim':
+      return true;
+    default:
+      return false;
+  }
+}
+
+export function Exercise(props) {
+  const { ex } = props;
+  switch (ex.type) {
+    case 'mc':
+      return <MultipleChoice {...props} />;
+    case 'tf':
+      return <TrueFalse {...props} />;
+    case 'order':
+      return <Order {...props} />;
+    case 'fill':
+      return <Fill {...props} />;
+    case 'match':
+      return <Match {...props} />;
+    case 'classify':
+      return <Classify {...props} />;
+    case 'sim': {
+      const Sim = SIMS[ex.sim];
+      return Sim ? <Sim {...props} /> : <p>Simulación no disponible.</p>;
+    }
+    default:
+      return null;
+  }
+}

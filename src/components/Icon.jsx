@@ -1,0 +1,33 @@
+// Iconos de trazo propios (24x24, currentColor).
+const P = {
+  spark: 'M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19',
+  branch: 'M6 3v8a4 4 0 004 4h8M6 21v-6M18 15l-3-3M18 15l-3 3',
+  clock: 'M12 7v5l3 2M12 21a9 9 0 110-18 9 9 0 010 18z',
+  chat: 'M4 5h16v11H9l-5 4V5zM8 10h8M8 13h5',
+  trophy: 'M8 4h8v5a4 4 0 01-8 0V4zM8 6H4a3 3 0 003 4M16 6h4a3 3 0 01-3 4M12 13v4M8 21h8M9 17h6',
+  flame: 'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z',
+  flask: 'M9 3h6M10 3v6L4 19a2 2 0 002 3h12a2 2 0 002-3l-6-10V3M7 15h10',
+  loop: 'M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3M18 3v4h-4M6 21v-4h4',
+  target: 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 16a4 4 0 110-8 4 4 0 010 8zM12 12h.01',
+  map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',
+  close: 'M6 6l12 12M18 6L6 18',
+  check: 'M5 12l5 5L20 7',
+  x: 'M7 7l10 10M17 7L7 17',
+  lock: 'M6 11h12v10H6V11zM8 11V8a4 4 0 018 0v3',
+  play: 'M8 5v14l11-7L8 5z',
+  battery: 'M3 8h15v8H3V8zM21 11v2M6 11h3v2H6z',
+  undo: 'M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3',
+  refresh: 'M20 11A8 8 0 104 13M20 4v7h-7',
+};
+
+export function Icon({ name, title, ...rest }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined} {...rest}>
+      {title && <title>{title}</title>}
+      <path d={P[name] ?? P.spark} />
+    </svg>
+  );
+}

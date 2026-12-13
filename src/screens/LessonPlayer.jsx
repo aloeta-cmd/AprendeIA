@@ -1,0 +1,287 @@
+// Reproductor de sesiones: lecciones (con energía) y repasos (sin coste de energía).
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { getLesson, getStep, isGraded } from '../content/index.js';
+import { checkAnswer, correctAnswerText, hashString } from '../lib/checker.js';
+import { applyAnswer, finishSession } from '../lib/progress.js';
+import { loseHeart, regenHearts } from '../lib/scoring.js';
+import { recordAnswer } from '../lib/srs.js';
+import { getState, setState } from '../lib/store.js';
+import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
+import { Figure } from '../components/Figures.jsx';
+import { Icon } from '../components/Icon.jsx';
+import { Mascot } from '../components/Mascot.jsx';
+import { Rich, plain } from '../components/Rich.jsx';
+import { Confetti } from '../components/Confetti.jsx';
+import { ACHIEVEMENTS } from '../lib/achievements.js';
+import { navigate } from '../router.js';
+
+const PRAISE = ['¡Bien hecho!', '¡Exacto!', '¡Muy bien!', '¡Eso es!', '¡Sinapsis perfecta!'];
+const OOPS = ['Casi…', 'No exactamente', 'Ups, todavía no'];
+
+export function LessonPlayer({ lessonId, reviewIds }) {
+  const review = !lessonId;
+  const lesson = lessonId ? getLesson(lessonId) : null;
+  const initialQueue = useMemo(
+    () => (review ? reviewIds : lesson ? lesson.steps.map((s) => s.id) : []),
+    [lessonId, reviewIds],
+  );
+
+  const [queue, setQueue] = useState(initialQueue);
+  const [idx, setIdx] = useState(0);
+  const [response, setResponse] = useState(undefined);
+  const [phase, setPhase] = useState('answer'); // answer | feedback | noenergy | done
+  const [last, setLast] = useState(null); // { correct, praise }
+  const [tally, setTally] = useState({ firstTryCorrect: 0, graded: 0, mistakes: 0, simsSolved: 0 });
+  const [attempted, setAttempted] = useState({});
+  const [outcome, setOutcome] = useState(null);
+  const headRef = useRef(null);
+  const feedRef = useRef(null);
+  const primaryRef = useRef(null);
+
+  const step = getStep(queue[idx]);
+  const total = initialQueue.length;
+  const doneCount = Math.min(idx, total) + (phase === 'feedback' && last?.correct ? 1 : 0);
+  const progressPct = phase === 'done' ? 100 : Math.round((Math.min(doneCount, total) / Math.max(total, 1)) * 100);
+
+  useEffect(() => {
+    if (phase === 'answer') headRef.current?.focus();
+    if (phase === 'feedback') feedRef.current?.focus();
+  }, [idx, phase]);
+
+  // Atajos de teclado: números para elegir opción, Enter para comprobar/continuar.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const tag = document.activeElement?.tagName;
+      if (/^[1-9]$/.test(e.key) && phase === 'answer' && tag !== 'INPUT') {
+        const b = document.querySelector(`.lesson-body [data-key="${e.key}"]`);
+        if (b && !b.disabled) {
+          b.click();
+          e.preventDefault();
+        }
+      } else if (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A' && primaryRef.current && !primaryRef.current.disabled) {
+        primaryRef.current.click();
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [phase]);
+
+  if (!step && phase !== 'done') {
+    return (
+      <div class="lesson">
+        <div class="lesson-body result">
+          <Mascot mood="think" className="big" />
+          <h1>No hay nada aquí</h1>
+          <a class="btn" href="#/">Volver a la ruta</a>
+        </div>
+      </div>
+    );
+  }
+
+  const exit = () => {
+    if (idx === 0 || phase === 'done' || confirm('¿Salir de la lección? Perderás el progreso de esta sesión.')) navigate('/');
+  };
+
+  const check = () => {
+    const correct = checkAnswer(step, response);
+    const now = Date.now();
+    const first = !attempted[step.id];
+    setAttempted((a) => ({ ...a, [step.id]: true }));
+    if (first) {
+      setTally((t) => ({
+        ...t,
+        graded: t.graded + 1,
+        firstTryCorrect: t.firstTryCorrect + (correct ? 1 : 0),
+        mistakes: t.mistakes + (correct ? 0 : 1),
+        simsSolved: t.simsSolved + (correct && step.type === 'sim' ? 1 : 0),
+      }));
+      setState((s) =>
+        review ? { ...s, cards: { ...s.cards, [step.id]: recordAnswer(s.cards[step.id], correct, now) } } : applyAnswer(s, step.id, correct, now),
+      );
+    } else {
+      if (correct && step.type === 'sim') setTally((t) => ({ ...t, simsSolved: t.simsSolved + 1 }));
+      if (!correct && !review && step.type !== 'sim') setState((s) => ({ ...s, hearts: loseHeart(s.hearts, now) }));
+    }
+    // Los fallos (salvo en simulaciones, que se reintentan en el sitio) vuelven al final de la cola.
+    if (!correct && step.type !== 'sim') setQueue((q) => [...q, step.id]);
+    const list = correct ? PRAISE : OOPS;
+    setLast({ correct, msg: list[Math.floor(Math.random() * list.length)] });
+    setPhase('feedback');
+  };
+
+  const next = () => {
+    if (last && !last.correct && step.type === 'sim') {
+      setPhase('answer');
+      return;
+    }
+    const s = getState();
+    if (!review && last && !last.correct && regenHearts(s.hearts, Date.now()).hearts <= 0) {
+      setPhase('noenergy');
+      return;
+    }
+    const ni = idx + 1;
+    if (ni >= queue.length) return finish();
+    setIdx(ni);
+    setResponse(undefined);
+    setLast(null);
+    setPhase('answer');
+  };
+
+  const finish = () => {
+    const now = Date.now();
+    let res;
+    setState((s) => {
+      res = finishSession(s, { ...tally, lessonId, review }, now);
+      return res.state;
+    });
+    setOutcome(res);
+    setPhase('done');
+  };
+
+  if (phase === 'done' && outcome) return <Result outcome={outcome} tally={tally} lesson={lesson} review={review} />;
+
+  if (phase === 'noenergy') {
+    return (
+      <div class="lesson">
+        <div class="lesson-body result">
+          <Mascot mood="sleepy" className="big" />
+          <h1>Te quedaste sin energía</h1>
+          <p class="muted">La energía se recarga sola (1 cada 30 minutos). También puedes hacer un repaso: no gasta energía y recuperas 1.</p>
+          <div class="stack">
+            <a class="btn block" href="#/repaso">Ir al repaso</a>
+            <a class="btn ghost block" href="#/">Volver a la ruta</a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const graded = isGraded(step);
+  const seed = hashString(step.id + ':' + idx);
+  const isRetry = graded && attempted[step.id] && phase === 'answer' && step.type !== 'sim';
+
+  return (
+    <div class="lesson">
+      <div class="lesson-top">
+        <button type="button" class="icon-btn" onClick={exit} aria-label="Salir de la lección">
+          <Icon name="close" />
+        </button>
+        <div class="progress" role="progressbar" aria-label="Progreso de la lección" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressPct}>
+          <span style={{ width: `${progressPct}%` }} />
+        </div>
+        {!review && <EnergyMini />}
+      </div>
+
+      <section class="lesson-body" aria-labelledby="step-title">
+        {step.type === 'info' ? (
+          <div class="info">
+            <p class="kind">{review ? 'Repaso' : lesson.title}</p>
+            <h2 id="step-title" tabIndex={-1} ref={headRef}>{step.title}</h2>
+            {step.figure && <Figure name={step.figure} />}
+            <Rich text={step.body} />
+          </div>
+        ) : (
+          <div class={last && !last.correct && phase === 'feedback' ? 'shake' : ''}>
+            <p class="kind">{isRetry ? 'Otra oportunidad · ' : ''}{KIND_LABEL[step.type]}</p>
+            <h2 id="step-title" class="prompt" tabIndex={-1} ref={headRef}>
+              {step.type === 'tf' ? '¿Es correcta esta afirmación?' : step.type === 'fill' ? 'Completa la frase' : step.prompt}
+            </h2>
+            <Exercise ex={step} value={response} onChange={setResponse} locked={phase !== 'answer'} seed={seed} result={last?.correct} />
+          </div>
+        )}
+      </section>
+
+      {phase === 'feedback' && last ? (
+        <div class={`feedback ${last.correct ? 'ok' : 'bad'}`} role="status">
+          <h3 tabIndex={-1} ref={feedRef}>
+            <Icon name={last.correct ? 'check' : 'x'} width="26" height="26" />
+            {last.msg}
+          </h3>
+          {!last.correct && step.type === 'sim' ? (
+            <p>{step.hint}</p>
+          ) : (
+            <>
+              {!last.correct && correctAnswerText(step) && (
+                <p>
+                  Respuesta correcta: <span class="answer">{correctAnswerText(step)}</span>
+                </p>
+              )}
+              <p>{plain(step.explain)}</p>
+              {!last.correct && <p class="muted">Volverá a salir al final de la lección.</p>}
+            </>
+          )}
+          <button type="button" ref={primaryRef} class={`btn block ${last.correct ? 'ok' : 'bad'}`} onClick={next}>
+            {!last.correct && step.type === 'sim' ? 'Seguir intentando' : 'Continuar'}
+          </button>
+        </div>
+      ) : (
+        <div class="lesson-foot">
+          {step.type === 'info' ? (
+            <button type="button" ref={primaryRef} class="btn block" onClick={next}>
+              Continuar
+            </button>
+          ) : (
+            <button type="button" ref={primaryRef} class="btn block" disabled={!isComplete(step, response)} onClick={check}>
+              Comprobar
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function EnergyMini() {
+  const s = getState();
+  const { hearts } = regenHearts(s.hearts, Date.now());
+  return (
+    <span class="chip energy" aria-label={`Energía: ${hearts}`}>
+      <Icon name="bolt" /> {hearts}
+    </span>
+  );
+}
+
+function Result({ outcome, tally, lesson, review }) {
+  const s = getState();
+  const acc = tally.graded ? Math.round((tally.firstTryCorrect / tally.graded) * 100) : 100;
+  const perfect = !review && tally.mistakes === 0;
+  const btn = useRef(null);
+  useEffect(() => btn.current?.focus(), []);
+  return (
+    <div class="lesson">
+      <Confetti />
+      <div class="lesson-body result" role="status">
+        <Mascot mood="cheer" className="big" />
+        <h1>{review ? '¡Repaso completado!' : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h1>
+        <div class="stats">
+          <div class="stat"><b>+{outcome.gained}</b><span>XP</span></div>
+          <div class="stat"><b>{acc} %</b><span>Precisión</span></div>
+          <div class="stat"><b>{s.streak.count}</b><span>{s.streak.count === 1 ? 'día de racha' : 'días de racha'}</span></div>
+        </div>
+        {outcome.goalJustMet && (
+          <div class="toast"><Icon name="target" /> ¡Meta diaria cumplida! Vuelve mañana para mantener la racha.</div>
+        )}
+        {review && <div class="toast"><Icon name="bolt" /> +1 de energía por repasar.</div>}
+        {outcome.newAchievements.map((id) => {
+          const a = ACHIEVEMENTS.find((x) => x.id === id);
+          return (
+            <div class="toast"><Icon name={a.icon} /> Logro desbloqueado: {a.title}</div>
+          );
+        })}
+        {lesson?.summary && (
+          <div class="card summary">
+            <h2>Lo que aprendiste</h2>
+            <ul>{lesson.summary.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        )}
+        <div style="margin-top:20px">
+          <button type="button" ref={btn} class="btn block amber" onClick={() => navigate('/')}>
+            Continuar
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

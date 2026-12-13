@@ -15,7 +15,9 @@ function git(cmd) {
 
 export function getVersionInfo() {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  const describe = git('describe --tags --always') || `v${pkg.version}`;
+  const tagged = git('describe --tags --always');
+  // Sin etiquetas, `git describe --always` devuelve solo el hash: usamos la versión del package.json.
+  const describe = tagged.startsWith('v') ? tagged : `v${pkg.version}`;
   const commit = git('rev-parse --short HEAD') || 'dev';
   const date = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
   return { version: describe, pkgVersion: pkg.version, commit, date };
