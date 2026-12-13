@@ -405,3 +405,17 @@ input[type='range'] { width: 100%; accent-color: var(--violet); height: 32px; }
 @media (prefers-color-scheme: dark) { :root { --seq1: #3d3488; --seq2: #6d52e6; --seq3: #b9a8ff; } }
 .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
 .switch input { width: 22px; height: 22px; accent-color: var(--violet); }
+
+/* Píxeles y convolución */
+.pix-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pix { display: grid; gap: 3px; }
+.px { aspect-ratio: 1; border-radius: 4px; border: 1px solid var(--line); background: #111; cursor: pointer; padding: 0; }
+.px.on { background: #fff; }
+.pix.nums span { aspect-ratio: 1; display: grid; place-items: center; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.85rem; background: var(--surface); border-radius: 4px; }
+.conv-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; text-align: center; }
+.pixelated { image-rendering: pixelated; border-radius: 8px !important; }
+.kernel { display: grid; grid-template-columns: repeat(3, 34px); gap: 3px; }
+.kcell { height: 34px; border-radius: 8px; border: 2px solid var(--line); background: var(--surface); font-weight: 800; font-size: 0.8rem; cursor: pointer; padding: 0; }
+.kcell.pos { background: var(--violet-soft); border-color: var(--violet); }
+.kcell.neg { background: var(--amber-soft); border-color: var(--amber); }
+.kcell:disabled { cursor: default; }

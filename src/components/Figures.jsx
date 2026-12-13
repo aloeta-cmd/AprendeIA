@@ -430,6 +430,105 @@ function RagFig() {
   );
 }
 
+
+function FitFig() {
+  const pts = [[20, 90], [60, 60], [100, 40], [140, 46], [180, 70], [220, 96]];
+  const panel = (x0, title, path) => (
+    <g transform={`translate(${x0} 0)`}>
+      <rect x="0" y="10" width="98" height="96" rx="10" class="fs" />
+      <path d={path} class="sv" stroke-width="2.5" />
+      {pts.map(([x, y], i) => <circle cx={8 + x * 0.36} cy={y} r="3.5" class="fa" />)}
+      <T x="49" y="124" font-size="10">{title}</T>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 320 132" role="img" aria-label="Tres ajustes: una recta que no sigue los datos (subajuste), una curva suave (bien) y una curva que zigzaguea por cada punto (sobreajuste)">
+      {panel(4, 'subajuste', 'M8 74 L90 66')}
+      {panel(111, 'bien', 'M8 92 Q48 10 90 98')}
+      {panel(218, 'sobreajuste', 'M15 90 C20 40 25 40 30 60 S 40 20 44 40 S 52 70 58 46 S 70 120 74 70 S 84 80 87 96')}
+    </svg>
+  );
+}
+
+function KFold() {
+  return (
+    <svg viewBox="0 0 320 130" role="img" aria-label="Validación cruzada con 5 particiones: en cada ronda una parte distinta valida y las demás entrenan">
+      {[0, 1, 2, 3, 4].map((r) => (
+        <g>
+          <T x="22" y={24 + r * 22} class="m" font-size="9">ronda {r + 1}</T>
+          {[0, 1, 2, 3, 4].map((c) => <rect x={46 + c * 54} y={12 + r * 22} width="50" height="17" rx="4" class={c === r ? 'fa' : 'fvs'} />)}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Rgb() {
+  return (
+    <svg viewBox="0 0 320 120" role="img" aria-label="Un píxel de color se forma con tres números: rojo, verde y azul">
+      {[['R', '#e5484d', 220], ['G', '#30a46c', 80], ['B', '#3e63dd', 140]].map(([c, col, v], i) => (
+        <g>
+          <rect x={20 + i * 14} y={20 + i * 14} width="70" height="70" rx="8" fill={col} opacity="0.85" />
+          <text x={140} y={40 + i * 22} font-size="12" class="">{c} = {v}</text>
+        </g>
+      ))}
+      <rect x="230" y="30" width="60" height="60" rx="10" fill="rgb(220,80,140)" />
+      <T x="260" y="106" class="m" font-size="10">un píxel</T>
+    </svg>
+  );
+}
+
+function ConvFig() {
+  const g = 18;
+  return (
+    <svg viewBox="0 0 320 130" role="img" aria-label="Un filtro de 3 por 3 se desliza sobre la imagen; en cada posición multiplica y suma para dar un píxel del resultado">
+      {Array.from({ length: 25 }, (_, i) => <rect x={10 + (i % 5) * g} y={20 + Math.floor(i / 5) * g} width={g - 2} height={g - 2} rx="2" class="fs" />)}
+      <rect x={10 + g} y={20 + g} width={g * 3 - 2} height={g * 3 - 2} rx="4" class="sa" stroke-width="3" />
+      <T x="140" y="66" font-size="12">× filtro, Σ</T>
+      <path d="M110 70 L180 70" class="si" stroke-width="2" />
+      {Array.from({ length: 9 }, (_, i) => <rect x={200 + (i % 3) * g} y={38 + Math.floor(i / 3) * g} width={g - 2} height={g - 2} rx="2" class={i === 4 ? 'fa' : 'fvs'} />)}
+      <T x="227" y="112" class="m" font-size="10">mapa de características</T>
+    </svg>
+  );
+}
+
+function CnnFig() {
+  const stack = (x, n, w, h, cls) => Array.from({ length: n }, (_, i) => <rect x={x + i * 5} y={60 - h / 2 - i * 5} width={w} height={h} rx="4" class={cls} opacity="0.9" />);
+  return (
+    <svg viewBox="0 0 320 130" role="img" aria-label="Red convolucional: imagen, capas de convolución y pooling cada vez más pequeñas y profundas, y una salida con la clase">
+      {stack(8, 1, 56, 56, 'fs')}
+      {stack(82, 4, 44, 44, 'fvs')}
+      {stack(158, 6, 28, 28, 'fv')}
+      <rect x="236" y="40" width="14" height="44" rx="4" class="fvs" />
+      <rect x="270" y="48" width="40" height="26" rx="8" class="fa" />
+      <T x="290" y="65" class="d" font-size="10">gato</T>
+      <T x="36" y="118" class="m" font-size="9">imagen</T>
+      <T x="112" y="118" class="m" font-size="9">conv + pool</T>
+      <T x="186" y="118" class="m" font-size="9">conv + pool</T>
+      <T x="250" y="118" class="m" font-size="9">densa</T>
+    </svg>
+  );
+}
+
+function VisionTasks() {
+  const frame = (x, title, extra) => (
+    <g transform={`translate(${x} 0)`}>
+      <rect x="0" y="10" width="96" height="80" rx="10" class="fs" />
+      <circle cx="34" cy="54" r="16" class="fvs" />
+      <rect x="56" y="40" width="28" height="34" rx="4" class="fvs" />
+      {extra}
+      <T x="48" y="108" font-size="10">{title}</T>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 320 116" role="img" aria-label="Clasificación: una etiqueta para la imagen. Detección: cajas alrededor de los objetos. Segmentación: los píxeles de cada objeto coloreados">
+      {frame(4, 'clasificación', <T x="48" y="28" font-size="10">«gato»</T>)}
+      {frame(112, 'detección', <g><rect x="15" y="35" width="38" height="38" rx="3" class="sa" stroke-width="2" /><rect x="52" y="36" width="36" height="42" rx="3" class="sv" stroke-width="2" /></g>)}
+      {frame(220, 'segmentación', <g><circle cx="34" cy="54" r="16" class="fa" /><rect x="56" y="40" width="28" height="34" rx="4" class="fv" /></g>)}
+    </svg>
+  );
+}
+
 const FIGS = {
   'ai-tasks': AiTasks,
   'narrow-general': NarrowGeneral,
@@ -452,6 +551,12 @@ const FIGS = {
   transformer: TransformerFig,
   context: ContextFig,
   rag: RagFig,
+  fit: FitFig,
+  kfold: KFold,
+  rgb: Rgb,
+  conv: ConvFig,
+  cnn: CnnFig,
+  'vision-tasks': VisionTasks,
 };
 
 export const FIGURE_NAMES = Object.keys(FIGS);

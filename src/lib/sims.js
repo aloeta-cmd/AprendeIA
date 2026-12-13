@@ -1,6 +1,8 @@
 // Matemática de las mini simulaciones (sin UI), para poder probarla.
 import { loss as nnLoss } from './nn.js';
 import { tokenize, wordCount } from './tokenizer.js';
+import { bestEpoch, fitErrors } from './fit.js';
+import { convolve, detectsEdges, parseImage } from './vision.js';
 
 export const step = (z) => (z >= 0 ? 1 : 0);
 
@@ -136,6 +138,18 @@ export function simSolved(ex, state) {
       const g = ex.goal;
       return n.length >= g.min && n.length <= g.max && (g.exclude === undefined || !n.includes(g.exclude));
     }
+    case 'overfit': {
+      const { val } = fitErrors(ex.train, ex.val, state.degree ?? ex.degree, state.lambda ?? 0);
+      return val <= ex.target;
+    }
+    case 'curves':
+      return Math.abs(state.epoch - bestEpoch(ex.curves, ex.maxEpoch)) <= ex.tolerance;
+    case 'pixels':
+      return ex.target.every((row, y) => [...row].every((ch, x) => (state.grid?.[y]?.[x] ?? 0) === Number(ch)));
+    case 'convolution':
+      if (ex.goal.edges) return detectsEdges(state.kernel, ex.goal.edges);
+      if (ex.goal.preset) return state.preset === ex.goal.preset;
+      return false;
     case 'gradient':
       return Math.abs(state.w - ex.f.opt) <= ex.tol && state.steps <= (ex.maxSteps ?? Infinity);
     default:

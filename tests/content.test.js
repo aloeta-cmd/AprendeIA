@@ -5,6 +5,7 @@ import { checkAnswer } from '../src/lib/checker.js';
 import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
 import { gdStep, initNet, loss, step } from '../src/lib/nn.js';
 import { FIGURE_NAMES } from '../src/components/Figures.jsx';
+import { KERNELS } from '../src/lib/vision.js';
 
 const steps = allLessons.flatMap((l) => l.steps.map((s) => ({ ...s, lesson: l.id })));
 
@@ -61,6 +62,26 @@ function solveSim(s) {
         const st = { T: s.initial.T, p: Math.round(p * 100) / 100 };
         if (simSolved(s, st)) return st;
       }
+  }
+  if (s.sim === 'overfit') {
+    if (s.controls.includes('degree'))
+      for (let degree = 1; degree <= s.maxDegree; degree++) if (simSolved(s, { degree })) return { degree };
+    if (s.controls.includes('lambda'))
+      for (let l = -6; l <= 0; l += 0.5) {
+        const st = { degree: s.degree, lambda: l <= -6 ? 0 : 10 ** l };
+        if (simSolved(s, st)) return st;
+      }
+  }
+  if (s.sim === 'curves') for (let epoch = 0; epoch <= s.maxEpoch; epoch++) if (simSolved(s, { epoch })) return { epoch };
+  if (s.sim === 'pixels') {
+    const grid = s.target.map((r) => [...r].map(Number));
+    return simSolved(s, { grid }) ? { grid } : null;
+  }
+  if (s.sim === 'convolution') {
+    if (s.goal.preset) return s.presets.includes(s.goal.preset) && simSolved(s, { preset: s.goal.preset, kernel: KERNELS[s.goal.preset].k }) ? s.goal : null;
+    // el filtro debe poder construirse con los valores que permite la interfaz (enteros −2..2)
+    const k = KERNELS[s.goal.edges].k;
+    return k.flat().every((v) => Number.isInteger(v) && Math.abs(v) <= 2) && simSolved(s, { kernel: k }) ? { kernel: k } : null;
   }
   if (s.sim === 'knn') {
     for (const k of s.ks) if (simSolved(s, { k })) return { k };
