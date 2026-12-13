@@ -36,7 +36,7 @@ export function ConvolutionSim({ ex, value, onChange, locked }) {
     <div class="sim">
       <div class="conv-row">
         <div><Img data={img} label="Imagen original" /><span class="hint">original</span></div>
-        <div class="kernel" role="grid" aria-label="Filtro 3 por 3">
+        <div class="kernel" role="group" aria-label="Filtro 3 por 3">
           {st.kernel.map((r, i) =>
             r.map((v, j) => (
               <button type="button" class={`kcell ${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}`} disabled={locked || !ex.editable} aria-label={`Peso fila ${i + 1} columna ${j + 1}: ${fmt(v)}`} onClick={() => setCell(i, j)}>

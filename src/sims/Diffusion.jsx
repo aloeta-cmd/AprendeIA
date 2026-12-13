@@ -1,4 +1,5 @@
 // Mini simulación de difusión: añadir ruido paso a paso (proceso directo) o quitarlo guiado por un texto (proceso inverso).
+import { Meter } from '../components/Meter.jsx';
 import { alphaBar, gaussianNoise, noisy, toDisplay } from '../lib/diffusion.js';
 import { parseImage } from '../lib/vision.js';
 import { Img } from './Convolution.jsx';
@@ -33,7 +34,7 @@ export function DiffusionSim({ ex, value, onChange, locked }) {
         <div class="diff-one"><Img data={x} label={`Imagen en el paso ${st.t} de ${T}`} /></div>
         <Slider label="paso de ruido" min={0} max={T} step={1} value={st.t} disabled={locked} onInput={(t) => onChange({ t })} />
         <Meters a={a} />
-        <p class="meter" aria-live="polite">Paso {st.t} de {T}: peso de la señal {f2(Math.sqrt(a))} · peso del ruido {f2(Math.sqrt(1 - a))}{a < 0.5 ? ' (domina el ruido)' : ''}</p>
+        <Meter>Paso {st.t} de {T}: peso de la señal {f2(Math.sqrt(a))} · peso del ruido {f2(Math.sqrt(1 - a))}{a < 0.5 ? ' (domina el ruido)' : ''}</Meter>
       </div>
     );
   }
@@ -63,7 +64,7 @@ export function DiffusionSim({ ex, value, onChange, locked }) {
           Reiniciar
         </button>
       </div>
-      <p class="meter" aria-live="polite">{!st.prompt ? 'Elige primero un texto.' : st.t === 0 ? '¡Imagen generada!' : `Quedan ${st.t} pasos de limpieza.`}</p>
+      <Meter>{!st.prompt ? 'Elige primero un texto.' : st.t === 0 ? '¡Imagen generada!' : `Quedan ${st.t} pasos de limpieza.`}</Meter>
     </div>
   );
 }

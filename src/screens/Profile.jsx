@@ -21,6 +21,7 @@ export function Profile({ state, now }) {
 
   return (
     <div class="stack">
+      <h1 class="sr-only">Perfil</h1>
       <div class="hero">
         <Mascot mood="happy" />
         <div class="card">
@@ -33,7 +34,7 @@ export function Profile({ state, now }) {
       <section class="card" aria-labelledby="h-streak">
         <h2 id="h-streak" class="row"><Icon name="flame" width="24" height="24" style="color:var(--amber)" /> Racha: {streak} {streak === 1 ? 'día' : 'días'}</h2>
         <p class="muted" style="margin-top:0">Mejor racha: {state.streak.best}. Completa al menos una lección o repaso al día.</p>
-        <div class="week" aria-label="Actividad de los últimos 7 días">
+        <div class="week" role="group" aria-label="Actividad de los últimos 7 días">
           {week.map((d) => (
             <div><i class={d.on ? 'on' : ''} />{d.label}<span class="sr-only">{d.on ? ' activo' : ' sin actividad'}</span></div>
           ))}

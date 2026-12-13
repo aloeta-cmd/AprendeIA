@@ -15,9 +15,9 @@
         {
           "id": "u6l1i1",
           "type": "info",
-          "title": "Lo que ve el ordenador",
+          "title": "Lo que ve la computadora",
           "figure": "rgb",
-          "body": "Una imagen digital es una **cuadrícula de píxeles**. En blanco y negro, cada píxel es un número de **brillo** (por ejemplo, 0 = negro y 255 = blanco). En color hay **tres canales**: **rojo, verde y azul** (RGB).\n\nAsí, una foto de 100 × 100 píxeles en color son 100 · 100 · 3 = **30 000 números**."
+          "body": "Una imagen digital es una **cuadrícula de píxeles**. En escala de grises, cada píxel es un número de **brillo** (por ejemplo, 0 = negro y 255 = blanco). En color hay **tres canales**: **rojo, verde y azul** (RGB).\n\nAsí, una foto de 100 × 100 píxeles en color son 100 · 100 · 3 = **30 000 números**."
         },
         {
           "id": "u6l1e1",
@@ -26,7 +26,7 @@
           "prompt": "Dibuja una «T» encendiendo píxeles (1 = blanco).",
           "hint": "La fila de arriba entera en blanco y una columna blanca en el centro.",
           "target": ["11111", "00100", "00100", "00100", "00100"],
-          "explain": "Para el ordenador tu dibujo es solo esta matriz de 0 y 1. Las redes de visión aprenden a reconocer patrones en matrices así, solo que mucho más grandes."
+          "explain": "Para la computadora tu dibujo es solo esta matriz de 0 y 1. Las redes de visión aprenden a reconocer patrones en matrices así, solo que mucho más grandes."
         },
         {
           "id": "u6l1e2",
@@ -217,7 +217,7 @@
           "categories": ["Clasificación", "Detección", "Segmentación"],
           "items": [
             { "text": "¿La radiografía muestra neumonía: sí o no?", "cat": 0 },
-            { "text": "Dibujar cajas alrededor de cada coche de la calle", "cat": 1 },
+            { "text": "Dibujar cajas alrededor de cada auto de la calle", "cat": 1 },
             { "text": "Colorear exactamente los píxeles del tumor", "cat": 2 },
             { "text": "Contar personas en una foto marcando dónde está cada una", "cat": 1 },
             { "text": "Separar el fondo para una videollamada", "cat": 2 }
@@ -275,7 +275,7 @@
       "id": "u6l5",
       "title": "Desafío: visión",
       "icon": "trophy",
-      "summary": ["¡Unidad completada! Sabes cómo «ve» un ordenador y cómo las convoluciones encuentran patrones."],
+      "summary": ["¡Unidad completada! Sabes cómo «ve» una computadora y cómo las convoluciones encuentran patrones."],
       "steps": [
         {
           "id": "u6l5e1",

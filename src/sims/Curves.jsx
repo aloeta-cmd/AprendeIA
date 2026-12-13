@@ -1,4 +1,5 @@
 // Mini simulación: curvas de aprendizaje y parada temprana.
+import { Meter } from '../components/Meter.jsx';
 import { learningCurves } from '../lib/fit.js';
 import { Slider } from './Slider.jsx';
 
@@ -29,7 +30,7 @@ export function CurvesSim({ ex, value, onChange, locked }) {
         <text x={W / 2} y={H - 5} text-anchor="middle" font-size="10" class="m">épocas →</text>
       </svg>
       <Slider label="parar en la época" min={0} max={N} step={1} value={st.epoch} disabled={locked} onInput={(e) => onChange({ epoch: e })} />
-      <p class="meter" aria-live="polite">Época {st.epoch}: entrenamiento {f3(cur.train)} · validación {f3(cur.val)}</p>
+      <Meter>Época {st.epoch}: entrenamiento {f3(cur.train)} · validación {f3(cur.val)}</Meter>
     </div>
   );
 }

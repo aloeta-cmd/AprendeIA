@@ -142,19 +142,20 @@
           "type": "tf",
           "statement": "En problemas de varios pasos (como cálculos), pedir al modelo que razone paso a paso antes de responder suele ayudar.",
           "answer": true,
-          "explain": "Al escribir los pasos intermedios, cada token siguiente se apoya en los anteriores. Muchos modelos actuales ya lo hacen internamente."
+          "explain": "Al escribir los pasos intermedios, cada token siguiente se apoya en los anteriores. Muchos modelos actuales (de razonamiento) ya generan esos pasos por su cuenta antes de responder."
         },
         {
           "id": "u8l2e5",
-          "type": "order",
-          "prompt": "Ordena un prompt bien estructurado.",
+          "type": "classify",
+          "prompt": "¿Qué parte de un prompt bien estructurado es cada frase?",
+          "categories": ["Contexto", "Tarea", "Formato", "Ejemplo"],
           "items": [
-            "Contexto: «Soy profesora de ciencias de secundaria.»",
-            "Tarea: «Crea 5 preguntas sobre fotosíntesis.»",
-            "Formato: «Opción múltiple con 4 respuestas y la correcta marcada.»",
-            "Ejemplo: «Pregunta 1: ¿Qué gas absorben las plantas? …»"
+            { "text": "«Soy profesora de ciencias de secundaria.»", "cat": 0 },
+            { "text": "«Crea 5 preguntas sobre fotosíntesis.»", "cat": 1 },
+            { "text": "«Opción múltiple con 4 respuestas y la correcta marcada.»", "cat": 2 },
+            { "text": "«Pregunta 1: ¿Qué gas absorben las plantas? …»", "cat": 3 }
           ],
-          "explain": "No es una regla rígida, pero este orden (contexto → tarea → formato → ejemplos) es claro y fácil de mantener."
+          "explain": "Separar contexto, tarea, formato y ejemplos hace el prompt claro y fácil de mantener. El orden no es una regla rígida."
         },
         {
           "id": "u8l2e6",
@@ -162,7 +163,7 @@
           "prompt": "Un mensaje de sistema (system prompt) sirve para…",
           "options": [
             "Fijar instrucciones generales y el comportamiento del asistente en toda la conversación",
-            "Reiniciar el ordenador",
+            "Reiniciar la computadora",
             "Aumentar la ventana de contexto",
             "Desactivar la tokenización"
           ],
@@ -214,7 +215,7 @@
           "range": { "T": [0.1, 2] },
           "initial": { "T": 1.8, "p": 1 },
           "goal": { "min": 3, "max": 4, "exclude": 5 },
-          "explain": "Top-p corta la «cola» de tokens improbables aunque la temperatura sea alta: así se gana variedad sin que aparezcan disparates."
+          "explain": "Top-p corta la «cola» de tokens improbables aunque la temperatura sea alta: así se gana variedad sin elegir opciones muy improbables."
         },
         {
           "id": "u8l3e3",
@@ -245,7 +246,7 @@
         {
           "id": "u8l3e5",
           "type": "tf",
-          "statement": "Con temperatura cercana a 0, el modelo elige casi siempre el token más probable, así que repite la misma respuesta.",
+          "statement": "Con temperatura cercana a 0, el modelo elige casi siempre el token más probable, así que casi siempre repite la misma respuesta.",
           "answer": true,
           "explain": "Es el muestreo casi «voraz». Útil para tareas deterministas, aunque a veces produce textos repetitivos."
         }
@@ -408,7 +409,7 @@
             ["Agente", "Planifica y actúa en varios pasos"],
             ["Ventana de contexto", "Lo que el modelo puede leer a la vez"]
           ],
-          "explain": "Muchas aplicaciones combinan las tres cosas: un agente que usa la búsqueda (RAG) como una de sus herramientas."
+          "explain": "Muchas aplicaciones combinan las tres primeras: un agente que usa la búsqueda (RAG) como una de sus herramientas."
         },
         {
           "id": "u8l5e6",

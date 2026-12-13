@@ -1,4 +1,5 @@
 // Mini simulación: mover la frontera de decisión de un clasificador lineal.
+import { Meter } from '../components/Meter.jsx';
 import { boundaryAccuracy, boundarySide } from '../lib/sims.js';
 import { Slider } from './Slider.jsx';
 
@@ -26,7 +27,7 @@ export function BoundarySim({ ex, value, onChange, locked }) {
 
   return (
     <div class="sim">
-      <svg viewBox={`0 0 ${S + PAD * 2} ${S + PAD * 2}`} class="figure" role="img" aria-label={`Gráfico con ${ex.points.length} correos y la frontera de decisión. Precisión ${Math.round(acc * 100)} %.`}>
+      <svg viewBox={`0 0 ${S + PAD * 2} ${S + PAD * 2}`} class="figure" role="img" aria-label={`Gráfico con ${ex.points.length} correos y la frontera de decisión. Exactitud ${Math.round(acc * 100)} %.`}>
         <defs>
           <clipPath id="plot"><rect x={PAD} y={PAD} width={S} height={S} /></clipPath>
         </defs>
@@ -51,7 +52,7 @@ export function BoundarySim({ ex, value, onChange, locked }) {
         <Slider label="giro" min={0} max={355} step={5} value={line.angle} disabled={locked} format={(v) => `${v}°`} onInput={(v) => onChange({ ...line, angle: v })} />
         <Slider label="mover" min={-0.5} max={0.5} step={0.02} value={line.offset} disabled={locked} onInput={(v) => onChange({ ...line, offset: v })} />
       </div>
-      <p class="meter" aria-live="polite">Precisión: {Math.round(acc * 100)} % (objetivo {Math.round((ex.target ?? 1) * 100)} %)</p>
+      <Meter>Exactitud: {Math.round(acc * 100)} % (objetivo {Math.round((ex.target ?? 1) * 100)} %)</Meter>
     </div>
   );
 }

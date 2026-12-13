@@ -11,7 +11,7 @@ export function PixelsSim({ ex, value, onChange, locked }) {
   return (
     <div class="sim">
       <div class="pix-wrap">
-        <div class="pix" style={{ gridTemplateColumns: `repeat(${w}, 1fr)` }} role="grid" aria-label="Lienzo de píxeles">
+        <div class="pix" style={{ gridTemplateColumns: `repeat(${w}, 1fr)` }} role="group" aria-label="Lienzo de píxeles">
           {grid.map((row, y) =>
             row.map((v, x) => (
               <button type="button" class={`px ${v ? 'on' : ''}`} aria-pressed={!!v} aria-label={`Fila ${y + 1}, columna ${x + 1}: ${v}`} disabled={locked} onClick={() => toggle(y, x)} />
@@ -22,7 +22,7 @@ export function PixelsSim({ ex, value, onChange, locked }) {
           {grid.map((row) => row.map((v) => <span>{v}</span>))}
         </div>
       </div>
-      <p class="hint">Izquierda: lo que ves. Derecha: lo que «ve» el ordenador (0 = negro, 1 = blanco).</p>
+      <p class="hint">Izquierda: lo que ves. Derecha: lo que «ve» la computadora (0 = negro, 1 = blanco).</p>
     </div>
   );
 }

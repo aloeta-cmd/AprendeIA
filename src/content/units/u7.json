@@ -42,7 +42,7 @@
           "prompt": "¿Por qué los tokenizadores usan subpalabras en vez de palabras completas?",
           "options": [
             "Para representar cualquier palabra con un vocabulario de tamaño limitado",
-            "Porque los ordenadores no pueden guardar palabras",
+            "Porque las computadoras no pueden guardar palabras",
             "Para que el texto ocupe menos en pantalla",
             "Porque así el modelo no necesita entrenarse"
           ],
@@ -54,7 +54,7 @@
           "type": "tf",
           "statement": "Un mismo texto puede ocupar un número distinto de tokens según el idioma y el tokenizador.",
           "answer": true,
-          "explain": "Muchos tokenizadores se entrenaron con más texto en inglés, así que otros idiomas suelen necesitar algo más de tokens para decir lo mismo."
+          "explain": "Muchos tokenizadores se entrenaron con más texto en inglés, así que otros idiomas suelen necesitar más tokens para decir lo mismo."
         },
         {
           "id": "u7l1e4",
@@ -139,7 +139,7 @@
           ],
           "items": [
             {
-              "text": "«coche» y «automóvil»",
+              "text": "«auto» y «automóvil»",
               "cat": 0
             },
             {
@@ -351,7 +351,7 @@
               0.195
             ]
           ],
-          "explain": "«Cansado» atiende sobre todo a «gato»: un gato puede estar cansado; una calle, no. (Los pesos son ilustrativos: un modelo real tiene muchas cabezas y capas de atención.)"
+          "explain": "«Cansado» atiende sobre todo a «gato»: un gato puede estar cansado; una calle, no. (Los pesos son ilustrativos: un modelo real tiene muchas cabezas y capas de atención.) (Aquí cada palabra ve toda la frase, como en un codificador.)"
         },
         {
           "id": "u7l3e2",
@@ -479,7 +479,7 @@
               0.195
             ]
           ],
-          "explain": "Con «mojada» (femenino), el referente pasa a ser «calle». La atención cambia con el contexto: esa flexibilidad es la clave de los transformers."
+          "explain": "Con «mojada» (femenino), el referente pasa a ser «calle». La atención cambia con el contexto: esa flexibilidad es la clave de los transformers. (Aquí cada palabra ve toda la frase, como en un codificador.)"
         },
         {
           "id": "u7l3e3",
@@ -506,7 +506,7 @@
               "La información que se mezcla en la salida"
             ]
           ],
-          "explain": "La puntuación entre dos tokens es el producto de la consulta de uno con la clave del otro; luego se mezclan los valores según esos pesos."
+          "explain": "La puntuación entre dos tokens es el producto escalar de la consulta de uno con la clave del otro; luego se mezclan los valores según esos pesos."
         },
         {
           "id": "u7l3e5",
@@ -538,7 +538,7 @@
           "type": "info",
           "title": "La arquitectura que lo cambió todo",
           "figure": "transformer",
-          "body": "El **transformer** se presentó en 2017 en el artículo «Attention Is All You Need». Su receta:\n1. **Embeddings** de los tokens + información de **posición**.\n2. Un **bloque** con **autoatención** y una pequeña **red feed-forward**.\n3. Repetir el bloque decenas de veces.\n4. Una capa final que da la probabilidad de cada token siguiente."
+          "body": "El **transformer** se presentó en 2017 en el artículo «Attention Is All You Need». Su receta:\n1. **Embeddings** de los tokens + información de **posición**.\n2. Un **bloque** con **autoatención** y una pequeña **red feed-forward**.\n3. Repetir el bloque muchas veces (6 en el original, que era un codificador-decodificador para traducir; decenas en los LLM actuales).\n4. Una capa final que da la probabilidad de cada token siguiente."
         },
         {
           "id": "u7l4e1",

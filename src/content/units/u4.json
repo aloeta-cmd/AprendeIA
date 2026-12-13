@@ -222,7 +222,7 @@
           "type": "tf",
           "statement": "En la práctica, el gradiente se suele calcular con pequeños lotes de ejemplos (mini-lotes) en vez de con todo el dataset.",
           "answer": true,
-          "explain": "Es el descenso del gradiente estocástico por mini-lotes: más rápido y con memoria limitada. Una pasada completa por los datos se llama **época**."
+          "explain": "Es el descenso del gradiente estocástico por mini-lotes: más rápido y cabe en la memoria disponible. Una pasada completa por los datos se llama **época**."
         },
         {
           "id": "u4l3e6",
@@ -334,7 +334,7 @@
         {
           "id": "u4l4e6",
           "type": "mc",
-          "prompt": "Durante el entrenamiento, los gradientes se van haciendo muy pequeños cuando…",
+          "prompt": "En la simulación de XOR, los gradientes se van haciendo muy pequeños cuando…",
           "options": [
             "La red ya acierta y la pérdida está cerca de su mínimo",
             "La tasa de aprendizaje es grande",

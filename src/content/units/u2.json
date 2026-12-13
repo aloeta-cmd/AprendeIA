@@ -67,7 +67,7 @@
           "prompt": "¿Cómo se representaría el color «azul» con codificación one-hot si los colores posibles son [rojo, azul, verde]?",
           "options": ["[0, 1, 0]", "[2]", "[1, 1, 0]", "«azul»"],
           "answer": 0,
-          "explain": "One-hot usa una posición por categoría y pone un 1 solo en la que corresponde. Usar «2» sugeriría un orden (verde > azul > rojo) que no existe."
+          "explain": "One-hot usa una posición por categoría y pone un 1 solo en la que corresponde. Codificar con números (rojo = 1, azul = 2, verde = 3) sugeriría un orden entre colores que no existe."
         },
         {
           "id": "u2l1e6",

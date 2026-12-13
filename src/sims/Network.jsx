@@ -1,4 +1,5 @@
 // Mini simulación: una red pequeña entrenando en vivo. Muestra pesos, gradientes
+import { Meter } from '../components/Meter.jsx';
 // (retropropagación), el mapa de decisión y la curva de pérdida.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { forward, gradients, initNet, loss, step } from '../lib/nn.js';
@@ -124,12 +125,12 @@ export function NetworkSim({ ex, value, onChange, locked }) {
         <button type="button" class="btn ghost small" disabled={locked || running} onClick={() => train(1)}>+1 época</button>
         <button type="button" class="btn ghost small" disabled={locked} onClick={() => { setRunning(false); onChange(freshState(ex, (st.seed ?? 1) + 1)); }}>Reiniciar</button>
         <label class="hint" style="display:flex;gap:6px;align-items:center">
-          <input type="checkbox" checked={showGrad} onChange={(e) => setShowGrad(e.currentTarget.checked)} /> gradientes
+          <input type="checkbox" style="width:24px;height:24px;accent-color:var(--violet)" checked={showGrad} onChange={(e) => setShowGrad(e.currentTarget.checked)} /> gradientes
         </label>
       </div>
-      <p class="meter" aria-live={running ? 'off' : 'polite'}>
+      <Meter live={!running}>
         Época {st.epoch} · pérdida {fmt(L)} {L <= ex.target ? '✓' : `(objetivo ≤ ${fmt(ex.target, 2)})`}
-      </p>
+      </Meter>
     </div>
   );
 }

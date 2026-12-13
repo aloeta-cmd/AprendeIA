@@ -34,7 +34,7 @@ export function Match({ ex, value, onChange, locked }) {
 
   return (
     <div class="match">
-      <div class="col" aria-label="Conceptos">
+      <div class="col" role="group" aria-label="Conceptos">
         {ex.pairs.map(([a], l) => {
           const paired = map[l] !== null;
           return (
@@ -47,13 +47,13 @@ export function Match({ ex, value, onChange, locked }) {
               onClick={() => pickLeft(l)}
               aria-label={paired ? `${a}, emparejado con ${ex.pairs[map[l]][1]}` : a}
             >
-              <span class="dot" />
+              {paired ? <span class="pairno" aria-hidden="true">{l + 1}</span> : <span class="dot" />}
               {a}
             </button>
           );
         })}
       </div>
-      <div class="col" aria-label="Definiciones">
+      <div class="col" role="group" aria-label="Definiciones">
         {right.map((r) => {
           const owner = pairOfRight(r);
           return (
@@ -61,10 +61,12 @@ export function Match({ ex, value, onChange, locked }) {
               type="button"
               class={`tile ${owner >= 0 ? 'paired' : ''}`}
               style={owner >= 0 ? `--pair:${PAIR_COLORS[owner % PAIR_COLORS.length]}` : ''}
-              disabled={locked || active === null && owner < 0}
-              onClick={() => pickRight(r)}
+              disabled={locked}
+              aria-disabled={active === null && owner < 0 ? 'true' : undefined}
+              aria-label={owner >= 0 ? `${ex.pairs[r][1]}, emparejada con ${ex.pairs[owner][0]}` : undefined}
+              onClick={() => (active !== null || owner >= 0) && pickRight(r)}
             >
-              <span class="dot" />
+              {owner >= 0 ? <span class="pairno" aria-hidden="true">{owner + 1}</span> : <span class="dot" />}
               {ex.pairs[r][1]}
             </button>
           );

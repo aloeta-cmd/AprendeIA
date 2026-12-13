@@ -1,3 +1,4 @@
+import { Mark } from '../components/Mark.jsx';
 // «Detecta la alucinación»: tocar las frases falsas de una respuesta generada.
 export function Spot({ ex, value, onChange, locked, result }) {
   const sel = value ?? [];
@@ -14,6 +15,8 @@ export function Spot({ ex, value, onChange, locked, result }) {
           return (
             <button type="button" class={`seg-txt ${cls}`} aria-pressed={picked} disabled={locked} onClick={() => toggle(i)}>
               {seg.text}
+              {locked && !result && seg.wrong && <Mark ok={false} text=" (era falsa)" />}
+              {locked && !result && picked && !seg.wrong && <Mark ok={false} text=" (era verdadera)" />}
             </button>
           );
         })}

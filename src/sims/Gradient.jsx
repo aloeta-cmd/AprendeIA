@@ -1,4 +1,5 @@
 // Mini simulación: descenso del gradiente en 1D. El tamaño de paso es la tasa de aprendizaje.
+import { Meter } from '../components/Meter.jsx';
 import { gdStep, parabola, parabolaGrad } from '../lib/nn.js';
 import { Slider } from './Slider.jsx';
 
@@ -47,10 +48,10 @@ export function GradientSim({ ex, value, onChange, locked }) {
         <button type="button" class="btn small" disabled={locked || out || noSteps} onClick={doStep}>Dar un paso</button>
         <button type="button" class="btn ghost small" disabled={locked} onClick={reset}>Reiniciar</button>
       </div>
-      <p class="meter" aria-live="polite">
+      <Meter>
         {noSteps && <>Sin pasos: pulsa «Reiniciar» y cambia la tasa. </>}
         Paso {st.steps}{ex.maxSteps ? ` de ${ex.maxSteps}` : ''} · w = {fmt(st.w)} · gradiente = {fmt(parabolaGrad(f, st.w))} · pérdida = {fmt(parabola(f, st.w))}
-      </p>
+      </Meter>
     </div>
   );
 }

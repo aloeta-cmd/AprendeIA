@@ -216,8 +216,7 @@
           "type": "order",
           "prompt": "Ordena cómo se genera una imagen con difusión.",
           "items": [
-            "Escribir el texto (prompt)",
-            "Generar ruido aleatorio",
+            "Escribir el texto y fijar la semilla (ruido inicial)",
             "Predecir el ruido que sobra, guiado por el texto",
             "Quitar parte del ruido y repetir",
             "Obtener la imagen final"
@@ -229,7 +228,7 @@
           "type": "tf",
           "statement": "Con el mismo texto y una semilla (ruido inicial) distinta, se obtienen imágenes distintas.",
           "answer": true,
-          "explain": "El ruido inicial decide muchos detalles. Fijar la semilla permite repetir exactamente un resultado."
+          "explain": "El ruido inicial decide muchos detalles. Fijar la semilla (con el mismo modelo y ajustes) permite repetir un resultado."
         },
         {
           "id": "u9l2e4",
@@ -412,7 +411,7 @@
           "prompt": "La versión comprimida de la imagen con la que trabaja el modelo se llama espacio ___.",
           "options": [
             "latente",
-            "vectorial",
+            "de píxeles",
             "de color"
           ],
           "answer": "latente",

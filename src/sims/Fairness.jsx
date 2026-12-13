@@ -1,4 +1,5 @@
 // Mini simulación de equidad: un umbral de aprobación por grupo y sus tasas de acierto.
+import { Meter } from '../components/Meter.jsx';
 import { fairnessReport } from '../lib/fairness.js';
 import { Slider } from './Slider.jsx';
 
@@ -35,9 +36,9 @@ export function FairnessSim({ ex, value, onChange, locked }) {
         </div>
       ))}
       <p class="hint">● cumple el requisito · ○ no lo cumple · zona sombreada: aprobados.</p>
-      <p class="meter" aria-live="polite">
+      <Meter>
         Diferencia de detección {pct(r.gap)} {r.gap <= ex.maxGap + 1e-9 ? '✓' : `(objetivo ≤ ${pct(ex.maxGap)})`} · exactitud total {pct(r.accuracy)} {r.accuracy >= ex.minAccuracy - 1e-9 ? '✓' : `(objetivo ≥ ${pct(ex.minAccuracy)})`}
-      </p>
+      </Meter>
     </div>
   );
 }

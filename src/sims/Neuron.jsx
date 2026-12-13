@@ -1,4 +1,5 @@
 // Mini simulación: ajustar los pesos y el sesgo de una neurona con activación escalón.
+import { Meter } from '../components/Meter.jsx';
 import { neuronOutput } from '../lib/sims.js';
 import { Slider } from './Slider.jsx';
 
@@ -53,7 +54,7 @@ export function NeuronSim({ ex, value, onChange, locked }) {
           ))}
         </tbody>
       </table>
-      <p class="meter" aria-live="polite">{ok} de {rows.length} filas correctas</p>
+      <Meter>{ok} de {rows.length} filas correctas</Meter>
     </div>
   );
 }

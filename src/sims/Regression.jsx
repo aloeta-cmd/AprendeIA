@@ -1,4 +1,5 @@
 // Mini simulación: ajustar una recta a los puntos viendo el error cuadrático medio en vivo.
+import { Meter } from '../components/Meter.jsx';
 import { mse } from '../lib/sims.js';
 import { Slider } from './Slider.jsx';
 
@@ -49,9 +50,9 @@ export function RegressionSim({ ex, value, onChange, locked }) {
         <div class="track"><div class="fill" style={{ width: `${barPct}%`, background: ok ? 'var(--ok)' : 'var(--amber-bright)' }} /></div>
         <output>{fmt(err)}</output>
       </div>
-      <p class="meter" aria-live="polite">
+      <Meter>
         y = {fmt(st.m)}·x + {fmt(st.b, 1)} · ECM {fmt(err)} {ok ? '✓' : `(objetivo ≤ ${fmt(ex.target)})`}
-      </p>
+      </Meter>
     </div>
   );
 }

@@ -30,7 +30,7 @@ export function TopPSim({ ex, value, onChange, locked }) {
           );
         })}
       </div>
-      <Slider label="temp." min={ex.range.T[0]} max={ex.range.T[1]} step={0.1} value={st.T} disabled={locked} format={f1} onInput={(T) => { onChange({ ...st, T: Math.round(T * 10) / 10 }); setSamples([]); }} />
+      <Slider label="temp." srLabel="temperatura" min={ex.range.T[0]} max={ex.range.T[1]} step={0.1} value={st.T} disabled={locked} format={f1} onInput={(T) => { onChange({ ...st, T: Math.round(T * 10) / 10 }); setSamples([]); }} />
       <Slider label="top-p" min={0.1} max={1} step={0.05} value={st.p} disabled={locked} format={f1} onInput={(p) => { onChange({ ...st, p: Math.round(p * 100) / 100 }); setSamples([]); }} />
       <div class="row">
         <button type="button" class="btn ghost small" onClick={sample}>Generar 5 veces</button>

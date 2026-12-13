@@ -57,7 +57,7 @@
           "type": "tf",
           "statement": "La API recuerda automáticamente las conversaciones anteriores aunque no las envíes.",
           "answer": false,
-          "explain": "En las API de chat habituales cada llamada es independiente: para continuar una conversación, tu programa reenvía los mensajes previos (y esos tokens también cuentan)."
+          "explain": "En las API de chat habituales cada llamada es independiente por defecto (algunas ofrecen guardar el estado como opción): para continuar una conversación, tu programa reenvía los mensajes previos (y esos tokens también cuentan)."
         },
         {
           "id": "u11l1e5",
@@ -83,7 +83,7 @@
           "id": "u11l2i1",
           "type": "info",
           "title": "Cada token cuenta",
-          "body": "Las API suelen cobrar por **millón de tokens**, con un precio para la **entrada** (todo lo que envías: instrucciones, historial, documentos) y otro, normalmente **más alto**, para la **salida**.\n\nCosto de una llamada = tokens de entrada × precio de entrada + tokens de salida × precio de salida.\n\nMultiplica por miles de llamadas al día y cada decisión importa. En esta lección los precios son **ficticios**, pero las proporciones son realistas."
+          "body": "Las API suelen cobrar por **millón de tokens**, con un precio para la **entrada** (todo lo que envías: instrucciones, historial, documentos) y otro, normalmente **más alto**, para la **salida**.\n\nCosto de una llamada = (tokens de entrada × precio de entrada + tokens de salida × precio de salida) ÷ 1 000 000, con precios por millón.\n\nMultiplica por miles de llamadas al día y cada decisión importa. En esta lección los precios son **ficticios**, pero las proporciones son realistas."
         },
         {
           "id": "u11l2e1",
@@ -334,7 +334,7 @@
           "id": "u11l5e5",
           "type": "order",
           "prompt": "Ordena los pasos para lanzar una función con IA en tu aplicación.",
-          "items": ["Definir la tarea y qué es una buena respuesta", "Prototipar el prompt con pocos ejemplos", "Crear evals y elegir modelo por calidad y costo", "Añadir validación, reintentos y límites", "Lanzar y supervisar con datos reales"],
+          "items": ["Definir la tarea y qué es una buena respuesta", "Crear casos de prueba (evals)", "Prototipar el prompt y elegir modelo midiendo calidad y costo", "Añadir validación, reintentos y límites", "Lanzar y supervisar con datos reales"],
           "explain": "¡Enhorabuena! Has recorrido desde qué es la IA hasta cómo llevarla a producción."
         }
       ]

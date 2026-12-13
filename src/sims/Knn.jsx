@@ -1,4 +1,5 @@
 // Mini simulación: clasificar un punto nuevo con k vecinos más cercanos.
+import { Meter } from '../components/Meter.jsx';
 import { knnPredict, nearest } from '../lib/sims.js';
 
 const S = 260;
@@ -41,9 +42,9 @@ export function KnnSim({ ex, value, onChange, locked }) {
           </button>
         ))}
       </div>
-      <p class="meter" aria-live="polite">
+      <Meter>
         Vecinos: {count(1)} {ex.classNames[1]} · {count(0)} {ex.classNames[0]} → predicción: <b>{ex.classNames[pred]}</b>
-      </p>
+      </Meter>
     </div>
   );
 }

@@ -28,6 +28,7 @@ export function TemperatureSim({ ex, value, onChange, locked }) {
       </div>
       <Slider
         label="temp."
+        srLabel="temperatura"
         min={ex.range.T[0]}
         max={ex.range.T[1]}
         step={ex.range.step}

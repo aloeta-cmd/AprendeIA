@@ -30,6 +30,7 @@ export function PathMap({ state, now }) {
 
   return (
     <>
+      <h1 class="sr-only">Ruta de aprendizaje</h1>
       <div class="hero">
         <Mascot mood={goalPct >= 100 ? 'cheer' : 'happy'} label="Nodo, la mascota de AprendeIA" />
         <div class="card">
@@ -37,7 +38,7 @@ export function PathMap({ state, now }) {
           <div class="muted" style="font-size:0.92rem">
             {started ? `Meta diaria: ${today} / ${state.dailyGoal} XP` : 'Aprende IA en 5 minutos al día. Empieza por la primera lección.'}
           </div>
-          <div class="goalbar" role="progressbar" aria-label="Meta diaria" aria-valuemin="0" aria-valuemax={state.dailyGoal} aria-valuenow={today}>
+          <div class="goalbar" role="progressbar" aria-label="Meta diaria" aria-valuemin="0" aria-valuemax={state.dailyGoal} aria-valuenow={Math.min(today, state.dailyGoal)} aria-valuetext={`${today} de ${state.dailyGoal} XP`}>
             <span style={{ width: `${goalPct}%` }} />
           </div>
         </div>

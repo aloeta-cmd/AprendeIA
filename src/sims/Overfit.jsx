@@ -1,4 +1,5 @@
 // Mini simulación: complejidad del modelo (grado del polinomio) y regularización frente al sobreajuste.
+import { Meter } from '../components/Meter.jsx';
 import { fitErrors, polyval } from '../lib/fit.js';
 import { Slider } from './Slider.jsx';
 
@@ -50,7 +51,7 @@ export function OverfitSim({ ex, value, onChange, locked }) {
         <div class="bar"><span>entrenam.</span><div class="track"><div class="fill" style={{ width: bar(train) }} /></div><output>{f4(train)}</output></div>
         <div class="bar goal"><span>validación</span><div class="track"><div class="fill" style={{ width: bar(val), background: ok ? 'var(--ok)' : undefined }} /></div><output>{f4(val)}</output></div>
       </div>
-      <p class="meter" aria-live="polite">Error de validación {f4(val)} {ok ? '✓' : `(objetivo ≤ ${f4(ex.target)})`}</p>
+      <Meter>Error de validación {f4(val)} {ok ? '✓' : `(objetivo ≤ ${f4(ex.target)})`}</Meter>
     </div>
   );
 }

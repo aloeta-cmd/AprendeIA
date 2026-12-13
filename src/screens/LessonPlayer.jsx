@@ -53,7 +53,9 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     const onKey = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const tag = document.activeElement?.tagName;
-      if (/^[1-9]$/.test(e.key) && phase === 'answer' && tag !== 'INPUT') {
+      const ae = document.activeElement;
+      const inLesson = !ae || ae === document.body || ae.id === 'contenido' || !!ae.closest('.lesson');
+      if (/^[1-9]$/.test(e.key) && phase === 'answer' && tag !== 'INPUT' && inLesson) {
         const b = document.querySelector(`.lesson-body [data-key="${e.key}"]`);
         if (b && !b.disabled) {
           b.click();
@@ -150,7 +152,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
       <div class="lesson">
         <div class="lesson-body result">
           <Mascot mood="sleepy" className="big" />
-          <h1>Te quedaste sin energía</h1>
+          <FocusH1>Te quedaste sin energía</FocusH1>
           <p class="muted">La energía se recarga sola (1 cada 30 minutos). También puedes hacer un repaso: no gasta energía y recuperas 1.</p>
           <div class="stack">
             <a class="btn block" href="#/repaso">Ir al repaso</a>
@@ -167,6 +169,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
 
   return (
     <div class="lesson">
+      <h1 class="sr-only">{review ? 'Repaso' : `Lección: ${lesson.title}`}</h1>
       <div class="lesson-top">
         <button type="button" class="icon-btn" onClick={exit} aria-label="Salir de la lección">
           <Icon name="close" />
@@ -197,14 +200,15 @@ export function LessonPlayer({ lessonId, reviewIds }) {
       </section>
 
       {phase === 'feedback' && last ? (
-        <div class={`feedback ${last.correct ? 'ok' : 'bad'}`} role="status">
+        <div class={`feedback ${last.correct ? 'ok' : 'bad'}`}>
           <div class="fb-head">
             <Mascot mood={last.correct ? 'cheer' : 'oops'} anim={last.correct ? 'hop' : 'shake'} className="mini" />
-            <h3 tabIndex={-1} ref={feedRef}>
+            <h3 tabIndex={-1} ref={feedRef} aria-describedby="fb-body">
               <Icon name={last.correct ? 'check' : 'x'} width="26" height="26" />
               {last.msg}
             </h3>
           </div>
+          <div id="fb-body">
           {!last.correct && step.type === 'sim' ? (
             <p>{step.hint}</p>
           ) : (
@@ -218,6 +222,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
               {!last.correct && <p class="muted">Volverá a salir al final de la lección.</p>}
             </>
           )}
+          </div>
           <button type="button" ref={primaryRef} class={`btn block ${last.correct ? 'ok' : 'bad'}`} onClick={next}>
             {!last.correct && step.type === 'sim' ? 'Seguir intentando' : 'Continuar'}
           </button>
@@ -239,12 +244,20 @@ export function LessonPlayer({ lessonId, reviewIds }) {
   );
 }
 
+/** Título que recibe el foco al aparecer (pantallas de resultado). */
+function FocusH1({ children }) {
+  const ref = useRef(null);
+  useEffect(() => ref.current?.focus(), []);
+  return <h1 tabIndex={-1} ref={ref}>{children}</h1>;
+}
+
 function EnergyMini() {
   const s = getState();
   const { hearts } = regenHearts(s.hearts, Date.now());
   return (
-    <span class="chip energy" aria-label={`Energía: ${hearts}`}>
-      <Icon name="bolt" /> {hearts}
+    <span class="chip energy">
+      <Icon name="bolt" /> <span aria-hidden="true">{hearts}</span>
+      <span class="sr-only">Energía: {hearts}</span>
     </span>
   );
 }
@@ -254,17 +267,16 @@ function Result({ outcome, tally, lesson, review }) {
   const acc = tally.graded ? Math.round((tally.firstTryCorrect / tally.graded) * 100) : 100;
   const perfect = !review && tally.mistakes === 0;
   const btn = useRef(null);
-  useEffect(() => btn.current?.focus(), []);
   const [anim] = useState(() => ['hop', 'spin', 'wave'][Math.floor(Math.random() * 3)]);
   return (
     <div class="lesson">
       <Confetti />
-      <div class="lesson-body result" role="status">
+      <div class="lesson-body result">
         <Mascot mood="cheer" anim={anim} className="big" />
-        <h1>{review ? '¡Repaso completado!' : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h1>
+        <FocusH1>{review ? '¡Repaso completado!' : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</FocusH1>
         <div class="stats">
           <div class="stat"><b>+{outcome.gained}</b><span>XP</span></div>
-          <div class="stat"><b>{acc} %</b><span>Precisión</span></div>
+          <div class="stat"><b>{acc} %</b><span>Aciertos</span></div>
           <div class="stat"><b>{s.streak.count}</b><span>{s.streak.count === 1 ? 'día de racha' : 'días de racha'}</span></div>
         </div>
         {outcome.streakUp && s.streak.count > 1 && (

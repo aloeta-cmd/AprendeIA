@@ -97,7 +97,7 @@
           "target": 0.0035,
           "train": [{"x":0.04,"y":0.582},{"x":0.15,"y":0.778},{"x":0.27,"y":0.882},{"x":0.39,"y":0.815},{"x":0.5,"y":0.713},{"x":0.62,"y":0.396},{"x":0.73,"y":0.082},{"x":0.85,"y":0.16},{"x":0.96,"y":0.268}],
           "val": [{"x":0.1,"y":0.668},{"x":0.21,"y":0.82},{"x":0.33,"y":0.939},{"x":0.44,"y":0.685},{"x":0.56,"y":0.547},{"x":0.67,"y":0.34},{"x":0.79,"y":0.06},{"x":0.9,"y":0.08}],
-          "explain": "Grado 4 o 5 logra el menor error de validación. A partir de ahí, el error de entrenamiento sigue bajando (¡hasta 0 con grado 8!) pero el de validación sube: eso es el sobreajuste."
+          "explain": "El grado 4 logra el menor error de validación (el 5 apenas cumple el objetivo). Con más grado, el error de entrenamiento sigue bajando (¡hasta 0 con grado 8!) pero el de validación se dispara: eso es el sobreajuste."
         },
         {
           "id": "u5l2e2",
@@ -105,7 +105,7 @@
           "prompt": "¿Subajuste o sobreajuste?",
           "categories": ["Subajuste", "Sobreajuste"],
           "items": [
-            { "text": "Entrenamiento 60 %, validación 58 %", "cat": 0 },
+            { "text": "Entrenamiento 60 %, validación 58 % (en una tarea donde se logra ~95 %)", "cat": 0 },
             { "text": "Entrenamiento 100 %, validación 65 %", "cat": 1 },
             { "text": "Una recta para datos claramente curvos", "cat": 0 },
             { "text": "Un modelo enorme entrenado con 20 ejemplos", "cat": 1 }
@@ -318,7 +318,7 @@
             "Entrenamiento 99 %, validación 60 %"
           ],
           "answer": 0,
-          "explain": "Alta precisión en validación y poca diferencia con entrenamiento: generaliza bien."
+          "explain": "Alta exactitud en validación y poca diferencia con entrenamiento: generaliza bien."
         },
         {
           "id": "u5l5e3",

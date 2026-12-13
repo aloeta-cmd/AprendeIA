@@ -24,7 +24,7 @@
           "prompt": "¿Regresión o clasificación?",
           "categories": ["Regresión", "Clasificación"],
           "items": [
-            { "text": "Predecir el precio de un piso", "cat": 0 },
+            { "text": "Predecir el precio de una vivienda", "cat": 0 },
             { "text": "Detectar si una radiografía muestra neumonía", "cat": 1 },
             { "text": "Estimar cuántos minutos tardará un pedido", "cat": 0 },
             { "text": "Reconocer qué dígito (0–9) hay en una imagen", "cat": 1 },
@@ -69,7 +69,7 @@
         {
           "id": "u3l1e3",
           "type": "mc",
-          "prompt": "Si el modelo es «precio = 3 000 · metros + 20 000», ¿qué precio predice para un piso de 50 m²?",
+          "prompt": "Si el modelo es «precio = 3 000 · metros + 20 000», ¿qué precio predice para una vivienda de 50 m²?",
           "options": ["170 000", "150 000", "3 000 050", "20 050"],
           "answer": 0,
           "explain": "3 000 · 50 + 20 000 = 150 000 + 20 000 = 170 000."
@@ -87,7 +87,7 @@
           "type": "tf",
           "statement": "Una pendiente negativa significa que, al aumentar x, la predicción disminuye.",
           "answer": true,
-          "explain": "Por ejemplo, el valor de un coche disminuye con los kilómetros: pendiente negativa."
+          "explain": "Por ejemplo, el valor de un auto disminuye con los kilómetros: pendiente negativa."
         },
         {
           "id": "u3l1e6",
@@ -111,7 +111,7 @@
         {
           "id": "u3l2i1",
           "type": "info",
-          "title": "¿Cómo de mal lo hago?",
+          "title": "¿Qué tan mal lo hago?",
           "body": "Para mejorar un modelo necesitamos **medir su error** con un número. La diferencia entre el valor real y la predicción de un ejemplo es el **residuo**.\n\nNo basta con sumarlos: los positivos y negativos se cancelarían. Por eso se usan:\n**Error cuadrático medio (ECM o MSE)**: media de los residuos al cuadrado.\n**Error absoluto medio (EAM o MAE)**: media de los residuos sin signo."
         },
         {
@@ -133,7 +133,7 @@
         {
           "id": "u3l2e3",
           "type": "tf",
-          "statement": "El ECM castiga proporcionalmente más un error grande que varios errores pequeños.",
+          "statement": "El ECM castiga más un error grande que varios errores pequeños que sumen lo mismo.",
           "answer": true,
           "explain": "Al elevar al cuadrado, un error de 10 cuenta 100, mientras que diez errores de 1 suman solo 10. Por eso el ECM es sensible a valores atípicos."
         },
@@ -200,7 +200,7 @@
           "hint": "Los aprobados están a la derecha: necesitas una frontera casi vertical. Gira la recta y luego desplázala.",
           "xLabel": "Horas de estudio",
           "yLabel": "Horas de sueño",
-          "classNames": ["Suspenso", "Aprobado"],
+          "classNames": ["Reprobado", "Aprobado"],
           "target": 1,
           "initial": { "angle": 90, "offset": 0 },
           "points": [
@@ -249,13 +249,13 @@
           "type": "tf",
           "statement": "Una frontera recta puede separar cualquier conjunto de datos de dos clases.",
           "answer": false,
-          "explain": "No siempre: recuerda XOR. Cuando las clases se entrelazan, hacen falta fronteras curvas (más características o modelos más potentes)."
+          "explain": "No siempre: recuerda XOR. Cuando las clases se entrelazan, hace falta una frontera curva (con un modelo más potente) o nuevas características que vuelvan separables los datos."
         }
       ]
     },
     {
       "id": "u3l4",
-      "title": "¿Cómo de bueno es mi clasificador?",
+      "title": "¿Qué tan bueno es mi clasificador?",
       "icon": "grid",
       "summary": [
         "Matriz de confusión: verdaderos/falsos positivos y negativos.",
@@ -352,7 +352,7 @@
       "id": "u3l5",
       "title": "Desafío: predecir",
       "icon": "trophy",
-      "summary": ["¡Unidad 3 completada! Ya distingues regresión de clasificación y sabes medir cómo de bien funciona un modelo."],
+      "summary": ["¡Unidad 3 completada! Ya distingues regresión de clasificación y sabes medir qué tan bien funciona un modelo."],
       "steps": [
         {
           "id": "u3l5e1",

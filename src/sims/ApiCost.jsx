@@ -1,4 +1,5 @@
 // Mini simulación: elegir modelo, contexto y longitud de respuesta para cumplir requisitos y presupuesto.
+import { Meter } from '../components/Meter.jsx';
 import { apiChecks, callCost, inputTokens, monthlyCost } from '../lib/apicost.js';
 import { Slider } from './Slider.jsx';
 
@@ -30,12 +31,12 @@ export function ApiCostSim({ ex, value, onChange, locked }) {
         <div><span>por llamada</span><b>{money(per, 4)}</b></div>
         <div><span>al mes</span><b>{money(month)}</b><small>{n(ex.callsPerDay)} llamadas/día</small></div>
       </div>
-      <ul class="checks" aria-live="polite">
+      <Meter as="ul" class="checks">
         <Check pass={ok.quality}>Calidad mínima {'★'.repeat(ex.minQuality)}</Check>
         <Check pass={ok.context}>Al menos {ex.minChunks} fragmentos de contexto</Check>
         <Check pass={ok.answer}>Respuestas de al menos {ex.minOut} tokens</Check>
         <Check pass={ok.budget}>Presupuesto ≤ {money(ex.budget, 0)} al mes</Check>
-      </ul>
+      </Meter>
     </div>
   );
 }

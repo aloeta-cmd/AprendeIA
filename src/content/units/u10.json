@@ -24,7 +24,7 @@
           "prompt": "¿Qué fuente de sesgo hay en cada caso?",
           "categories": ["Datos históricos", "Muestra poco representativa", "Variable sustituta"],
           "items": [
-            { "text": "Un filtro de currículos aprende de 10 años de contrataciones casi todas masculinas", "cat": 0 },
+            { "text": "Un filtro de currículos aprende de decisiones de contratación pasadas que favorecían a hombres", "cat": 0 },
             { "text": "Un detector de piel entrenado casi solo con fotos de piel clara", "cat": 1 },
             { "text": "Se quita el origen étnico, pero el modelo usa el barrio", "cat": 2 },
             { "text": "Un reconocedor de voz entrenado sobre todo con un único acento", "cat": 1 }
@@ -118,7 +118,7 @@
           "type": "tf",
           "statement": "Siempre es posible cumplir a la vez todos los criterios de equidad y la máxima exactitud.",
           "answer": false,
-          "explain": "Cuando los grupos tienen tasas base distintas, varios criterios son matemáticamente incompatibles. Elegir uno es una decisión ética y legal, no solo técnica."
+          "explain": "Cuando los grupos tienen tasas base distintas, varios criterios (como la calibración y la igualdad de errores entre grupos) son matemáticamente incompatibles, salvo con un modelo perfecto. Elegir uno es una decisión ética y legal, no solo técnica."
         },
         {
           "id": "u10l2e4",
@@ -142,7 +142,7 @@
             "Que decida sin intervención humana para ser neutral"
           ],
           "answer": 0,
-          "explain": "Normativas como el Reglamento de IA de la UE clasifican estos usos como de alto riesgo y exigen controles de este tipo."
+          "explain": "Normativas como el Reglamento de IA de la UE clasifican estos usos como de alto riesgo y exigen controles de este tipo (con obligaciones que entran en vigor de forma escalonada)."
         }
       ]
     },
@@ -205,7 +205,7 @@
           "prompt": "Una tienda online pone un chatbot de atención al cliente. ¿Qué es lo correcto?",
           "options": ["Indicar claramente que es un asistente de IA", "Darle un nombre humano y negar que sea IA", "Ocultar que existe", "No permitir hablar con una persona nunca"],
           "answer": 0,
-          "explain": "La transparencia genera confianza, y en muchos lugares (como la UE) es una obligación legal."
+          "explain": "La transparencia genera confianza, y en algunos lugares, como la UE con el Reglamento de IA, es una obligación legal."
         }
       ]
     },
@@ -313,16 +313,16 @@
           "id": "u10l5e2",
           "type": "sim",
           "sim": "fairness",
-          "prompt": "Otro modelo, más exigente: diferencia de detección ≤ 10 % y exactitud ≥ 87,5 %.",
-          "hint": "Hay muy pocas combinaciones válidas: prueba con valores cercanos a 0,4 para A y a 0,35 para B.",
+          "prompt": "Mismo modelo, objetivo más exigente: diferencia de detección ≤ 10 % y exactitud ≥ 90 %. La combinación de antes ya no basta.",
+          "hint": "Parte de la solución anterior (A 0,40 y B 0,35) y sube un poco el umbral de A sin dejar fuera a nadie que cumpla.",
           "maxGap": 0.1,
-          "minAccuracy": 0.875,
+          "minAccuracy": 0.9,
           "initial": { "thresholds": [0.6, 0.6] },
           "groups": [
             { "name": "Grupo A", "people": [{"s":0.48,"y":1},{"s":0.16,"y":0},{"s":0.87,"y":1},{"s":0.42,"y":0},{"s":0.69,"y":1},{"s":0.3,"y":0},{"s":0.67,"y":1},{"s":0.24,"y":0},{"s":0.7,"y":1},{"s":0.43,"y":0},{"s":0.58,"y":1},{"s":0.2,"y":0},{"s":0.79,"y":1},{"s":0.35,"y":0},{"s":0.56,"y":1},{"s":0.29,"y":0},{"s":0.6,"y":1},{"s":0.35,"y":0},{"s":0.6,"y":1},{"s":0.53,"y":0}] },
             { "name": "Grupo B", "people": [{"s":0.41,"y":1},{"s":0.32,"y":0},{"s":0.39,"y":1},{"s":0.03,"y":0},{"s":0.37,"y":1},{"s":0.09,"y":0},{"s":0.53,"y":1},{"s":0.27,"y":0},{"s":0.34,"y":1},{"s":0.34,"y":0},{"s":0.53,"y":1},{"s":0.22,"y":0},{"s":0.58,"y":1},{"s":0.36,"y":0},{"s":0.56,"y":1},{"s":0.34,"y":0},{"s":0.64,"y":1},{"s":0.02,"y":0},{"s":0.38,"y":1},{"s":0.11,"y":0}] }
           ],
-          "explain": "Cuanto más exigentes los objetivos, menos margen. En un caso real, además de ajustar umbrales, habría que investigar por qué el modelo puntúa peor al grupo B."
+          "explain": "Con A en 0,45 y B en 0,35 se aprueba a menos personas que no cumplen: 92,5 % de exactitud con la misma igualdad de detección. Cuanto más exigentes los objetivos, menos margen. En un caso real, además de ajustar umbrales, habría que investigar por qué el modelo puntúa peor al grupo B."
         },
         {
           "id": "u10l5e3",

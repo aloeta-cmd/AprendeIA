@@ -81,7 +81,7 @@ function StreakCalendar({ state, now }) {
   return (
     <section class="card" aria-labelledby="h-cal">
       <h2 id="h-cal" class="row"><Icon name="flame" width="22" height="22" style="color:var(--amber)" /> Racha: {currentStreak(state.streak, dayKey(now))} · mejor {state.streak.best}</h2>
-      <div class="cal" role="grid" aria-label="Actividad de las últimas 5 semanas">
+      <div class="cal" role="group" aria-label="Actividad de las últimas 5 semanas">
         {['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => <span class="cal-h" aria-hidden="true">{d}</span>)}
         {cells.map((c) => (
           <span class={`cal-c ${level(c.xp)} ${dayKey(c.t) === dayKey(now) ? 'today' : ''}`} role="gridcell" title={c.xp === null ? '' : `${fmtDay(c.t)}: ${c.xp} XP`} aria-label={c.xp === null ? 'futuro' : `${fmtDay(c.t)}: ${c.xp} XP`} />

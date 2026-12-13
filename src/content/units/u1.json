@@ -26,7 +26,7 @@
           "options": [
             "Sistemas que realizan tareas que asociamos con la inteligencia humana",
             "Robots con forma humana",
-            "Cualquier programa de ordenador",
+            "Cualquier programa de computadora",
             "Máquinas que tienen conciencia propia"
           ],
           "answer": 0,
@@ -42,7 +42,7 @@
             { "text": "Una calculadora de bolsillo", "cat": 1 },
             { "text": "Recomendaciones de series según lo que has visto", "cat": 0 },
             { "text": "Una alarma programada a las 7:00", "cat": 1 },
-            { "text": "Desbloquear el móvil reconociendo tu cara", "cat": 0 },
+            { "text": "Desbloquear el teléfono reconociendo tu cara", "cat": 0 },
             { "text": "Un semáforo que cambia cada 60 segundos", "cat": 1 }
           ],
           "explain": "Los ejemplos con IA reconocen patrones o se adaptan a partir de datos. Los otros siguen una regla fija escrita de antemano: útiles, pero no son IA."
@@ -130,7 +130,7 @@
             { "text": "Un modelo entrenado con miles de correos etiquetados", "cat": 1 },
             { "text": "Calcular el IVA con un porcentaje fijo", "cat": 0 },
             { "text": "Reconocer gatos tras ver 10 000 fotos etiquetadas", "cat": 1 },
-            { "text": "Predecir el precio de una casa a partir de ventas pasadas", "cat": 1 }
+            { "text": "Un modelo que aprende el precio de las casas a partir de ventas pasadas", "cat": 1 }
           ],
           "explain": "Cuando las reglas son claras y estables, se escriben a mano. Cuando son difíciles de describir (¿qué hace que una foto sea un gato?), es mejor aprenderlas de ejemplos."
         },
@@ -222,15 +222,15 @@
           "type": "info",
           "title": "70 años en un minuto",
           "figure": "timeline",
-          "body": "En **1950** Alan Turing se pregunta si las máquinas pueden pensar y propone su famosa prueba. En **1956**, en el taller de **Dartmouth**, John McCarthy y otros bautizan el campo como «inteligencia artificial».\n\nDespués hubo épocas de entusiasmo y **inviernos de la IA**: periodos con menos financiación cuando las promesas no se cumplían."
+          "body": "En **1950** Alan Turing se pregunta si las máquinas pueden pensar y propone su famosa prueba. En **1956** se celebra el taller de **Dartmouth**, cuya propuesta (de 1955, firmada por John McCarthy y otros) bautiza el campo como «inteligencia artificial».\n\nDespués hubo épocas de entusiasmo y **inviernos de la IA**: periodos con menos financiación cuando las promesas no se cumplían."
         },
         {
           "id": "u1l3e1",
           "type": "mc",
-          "prompt": "¿Dónde se acuñó el término «inteligencia artificial» en 1956?",
+          "prompt": "¿Qué evento de 1956 dio nombre al campo de la «inteligencia artificial»?",
           "options": ["En el taller de Dartmouth", "En el MIT con ELIZA", "En IBM con Deep Blue", "En Google con AlphaGo"],
           "answer": 0,
-          "explain": "La propuesta del taller de Dartmouth (1956), redactada por John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon, usó el término «artificial intelligence»."
+          "explain": "La propuesta para el taller de Dartmouth (redactada en 1955 por John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon) usó el término «artificial intelligence»; el taller se celebró en 1956."
         },
         {
           "id": "u1l3e2",
@@ -300,7 +300,7 @@
           "pairs": [
             ["ELIZA (1966)", "Chatbot que imitaba a un terapeuta con reglas"],
             ["Deep Blue (1997)", "Venció al campeón mundial de ajedrez"],
-            ["AlphaGo (2016)", "Venció a Lee Sedol al Go"],
+            ["AlphaGo (2016)", "Venció a Lee Sedol jugando al Go"],
             ["Transformer (2017)", "Arquitectura basada en la atención"]
           ],
           "explain": "ELIZA usaba patrones de texto sin aprender nada; AlphaGo combinó redes neuronales, búsqueda y aprendizaje por refuerzo."
@@ -323,10 +323,10 @@
           "prompt": "¿A qué área pertenece cada aplicación?",
           "categories": ["Visión", "Lenguaje", "Generación de imágenes"],
           "items": [
-            { "text": "Detectar peatones desde un coche", "cat": 0 },
+            { "text": "Detectar peatones desde un auto", "cat": 0 },
             { "text": "Traducir un texto al inglés", "cat": 1 },
             { "text": "Crear una ilustración a partir de una descripción", "cat": 2 },
-            { "text": "Leer matrículas en un parking", "cat": 0 },
+            { "text": "Leer placas de autos en un estacionamiento", "cat": 0 },
             { "text": "Resumir un documento largo", "cat": 1 }
           ],
           "explain": "La visión por computadora interpreta imágenes; el procesamiento del lenguaje natural (NLP) trabaja con texto; los modelos generativos de imágenes crean imágenes nuevas."
