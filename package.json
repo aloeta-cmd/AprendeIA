@@ -1,0 +1,22 @@
+{
+  "name": "aprendeia",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Aprende Inteligencia Artificial con lecciones cortas, práctica diaria y mini simulaciones.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

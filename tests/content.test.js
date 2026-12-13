@@ -1,0 +1,100 @@
+// Valida que todo el contenido tenga una estructura correcta y que las simulaciones tengan solución.
+import { describe, expect, it } from 'vitest';
+import { allLessons, isLessonUnlocked, units } from '../src/content/index.js';
+import { checkAnswer } from '../src/lib/checker.js';
+import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
+
+const steps = allLessons.flatMap((l) => l.steps.map((s) => ({ ...s, lesson: l.id })));
+
+function solveSim(s) {
+  if (s.sim === 'neuron') {
+    const { w, b, step } = s.range;
+    const vals = (lo, hi) => Array.from({ length: Math.round((hi - lo) / step) + 1 }, (_, i) => lo + i * step);
+    for (const w1 of vals(...w)) for (const w2 of vals(...w)) for (const bb of vals(...b))
+      if (neuronSolves([w1, w2], bb, s.rows)) return { weights: [w1, w2], bias: bb };
+  }
+  if (s.sim === 'boundary') {
+    for (let angle = 0; angle < 360; angle += 5)
+      for (let o = -50; o <= 50; o += 2) {
+        const line = { angle, offset: o / 100 };
+        if (boundaryAccuracy(line, s.points) >= s.target) return line;
+      }
+  }
+  if (s.sim === 'temperature') {
+    const [lo, hi] = s.range.T;
+    for (let T = lo; T <= hi + 1e-9; T += s.range.step) if (simSolved(s, { T })) return { T };
+  }
+  return null;
+}
+
+describe('contenido', () => {
+  it('la unidad 1 está lista y tiene lecciones', () => {
+    expect(units[0].ready).toBe(true);
+    expect(units[0].lessons.length).toBeGreaterThanOrEqual(4);
+  });
+  it('los ids son únicos', () => {
+    const ids = [...allLessons.map((l) => l.id), ...steps.map((s) => s.id)];
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+  it('cada lección tiene título, resumen y al menos 5 ejercicios corregibles', () => {
+    for (const l of allLessons) {
+      expect(l.title).toBeTruthy();
+      expect(l.summary?.length).toBeGreaterThan(0);
+      expect(l.steps.filter((s) => s.type !== 'info').length).toBeGreaterThanOrEqual(5);
+    }
+  });
+  it.each(steps.map((s) => [s.id, s]))('%s es válido', (_, s) => {
+    if (s.type === 'info') {
+      expect(s.title && s.body).toBeTruthy();
+      return;
+    }
+    expect(s.explain, 'todo ejercicio explica el porqué').toBeTruthy();
+    switch (s.type) {
+      case 'mc':
+        expect(s.options.length).toBeGreaterThanOrEqual(2);
+        expect(s.answer).toBeGreaterThanOrEqual(0);
+        expect(s.answer).toBeLessThan(s.options.length);
+        expect(new Set(s.options).size).toBe(s.options.length);
+        break;
+      case 'tf':
+        expect(typeof s.answer).toBe('boolean');
+        break;
+      case 'order':
+        expect(s.items.length).toBeGreaterThanOrEqual(3);
+        expect(checkAnswer(s, s.items.map((_, i) => i))).toBe(true);
+        break;
+      case 'match':
+        expect(s.pairs.length).toBeGreaterThanOrEqual(3);
+        expect(new Set(s.pairs.map((p) => p[1])).size).toBe(s.pairs.length);
+        break;
+      case 'fill':
+        expect(s.prompt).toContain('___');
+        expect(s.options).toContain(s.answer);
+        break;
+      case 'classify':
+        expect(s.categories.length).toBeGreaterThanOrEqual(2);
+        for (const it of s.items) expect(it.cat).toBeLessThan(s.categories.length);
+        // cada categoría tiene al menos un ejemplo
+        s.categories.forEach((_, ci) => expect(s.items.some((it) => it.cat === ci)).toBe(true));
+        break;
+      case 'sim': {
+        const sol = solveSim(s);
+        expect(sol, 'la simulación debe tener solución con los controles disponibles').not.toBeNull();
+        expect(simSolved(s, s.initial), 'no debe empezar resuelta').toBe(false);
+        if (s.sim === 'temperature') expect(s.logits.length).toBe(s.tokens.length);
+        break;
+      }
+      default:
+        throw new Error(`tipo desconocido: ${s.type}`);
+    }
+  });
+  it('desbloqueo secuencial', () => {
+    expect(isLessonUnlocked(allLessons[0].id, {})).toBe(true);
+    expect(isLessonUnlocked(allLessons[1].id, {})).toBe(false);
+    expect(isLessonUnlocked(allLessons[1].id, { [allLessons[0].id]: {} })).toBe(true);
+  });
+  it('softmax de cada simulación de temperatura suma 1', () => {
+    for (const s of steps.filter((x) => x.sim === 'temperature'))
+      expect(softmax(s.logits, 1).reduce((a, b) => a + b)).toBeCloseTo(1);
+  });
+});

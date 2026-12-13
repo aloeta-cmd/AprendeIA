@@ -1,0 +1,489 @@
+{
+  "id": "u1",
+  "title": "¿Qué es la IA?",
+  "lessons": [
+    {
+      "id": "u1l1",
+      "title": "Inteligencia… ¿artificial?",
+      "icon": "spark",
+      "summary": [
+        "La IA construye sistemas que realizan tareas que asociamos con la inteligencia: percibir, entender lenguaje, predecir y decidir.",
+        "Toda la IA que usamos hoy es IA estrecha: muy buena en tareas concretas.",
+        "La IA general (capaz de cualquier tarea intelectual humana) sigue siendo un objetivo de investigación."
+      ],
+      "steps": [
+        {
+          "id": "u1l1i1",
+          "type": "info",
+          "title": "¿Qué es la inteligencia artificial?",
+          "figure": "ai-tasks",
+          "body": "La **inteligencia artificial (IA)** es el campo de la informática que crea sistemas capaces de realizar tareas que solemos asociar con la inteligencia humana: **reconocer** imágenes o voces, **entender** y generar lenguaje, **predecir** y **tomar decisiones**.\n\nNo es magia ni una mente: son programas que procesan datos de forma muy sofisticada."
+        },
+        {
+          "id": "u1l1e1",
+          "type": "mc",
+          "prompt": "¿Qué frase describe mejor la inteligencia artificial?",
+          "options": [
+            "Sistemas que realizan tareas que asociamos con la inteligencia humana",
+            "Robots con forma humana",
+            "Cualquier programa de ordenador",
+            "Máquinas que tienen conciencia propia"
+          ],
+          "answer": 0,
+          "explain": "La IA se define por las tareas que resuelve (percibir, razonar, predecir…), no por tener forma humana ni conciencia. Y no todo programa es IA: una calculadora sigue reglas fijas."
+        },
+        {
+          "id": "u1l1e2",
+          "type": "classify",
+          "prompt": "¿Usa IA o no? Clasifica cada ejemplo.",
+          "categories": ["Usa IA", "No usa IA"],
+          "items": [
+            { "text": "Un filtro de spam que aprende de los correos que marcas", "cat": 0 },
+            { "text": "Una calculadora de bolsillo", "cat": 1 },
+            { "text": "Recomendaciones de series según lo que has visto", "cat": 0 },
+            { "text": "Una alarma programada a las 7:00", "cat": 1 },
+            { "text": "Desbloquear el móvil reconociendo tu cara", "cat": 0 },
+            { "text": "Un semáforo que cambia cada 60 segundos", "cat": 1 }
+          ],
+          "explain": "Los ejemplos con IA reconocen patrones o se adaptan a partir de datos. Los otros siguen una regla fija escrita de antemano: útiles, pero no son IA."
+        },
+        {
+          "id": "u1l1i2",
+          "type": "info",
+          "title": "IA estrecha e IA general",
+          "figure": "narrow-general",
+          "body": "La **IA estrecha** (o débil) está especializada en una tarea o en un conjunto limitado de tareas: jugar al ajedrez, traducir, detectar tumores en radiografías. Es la que existe y usamos a diario.\n\nLa **IA general** (AGI) sería capaz de aprender y realizar cualquier tarea intelectual que haga una persona. Es un objetivo de investigación, y hay mucho debate sobre cuándo o cómo podría lograrse."
+        },
+        {
+          "id": "u1l1e3",
+          "type": "tf",
+          "statement": "Las IA que usamos hoy piensan y sienten igual que una persona.",
+          "answer": false,
+          "explain": "Los sistemas actuales procesan datos y detectan patrones, a veces de forma impresionante, pero no hay evidencia de que tengan experiencias o sentimientos como las personas."
+        },
+        {
+          "id": "u1l1e4",
+          "type": "fill",
+          "prompt": "Un programa que solo sabe jugar al ajedrez es un ejemplo de IA ___.",
+          "options": ["estrecha", "general", "consciente"],
+          "answer": "estrecha",
+          "explain": "Está especializado en una sola tarea, así que es IA estrecha, aunque juegue mejor que cualquier humano."
+        },
+        {
+          "id": "u1l1e5",
+          "type": "tf",
+          "statement": "Una IA estrecha puede superar a los mejores humanos en su tarea concreta.",
+          "answer": true,
+          "explain": "Sí: Deep Blue ganó al campeón mundial de ajedrez en 1997 y AlphaGo al campeón Lee Sedol en Go en 2016. Superar a humanos en una tarea no la convierte en IA general."
+        },
+        {
+          "id": "u1l1e6",
+          "type": "match",
+          "prompt": "Empareja cada concepto con su definición.",
+          "pairs": [
+            ["IA estrecha", "Especializada en tareas concretas"],
+            ["IA general", "Hipotética: cualquier tarea intelectual humana"],
+            ["Algoritmo", "Secuencia de pasos para resolver un problema"],
+            ["Modelo", "Lo que resulta de entrenar con datos y hace predicciones"]
+          ],
+          "explain": "Un algoritmo de aprendizaje, aplicado a unos datos, produce un modelo. Ese modelo es el que luego hace predicciones."
+        }
+      ]
+    },
+    {
+      "id": "u1l2",
+      "title": "Reglas o ejemplos",
+      "icon": "branch",
+      "summary": [
+        "Programación clásica: escribimos las reglas a mano.",
+        "Aprendizaje automático: el sistema descubre las reglas a partir de ejemplos.",
+        "IA ⊃ aprendizaje automático ⊃ aprendizaje profundo."
+      ],
+      "steps": [
+        {
+          "id": "u1l2i1",
+          "type": "info",
+          "title": "Dos formas de programar",
+          "figure": "rules-vs-ml",
+          "body": "En la **programación clásica**, una persona escribe las reglas: *si el correo contiene X, es spam*.\n\nEn el **aprendizaje automático** (*machine learning*), le damos al sistema muchos **ejemplos con su respuesta** (correos marcados como spam o no) y un algoritmo **descubre por sí mismo** las reglas. El resultado es un **modelo**."
+        },
+        {
+          "id": "u1l2e1",
+          "type": "mc",
+          "prompt": "¿Qué hace un sistema de aprendizaje automático?",
+          "options": [
+            "Ejecuta reglas que un programador escribió una por una",
+            "Aprende patrones a partir de ejemplos para hacer predicciones",
+            "Busca la respuesta en una tabla fija",
+            "Copia lo que hace una persona en tiempo real"
+          ],
+          "answer": 1,
+          "explain": "La clave del aprendizaje automático es que las reglas no se escriben a mano: se aprenden de los datos."
+        },
+        {
+          "id": "u1l2e2",
+          "type": "classify",
+          "prompt": "¿Reglas escritas a mano o aprendido de ejemplos?",
+          "categories": ["Reglas a mano", "Aprende de ejemplos"],
+          "items": [
+            { "text": "«Si el correo dice GRATIS tres veces, es spam»", "cat": 0 },
+            { "text": "Un modelo entrenado con miles de correos etiquetados", "cat": 1 },
+            { "text": "Calcular el IVA con un porcentaje fijo", "cat": 0 },
+            { "text": "Reconocer gatos tras ver 10 000 fotos etiquetadas", "cat": 1 },
+            { "text": "Predecir el precio de una casa a partir de ventas pasadas", "cat": 1 }
+          ],
+          "explain": "Cuando las reglas son claras y estables, se escriben a mano. Cuando son difíciles de describir (¿qué hace que una foto sea un gato?), es mejor aprenderlas de ejemplos."
+        },
+        {
+          "id": "u1l2e3",
+          "type": "sim",
+          "sim": "boundary",
+          "prompt": "Eres el algoritmo: mueve la frontera para separar spam (●) de correos normales (■).",
+          "hint": "Gira la recta y desplázala hasta que todos los puntos queden en su lado.",
+          "xLabel": "Nº de enlaces",
+          "yLabel": "Palabras en MAYÚSCULAS",
+          "classNames": ["Normal", "Spam"],
+          "target": 1,
+          "initial": { "angle": 180, "offset": 0.2 },
+          "points": [
+            { "x": 0.10, "y": 0.15, "label": 0 },
+            { "x": 0.25, "y": 0.10, "label": 0 },
+            { "x": 0.15, "y": 0.40, "label": 0 },
+            { "x": 0.35, "y": 0.30, "label": 0 },
+            { "x": 0.45, "y": 0.15, "label": 0 },
+            { "x": 0.20, "y": 0.55, "label": 0 },
+            { "x": 0.55, "y": 0.10, "label": 0 },
+            { "x": 0.30, "y": 0.45, "label": 0 },
+            { "x": 0.70, "y": 0.60, "label": 1 },
+            { "x": 0.85, "y": 0.45, "label": 1 },
+            { "x": 0.60, "y": 0.80, "label": 1 },
+            { "x": 0.90, "y": 0.85, "label": 1 },
+            { "x": 0.50, "y": 0.75, "label": 1 },
+            { "x": 0.80, "y": 0.70, "label": 1 },
+            { "x": 0.75, "y": 0.50, "label": 1 },
+            { "x": 0.95, "y": 0.30, "label": 1 }
+          ],
+          "explain": "Una recta que deja el spam a un lado y los normales al otro es un clasificador. Un algoritmo de aprendizaje hace exactamente esto, pero ajustando la frontera automáticamente a partir de los ejemplos."
+        },
+        {
+          "id": "u1l2i2",
+          "type": "info",
+          "title": "Muñecas rusas",
+          "figure": "nested",
+          "body": "La **IA** es el campo más amplio. Dentro está el **aprendizaje automático** (sistemas que aprenden de datos). Y dentro de este, el **aprendizaje profundo** (*deep learning*), que usa **redes neuronales** con muchas capas.\n\nTambién hay IA sin aprendizaje: por ejemplo, los *sistemas expertos* de reglas de los años 80."
+        },
+        {
+          "id": "u1l2e4",
+          "type": "order",
+          "prompt": "Ordena del concepto más amplio al más específico.",
+          "items": ["Inteligencia artificial", "Aprendizaje automático", "Aprendizaje profundo"],
+          "explain": "El aprendizaje profundo es un tipo de aprendizaje automático, que a su vez es una forma de hacer IA."
+        },
+        {
+          "id": "u1l2e5",
+          "type": "tf",
+          "statement": "Todo sistema de IA usa aprendizaje automático.",
+          "answer": false,
+          "explain": "Falso. Un sistema experto con reglas escritas por especialistas o un programa de ajedrez que busca jugadas también son IA, y no aprenden de datos."
+        },
+        {
+          "id": "u1l2e6",
+          "type": "fill",
+          "prompt": "En el aprendizaje ___, el modelo aprende de ejemplos que ya traen la respuesta correcta (etiquetas).",
+          "options": ["supervisado", "no supervisado", "por refuerzo"],
+          "answer": "supervisado",
+          "explain": "«Supervisado» porque cada ejemplo viene con su etiqueta, como un profesor que corrige: esta foto es un gato, este correo es spam."
+        },
+        {
+          "id": "u1l2e7",
+          "type": "match",
+          "prompt": "Empareja cada tipo de aprendizaje con lo que hace.",
+          "pairs": [
+            ["Supervisado", "Aprende de ejemplos etiquetados"],
+            ["No supervisado", "Encuentra grupos o estructura sin etiquetas"],
+            ["Por refuerzo", "Aprende actuando y recibiendo recompensas"]
+          ],
+          "explain": "Supervisado: predecir etiquetas. No supervisado: descubrir estructura (por ejemplo, agrupar clientes parecidos). Refuerzo: aprender por ensayo y error con recompensas (por ejemplo, juegos o robótica)."
+        }
+      ]
+    },
+    {
+      "id": "u1l3",
+      "title": "Breve historia de la IA",
+      "icon": "clock",
+      "summary": [
+        "1950 Turing · 1956 Dartmouth · 1958 perceptrón.",
+        "Hubo «inviernos de la IA» tras expectativas incumplidas.",
+        "2012 AlexNet impulsa el aprendizaje profundo; 2017 llega el Transformer."
+      ],
+      "steps": [
+        {
+          "id": "u1l3i1",
+          "type": "info",
+          "title": "70 años en un minuto",
+          "figure": "timeline",
+          "body": "En **1950** Alan Turing se pregunta si las máquinas pueden pensar y propone su famosa prueba. En **1956**, en el taller de **Dartmouth**, John McCarthy y otros bautizan el campo como «inteligencia artificial».\n\nDespués hubo épocas de entusiasmo y **inviernos de la IA**: periodos con menos financiación cuando las promesas no se cumplían."
+        },
+        {
+          "id": "u1l3e1",
+          "type": "mc",
+          "prompt": "¿Dónde se acuñó el término «inteligencia artificial» en 1956?",
+          "options": ["En el taller de Dartmouth", "En el MIT con ELIZA", "En IBM con Deep Blue", "En Google con AlphaGo"],
+          "answer": 0,
+          "explain": "La propuesta del taller de Dartmouth (1956), redactada por John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon, usó el término «artificial intelligence»."
+        },
+        {
+          "id": "u1l3e2",
+          "type": "tf",
+          "statement": "Los «inviernos de la IA» fueron periodos de menos interés y financiación tras expectativas incumplidas.",
+          "answer": true,
+          "explain": "Ocurrieron sobre todo a mediados de los 70 y a finales de los 80. La IA avanzó en ciclos de optimismo y decepción."
+        },
+        {
+          "id": "u1l3i2",
+          "type": "info",
+          "title": "El perceptrón (1958)",
+          "figure": "perceptron",
+          "body": "Frank Rosenblatt presentó el **perceptrón**, una neurona artificial: multiplica cada entrada por un **peso**, suma todo junto con un **sesgo** y, si el resultado supera 0, se «activa» (salida 1).\n\nAprender consiste en **ajustar los pesos**. ¡Pruébalo tú!"
+        },
+        {
+          "id": "u1l3e3",
+          "type": "sim",
+          "sim": "neuron",
+          "prompt": "Ajusta los pesos y el sesgo para que la neurona funcione como una puerta «Y» (AND): solo se activa si ambas entradas son 1.",
+          "hint": "Con pesos positivos y un sesgo negativo suficientemente grande, solo la suma de las dos entradas supera el umbral.",
+          "inputs": ["x₁", "x₂"],
+          "rows": [
+            { "x": [0, 0], "y": 0 },
+            { "x": [0, 1], "y": 0 },
+            { "x": [1, 0], "y": 0 },
+            { "x": [1, 1], "y": 1 }
+          ],
+          "range": { "w": [-2, 2], "b": [-3, 3], "step": 0.5 },
+          "initial": { "weights": [0.5, 0.5], "bias": 0 },
+          "explain": "Por ejemplo w₁ = 1, w₂ = 1 y sesgo = −1,5: solo con (1,1) la suma (1 + 1 − 1,5 = 0,5) es positiva. Entrenar una red es encontrar valores así de forma automática."
+        },
+        {
+          "id": "u1l3e4",
+          "type": "mc",
+          "prompt": "En 1969, Minsky y Papert mostraron que un perceptrón de una sola capa NO puede aprender…",
+          "options": ["La función XOR (o exclusivo)", "La función AND", "La función OR", "A sumar números"],
+          "answer": 0,
+          "explain": "XOR no es separable con una sola recta, así que un perceptrón simple no puede representarla. Hacen falta varias capas: una de las razones del interés posterior por las redes multicapa."
+        },
+        {
+          "id": "u1l3e5",
+          "type": "order",
+          "prompt": "Ordena estos hitos del más antiguo al más reciente.",
+          "items": [
+            "Turing propone su prueba",
+            "Taller de Dartmouth",
+            "Perceptrón de Rosenblatt",
+            "Deep Blue vence a Kaspárov",
+            "AlexNet gana ImageNet",
+            "Se publica el Transformer"
+          ],
+          "explain": "1950 · 1956 · 1958 · 1997 · 2012 · 2017. El Transformer («Attention Is All You Need») es la base de los grandes modelos de lenguaje actuales."
+        },
+        {
+          "id": "u1l3e6",
+          "type": "fill",
+          "prompt": "En 2012, la red ___ redujo muchísimo el error en el reto ImageNet y popularizó el aprendizaje profundo.",
+          "options": ["AlexNet", "Deep Blue", "ELIZA"],
+          "answer": "AlexNet",
+          "explain": "AlexNet, una red neuronal convolucional entrenada con GPUs, superó con gran margen a los demás métodos de reconocimiento de imágenes."
+        },
+        {
+          "id": "u1l3e7",
+          "type": "match",
+          "prompt": "Empareja cada sistema con su logro.",
+          "pairs": [
+            ["ELIZA (1966)", "Chatbot que imitaba a un terapeuta con reglas"],
+            ["Deep Blue (1997)", "Venció al campeón mundial de ajedrez"],
+            ["AlphaGo (2016)", "Venció a Lee Sedol al Go"],
+            ["Transformer (2017)", "Arquitectura basada en la atención"]
+          ],
+          "explain": "ELIZA usaba patrones de texto sin aprender nada; AlphaGo combinó redes neuronales, búsqueda y aprendizaje por refuerzo."
+        }
+      ]
+    },
+    {
+      "id": "u1l4",
+      "title": "La IA hoy",
+      "icon": "chat",
+      "summary": [
+        "Grandes áreas: visión, lenguaje y generación de contenido.",
+        "Un modelo de lenguaje genera texto prediciendo el siguiente token, una y otra vez.",
+        "La temperatura controla lo predecible o variado del resultado. Las alucinaciones existen: verifica."
+      ],
+      "steps": [
+        {
+          "id": "u1l4e1",
+          "type": "classify",
+          "prompt": "¿A qué área pertenece cada aplicación?",
+          "categories": ["Visión", "Lenguaje", "Generación de imágenes"],
+          "items": [
+            { "text": "Detectar peatones desde un coche", "cat": 0 },
+            { "text": "Traducir un texto al inglés", "cat": 1 },
+            { "text": "Crear una ilustración a partir de una descripción", "cat": 2 },
+            { "text": "Leer matrículas en un parking", "cat": 0 },
+            { "text": "Resumir un documento largo", "cat": 1 }
+          ],
+          "explain": "La visión por computadora interpreta imágenes; el procesamiento del lenguaje natural (NLP) trabaja con texto; los modelos generativos de imágenes crean imágenes nuevas."
+        },
+        {
+          "id": "u1l4i1",
+          "type": "info",
+          "title": "¿Cómo escribe un modelo de lenguaje?",
+          "figure": "next-token",
+          "body": "Un **modelo de lenguaje grande** (LLM) recibe un texto y calcula la **probabilidad de cada posible siguiente fragmento** (un **token**: una palabra o un trozo de palabra).\n\nElige uno, lo añade al texto y repite. Así, token a token, escribe respuestas completas."
+        },
+        {
+          "id": "u1l4e2",
+          "type": "mc",
+          "prompt": "¿Qué hace un modelo de lenguaje en cada paso al generar texto?",
+          "options": [
+            "Busca la respuesta exacta en internet",
+            "Predice probabilidades para el siguiente token y elige uno",
+            "Copia un texto que memorizó entero",
+            "Traduce el texto a código y lo ejecuta"
+          ],
+          "answer": 1,
+          "explain": "Generar es repetir «predecir el siguiente token → elegir → añadir». Algunos sistemas pueden además usar herramientas como buscadores, pero el modelo en sí predice tokens."
+        },
+        {
+          "id": "u1l4i2",
+          "type": "info",
+          "title": "La temperatura",
+          "body": "Al elegir el siguiente token, la **temperatura** cambia cómo se reparten las probabilidades:\n\n**Baja** → la opción más probable domina: respuestas predecibles y repetibles.\n**Alta** → las probabilidades se igualan: respuestas más variadas (y más arriesgadas)."
+        },
+        {
+          "id": "u1l4e3",
+          "type": "sim",
+          "sim": "temperature",
+          "prompt": "Completa «El cielo de hoy está…». Ajusta la temperatura hasta que «despejado» tenga al menos un 75 % de probabilidad.",
+          "hint": "Para que la opción favorita domine, la temperatura debe bajar.",
+          "context": "El cielo de hoy está…",
+          "tokens": ["despejado", "nublado", "gris", "azul", "morado"],
+          "logits": [2.0, 1.6, 1.0, 0.8, -1.0],
+          "range": { "T": [0.1, 2], "step": 0.1 },
+          "initial": { "T": 1 },
+          "goal": { "token": 0, "op": "min", "value": 0.75 },
+          "explain": "Con temperatura baja la distribución se «afila» hacia el token más probable. Con temperatura alta se «aplana» y aparecen opciones raras como «morado»."
+        },
+        {
+          "id": "u1l4e4",
+          "type": "fill",
+          "prompt": "Para obtener respuestas más predecibles y repetibles, conviene usar una temperatura ___.",
+          "options": ["baja", "alta", "negativa"],
+          "answer": "baja",
+          "explain": "Temperatura baja = menos aleatoriedad. Es útil para extraer datos o responder con precisión; una más alta sirve para ideas creativas."
+        },
+        {
+          "id": "u1l4e5",
+          "type": "tf",
+          "statement": "Si un modelo de lenguaje responde con mucha seguridad, su respuesta es correcta.",
+          "answer": false,
+          "explain": "Los modelos pueden generar información falsa con total aplomo: son las llamadas **alucinaciones**. Verifica los datos importantes en fuentes fiables."
+        },
+        {
+          "id": "u1l4e6",
+          "type": "mc",
+          "prompt": "¿Qué es una «alucinación» en un modelo de lenguaje?",
+          "options": [
+            "Una respuesta plausible pero falsa o inventada",
+            "Un error de conexión a internet",
+            "Una imagen generada por error",
+            "Cuando el modelo se niega a responder"
+          ],
+          "answer": 0,
+          "explain": "El modelo genera texto probable, no necesariamente verdadero. Por eso puede inventar citas, fechas o referencias que suenan creíbles."
+        }
+      ]
+    },
+    {
+      "id": "u1l5",
+      "title": "Desafío de la unidad",
+      "icon": "trophy",
+      "summary": [
+        "¡Unidad 1 completada! Ya sabes qué es la IA, cómo se relaciona con el aprendizaje automático y de dónde viene."
+      ],
+      "steps": [
+        {
+          "id": "u1l5e1",
+          "type": "mc",
+          "prompt": "¿Cuál es un ejemplo de aprendizaje supervisado?",
+          "options": [
+            "Entrenar con radiografías etiquetadas como «sana» o «con fractura»",
+            "Agrupar clientes parecidos sin saber de antemano los grupos",
+            "Un robot que aprende a andar a base de recompensas",
+            "Un programa con reglas fijas para calcular nóminas"
+          ],
+          "answer": 0,
+          "explain": "Hay etiquetas (sana / fractura), así que es supervisado. Agrupar sin etiquetas es no supervisado y el robot con recompensas es aprendizaje por refuerzo."
+        },
+        {
+          "id": "u1l5e2",
+          "type": "order",
+          "prompt": "Ordena los pasos típicos de un proyecto de aprendizaje automático.",
+          "items": [
+            "Reunir datos",
+            "Limpiar y etiquetar los datos",
+            "Entrenar el modelo",
+            "Evaluarlo con datos que no ha visto",
+            "Ponerlo en uso"
+          ],
+          "explain": "Sin buenos datos no hay buen modelo, y sin evaluar con datos nuevos no sabemos si de verdad generaliza."
+        },
+        {
+          "id": "u1l5e3",
+          "type": "tf",
+          "statement": "Un modelo debe evaluarse con datos que no vio durante el entrenamiento.",
+          "answer": true,
+          "explain": "Si lo evaluamos con los mismos datos, podría haberlos memorizado y parecer mejor de lo que es. Por eso se reserva un conjunto de prueba."
+        },
+        {
+          "id": "u1l5e4",
+          "type": "fill",
+          "prompt": "El perceptrón calcula una suma ___ de sus entradas y luego aplica un umbral.",
+          "options": ["ponderada", "aleatoria", "cuadrada"],
+          "answer": "ponderada",
+          "explain": "Cada entrada se multiplica por su peso: eso es una suma ponderada. Luego se suma el sesgo y se compara con 0."
+        },
+        {
+          "id": "u1l5e5",
+          "type": "mc",
+          "prompt": "Si subes mucho la temperatura de un modelo de lenguaje, sus respuestas serán…",
+          "options": ["Más variadas e impredecibles", "Siempre idénticas", "Más cortas", "Más correctas"],
+          "answer": 0,
+          "explain": "Una temperatura alta reparte la probabilidad entre más tokens, así que el resultado varía más entre ejecuciones."
+        },
+        {
+          "id": "u1l5e6",
+          "type": "classify",
+          "prompt": "¿IA estrecha o IA general?",
+          "categories": ["IA estrecha", "IA general"],
+          "items": [
+            { "text": "Un traductor automático", "cat": 0 },
+            { "text": "Un sistema que aprende cualquier tarea intelectual humana", "cat": 1 },
+            { "text": "Un detector de fraudes con tarjeta", "cat": 0 },
+            { "text": "Un programa campeón de Go", "cat": 0 }
+          ],
+          "explain": "Todos los sistemas reales de la lista son IA estrecha. La IA general sigue siendo hipotética."
+        },
+        {
+          "id": "u1l5e7",
+          "type": "match",
+          "prompt": "Repaso rápido: empareja.",
+          "pairs": [
+            ["Token", "Fragmento de texto que procesa un modelo"],
+            ["Peso", "Importancia de una entrada en una neurona"],
+            ["Etiqueta", "Respuesta correcta de un ejemplo"],
+            ["Alucinación", "Respuesta inventada que suena creíble"]
+          ],
+          "explain": "Estos cuatro conceptos volverán en las próximas unidades: redes neuronales, datos y modelos de lenguaje."
+        }
+      ]
+    }
+  ]
+}

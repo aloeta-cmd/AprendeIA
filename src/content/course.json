@@ -1,0 +1,15 @@
+{
+  "units": [
+    { "id": "u1", "title": "¿Qué es la IA?", "subtitle": "Conceptos, tipos e historia", "hue": 262, "ready": true },
+    { "id": "u2", "title": "Datos y aprendizaje automático", "subtitle": "Datasets, etiquetas, entrenamiento y prueba", "hue": 32, "ready": false },
+    { "id": "u3", "title": "Regresión y clasificación", "subtitle": "Predecir números y categorías", "hue": 200, "ready": false },
+    { "id": "u4", "title": "Redes neuronales", "subtitle": "Perceptrón, capas, activaciones y retropropagación", "hue": 300, "ready": false },
+    { "id": "u5", "title": "Entrenamiento", "subtitle": "Pérdida, gradiente y sobreajuste", "hue": 12, "ready": false },
+    { "id": "u6", "title": "Visión por computadora", "subtitle": "Píxeles, convoluciones y detección", "hue": 185, "ready": false },
+    { "id": "u7", "title": "Lenguaje: embeddings y transformers", "subtitle": "Vectores de palabras y atención", "hue": 235, "ready": false },
+    { "id": "u8", "title": "Modelos de lenguaje (LLMs)", "subtitle": "Tokens, contexto, prompting, temperatura, RAG y agentes", "hue": 280, "ready": false },
+    { "id": "u9", "title": "IA generativa de imágenes", "subtitle": "Del ruido a la imagen: difusión", "hue": 330, "ready": false },
+    { "id": "u10", "title": "Ética, sesgos y seguridad", "subtitle": "Usar la IA con responsabilidad", "hue": 45, "ready": false },
+    { "id": "u11", "title": "IA en la práctica", "subtitle": "Usar modelos mediante APIs", "hue": 210, "ready": false }
+  ]
+}
