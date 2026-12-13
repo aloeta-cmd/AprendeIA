@@ -13,7 +13,12 @@ describe('frontera', () => {
     const line = { angle: 0, offset: 0 };
     expect(boundarySide(line, { x: 0.9, y: 0.1 })).toBe(1);
     expect(boundarySide(line, { x: 0.1, y: 0.9 })).toBe(0);
-    expect(boundaryAccuracy(line, [{ x: 0.9, y: 0, label: 1 }, { x: 0.1, y: 0, label: 1 }])).toBe(0.5);
+    expect(
+      boundaryAccuracy(line, [
+        { x: 0.9, y: 0, label: 1 },
+        { x: 0.1, y: 0, label: 1 },
+      ]),
+    ).toBe(0.5);
   });
 });
 
@@ -37,7 +42,11 @@ describe('softmax con temperatura', () => {
 });
 
 describe('regresión', () => {
-  const pts = [{ x: 0, y: 1 }, { x: 1, y: 3 }, { x: 2, y: 5 }];
+  const pts = [
+    { x: 0, y: 1 },
+    { x: 1, y: 3 },
+    { x: 2, y: 5 },
+  ];
   it('ECM es 0 con la recta exacta y crece al alejarse', () => {
     expect(mse(2, 1, pts)).toBe(0);
     expect(mse(2, 2, pts)).toBe(1);

@@ -7,10 +7,18 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { placementTiers, tierQuestions } from '../src/lib/placement.js';
 
 const URL_BASE = process.argv[2] || process.env.SMOKE_URL || 'http://localhost:4391/AprendeIA/';
 const PORT = 9300 + Math.floor(Math.random() * 600);
-const CANDIDATES = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'];
+const CANDIDATES = [
+  process.env.CHROME,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+];
 const CHROME = CANDIDATES.find((p) => p && existsSync(p));
 if (!CHROME) throw new Error('No se encontró Chrome; define CHROME=/ruta/al/navegador');
 
@@ -19,9 +27,29 @@ const MIN_FPS = 45;
 const MAX_LOAD_MS = 1500;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = mkdtempSync(join(tmpdir(), 'aprendeia-smoke-'));
-const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--no-sandbox', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(
+  CHROME,
+  [
+    '--headless=new',
+    `--remote-debugging-port=${PORT}`,
+    `--user-data-dir=${profile}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-gpu',
+    '--no-sandbox',
+    'about:blank',
+  ],
+  { stdio: 'ignore' },
+);
 const failures = [];
-const cleanup = () => { chrome.kill(); try { rmSync(profile, { recursive: true, force: true }); } catch {} };
+const cleanup = () => {
+  chrome.kill();
+  try {
+    rmSync(profile, { recursive: true, force: true });
+  } catch {
+    /* ya borrado */
+  }
+};
 process.on('exit', cleanup);
 
 async function connect() {
@@ -29,7 +57,9 @@ async function connect() {
     try {
       const page = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find((t) => t.type === 'page');
       if (page) return page.webSocketDebuggerUrl;
-    } catch {}
+    } catch {
+      /* Chrome aún arrancando */
+    }
     await sleep(200);
   }
   throw new Error('Chrome no respondió');
@@ -41,21 +71,35 @@ const pending = new Map();
 const errors = [];
 ws.onmessage = (m) => {
   const d = JSON.parse(m.data);
-  if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); }
+  if (d.id && pending.has(d.id)) {
+    pending.get(d.id)(d);
+    pending.delete(d.id);
+  }
   if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text);
   if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errors.push(d.params.args.map((a) => a.value ?? a.description).join(' '));
 };
-const send = (method, params = {}) => new Promise((r) => { const id = ++seq; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+const send = (method, params = {}) =>
+  new Promise((r) => {
+    const id = ++seq;
+    pending.set(id, r);
+    ws.send(JSON.stringify({ id, method, params }));
+  });
 async function ev(expression) {
   const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
   if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? 'error al evaluar');
   return r.result?.result?.value;
 }
 async function waitFor(expr, ms = 8000) {
-  for (let t = 0; t < ms; t += 100) { if (await ev(`!!(${expr})`)) return; await sleep(100); }
+  for (let t = 0; t < ms; t += 100) {
+    if (await ev(`!!(${expr})`)) return;
+    await sleep(100);
+  }
   throw new Error('Tiempo agotado esperando: ' + expr);
 }
-function check(cond, msg) { if (!cond) failures.push(msg); console.log(`${cond ? '✓' : '✗'} ${msg}`); }
+function check(cond, msg) {
+  if (!cond) failures.push(msg);
+  console.log(`${cond ? '✓' : '✗'} ${msg}`);
+}
 
 await send('Runtime.enable');
 await send('Page.enable');
@@ -74,9 +118,21 @@ async function answer(s, ui) {
   if (s.type === 'mc') await ev(`$click(${q(s.options[s.answer])})`);
   else if (s.type === 'tf') await ev(`$click(${q(s.answer ? ui.ex.true : ui.ex.false)})`);
   else if (s.type === 'fill') await ev(`$click(${q(s.answer)})`);
-  else if (s.type === 'order') for (const it of s.items) { await ev(`$click(${q(it)}, '.bank button')`); await sleep(80); }
-  else if (s.type === 'classify') for (let i = 0; i < s.items.length; i++) await ev(`document.querySelectorAll('.classify .item')[${i}].querySelectorAll('button')[${s.items[i].cat}].click()`);
-  else if (s.type === 'match') for (const [a, b] of s.pairs) { await ev(`$click(${q(a)}, '.match .col:first-child button')`); await sleep(80); await ev(`$click(${q(b)}, '.match .col:nth-child(2) button')`); await sleep(80); }
+  else if (s.type === 'order')
+    for (const it of s.items) {
+      await ev(`$click(${q(it)}, '.bank button')`);
+      await sleep(80);
+    }
+  else if (s.type === 'classify')
+    for (let i = 0; i < s.items.length; i++)
+      await ev(`document.querySelectorAll('.classify .item')[${i}].querySelectorAll('button')[${s.items[i].cat}].click()`);
+  else if (s.type === 'match')
+    for (const [a, b] of s.pairs) {
+      await ev(`$click(${q(a)}, '.match .col:first-child button')`);
+      await sleep(80);
+      await ev(`$click(${q(b)}, '.match .col:nth-child(2) button')`);
+      await sleep(80);
+    }
   else throw new Error('Tipo no soportado en la prueba de humo: ' + s.type);
 }
 
@@ -90,7 +146,43 @@ for (const locale of ['es', 'en']) {
   await waitFor(`document.querySelector('#app')?.children.length`);
   await ev(`localStorage.clear(); localStorage.setItem('aprendeia:locale', '${locale}'); true`);
   await send('Page.reload');
-  await waitFor(`document.querySelector('.unit')`);
+  // Bienvenida: en español, prueba de nivel (aprueba el tramo 1 y falla el 2 → unidad 3); en inglés, desde cero.
+  await waitFor(`document.querySelector('.onb-next')`);
+  await ev(`document.querySelector('.onb-next').click()`);
+  await waitFor(`document.querySelector('.goal-pick')`);
+  await ev(`document.querySelector('.onb-next').click()`);
+  await waitFor(`document.querySelector('.onb-test')`);
+  if (locale === 'es') {
+    await ev(`document.querySelector('.onb-test').click()`);
+    const ids = JSON.parse(readFileSync(new URL('../src/content/course.json', import.meta.url))).units.map((u) => u.id);
+    const unitOf = (id) => JSON.parse(readFileSync(new URL(`../src/content/es/units/${id}.json`, import.meta.url)));
+    const tiers = placementTiers(ids);
+    for (const [ti, wantRight] of [
+      [0, true],
+      [1, false],
+    ]) {
+      for (const q of tierQuestions(unitOf(tiers[ti][0]), unitOf(tiers[ti][1]))) {
+        await waitFor(`document.querySelector('.placement .options')`);
+        await ev(HELPERS);
+        const pick =
+          q.type === 'tf' ? (q.answer === wantRight ? ui.ex.true : ui.ex.false) : q.options[wantRight ? q.answer : (q.answer + 1) % q.options.length];
+        await ev(`$click(${JSON.stringify(pick)})`);
+        await ev(`document.querySelector('.lesson-foot .btn').click()`);
+        await waitFor(`document.querySelector('.lesson-foot .btn.ok, .lesson-foot .btn.bad')`);
+        await ev(`document.querySelector('.lesson-foot .btn').click()`);
+        await sleep(80);
+      }
+    }
+    await waitFor(`document.querySelector('.onb .onb-next')`);
+    await ev(`document.querySelector('.onb-next').click()`);
+    await waitFor(`document.querySelector('.unit')`);
+    const placed = await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1')).placement?.unit`);
+    check(placed === 'u3', `prueba de nivel: empieza en ${placed} (esperado u3)`);
+  } else {
+    await ev(`document.querySelector('.onb-scratch').click()`);
+    await waitFor(`document.querySelector('.unit')`);
+    check(true, 'bienvenida completada (desde cero)');
+  }
   const load = await ev(`Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)`);
   check(load <= MAX_LOAD_MS, `carga rápida: DOMContentLoaded en ${load} ms (máximo ${MAX_LOAD_MS})`);
   check((await ev(`document.documentElement.lang`)) === locale, `el documento declara lang="${locale}"`);
@@ -112,7 +204,9 @@ for (const locale of ['es', 'en']) {
   const title = await ev(`document.querySelector('.result h1').textContent`);
   if (locale === 'es') {
     // FPS durante la celebración (confeti + animación de Nodo): fotogramas pintados en 1 s.
-    const fps = await ev(`new Promise((ok) => { let n = 0; const t0 = performance.now(); const f = (t) => { n++; t - t0 < 1000 ? requestAnimationFrame(f) : ok(Math.round((n * 1000) / (t - t0))); }; requestAnimationFrame(f); })`);
+    const fps = await ev(
+      `new Promise((ok) => { let n = 0; const t0 = performance.now(); const f = (t) => { n++; t - t0 < 1000 ? requestAnimationFrame(f) : ok(Math.round((n * 1000) / (t - t0))); }; requestAnimationFrame(f); })`,
+    );
     check(fps >= MIN_FPS, `animación fluida: ${fps} fps (mínimo ${MIN_FPS})`);
   }
   check(title === ui.result.perfect, `lección completa: «${title}»`);
@@ -127,5 +221,8 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
 
 ws.close();
 cleanup();
-if (failures.length) { console.error(`\n${failures.length} fallo(s):\n- ${failures.join('\n- ')}`); process.exit(1); }
+if (failures.length) {
+  console.error(`\n${failures.length} fallo(s):\n- ${failures.join('\n- ')}`);
+  process.exit(1);
+}
 console.log('\nPrueba de humo superada.');

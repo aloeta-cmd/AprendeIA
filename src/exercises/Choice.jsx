@@ -14,16 +14,10 @@ export function MultipleChoice({ ex, value, onChange, locked, seed, result }) {
         if (locked && orig === ex.answer && result) cls = 'correct';
         else if (locked && selected) cls = result ? 'correct' : 'wrong';
         return (
-          <button
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            class={`option ${cls}`}
-            disabled={locked}
-            onClick={() => onChange(orig)}
-            data-key={i + 1}
-          >
-            <span class="key" aria-hidden="true">{i + 1}</span>
+          <button type="button" role="radio" aria-checked={selected} class={`option ${cls}`} disabled={locked} onClick={() => onChange(orig)} data-key={i + 1}>
+            <span class="key" aria-hidden="true">
+              {i + 1}
+            </span>
             {ex.options[orig]}
             {cls && <Mark ok={cls === 'correct'} />}
           </button>
@@ -46,7 +40,9 @@ export function TrueFalse({ ex, value, onChange, locked, result }) {
           const cls = locked && selected ? (result ? 'correct' : 'wrong') : '';
           return (
             <button type="button" role="radio" aria-checked={selected} class={`option ${cls}`} disabled={locked} onClick={() => onChange(v)} data-key={i + 1}>
-              <span class="key" aria-hidden="true">{i + 1}</span>
+              <span class="key" aria-hidden="true">
+                {i + 1}
+              </span>
               {label}
               {cls && <Mark ok={cls === 'correct'} />}
             </button>

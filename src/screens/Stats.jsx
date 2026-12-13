@@ -15,17 +15,25 @@ function XpChart({ state, now }) {
   });
   const [hover, setHover] = useState(null);
   const max = Math.max(state.dailyGoal, ...days.map((d) => d.xp));
-  const W = 320, H = 150, B = 22, L = 4, bw = (W - L) / 14;
+  const W = 320,
+    H = 150,
+    B = 22,
+    L = 4,
+    bw = (W - L) / 14;
   const y = (v) => H - B - (v / max) * (H - B - 18);
   const goalY = y(state.dailyGoal);
   return (
     <figure class="card chart" style="margin:0">
-      <figcaption><h2 style="margin:0 0 6px">{t('stats.xpPerDay')}</h2></figcaption>
+      <figcaption>
+        <h2 style="margin:0 0 6px">{t('stats.xpPerDay')}</h2>
+      </figcaption>
       <div style="position:relative">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('stats.chartLabel')}>
           <line x1={L} x2={W} y1={H - B} y2={H - B} stroke="var(--line)" stroke-width="1" />
           <line x1={L} x2={W} y1={goalY} y2={goalY} stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="3 4" />
-          <text x={L + 2} y={goalY - 4} font-size="10" fill="var(--ink-soft)">{t('stats.goalLine', { goal: state.dailyGoal })}</text>
+          <text x={L + 2} y={goalY - 4} font-size="10" fill="var(--ink-soft)">
+            {t('stats.goalLine', { goal: state.dailyGoal })}
+          </text>
           {days.map((d, i) => {
             const x = L + i * bw + 1;
             const w = bw - 2; // 2px de separación entre barras
@@ -42,7 +50,9 @@ function XpChart({ state, now }) {
                   />
                 )}
                 {(i % 2 === 1 || i === 13) && (
-                  <text x={L + i * bw + bw / 2} y={H - 6} text-anchor="middle" font-size="9" fill="var(--ink-soft)">{new Date(d.t).getDate()}</text>
+                  <text x={L + i * bw + bw / 2} y={H - 6} text-anchor="middle" font-size="9" fill="var(--ink-soft)">
+                    {new Date(d.t).getDate()}
+                  </text>
                 )}
               </g>
             );
@@ -57,8 +67,20 @@ function XpChart({ state, now }) {
       </div>
       <table class="sr-only">
         <caption>{t('stats.xpPerDay')}</caption>
-        <thead><tr><th>{t('stats.day')}</th><th>XP</th></tr></thead>
-        <tbody>{days.map((d) => <tr><td>{fmtDay(d.t)}</td><td>{d.xp}</td></tr>)}</tbody>
+        <thead>
+          <tr>
+            <th>{t('stats.day')}</th>
+            <th>XP</th>
+          </tr>
+        </thead>
+        <tbody>
+          {days.map((d) => (
+            <tr>
+              <td>{fmtDay(d.t)}</td>
+              <td>{d.xp}</td>
+            </tr>
+          ))}
+        </tbody>
       </table>
     </figure>
   );
@@ -71,20 +93,39 @@ function StreakCalendar({ state, now }) {
   const start = now - (mondayOffset + 28) * DAY;
   const cells = Array.from({ length: 35 }, (_, i) => {
     const ts = start + i * DAY;
-    return { t: ts, xp: ts > now ? null : state.xpByDay[dayKey(ts)] ?? 0 };
+    return { t: ts, xp: ts > now ? null : (state.xpByDay[dayKey(ts)] ?? 0) };
   });
   const level = (xp) => (xp === null ? 'future' : xp === 0 ? 'l0' : xp < state.dailyGoal ? 'l1' : xp < state.dailyGoal * 2 ? 'l2' : 'l3');
   return (
     <section class="card" aria-labelledby="h-cal">
-      <h2 id="h-cal" class="row"><Icon name="flame" width="22" height="22" style="color:var(--amber)" /> {t('stats.streak', { n: currentStreak(state.streak, dayKey(now)), best: state.streak.best })}</h2>
+      <h2 id="h-cal" class="row">
+        <Icon name="flame" width="22" height="22" style="color:var(--amber)" />{' '}
+        {t('stats.streak', { n: currentStreak(state.streak, dayKey(now)), best: state.streak.best })}
+      </h2>
       <div class="cal" role="group" aria-label={t('stats.calLabel')}>
-        {t('stats.dowMon').split('|').map((d) => <span class="cal-h" aria-hidden="true">{d}</span>)}
+        {t('stats.dowMon')
+          .split('|')
+          .map((d) => (
+            <span class="cal-h" aria-hidden="true">
+              {d}
+            </span>
+          ))}
         {cells.map((c) => (
-          <span class={`cal-c ${level(c.xp)} ${dayKey(c.t) === dayKey(now) ? 'today' : ''}`} role="img" title={c.xp === null ? '' : `${fmtDay(c.t)}: ${c.xp} XP`} aria-label={c.xp === null ? t('stats.future') : `${fmtDay(c.t)}: ${c.xp} XP`} />
+          <span
+            class={`cal-c ${level(c.xp)} ${dayKey(c.t) === dayKey(now) ? 'today' : ''}`}
+            role="img"
+            title={c.xp === null ? '' : `${fmtDay(c.t)}: ${c.xp} XP`}
+            aria-label={c.xp === null ? t('stats.future') : `${fmtDay(c.t)}: ${c.xp} XP`}
+          />
         ))}
       </div>
       <div class="cal-legend" aria-hidden="true">
-        <span>{t('stats.none')}</span><i class="cal-c l0" /><i class="cal-c l1" /><i class="cal-c l2" /><i class="cal-c l3" /><span>{t('stats.double')}</span>
+        <span>{t('stats.none')}</span>
+        <i class="cal-c l0" />
+        <i class="cal-c l1" />
+        <i class="cal-c l2" />
+        <i class="cal-c l3" />
+        <span>{t('stats.double')}</span>
       </div>
     </section>
   );

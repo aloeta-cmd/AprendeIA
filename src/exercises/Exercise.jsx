@@ -28,7 +28,25 @@ import { ApiCostSim } from '../sims/ApiCost.jsx';
 /** Etiqueta de cada tipo de ejercicio en el idioma activo. */
 export const KIND_LABEL = () => Object.fromEntries(GRADED_TYPES.map((k) => [k, t(`kind.${k}`)]));
 
-const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim, network: NetworkSim, gradient: GradientSim, tokenizer: TokenizerSim, attention: AttentionSim, topp: TopPSim, overfit: OverfitSim, curves: CurvesSim, pixels: PixelsSim, convolution: ConvolutionSim, diffusion: DiffusionSim, fairness: FairnessSim, apicost: ApiCostSim };
+const SIMS = {
+  neuron: NeuronSim,
+  boundary: BoundarySim,
+  temperature: TemperatureSim,
+  regression: RegressionSim,
+  knn: KnnSim,
+  network: NetworkSim,
+  gradient: GradientSim,
+  tokenizer: TokenizerSim,
+  attention: AttentionSim,
+  topp: TopPSim,
+  overfit: OverfitSim,
+  curves: CurvesSim,
+  pixels: PixelsSim,
+  convolution: ConvolutionSim,
+  diffusion: DiffusionSim,
+  fairness: FairnessSim,
+  apicost: ApiCostSim,
+};
 /** Simulaciones registradas (deben coincidir con el esquema de contenido). */
 export const SIM_NAMES = Object.keys(SIMS);
 

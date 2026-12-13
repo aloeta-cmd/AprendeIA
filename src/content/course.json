@@ -1,10 +1,7 @@
 {
   "$schema": "./schema/course.schema.json",
   "defaultLocale": "es",
-  "locales": [
-    "es",
-    "en"
-  ],
+  "locales": ["es", "en"],
   "units": [
     {
       "id": "u1",

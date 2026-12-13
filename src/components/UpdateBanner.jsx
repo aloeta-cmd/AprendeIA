@@ -1,9 +1,11 @@
 // Registra el service worker y avisa cuando hay una versión nueva esperando.
+// Con `quiet` (durante una lección) no interrumpe: el aviso aparece al volver a la ruta.
 import { useEffect, useState } from 'preact/hooks';
 import { t } from '../i18n/index.js';
 
-export function UpdateBanner({ top = false }) {
+export function UpdateBanner({ quiet = false }) {
   const [waiting, setWaiting] = useState(null);
+  const [later, setLater] = useState(false);
 
   useEffect(() => {
     if (!('serviceWorker' in navigator) || import.meta.env.DEV) return;
@@ -31,10 +33,13 @@ export function UpdateBanner({ top = false }) {
       .catch(() => {});
   }, []);
 
-  if (!waiting) return null;
+  if (!waiting || quiet || later) return null;
   return (
-    <div class={`update ${top ? 'top' : ''}`} role="alert">
+    <div class="update" role="status">
       <span>{t('app.update')}</span>
+      <button type="button" class="link-btn later" onClick={() => setLater(true)}>
+        {t('app.updateLater')}
+      </button>
       <button type="button" class="btn amber small" onClick={() => waiting.postMessage('SKIP_WAITING')}>
         {t('app.updateBtn')}
       </button>

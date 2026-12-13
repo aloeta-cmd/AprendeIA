@@ -54,36 +54,90 @@
     "mc": {
       "required": ["prompt", "options", "answer", "explain"],
       "additionalProperties": false,
-      "properties": { "id": true, "type": true, "prompt": { "$ref": "#/$defs/text" }, "options": { "type": "array", "minItems": 2, "maxItems": 6, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } }, "answer": { "type": "integer", "minimum": 0 }, "explain": { "$ref": "#/$defs/text" } }
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": { "$ref": "#/$defs/text" },
+        "options": { "type": "array", "minItems": 2, "maxItems": 6, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "answer": { "type": "integer", "minimum": 0 },
+        "explain": { "$ref": "#/$defs/text" }
+      }
     },
     "tf": {
       "required": ["statement", "answer", "explain"],
       "additionalProperties": false,
-      "properties": { "id": true, "type": true, "statement": { "$ref": "#/$defs/text" }, "answer": { "type": "boolean" }, "explain": { "$ref": "#/$defs/text" } }
+      "properties": {
+        "id": true,
+        "type": true,
+        "statement": { "$ref": "#/$defs/text" },
+        "answer": { "type": "boolean" },
+        "explain": { "$ref": "#/$defs/text" }
+      }
     },
     "order": {
       "required": ["prompt", "items", "explain"],
       "additionalProperties": false,
-      "properties": { "id": true, "type": true, "prompt": { "$ref": "#/$defs/text" }, "items": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "$ref": "#/$defs/text" }, "description": "En el orden correcto (se barajan al mostrarse)" }, "explain": { "$ref": "#/$defs/text" } }
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": { "$ref": "#/$defs/text" },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" },
+          "description": "En el orden correcto (se barajan al mostrarse)"
+        },
+        "explain": { "$ref": "#/$defs/text" }
+      }
     },
     "match": {
       "required": ["prompt", "pairs", "explain"],
       "additionalProperties": false,
-      "properties": { "id": true, "type": true, "prompt": { "$ref": "#/$defs/text" }, "pairs": { "type": "array", "minItems": 3, "maxItems": 6, "items": { "type": "array", "prefixItems": [{ "$ref": "#/$defs/text" }, { "$ref": "#/$defs/text" }], "items": false, "minItems": 2 } }, "explain": { "$ref": "#/$defs/text" } }
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": { "$ref": "#/$defs/text" },
+        "pairs": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": { "type": "array", "prefixItems": [{ "$ref": "#/$defs/text" }, { "$ref": "#/$defs/text" }], "items": false, "minItems": 2 }
+        },
+        "explain": { "$ref": "#/$defs/text" }
+      }
     },
     "fill": {
       "required": ["prompt", "options", "answer", "explain"],
       "additionalProperties": false,
-      "properties": { "id": true, "type": true, "prompt": { "type": "string", "pattern": "___" }, "options": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } }, "answer": { "$ref": "#/$defs/text" }, "accept": { "type": "array", "items": { "type": "string" }, "description": "Otras respuestas que también se aceptan" }, "explain": { "$ref": "#/$defs/text" } }
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": { "type": "string", "pattern": "___" },
+        "options": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "answer": { "$ref": "#/$defs/text" },
+        "accept": { "type": "array", "items": { "type": "string" }, "description": "Otras respuestas que también se aceptan" },
+        "explain": { "$ref": "#/$defs/text" }
+      }
     },
     "classify": {
       "required": ["prompt", "categories", "items", "explain"],
       "additionalProperties": false,
       "properties": {
-        "id": true, "type": true,
+        "id": true,
+        "type": true,
         "prompt": { "$ref": "#/$defs/text" },
         "categories": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/$defs/text" } },
-        "items": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["text", "cat"], "additionalProperties": false, "properties": { "text": { "$ref": "#/$defs/text" }, "cat": { "type": "integer", "minimum": 0 } } } },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["text", "cat"],
+            "additionalProperties": false,
+            "properties": { "text": { "$ref": "#/$defs/text" }, "cat": { "type": "integer", "minimum": 0 } }
+          }
+        },
         "explain": { "$ref": "#/$defs/text" }
       }
     },
@@ -91,7 +145,27 @@
       "description": "Mini simulación. Los parámetros dependen de «sim»; su coherencia (que tenga solución) la comprueban las pruebas.",
       "required": ["sim", "prompt", "explain"],
       "properties": {
-        "sim": { "enum": ["neuron", "boundary", "temperature", "regression", "knn", "gradient", "network", "tokenizer", "attention", "topp", "overfit", "curves", "pixels", "convolution", "diffusion", "fairness", "apicost"] },
+        "sim": {
+          "enum": [
+            "neuron",
+            "boundary",
+            "temperature",
+            "regression",
+            "knn",
+            "gradient",
+            "network",
+            "tokenizer",
+            "attention",
+            "topp",
+            "overfit",
+            "curves",
+            "pixels",
+            "convolution",
+            "diffusion",
+            "fairness",
+            "apicost"
+          ]
+        },
         "prompt": { "$ref": "#/$defs/text" },
         "hint": { "$ref": "#/$defs/text" },
         "explain": { "$ref": "#/$defs/text" }
@@ -101,14 +175,26 @@
       "required": ["prompt", "segments", "explain"],
       "additionalProperties": false,
       "properties": {
-        "id": true, "type": true,
+        "id": true,
+        "type": true,
         "prompt": { "$ref": "#/$defs/text" },
         "question": { "type": "string" },
         "kindLabel": { "type": "string" },
         "who": { "type": "string" },
         "spotHint": { "type": "string" },
         "groupLabel": { "type": "string" },
-        "segments": { "type": "array", "minItems": 3, "items": { "type": "object", "required": ["text", "wrong"], "additionalProperties": false, "properties": { "text": { "$ref": "#/$defs/text" }, "wrong": { "type": "boolean" }, "why": { "type": "string" } }, "if": { "properties": { "wrong": { "const": true } } }, "then": { "required": ["why"] } } },
+        "segments": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["text", "wrong"],
+            "additionalProperties": false,
+            "properties": { "text": { "$ref": "#/$defs/text" }, "wrong": { "type": "boolean" }, "why": { "type": "string" } },
+            "if": { "properties": { "wrong": { "const": true } } },
+            "then": { "required": ["why"] }
+          }
+        },
         "explain": { "$ref": "#/$defs/text" }
       }
     }

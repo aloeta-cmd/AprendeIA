@@ -21,6 +21,7 @@ for (const u of units.filter((x) => x.ready && x.lessons.length)) {
   ACHIEVEMENTS.push({
     id: `unit-${u.id}`,
     icon: 'trophy',
+    hue: u.hue,
     vars: { n: u.index + 1 },
     test: (s) => !!s.completed[last],
   });
@@ -28,8 +29,7 @@ for (const u of units.filter((x) => x.ready && x.lessons.length)) {
 
 // Completar todas las lecciones disponibles del curso.
 const allIds = units.filter((x) => x.ready).flatMap((u) => u.lessons.map((l) => l.id));
-if (allIds.length)
-  ACHIEVEMENTS.push({ id: 'course', icon: 'star', test: (s) => allIds.every((id) => s.completed[id]) });
+if (allIds.length) ACHIEVEMENTS.push({ id: 'course', icon: 'star', hue: 45, tier: 'gold', test: (s) => allIds.every((id) => s.completed[id]) });
 
 /** Título y descripción traducidos (los textos viven en src/i18n/<idioma>.json → «ach»). */
 export const achTitle = (a) => t(`ach.${a.id}.title`, a.vars);

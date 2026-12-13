@@ -13,7 +13,13 @@ describe('checkAnswer', () => {
     expect(checkAnswer(order, [0, 1, 2])).toBe(true);
     expect(checkAnswer(order, [1, 0, 2])).toBe(false);
     expect(checkAnswer(order, [0, 1])).toBe(false);
-    const match = { type: 'match', pairs: [['a', '1'], ['b', '2']] };
+    const match = {
+      type: 'match',
+      pairs: [
+        ['a', '1'],
+        ['b', '2'],
+      ],
+    };
     expect(checkAnswer(match, [0, 1])).toBe(true);
     expect(checkAnswer(match, [1, 0])).toBe(false);
   });
@@ -30,7 +36,14 @@ describe('checkAnswer', () => {
     expect(checkAnswer(ex, [0, null])).toBe(false);
   });
   it('simulación', () => {
-    const ex = { type: 'sim', sim: 'neuron', rows: [{ x: [1, 1], y: 1 }, { x: [0, 0], y: 0 }] };
+    const ex = {
+      type: 'sim',
+      sim: 'neuron',
+      rows: [
+        { x: [1, 1], y: 1 },
+        { x: [0, 0], y: 0 },
+      ],
+    };
     expect(checkAnswer(ex, { weights: [1, 1], bias: -1.5 })).toBe(true);
     expect(checkAnswer(ex, { weights: [0, 0], bias: 0 })).toBe(false);
   });

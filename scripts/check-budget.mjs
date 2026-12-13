@@ -37,4 +37,7 @@ for (const [name, kb, max] of rows) {
   console.log(`${pass ? '✓' : '✗'} ${name.padEnd(30)} ${kb.toFixed(1).padStart(6)} KB / ${max} KB`);
 }
 console.log(`  (${units.length} fragmentos de unidad cargados bajo demanda)`);
-if (!ok) { console.error('Presupuesto de tamaño superado.'); process.exit(1); }
+if (!ok) {
+  console.error('Presupuesto de tamaño superado.');
+  process.exit(1);
+}

@@ -14,10 +14,10 @@ const steps = fullLessons.flatMap((l) => l.steps.map((s) => ({ ...s, lesson: l.i
 
 function solveSim(s) {
   if (s.sim === 'neuron') {
-    const { w, b, step } = s.range;
-    const vals = (lo, hi) => Array.from({ length: Math.round((hi - lo) / step) + 1 }, (_, i) => lo + i * step);
-    for (const w1 of vals(...w)) for (const w2 of vals(...w)) for (const bb of vals(...b))
-      if (neuronSolves([w1, w2], bb, s.rows)) return { weights: [w1, w2], bias: bb };
+    const { w, b, step: inc } = s.range;
+    const vals = (lo, hi) => Array.from({ length: Math.round((hi - lo) / inc) + 1 }, (_, i) => lo + i * inc);
+    for (const w1 of vals(...w))
+      for (const w2 of vals(...w)) for (const bb of vals(...b)) if (neuronSolves([w1, w2], bb, s.rows)) return { weights: [w1, w2], bias: bb };
   }
   if (s.sim === 'boundary') {
     for (let angle = 0; angle < 360; angle += 5)
@@ -50,9 +50,9 @@ function solveSim(s) {
   if (s.sim === 'gradient') {
     for (let lr = s.range[0]; lr <= s.range[1] + 1e-9; lr += s.range[2]) {
       let w = s.initial.w;
-      for (let steps = 1; steps <= (s.maxSteps ?? 50); steps++) {
+      for (let n = 1; n <= (s.maxSteps ?? 50); n++) {
         w = gdStep(s.f, w, lr);
-        if (simSolved(s, { w, steps })) return { w, steps, lr };
+        if (simSolved(s, { w, steps: n })) return { w, steps: n, lr };
       }
     }
   }
@@ -67,8 +67,7 @@ function solveSim(s) {
       }
   }
   if (s.sim === 'overfit') {
-    if (s.controls.includes('degree'))
-      for (let degree = 1; degree <= s.maxDegree; degree++) if (simSolved(s, { degree })) return { degree };
+    if (s.controls.includes('degree')) for (let degree = 1; degree <= s.maxDegree; degree++) if (simSolved(s, { degree })) return { degree };
     if (s.controls.includes('lambda'))
       for (let l = -6; l <= 0; l += 0.5) {
         const st = { degree: s.degree, lambda: l <= -6 ? 0 : 10 ** l };
@@ -99,8 +98,10 @@ function solveSim(s) {
     return null;
   }
   if (s.sim === 'apicost') {
-    for (const m of s.models) for (let chunks = 0; chunks <= s.maxChunks; chunks++) for (let outTokens = 100; outTokens <= 1000; outTokens += 100)
-      if (simSolved(s, { model: m.id, chunks, outTokens })) return { model: m.id, chunks, outTokens };
+    for (const m of s.models)
+      for (let chunks = 0; chunks <= s.maxChunks; chunks++)
+        for (let outTokens = 100; outTokens <= 1000; outTokens += 100)
+          if (simSolved(s, { model: m.id, chunks, outTokens })) return { model: m.id, chunks, outTokens };
     return null;
   }
   if (s.sim === 'knn') {
@@ -146,7 +147,12 @@ describe('contenido', () => {
         break;
       case 'order':
         expect(s.items.length).toBeGreaterThanOrEqual(3);
-        expect(checkAnswer(s, s.items.map((_, i) => i))).toBe(true);
+        expect(
+          checkAnswer(
+            s,
+            s.items.map((_, i) => i),
+          ),
+        ).toBe(true);
         break;
       case 'match':
         expect(s.pairs.length).toBeGreaterThanOrEqual(3);
@@ -158,16 +164,21 @@ describe('contenido', () => {
         break;
       case 'classify':
         expect(s.categories.length).toBeGreaterThanOrEqual(2);
-        for (const it of s.items) expect(it.cat).toBeLessThan(s.categories.length);
+        for (const item of s.items) expect(item.cat).toBeLessThan(s.categories.length);
         // cada categoría tiene al menos un ejemplo
-        s.categories.forEach((_, ci) => expect(s.items.some((it) => it.cat === ci)).toBe(true));
+        s.categories.forEach((_, ci) => expect(s.items.some((item) => item.cat === ci)).toBe(true));
         break;
       case 'spot':
         expect(s.segments.length).toBeGreaterThanOrEqual(3);
         expect(s.segments.some((x) => x.wrong)).toBe(true);
         expect(s.segments.some((x) => !x.wrong)).toBe(true);
         for (const x of s.segments.filter((y) => y.wrong)) expect(x.why, 'cada error explica por qué').toBeTruthy();
-        expect(checkAnswer(s, s.segments.map((x, i) => (x.wrong ? i : -1)).filter((i) => i >= 0))).toBe(true);
+        expect(
+          checkAnswer(
+            s,
+            s.segments.map((x, i) => (x.wrong ? i : -1)).filter((i) => i >= 0),
+          ),
+        ).toBe(true);
         break;
       case 'sim': {
         if (s.sim === 'attention') {
@@ -196,7 +207,6 @@ describe('contenido', () => {
     expect(isLessonUnlocked(allLessons[1].id, { [allLessons[0].id]: {} })).toBe(true);
   });
   it('softmax de cada simulación de temperatura suma 1', () => {
-    for (const s of steps.filter((x) => x.sim === 'temperature'))
-      expect(softmax(s.logits, 1).reduce((a, b) => a + b)).toBeCloseTo(1);
+    for (const s of steps.filter((x) => x.sim === 'temperature')) expect(softmax(s.logits, 1).reduce((a, b) => a + b)).toBeCloseTo(1);
   });
 });

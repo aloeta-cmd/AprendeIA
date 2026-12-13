@@ -12,6 +12,7 @@ import { LessonPlayer } from './screens/LessonPlayer.jsx';
 import { Review } from './screens/Review.jsx';
 import { Profile } from './screens/Profile.jsx';
 import { Stats } from './screens/Stats.jsx';
+import { Onboarding } from './screens/Onboarding.jsx';
 
 function TopBar({ state, now }) {
   const streak = currentStreak(state.streak, dayKey(now));
@@ -28,7 +29,11 @@ function TopBar({ state, now }) {
       </span>
       <span class={`chip energy ${hearts ? '' : 'off'}`} title={nextInMs ? t('app.energyNext', { mins }) : t('app.energyFull')}>
         <Icon name="bolt" /> {hearts}
-        <span class="sr-only"> {t('app.energySr')}{nextInMs ? t('app.energyNextSr', { mins }) : ''}</span>
+        <span class="sr-only">
+          {' '}
+          {t('app.energySr')}
+          {nextInMs ? t('app.energyNextSr', { mins }) : ''}
+        </span>
       </span>
     </header>
   );
@@ -75,12 +80,23 @@ export function App() {
   const now = useNow(30000);
   const path = useRoute();
 
+  if (!state.onboarded) {
+    return (
+      <>
+        <main id="contenido" tabIndex={-1}>
+          <Onboarding />
+        </main>
+        <UpdateBanner />
+      </>
+    );
+  }
+
   const lessonMatch = path.match(/^\/leccion\/([\w-]+)$/);
   if (lessonMatch && getLessonMeta(lessonMatch[1])) {
     return (
       <>
         <LessonRoute id={lessonMatch[1]} />
-        <UpdateBanner top />
+        <UpdateBanner quiet />
       </>
     );
   }
@@ -88,7 +104,7 @@ export function App() {
     return (
       <>
         <Review start />
-        <UpdateBanner top />
+        <UpdateBanner quiet />
       </>
     );
   }
@@ -102,11 +118,20 @@ export function App() {
 
   return (
     <div class="app">
-      <a class="skip" href="#contenido" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus(); }}>
+      <a
+        class="skip"
+        href="#contenido"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('contenido')?.focus();
+        }}
+      >
         {t('app.skip')}
       </a>
       <TopBar state={state} now={now} />
-      <main id="contenido" tabIndex={-1}>{screen}</main>
+      <main id="contenido" tabIndex={-1}>
+        {screen}
+      </main>
       <TabBar path={path} due={due} />
       <UpdateBanner />
     </div>

@@ -1,0 +1,9 @@
+dist/
+coverage/
+.lighthouseci/
+package-lock.json
+public/
+# Instrucciones del proyecto: se dejan tal como están escritas.
+CLAUDE.md
+# CSS compacto a propósito (una regla por línea); se revisa a mano.
+src/styles.css

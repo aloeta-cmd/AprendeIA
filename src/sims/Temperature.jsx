@@ -21,7 +21,9 @@ export function TemperatureSim({ ex, value, onChange, locked }) {
         {ex.tokens.map((tok, i) => (
           <div class={`bar ${i === ex.goal.token ? 'goal' : ''}`} role="listitem">
             <span>{tok}</span>
-            <div class="track" aria-hidden="true"><div class="fill" style={{ width: `${probs[i] * 100}%` }} /></div>
+            <div class="track" aria-hidden="true">
+              <div class="fill" style={{ width: `${probs[i] * 100}%` }} />
+            </div>
             <output>{fmtPct(probs[i])}</output>
           </div>
         ))}
@@ -41,8 +43,12 @@ export function TemperatureSim({ ex, value, onChange, locked }) {
         }}
       />
       <div class="row">
-        <button type="button" class="btn ghost small" onClick={sample}>{t('sim.sample5')}</button>
-        <span class="hint" aria-live="polite">{samples.length ? samples.join(' · ') : t('sim.sampleHint')}</span>
+        <button type="button" class="btn ghost small" onClick={sample}>
+          {t('sim.sample5')}
+        </button>
+        <span class="hint" aria-live="polite">
+          {samples.length ? samples.join(' · ') : t('sim.sampleHint')}
+        </span>
       </div>
     </div>
   );

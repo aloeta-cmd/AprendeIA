@@ -12,7 +12,9 @@ export function Confetti({ count = 60 }) {
   return (
     <div class="confetti" aria-hidden="true">
       {bits.map((b) => (
-        <i style={{ left: `${b.left}%`, background: b.color, animationDelay: `${b.delay}s`, animationDuration: `${b.dur}s`, transform: `rotate(${b.rot}deg)` }} />
+        <i
+          style={{ left: `${b.left}%`, background: b.color, animationDelay: `${b.delay}s`, animationDuration: `${b.dur}s`, transform: `rotate(${b.rot}deg)` }}
+        />
       ))}
     </div>
   );

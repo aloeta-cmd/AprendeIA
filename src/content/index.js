@@ -23,15 +23,28 @@ export function gradedIdsOfUnit(unitId) {
   return (units.find((u) => u.id === unitId)?.lessons ?? []).flatMap((l) => l.graded);
 }
 
-/** Una lección se desbloquea al completar la anterior en el orden del temario. */
-export function isLessonUnlocked(lessonId, completed) {
+const unitIndex = (unitId) => units.findIndex((u) => u.id === unitId);
+
+/**
+ * Una lección se desbloquea al completar la anterior en el orden del temario.
+ * Con una prueba de nivel superada (`placedUnit`), las unidades anteriores quedan abiertas
+ * y la primera lección de la unidad asignada también.
+ */
+export function isLessonUnlocked(lessonId, completed, placedUnit = null) {
   const i = allLessons.findIndex((l) => l.id === lessonId);
   if (i <= 0) return i === 0;
-  return !!completed[allLessons[i - 1].id];
+  if (completed[allLessons[i - 1].id]) return true;
+  if (!placedUnit) return false;
+  const u = unitIndex(allLessons[i].unitId);
+  const p = unitIndex(placedUnit);
+  return u < p || (u === p && allLessons[i - 1].unitId !== placedUnit);
 }
 
-export function nextLessonId(completed) {
-  return allLessons.find((l) => !completed[l.id])?.id ?? null;
+/** Siguiente lección sugerida: la primera sin completar a partir de la unidad asignada (si la hay). */
+export function nextLessonId(completed, placedUnit = null) {
+  const from = placedUnit ? Math.max(0, unitIndex(placedUnit)) : 0;
+  const pending = (l) => !completed[l.id];
+  return allLessons.find((l) => unitIndex(l.unitId) >= from && pending(l))?.id ?? allLessons.find(pending)?.id ?? null;
 }
 
 // --- Carga diferida -------------------------------------------------------

@@ -38,7 +38,9 @@ export function Review({ start }) {
         <>
           <p class="muted">{q.kind === 'due' ? t('review.due', { n: q.ids.length }) : t('review.nothingDue')}</p>
           <p class="muted">{t('review.free')}</p>
-          <a class="btn block" href="#/repaso/empezar">{q.kind === 'due' ? t('review.start') : t('review.practice')}</a>
+          <a class="btn block" href="#/repaso/empezar">
+            {q.kind === 'due' ? t('review.start') : t('review.practice')}
+          </a>
         </>
       )}
     </div>

@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
-  bumpStreak, currentStreak, dayKey, daysBetween, HEART_REGEN_MS, loseHeart, MAX_HEARTS,
-  playerLevel, regenHearts, sessionXp, XP_LESSON_BONUS, XP_PER_CORRECT, XP_PERFECT_BONUS,
+  bumpStreak,
+  currentStreak,
+  dayKey,
+  daysBetween,
+  HEART_REGEN_MS,
+  loseHeart,
+  MAX_HEARTS,
+  playerLevel,
+  regenHearts,
+  sessionXp,
+  XP_LESSON_BONUS,
+  XP_PER_CORRECT,
+  XP_PERFECT_BONUS,
 } from '../src/lib/scoring.js';
 
 describe('sessionXp', () => {

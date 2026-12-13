@@ -41,7 +41,17 @@ export const ICON_NAMES = Object.keys(P);
 
 export function Icon({ name, title, ...rest }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined} {...rest}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden={title ? undefined : 'true'}
+      role={title ? 'img' : undefined}
+      {...rest}
+    >
       {title && <title>{title}</title>}
       <path d={P[name] ?? P.spark} />
     </svg>

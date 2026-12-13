@@ -24,11 +24,7 @@
           "id": "u10l1e1",
           "type": "classify",
           "prompt": "¿Qué fuente de sesgo hay en cada caso?",
-          "categories": [
-            "Datos históricos",
-            "Muestra poco representativa",
-            "Variable sustituta"
-          ],
+          "categories": ["Datos históricos", "Muestra poco representativa", "Variable sustituta"],
           "items": [
             {
               "text": "Un filtro de currículos aprende de decisiones de contratación pasadas que favorecían a hombres",
@@ -73,11 +69,7 @@
           "id": "u10l1e4",
           "type": "fill",
           "prompt": "Una variable que indirectamente revela un dato sensible se llama variable ___.",
-          "options": [
-            "sustituta",
-            "objetivo",
-            "aleatoria"
-          ],
+          "options": ["sustituta", "objetivo", "aleatoria"],
           "answer": "sustituta",
           "explain": "En inglés, *proxy*. El código postal, el nombre o el idioma pueden funcionar así."
         },
@@ -121,10 +113,7 @@
           "maxGap": 0.1,
           "minAccuracy": 0.85,
           "initial": {
-            "thresholds": [
-              0.5,
-              0.5
-            ]
+            "thresholds": [0.5, 0.5]
           },
           "groups": [
             {
@@ -304,12 +293,7 @@
           "id": "u10l2e2",
           "type": "mc",
           "prompt": "Grupo A: se aprueba al 90 % de quienes devolverían el préstamo. Grupo B: al 50 %. ¿Qué criterio se incumple?",
-          "options": [
-            "Igualdad de oportunidades",
-            "Exactitud total",
-            "Privacidad",
-            "Paridad de precios"
-          ],
+          "options": ["Igualdad de oportunidades", "Exactitud total", "Privacidad", "Paridad de precios"],
           "answer": 0,
           "explain": "Personas igual de solventes tienen muchas menos opciones en el grupo B."
         },
@@ -325,18 +309,9 @@
           "type": "match",
           "prompt": "Empareja cada criterio con su definición.",
           "pairs": [
-            [
-              "Paridad demográfica",
-              "Misma tasa de aprobados en cada grupo"
-            ],
-            [
-              "Igualdad de oportunidades",
-              "Misma tasa de aprobados entre quienes cumplen"
-            ],
-            [
-              "Calibración",
-              "Una misma puntuación significa el mismo riesgo en cada grupo"
-            ]
+            ["Paridad demográfica", "Misma tasa de aprobados en cada grupo"],
+            ["Igualdad de oportunidades", "Misma tasa de aprobados entre quienes cumplen"],
+            ["Calibración", "Una misma puntuación significa el mismo riesgo en cada grupo"]
           ],
           "explain": "Cada criterio captura una idea distinta de «justo»."
         },
@@ -375,10 +350,7 @@
           "id": "u10l3e1",
           "type": "classify",
           "prompt": "¿Lo pegarías en un chatbot público?",
-          "categories": [
-            "Sin problema",
-            "Mejor no"
-          ],
+          "categories": ["Sin problema", "Mejor no"],
           "items": [
             {
               "text": "Un texto tuyo para mejorar su redacción",
@@ -414,12 +386,7 @@
           "id": "u10l3e3",
           "type": "mc",
           "prompt": "Te rechazan un crédito y la empresa dice: «lo decidió el algoritmo». ¿Qué principio falla?",
-          "options": [
-            "Transparencia y explicabilidad",
-            "Velocidad de cálculo",
-            "Tokenización",
-            "Compresión de datos"
-          ],
+          "options": ["Transparencia y explicabilidad", "Velocidad de cálculo", "Tokenización", "Compresión de datos"],
           "answer": 0,
           "explain": "Las decisiones importantes deben poder explicarse y revisarse. En la UE, el RGPD reconoce derechos frente a decisiones totalmente automatizadas."
         },
@@ -427,11 +394,7 @@
           "id": "u10l3e4",
           "type": "fill",
           "prompt": "Quitar nombres y datos que identifican a una persona antes de usar un texto se llama ___.",
-          "options": [
-            "anonimizar",
-            "tokenizar",
-            "regularizar"
-          ],
+          "options": ["anonimizar", "tokenizar", "regularizar"],
           "answer": "anonimizar",
           "explain": "Cuidado: a veces combinando datos «anónimos» (edad, código postal, profesión) se puede volver a identificar a alguien."
         },
@@ -518,10 +481,7 @@
           "id": "u10l4e3",
           "type": "classify",
           "prompt": "¿Riesgo o defensa?",
-          "categories": [
-            "Riesgo",
-            "Defensa"
-          ],
+          "categories": ["Riesgo", "Defensa"],
           "items": [
             {
               "text": "Una web con texto oculto que da órdenes al modelo",
@@ -557,11 +517,7 @@
           "id": "u10l4e5",
           "type": "fill",
           "prompt": "Dar a un sistema solo los permisos que necesita para su tarea es el principio de mínimo ___.",
-          "options": [
-            "privilegio",
-            "esfuerzo",
-            "contexto"
-          ],
+          "options": ["privilegio", "esfuerzo", "contexto"],
           "answer": "privilegio",
           "explain": "Si algo sale mal, el daño posible queda limitado."
         }
@@ -571,9 +527,7 @@
       "id": "u10l5",
       "title": "Desafío: IA responsable",
       "icon": "trophy",
-      "summary": [
-        "¡Unidad completada! Sabes detectar sesgos, medir la equidad y usar la IA con seguridad."
-      ],
+      "summary": ["¡Unidad completada! Sabes detectar sesgos, medir la equidad y usar la IA con seguridad."],
       "steps": [
         {
           "id": "u10l5e1",
@@ -619,10 +573,7 @@
           "maxGap": 0.1,
           "minAccuracy": 0.9,
           "initial": {
-            "thresholds": [
-              0.6,
-              0.6
-            ]
+            "thresholds": [0.6, 0.6]
           },
           "groups": [
             {
@@ -803,22 +754,10 @@
           "type": "match",
           "prompt": "Empareja cada problema con una medida.",
           "pairs": [
-            [
-              "Sesgo en los datos",
-              "Auditar resultados por grupo"
-            ],
-            [
-              "Inyección de instrucciones",
-              "Confirmación antes de acciones"
-            ],
-            [
-              "Fuga de datos personales",
-              "Anonimizar antes de compartir"
-            ],
-            [
-              "Alucinaciones",
-              "Verificar con fuentes fiables"
-            ]
+            ["Sesgo en los datos", "Auditar resultados por grupo"],
+            ["Inyección de instrucciones", "Confirmación antes de acciones"],
+            ["Fuga de datos personales", "Anonimizar antes de compartir"],
+            ["Alucinaciones", "Verificar con fuentes fiables"]
           ],
           "explain": "Cada riesgo tiene defensas concretas; ninguna es perfecta por sí sola."
         },

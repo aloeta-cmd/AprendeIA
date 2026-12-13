@@ -11,14 +11,20 @@ export function Order({ ex, value = [], onChange, locked }) {
       <ol class="tray" data-empty={t('ex.orderEmpty')} aria-label={t('ex.orderTray')}>
         {chosen.map((orig, pos) => (
           <li style="list-style:none">
-            <button type="button" class="tile" disabled={locked} onClick={(e) => {
+            <button
+              type="button"
+              class="tile"
+              disabled={locked}
+              onClick={(e) => {
                 const tray = e.currentTarget.closest('ol');
                 onChange(chosen.filter((x) => x !== orig));
                 setTimeout(() => {
                   const btns = tray.querySelectorAll('button');
                   (btns[Math.min(pos, btns.length - 1)] ?? tray.nextElementSibling?.querySelector('button:not(:disabled)'))?.focus();
                 }, 0);
-              }} aria-label={t('ex.orderRemove', { n: pos + 1, item: ex.items[orig] })}>
+              }}
+              aria-label={t('ex.orderRemove', { n: pos + 1, item: ex.items[orig] })}
+            >
               <span class="num">{pos + 1}</span> {ex.items[orig]}
             </button>
           </li>
@@ -28,11 +34,17 @@ export function Order({ ex, value = [], onChange, locked }) {
         {bank.map((orig) => {
           const used = chosen.includes(orig);
           return (
-            <button type="button" class={`tile ${used ? 'used' : ''}`} disabled={locked || used} aria-hidden={used} onClick={(e) => {
-              const bankEl = e.currentTarget.parentElement;
-              onChange([...chosen, orig]);
-              setTimeout(() => (bankEl.querySelector('button:not(:disabled)') ?? document.querySelector('.lesson-foot .btn:not(:disabled)'))?.focus(), 0);
-            }}>
+            <button
+              type="button"
+              class={`tile ${used ? 'used' : ''}`}
+              disabled={locked || used}
+              aria-hidden={used}
+              onClick={(e) => {
+                const bankEl = e.currentTarget.parentElement;
+                onChange([...chosen, orig]);
+                setTimeout(() => (bankEl.querySelector('button:not(:disabled)') ?? document.querySelector('.lesson-foot .btn:not(:disabled)'))?.focus(), 0);
+              }}
+            >
               {ex.items[orig]}
             </button>
           );

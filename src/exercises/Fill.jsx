@@ -20,7 +20,15 @@ export function Fill({ ex, value, onChange, locked }) {
         {order.map((i) => {
           const w = ex.options[i];
           return (
-            <button type="button" role="radio" aria-checked={value === w} class="tile" style={value === w ? 'border-color:var(--violet);background:var(--violet-soft)' : ''} disabled={locked} onClick={() => onChange(value === w ? null : w)}>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={value === w}
+              class="tile"
+              style={value === w ? 'border-color:var(--violet);background:var(--violet-soft)' : ''}
+              disabled={locked}
+              onClick={() => onChange(value === w ? null : w)}
+            >
               {w}
             </button>
           );

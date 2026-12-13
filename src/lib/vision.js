@@ -28,11 +28,46 @@ export function convolve(img, k) {
 }
 
 export const KERNELS = {
-  identity: { name: 'Identidad', k: [[0, 0, 0], [0, 1, 0], [0, 0, 0]] },
-  blur: { name: 'Desenfoque', k: [[1, 1, 1], [1, 1, 1], [1, 1, 1]].map((r) => r.map((v) => v / 9)) },
-  sharpen: { name: 'Enfocar', k: [[0, -1, 0], [-1, 5, -1], [0, -1, 0]] },
-  vertical: { name: 'Bordes verticales', k: [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]] },
-  horizontal: { name: 'Bordes horizontales', k: [[-1, -2, -1], [0, 0, 0], [1, 2, 1]] },
+  identity: {
+    name: 'Identidad',
+    k: [
+      [0, 0, 0],
+      [0, 1, 0],
+      [0, 0, 0],
+    ],
+  },
+  blur: {
+    name: 'Desenfoque',
+    k: [
+      [1, 1, 1],
+      [1, 1, 1],
+      [1, 1, 1],
+    ].map((r) => r.map((v) => v / 9)),
+  },
+  sharpen: {
+    name: 'Enfocar',
+    k: [
+      [0, -1, 0],
+      [-1, 5, -1],
+      [0, -1, 0],
+    ],
+  },
+  vertical: {
+    name: 'Bordes verticales',
+    k: [
+      [-1, 0, 1],
+      [-2, 0, 2],
+      [-1, 0, 1],
+    ],
+  },
+  horizontal: {
+    name: 'Bordes horizontales',
+    k: [
+      [-1, -2, -1],
+      [0, 0, 0],
+      [1, 2, 1],
+    ],
+  },
 };
 
 // Imágenes de prueba para comprobar qué detecta un filtro (lejos de los bordes de la imagen).

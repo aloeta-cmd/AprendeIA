@@ -36,22 +36,40 @@ export function ConvolutionSim({ ex, value, onChange, locked }) {
   return (
     <div class="sim">
       <div class="conv-row">
-        <div><Img data={img} label="Imagen original" /><span class="hint">original</span></div>
+        <div>
+          <Img data={img} label="Imagen original" />
+          <span class="hint">original</span>
+        </div>
         <div class="kernel" role="group" aria-label="Filtro 3 por 3">
           {st.kernel.map((r, i) =>
             r.map((v, j) => (
-              <button type="button" class={`kcell ${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}`} disabled={locked || !ex.editable} aria-label={`Peso fila ${i + 1} columna ${j + 1}: ${fmt(v)}`} onClick={() => setCell(i, j)}>
+              <button
+                type="button"
+                class={`kcell ${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}`}
+                disabled={locked || !ex.editable}
+                aria-label={`Peso fila ${i + 1} columna ${j + 1}: ${fmt(v)}`}
+                onClick={() => setCell(i, j)}
+              >
                 {fmt(v)}
               </button>
             )),
           )}
         </div>
-        <div><Img data={out} signed={signed} label="Imagen filtrada" /><span class="hint">resultado</span></div>
+        <div>
+          <Img data={out} signed={signed} label="Imagen filtrada" />
+          <span class="hint">resultado</span>
+        </div>
       </div>
       {ex.editable && <p class="hint">Toca una casilla del filtro para cambiar su peso (0 → 1 → 2 → −2 → −1).</p>}
       <div class="seg" role="radiogroup" aria-label="Filtros predefinidos">
         {(ex.presets ?? Object.keys(KERNELS)).map((key) => (
-          <button type="button" role="radio" aria-checked={st.preset === key} disabled={locked} onClick={() => onChange({ kernel: KERNELS[key].k, preset: key })}>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={st.preset === key}
+            disabled={locked}
+            onClick={() => onChange({ kernel: KERNELS[key].k, preset: key })}
+          >
             {KERNELS[key].name}
           </button>
         ))}

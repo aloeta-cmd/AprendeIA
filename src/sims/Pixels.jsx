@@ -14,7 +14,14 @@ export function PixelsSim({ ex, value, onChange, locked }) {
         <div class="pix" style={{ gridTemplateColumns: `repeat(${w}, 1fr)` }} role="group" aria-label="Lienzo de píxeles">
           {grid.map((row, y) =>
             row.map((v, x) => (
-              <button type="button" class={`px ${v ? 'on' : ''}`} aria-pressed={!!v} aria-label={`Fila ${y + 1}, columna ${x + 1}: ${v}`} disabled={locked} onClick={() => toggle(y, x)} />
+              <button
+                type="button"
+                class={`px ${v ? 'on' : ''}`}
+                aria-pressed={!!v}
+                aria-label={`Fila ${y + 1}, columna ${x + 1}: ${v}`}
+                disabled={locked}
+                onClick={() => toggle(y, x)}
+              />
             )),
           )}
         </div>

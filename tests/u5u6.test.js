@@ -5,7 +5,15 @@ import { simSolved } from '../src/lib/sims.js';
 
 describe('ajuste polinómico', () => {
   it('resuelve sistemas lineales', () => {
-    expect(solve([[2, 1], [1, 3]], [3, 5]).map((v) => +v.toFixed(6))).toEqual([0.8, 1.4]);
+    expect(
+      solve(
+        [
+          [2, 1],
+          [1, 3],
+        ],
+        [3, 5],
+      ).map((v) => +v.toFixed(6)),
+    ).toEqual([0.8, 1.4]);
   });
   it('recupera un polinomio exacto', () => {
     const f = (x) => 1 + 2 * x - 3 * x * x;
@@ -45,11 +53,34 @@ describe('visión', () => {
     expect(detectsEdges(KERNELS.vertical.k, 'horizontal')).toBe(false);
     expect(detectsEdges(KERNELS.horizontal.k, 'horizontal')).toBe(true);
     expect(detectsEdges(KERNELS.blur.k, 'vertical')).toBe(false);
-    expect(detectsEdges([[0, 0, 0], [-1, 0, 1], [0, 0, 0]], 'vertical')).toBe(true);
+    expect(
+      detectsEdges(
+        [
+          [0, 0, 0],
+          [-1, 0, 1],
+          [0, 0, 0],
+        ],
+        'vertical',
+      ),
+    ).toBe(true);
   });
   it('píxeles', () => {
     const ex = { sim: 'pixels', target: ['10', '01'] };
-    expect(simSolved(ex, { grid: [[1, 0], [0, 1]] })).toBe(true);
-    expect(simSolved(ex, { grid: [[1, 0], [0, 0]] })).toBe(false);
+    expect(
+      simSolved(ex, {
+        grid: [
+          [1, 0],
+          [0, 1],
+        ],
+      }),
+    ).toBe(true);
+    expect(
+      simSolved(ex, {
+        grid: [
+          [1, 0],
+          [0, 0],
+        ],
+      }),
+    ).toBe(false);
   });
 });

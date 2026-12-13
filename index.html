@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>AprendeIA</title>
     <meta name="description" content="Aprende Inteligencia Artificial con lecciones cortas, práctica diaria y mini simulaciones." />
-    <meta name="theme-color" content="#16123a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Tema antes del primer pintado (ver src/lib/theme.js).
+      try {
+        var p = localStorage.getItem('aprendeia:theme');
+        var d = p === 'dark' || (p !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />

@@ -18,13 +18,13 @@ function makeScene(pad) {
   const T = (x, y) => [(x - pad) / s, (y - pad) / s];
   const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
   const segDist = (px, py, ax, ay, bx, by) => {
-    const vx = bx - ax, vy = by - ay;
+    const vx = bx - ax,
+      vy = by - ay;
     const t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy)));
     return dist(px, py, ax + t * vx, ay + t * vy);
   };
   const quad = (t, a, c, b) => (1 - t) ** 2 * a + 2 * (1 - t) * t * c + t * t * b;
-  const curve = (ax, ay, cx, cy, bx, by, n = 24) =>
-    Array.from({ length: n + 1 }, (_, i) => [quad(i / n, ax, cx, bx), quad(i / n, ay, cy, by)]);
+  const curve = (ax, ay, cx, cy, bx, by, n = 24) => Array.from({ length: n + 1 }, (_, i) => [quad(i / n, ax, cx, bx), quad(i / n, ay, cy, by)]);
   const nearPolyline = (px, py, pts, w) => {
     for (let i = 0; i < pts.length - 1; i++) if (segDist(px, py, ...pts[i], ...pts[i + 1]) <= w) return true;
     return false;
@@ -40,7 +40,11 @@ function makeScene(pad) {
     if (nearPolyline(x, y, mouth, 1.1)) return BG;
     if (dist(x, y, 32, 36) <= 16) return VIOLET;
     if (dist(x, y, 56, 52) <= 4 || nearPolyline(x, y, axon, 1.75)) return AMBER;
-    for (const [cx, cy, ex, ey] of [[22, 22, 14, 13], [32, 18, 32, 8], [42, 22, 50, 13]]) {
+    for (const [cx, cy, ex, ey] of [
+      [22, 22, 14, 13],
+      [32, 18, 32, 8],
+      [42, 22, 50, 13],
+    ]) {
       if (dist(x, y, ex, ey) <= 3 || segDist(x, y, cx, cy, ex, ey) <= 1.5) return LILAC;
     }
     if (full) return BG;
@@ -58,21 +62,34 @@ function render(size, { pad = 0, full = false } = {}) {
   const px = Buffer.alloc(size * size * 4);
   for (let j = 0; j < size; j++)
     for (let i = 0; i < size; i++) {
-      let r = 0, g = 0, b = 0, a = 0;
+      let r = 0,
+        g = 0,
+        b = 0,
+        a = 0;
       for (let sj = 0; sj < SS; sj++)
         for (let si = 0; si < SS; si++) {
           const c = scene(((i + (si + 0.5) / SS) / size) * 64, ((j + (sj + 0.5) / SS) / size) * 64, full);
-          if (c) { r += c[0]; g += c[1]; b += c[2]; a += 1; }
+          if (c) {
+            r += c[0];
+            g += c[1];
+            b += c[2];
+            a += 1;
+          }
         }
       const o = (j * size + i) * 4;
-      if (a) { px[o] = r / a; px[o + 1] = g / a; px[o + 2] = b / a; }
+      if (a) {
+        px[o] = r / a;
+        px[o + 1] = g / a;
+        px[o + 2] = b / a;
+      }
       px[o + 3] = Math.round((a / (SS * SS)) * 255);
     }
   return png(size, size, px);
 }
 
 function crc32(buf) {
-  let c, crc = 0xffffffff;
+  let c,
+    crc = 0xffffffff;
   for (let n = 0; n < buf.length; n++) {
     c = (crc ^ buf[n]) & 0xff;
     for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
@@ -94,7 +111,11 @@ function png(w, h, rgba) {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(w, 0);
   ihdr.writeUInt32BE(h, 4);
-  ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
   const raw = Buffer.alloc((w * 4 + 1) * h);
   for (let y = 0; y < h; y++) rgba.copy(raw, y * (w * 4 + 1) + 1, y * w * 4, (y + 1) * w * 4);
   return Buffer.concat([

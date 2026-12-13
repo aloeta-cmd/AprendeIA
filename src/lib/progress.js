@@ -18,6 +18,8 @@ export function initialState(now = Date.now()) {
     achievements: {}, // id -> timestamp
     stats: { perfectLessons: 0, simsSolved: 0, reviews: 0, goalsMet: 0, lessons: 0, answered: 0, firstTryCorrect: 0 },
     settings: { sound: false },
+    onboarded: false, // ¿ya vio la bienvenida?
+    placement: null, // { unit, at }: resultado de la prueba de nivel
   };
 }
 
@@ -29,6 +31,8 @@ export function migrate(raw, now = Date.now()) {
     ...base,
     ...raw,
     v: SCHEMA_VERSION,
+    // Quien ya tenía progreso guardado antes de existir la bienvenida no la vuelve a ver.
+    onboarded: raw.onboarded ?? true,
     streak: { ...base.streak, ...raw.streak },
     hearts: { ...base.hearts, ...raw.hearts },
     stats: { ...base.stats, ...raw.stats },
@@ -60,7 +64,7 @@ export function finishSession(s, r, now) {
   const after = before + gained;
   const goalJustMet = before < s.dailyGoal && after >= s.dailyGoal;
 
-  let next = {
+  const next = {
     ...s,
     xp: s.xp + gained,
     xpByDay: pruneDays({ ...s.xpByDay, [today]: after }),

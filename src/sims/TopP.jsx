@@ -25,17 +25,48 @@ export function TopPSim({ ex, value, onChange, locked }) {
           return (
             <div class={`bar ${inside ? '' : 'out'}`} role="listitem" aria-label={`${tok}: ${pct(probs[i])}${inside ? '' : ', descartado por top-p'}`}>
               <span>{tok}</span>
-              <div class="track" aria-hidden="true"><div class="fill" style={{ width: `${probs[i] * 100}%` }} /></div>
+              <div class="track" aria-hidden="true">
+                <div class="fill" style={{ width: `${probs[i] * 100}%` }} />
+              </div>
               <output>{inside ? pct(probs[i]) : 'fuera'}</output>
             </div>
           );
         })}
       </div>
-      <Slider label="temp." srLabel="temperatura" min={ex.range.T[0]} max={ex.range.T[1]} step={0.1} value={st.T} disabled={locked} format={f1} onInput={(T) => { onChange({ ...st, T: Math.round(T * 10) / 10 }); setSamples([]); }} />
-      <Slider label="top-p" min={0.1} max={1} step={0.05} value={st.p} disabled={locked} format={f1} onInput={(p) => { onChange({ ...st, p: Math.round(p * 100) / 100 }); setSamples([]); }} />
+      <Slider
+        label="temp."
+        srLabel="temperatura"
+        min={ex.range.T[0]}
+        max={ex.range.T[1]}
+        step={0.1}
+        value={st.T}
+        disabled={locked}
+        format={f1}
+        onInput={(T) => {
+          onChange({ ...st, T: Math.round(T * 10) / 10 });
+          setSamples([]);
+        }}
+      />
+      <Slider
+        label="top-p"
+        min={0.1}
+        max={1}
+        step={0.05}
+        value={st.p}
+        disabled={locked}
+        format={f1}
+        onInput={(p) => {
+          onChange({ ...st, p: Math.round(p * 100) / 100 });
+          setSamples([]);
+        }}
+      />
       <div class="row">
-        <button type="button" class="btn ghost small" onClick={sample}>Generar 5 veces</button>
-        <span class="hint" aria-live="polite">{samples.length ? samples.join(' · ') : `${keep.length} candidatos suman ${pct(mass)}.`}</span>
+        <button type="button" class="btn ghost small" onClick={sample}>
+          Generar 5 veces
+        </button>
+        <span class="hint" aria-live="polite">
+          {samples.length ? samples.join(' · ') : `${keep.length} candidatos suman ${pct(mass)}.`}
+        </span>
       </div>
     </div>
   );

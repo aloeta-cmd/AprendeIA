@@ -27,56 +27,32 @@
           "sim": "neuron",
           "prompt": "Calentamiento: haz que la neurona funcione como una puerta «O» (OR): se activa si al menos una entrada es 1.",
           "hint": "Necesitas que una sola entrada a 1 ya supere el umbral, pero que (0, 0) no lo haga: sesgo negativo pequeño y pesos positivos.",
-          "inputs": [
-            "x₁",
-            "x₂"
-          ],
+          "inputs": ["x₁", "x₂"],
           "rows": [
             {
-              "x": [
-                0,
-                0
-              ],
+              "x": [0, 0],
               "y": 0
             },
             {
-              "x": [
-                0,
-                1
-              ],
+              "x": [0, 1],
               "y": 1
             },
             {
-              "x": [
-                1,
-                0
-              ],
+              "x": [1, 0],
               "y": 1
             },
             {
-              "x": [
-                1,
-                1
-              ],
+              "x": [1, 1],
               "y": 1
             }
           ],
           "range": {
-            "w": [
-              -2,
-              2
-            ],
-            "b": [
-              -3,
-              3
-            ],
+            "w": [-2, 2],
+            "b": [-3, 3],
             "step": 0.5
           },
           "initial": {
-            "weights": [
-              0.5,
-              -1
-            ],
+            "weights": [0.5, -1],
             "bias": 1
           },
           "explain": "Por ejemplo w₁ = w₂ = 1 y sesgo = −0,5: con cualquier entrada a 1 la suma es positiva; con (0, 0) queda en −0,5."
@@ -92,12 +68,7 @@
           "id": "u4l1e2",
           "type": "mc",
           "prompt": "¿Cuánto vale ReLU(−3)?",
-          "options": [
-            "0",
-            "−3",
-            "3",
-            "0,05"
-          ],
+          "options": ["0", "−3", "3", "0,05"],
           "answer": 0,
           "explain": "ReLU(z) = max(0, z). Para cualquier número negativo, el resultado es 0."
         },
@@ -105,12 +76,7 @@
           "id": "u4l1e3",
           "type": "mc",
           "prompt": "Una neurona tiene entradas (2, 1), pesos (0,5; −1) y sesgo 1. ¿Cuál es la salida con ReLU?",
-          "options": [
-            "1",
-            "0",
-            "2",
-            "−1"
-          ],
+          "options": ["1", "0", "2", "−1"],
           "answer": 0,
           "explain": "z = 2·0,5 + 1·(−1) + 1 = 1 − 1 + 1 = 1. ReLU(1) = 1."
         },
@@ -119,22 +85,10 @@
           "type": "match",
           "prompt": "Empareja cada activación con su rango de salida.",
           "pairs": [
-            [
-              "Sigmoide",
-              "Entre 0 y 1"
-            ],
-            [
-              "Tanh",
-              "Entre −1 y 1"
-            ],
-            [
-              "ReLU",
-              "De 0 a infinito"
-            ],
-            [
-              "Escalón",
-              "Solo 0 o 1"
-            ]
+            ["Sigmoide", "Entre 0 y 1"],
+            ["Tanh", "Entre −1 y 1"],
+            ["ReLU", "De 0 a infinito"],
+            ["Escalón", "Solo 0 o 1"]
           ],
           "explain": "La sigmoide es útil en la salida para dar probabilidades; ReLU domina en las capas ocultas de las redes profundas."
         },
@@ -149,11 +103,7 @@
           "id": "u4l1e6",
           "type": "fill",
           "prompt": "La función de activación ___ devuelve max(0, z).",
-          "options": [
-            "ReLU",
-            "sigmoide",
-            "tanh"
-          ],
+          "options": ["ReLU", "sigmoide", "tanh"],
           "answer": "ReLU",
           "explain": "ReLU significa *Rectified Linear Unit*, unidad lineal rectificada."
         }
@@ -180,24 +130,14 @@
           "id": "u4l2e1",
           "type": "order",
           "prompt": "Ordena el recorrido de los datos en una red (propagación hacia delante).",
-          "items": [
-            "Capa de entrada",
-            "Primera capa oculta",
-            "Segunda capa oculta",
-            "Capa de salida"
-          ],
+          "items": ["Capa de entrada", "Primera capa oculta", "Segunda capa oculta", "Capa de salida"],
           "explain": "Los datos fluyen de la entrada a la salida. Esa pasada se llama *forward pass* o propagación hacia delante."
         },
         {
           "id": "u4l2e2",
           "type": "mc",
           "prompt": "¿Cuántos parámetros (pesos + sesgos) tiene una red densa 2 → 3 → 1?",
-          "options": [
-            "13",
-            "6",
-            "9",
-            "5"
-          ],
+          "options": ["13", "6", "9", "5"],
           "answer": 0,
           "explain": "Entrada→oculta: 2·3 pesos + 3 sesgos = 9. Oculta→salida: 3·1 pesos + 1 sesgo = 4. Total: 13."
         },
@@ -212,11 +152,7 @@
           "id": "u4l2e4",
           "type": "fill",
           "prompt": "Llamamos «aprendizaje ___» al que usa redes con muchas capas ocultas.",
-          "options": [
-            "profundo",
-            "supervisado",
-            "rápido"
-          ],
+          "options": ["profundo", "supervisado", "rápido"],
           "answer": "profundo",
           "explain": "*Deep learning*: «profundo» por la profundidad, es decir, el número de capas."
         },
@@ -224,10 +160,7 @@
           "id": "u4l2e5",
           "type": "classify",
           "prompt": "En una red que reconoce caras, ¿qué detectaría cada tipo de capa?",
-          "categories": [
-            "Primeras capas",
-            "Capas profundas"
-          ],
+          "categories": ["Primeras capas", "Capas profundas"],
           "items": [
             {
               "text": "Bordes y cambios de brillo",
@@ -252,12 +185,7 @@
           "id": "u4l2e6",
           "type": "mc",
           "prompt": "Para clasificar entre 10 dígitos, ¿cuántas neuronas suele tener la capa de salida?",
-          "options": [
-            "10, una por clase",
-            "1",
-            "2",
-            "Tantas como píxeles"
-          ],
+          "options": ["10, una por clase", "1", "2", "Tantas como píxeles"],
           "answer": 0,
           "explain": "Una por clase, normalmente con una función *softmax* que convierte las 10 salidas en probabilidades que suman 1."
         }
@@ -290,15 +218,8 @@
             "opt": 3,
             "c": 0.5
           },
-          "domain": [
-            -3,
-            9
-          ],
-          "range": [
-            0.1,
-            4.5,
-            0.1
-          ],
+          "domain": [-3, 9],
+          "range": [0.1, 4.5, 0.1],
           "initial": {
             "w": -2,
             "lr": 0.2
@@ -311,12 +232,7 @@
           "id": "u4l3e2",
           "type": "mc",
           "prompt": "Si el gradiente de la pérdida respecto a un peso es positivo, ¿qué hace el descenso del gradiente con ese peso?",
-          "options": [
-            "Lo disminuye",
-            "Lo aumenta",
-            "Lo deja igual",
-            "Lo pone a cero"
-          ],
+          "options": ["Lo disminuye", "Lo aumenta", "Lo deja igual", "Lo pone a cero"],
           "answer": 0,
           "explain": "Gradiente positivo = la pérdida sube si el peso sube. Para bajar la pérdida restamos: w ← w − tasa · gradiente."
         },
@@ -324,10 +240,7 @@
           "id": "u4l3e3",
           "type": "classify",
           "prompt": "¿Qué síntoma corresponde a cada tasa de aprendizaje?",
-          "categories": [
-            "Demasiado pequeña",
-            "Demasiado grande"
-          ],
+          "categories": ["Demasiado pequeña", "Demasiado grande"],
           "items": [
             {
               "text": "La pérdida baja muy, muy despacio",
@@ -352,12 +265,7 @@
           "id": "u4l3e4",
           "type": "mc",
           "prompt": "w = 4, gradiente = 2, tasa de aprendizaje = 0,5. ¿Cuál es el nuevo w?",
-          "options": [
-            "3",
-            "5",
-            "2",
-            "4,5"
-          ],
+          "options": ["3", "5", "2", "4,5"],
           "answer": 0,
           "explain": "w ← 4 − 0,5 · 2 = 3."
         },
@@ -372,11 +280,7 @@
           "id": "u4l3e6",
           "type": "fill",
           "prompt": "Una pasada completa por todos los datos de entrenamiento se llama ___.",
-          "options": [
-            "época",
-            "lote",
-            "capa"
-          ],
+          "options": ["época", "lote", "capa"],
           "answer": "época",
           "explain": "Entrenar suele llevar muchas épocas; en cada una el modelo ve todos los ejemplos una vez."
         }
@@ -403,12 +307,7 @@
           "id": "u4l4e1",
           "type": "order",
           "prompt": "Ordena un paso de entrenamiento.",
-          "items": [
-            "Propagación hacia delante",
-            "Calcular la pérdida",
-            "Retropropagación de los gradientes",
-            "Actualizar los pesos"
-          ],
+          "items": ["Propagación hacia delante", "Calcular la pérdida", "Retropropagación de los gradientes", "Actualizar los pesos"],
           "explain": "Este ciclo se repite miles o millones de veces durante el entrenamiento."
         },
         {
@@ -425,31 +324,19 @@
           "maxEpochs": 4000,
           "data": [
             {
-              "x": [
-                0,
-                0
-              ],
+              "x": [0, 0],
               "y": 0
             },
             {
-              "x": [
-                0,
-                1
-              ],
+              "x": [0, 1],
               "y": 1
             },
             {
-              "x": [
-                1,
-                0
-              ],
+              "x": [1, 0],
               "y": 1
             },
             {
-              "x": [
-                1,
-                1
-              ],
+              "x": [1, 1],
               "y": 0
             }
           ],
@@ -466,12 +353,7 @@
           "id": "u4l4e4",
           "type": "mc",
           "prompt": "¿En qué regla matemática se basa la retropropagación?",
-          "options": [
-            "La regla de la cadena de las derivadas",
-            "El teorema de Pitágoras",
-            "La ley de los grandes números",
-            "La regla de tres"
-          ],
+          "options": ["La regla de la cadena de las derivadas", "El teorema de Pitágoras", "La ley de los grandes números", "La regla de tres"],
           "answer": 0,
           "explain": "La red es una composición de funciones; la regla de la cadena permite derivar la pérdida respecto a cada peso multiplicando derivadas capa a capa."
         },
@@ -489,122 +371,71 @@
           "maxEpochs": 4000,
           "data": [
             {
-              "x": [
-                0.64,
-                0.54
-              ],
+              "x": [0.64, 0.54],
               "y": 1
             },
             {
-              "x": [
-                0.53,
-                0.65
-              ],
+              "x": [0.53, 0.65],
               "y": 1
             },
             {
-              "x": [
-                0.39,
-                0.6
-              ],
+              "x": [0.39, 0.6],
               "y": 1
             },
             {
-              "x": [
-                0.36,
-                0.46
-              ],
+              "x": [0.36, 0.46],
               "y": 1
             },
             {
-              "x": [
-                0.47,
-                0.35
-              ],
+              "x": [0.47, 0.35],
               "y": 1
             },
             {
-              "x": [
-                0.61,
-                0.4
-              ],
+              "x": [0.61, 0.4],
               "y": 1
             },
             {
-              "x": [
-                0.5,
-                0.5
-              ],
+              "x": [0.5, 0.5],
               "y": 1
             },
             {
-              "x": [
-                0.9,
-                0.5
-              ],
+              "x": [0.9, 0.5],
               "y": 0
             },
             {
-              "x": [
-                0.82,
-                0.74
-              ],
+              "x": [0.82, 0.74],
               "y": 0
             },
             {
-              "x": [
-                0.62,
-                0.88
-              ],
+              "x": [0.62, 0.88],
               "y": 0
             },
             {
-              "x": [
-                0.38,
-                0.88
-              ],
+              "x": [0.38, 0.88],
               "y": 0
             },
             {
-              "x": [
-                0.18,
-                0.74
-              ],
+              "x": [0.18, 0.74],
               "y": 0
             },
             {
-              "x": [
-                0.1,
-                0.5
-              ],
+              "x": [0.1, 0.5],
               "y": 0
             },
             {
-              "x": [
-                0.18,
-                0.26
-              ],
+              "x": [0.18, 0.26],
               "y": 0
             },
             {
-              "x": [
-                0.38,
-                0.12
-              ],
+              "x": [0.38, 0.12],
               "y": 0
             },
             {
-              "x": [
-                0.62,
-                0.12
-              ],
+              "x": [0.62, 0.12],
               "y": 0
             },
             {
-              "x": [
-                0.82,
-                0.26
-              ],
+              "x": [0.82, 0.26],
               "y": 0
             }
           ],
@@ -629,20 +460,13 @@
       "id": "u4l5",
       "title": "Desafío: redes",
       "icon": "trophy",
-      "summary": [
-        "¡Unidad 4 completada! Entiendes cómo calcula una red, cómo se mide su error y cómo aprende con la retropropagación."
-      ],
+      "summary": ["¡Unidad 4 completada! Entiendes cómo calcula una red, cómo se mide su error y cómo aprende con la retropropagación."],
       "steps": [
         {
           "id": "u4l5e1",
           "type": "mc",
           "prompt": "¿Cuántos parámetros tiene una capa densa con 4 entradas y 5 neuronas?",
-          "options": [
-            "25",
-            "20",
-            "9",
-            "45"
-          ],
+          "options": ["25", "20", "9", "45"],
           "answer": 0,
           "explain": "4·5 pesos + 5 sesgos = 25."
         },
@@ -658,22 +482,10 @@
           "type": "match",
           "prompt": "Empareja.",
           "pairs": [
-            [
-              "Pérdida",
-              "Mide cuánto se equivoca la red"
-            ],
-            [
-              "Gradiente",
-              "Dirección en que la pérdida sube"
-            ],
-            [
-              "Tasa de aprendizaje",
-              "Tamaño de cada paso"
-            ],
-            [
-              "Retropropagación",
-              "Calcula los gradientes de todos los pesos"
-            ]
+            ["Pérdida", "Mide cuánto se equivoca la red"],
+            ["Gradiente", "Dirección en que la pérdida sube"],
+            ["Tasa de aprendizaje", "Tamaño de cada paso"],
+            ["Retropropagación", "Calcula los gradientes de todos los pesos"]
           ],
           "explain": "Con estas cuatro piezas puedes explicar cómo se entrena casi cualquier red neuronal, incluidos los grandes modelos de lenguaje."
         },
@@ -681,12 +493,7 @@
           "id": "u4l5e4",
           "type": "mc",
           "prompt": "Tu red acierta el 99 % en entrenamiento y el 70 % en validación. ¿Qué ocurre probablemente?",
-          "options": [
-            "Sobreajuste",
-            "Tasa de aprendizaje demasiado pequeña",
-            "Faltan capas",
-            "Todo va perfecto"
-          ],
+          "options": ["Sobreajuste", "Tasa de aprendizaje demasiado pequeña", "Faltan capas", "Todo va perfecto"],
           "answer": 0,
           "explain": "Una gran diferencia entre entrenamiento y validación indica que la red memoriza en vez de generalizar."
         },
@@ -694,10 +501,7 @@
           "id": "u4l5e5",
           "type": "classify",
           "prompt": "¿Ayuda a reducir el sobreajuste?",
-          "categories": [
-            "Sí ayuda",
-            "No ayuda"
-          ],
+          "categories": ["Sí ayuda", "No ayuda"],
           "items": [
             {
               "text": "Conseguir más datos de entrenamiento",
@@ -722,11 +526,7 @@
           "id": "u4l5e6",
           "type": "fill",
           "prompt": "La propagación hacia delante calcula la predicción; la ___ calcula los gradientes.",
-          "options": [
-            "retropropagación",
-            "normalización",
-            "tokenización"
-          ],
+          "options": ["retropropagación", "normalización", "tokenización"],
           "answer": "retropropagación",
           "explain": "Hacia delante para predecir; hacia atrás para aprender."
         }

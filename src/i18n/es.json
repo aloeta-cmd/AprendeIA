@@ -12,7 +12,8 @@
     "energyNextSr": ", +1 en {mins} minutos",
     "skip": "Saltar al contenido",
     "update": "Nueva versión disponible",
-    "updateBtn": "Actualizar"
+    "updateBtn": "Actualizar",
+    "updateLater": "Más tarde"
   },
   "tabs": {
     "path": "Ruta",
@@ -111,7 +112,9 @@
     "goalMet": "¡Meta diaria cumplida! Vuelve mañana para mantener la racha.",
     "reviewEnergy": "+1 de energía por repasar.",
     "achievement": "Logro desbloqueado: {title}",
-    "learned": "Lo que aprendiste"
+    "learned": "Lo que aprendiste",
+    "unitDone": "¡Unidad {n} completada!",
+    "levelUp": "¡Subiste al nivel {n}!"
   },
   "ach": {
     "first-lesson": {
@@ -224,7 +227,13 @@
     "languageNote": "",
     "local": "Tu progreso se guarda solo en este dispositivo.",
     "resetConfirm": "¿Borrar todo tu progreso? No se puede deshacer.",
-    "reset": "Borrar progreso"
+    "reset": "Borrar progreso",
+    "theme": "Tema",
+    "themes": {
+      "auto": "Automático",
+      "light": "Claro",
+      "dark": "Oscuro"
+    }
   },
   "stats": {
     "title": "Tu progreso",
@@ -343,5 +352,38 @@
   },
   "fmt": {
     "quote": "«{text}»"
+  },
+  "onb": {
+    "welcomeTitle": "Aprende IA jugando, 5 minutos al día",
+    "welcomeLead": "Soy Nodo, una neurona con ganas de enseñar. Te acompaño de lo básico a los LLMs.",
+    "point1": "Lecciones cortas con explicaciones claras",
+    "point2": "Mini simulaciones para tocar cómo funciona",
+    "point3": "Repaso inteligente de lo que más te cuesta",
+    "start": "Empezar",
+    "goalTitle": "¿Cuánto quieres practicar?",
+    "goalLead": "Puedes cambiarlo cuando quieras en tu perfil.",
+    "minutes": {
+      "one": "≈ {n} minuto al día",
+      "other": "≈ {n} minutos al día"
+    },
+    "continue": "Continuar",
+    "levelTitle": "¿Cuánto sabes de IA?",
+    "scratch": "Empiezo desde cero",
+    "scratchSub": "Vamos paso a paso desde la unidad 1.",
+    "test": "Ya sé algo",
+    "testSub": "Prueba de nivel de 2 minutos para saltar lo que ya sabes.",
+    "loadingTest": "Preparando la prueba de nivel…",
+    "testTitle": "Prueba de nivel",
+    "testKind": "Prueba de nivel · tramo {n} de {total}",
+    "testNote": "Aquí no gastas energía ni pierdes nada: solo buscamos tu punto de partida.",
+    "skipTest": "Salir de la prueba y empezar desde cero",
+    "right": "Correcto",
+    "wrong": "Incorrecto",
+    "placedTitle": "¡Buen nivel!",
+    "placedLead": "Empiezas en la unidad {n}: «{title}». Las anteriores quedan abiertas por si quieres repasar.",
+    "notPlacedTitle": "¡Perfecto para empezar!",
+    "notPlacedLead": "Arrancamos desde la unidad 1. En pocos días notarás el avance.",
+    "go": "Ir a mi ruta",
+    "stepOf": "Paso {n} de {total}"
   }
 }

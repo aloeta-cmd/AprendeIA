@@ -6,7 +6,11 @@ export function Spot({ ex, value, onChange, locked, result }) {
   const toggle = (i) => onChange(sel.includes(i) ? sel.filter((x) => x !== i) : [...sel, i].sort((a, b) => a - b));
   return (
     <div class="spot">
-      {ex.question && <p class="ask"><b>{t('ex.question')}</b> {ex.question}</p>}
+      {ex.question && (
+        <p class="ask">
+          <b>{t('ex.question')}</b> {ex.question}
+        </p>
+      )}
       <div class="bubble" role="group" aria-label={ex.groupLabel ?? t('ex.spotGroup')}>
         <span class="who">{ex.who ?? t('ex.spotWho')}</span>
         {ex.segments.map((seg, i) => {

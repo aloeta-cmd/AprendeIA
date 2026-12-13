@@ -4,12 +4,13 @@ import { getLesson, getStep, isGraded, lessonOfStep, units } from '../content/in
 import { fmtPct, lang, t } from '../i18n/index.js';
 import { checkAnswer, correctAnswerText, hashString } from '../lib/checker.js';
 import { applyAnswer, finishSession } from '../lib/progress.js';
-import { loseHeart, regenHearts } from '../lib/scoring.js';
+import { loseHeart, playerLevel, regenHearts } from '../lib/scoring.js';
 import { play } from '../lib/sound.js';
 import { getState, setState } from '../lib/store.js';
 import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
 import { Figure } from '../components/Figures.jsx';
 import { Icon } from '../components/Icon.jsx';
+import { Badge } from '../components/Badge.jsx';
 import { Mascot } from '../components/Mascot.jsx';
 import { Rich, plain } from '../components/Rich.jsx';
 import { Confetti } from '../components/Confetti.jsx';
@@ -24,10 +25,7 @@ const stepLang = (id) => units.find((u) => u.id === lessonOfStep(id)?.unitId)?.l
 export function LessonPlayer({ lessonId, reviewIds }) {
   const review = !lessonId;
   const lesson = lessonId ? getLesson(lessonId) : null;
-  const initialQueue = useMemo(
-    () => (review ? reviewIds : lesson ? lesson.steps.map((s) => s.id) : []),
-    [lessonId, reviewIds],
-  );
+  const initialQueue = useMemo(() => (review ? reviewIds : lesson ? lesson.steps.map((s) => s.id) : []), [lessonId, reviewIds]);
 
   const [queue, setQueue] = useState(initialQueue);
   const [idx, setIdx] = useState(0);
@@ -79,7 +77,9 @@ export function LessonPlayer({ lessonId, reviewIds }) {
         <div class="lesson-body result">
           <Mascot mood="think" className="big" />
           <h1>{t('lesson.empty')}</h1>
-          <a class="btn" href="#/">{t('loading.back')}</a>
+          <a class="btn" href="#/">
+            {t('loading.back')}
+          </a>
         </div>
       </div>
     );
@@ -95,16 +95,16 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     const first = !attempted[step.id];
     setAttempted((a) => ({ ...a, [step.id]: true }));
     if (first) {
-      setTally((t) => ({
-        ...t,
-        graded: t.graded + 1,
-        firstTryCorrect: t.firstTryCorrect + (correct ? 1 : 0),
-        mistakes: t.mistakes + (correct ? 0 : 1),
-        simsSolved: t.simsSolved + (correct && step.type === 'sim' ? 1 : 0),
+      setTally((ta) => ({
+        ...ta,
+        graded: ta.graded + 1,
+        firstTryCorrect: ta.firstTryCorrect + (correct ? 1 : 0),
+        mistakes: ta.mistakes + (correct ? 0 : 1),
+        simsSolved: ta.simsSolved + (correct && step.type === 'sim' ? 1 : 0),
       }));
       setState((s) => applyAnswer(s, step.id, correct, now, { review }));
     } else {
-      if (correct && step.type === 'sim') setTally((t) => ({ ...t, simsSolved: t.simsSolved + 1 }));
+      if (correct && step.type === 'sim') setTally((ta) => ({ ...ta, simsSolved: ta.simsSolved + 1 }));
       if (!correct && !review && step.type !== 'sim') setState((s) => ({ ...s, hearts: loseHeart(s.hearts, now) }));
     }
     // Los fallos (salvo en simulaciones, que se reintentan en el sitio) vuelven al final de la cola.
@@ -143,7 +143,8 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     });
     const snd = getState().settings.sound;
     play('complete', snd);
-    if (res.newAchievements.length) setTimeout(() => play('achievement', snd), 600);
+    if (res.newAchievements.some((id) => id.startsWith('unit-'))) setTimeout(() => play('unit', snd), 500);
+    else if (res.newAchievements.length) setTimeout(() => play('achievement', snd), 600);
     setOutcome(res);
     setPhase('done');
   };
@@ -158,8 +159,12 @@ export function LessonPlayer({ lessonId, reviewIds }) {
           <FocusH1>{t('lesson.noEnergyTitle')}</FocusH1>
           <p class="muted">{t('lesson.noEnergyBody')}</p>
           <div class="stack">
-            <a class="btn block" href="#/repaso">{t('lesson.goReview')}</a>
-            <a class="btn ghost block" href="#/">{t('loading.back')}</a>
+            <a class="btn block" href="#/repaso">
+              {t('lesson.goReview')}
+            </a>
+            <a class="btn ghost block" href="#/">
+              {t('loading.back')}
+            </a>
           </div>
         </div>
       </div>
@@ -187,13 +192,18 @@ export function LessonPlayer({ lessonId, reviewIds }) {
         {step.type === 'info' ? (
           <div class="info">
             <p class="kind">{review ? t('review.title') : lesson.title}</p>
-            <h2 id="step-title" tabIndex={-1} ref={headRef}>{step.title}</h2>
+            <h2 id="step-title" tabIndex={-1} ref={headRef}>
+              {step.title}
+            </h2>
             {step.figure && <Figure name={step.figure} />}
             <Rich text={step.body} />
           </div>
         ) : (
           <div class={last && !last.correct && phase === 'feedback' ? 'shake' : ''}>
-            <p class="kind">{isRetry ? t('lesson.retry') + ' · ' : ''}{step.kindLabel ?? KIND_LABEL()[step.type]}</p>
+            <p class="kind">
+              {isRetry ? t('lesson.retry') + ' · ' : ''}
+              {step.kindLabel ?? KIND_LABEL()[step.type]}
+            </p>
             <h2 id="step-title" class="prompt" tabIndex={-1} ref={headRef}>
               {step.type === 'tf' ? t('lesson.tfPrompt') : step.type === 'fill' ? t('lesson.fillPrompt') : step.prompt}
             </h2>
@@ -212,19 +222,19 @@ export function LessonPlayer({ lessonId, reviewIds }) {
             </h3>
           </div>
           <div id="fb-body">
-          {!last.correct && step.type === 'sim' ? (
-            <p>{step.hint}</p>
-          ) : (
-            <>
-              {!last.correct && correctAnswerText(step) && (
-                <p>
-                  {t('lesson.correctAnswer')} <span class="answer">{correctAnswerText(step)}</span>
-                </p>
-              )}
-              <p>{plain(step.explain)}</p>
-              {!last.correct && <p class="muted">{t('lesson.comesBack')}</p>}
-            </>
-          )}
+            {!last.correct && step.type === 'sim' ? (
+              <p>{step.hint}</p>
+            ) : (
+              <>
+                {!last.correct && correctAnswerText(step) && (
+                  <p>
+                    {t('lesson.correctAnswer')} <span class="answer">{correctAnswerText(step)}</span>
+                  </p>
+                )}
+                <p>{plain(step.explain)}</p>
+                {!last.correct && <p class="muted">{t('lesson.comesBack')}</p>}
+              </>
+            )}
           </div>
           <button type="button" ref={primaryRef} class={`btn block ${last.correct ? 'ok' : 'bad'}`} onClick={next}>
             {!last.correct && step.type === 'sim' ? t('lesson.keepTrying') : t('lesson.continue')}
@@ -251,7 +261,11 @@ export function LessonPlayer({ lessonId, reviewIds }) {
 function FocusH1({ children }) {
   const ref = useRef(null);
   useEffect(() => ref.current?.focus(), []);
-  return <h1 tabIndex={-1} ref={ref}>{children}</h1>;
+  return (
+    <h1 tabIndex={-1} ref={ref}>
+      {children}
+    </h1>
+  );
 }
 
 function EnergyMini() {
@@ -271,34 +285,74 @@ function Result({ outcome, tally, lesson, review }) {
   const perfect = !review && tally.mistakes === 0;
   const btn = useRef(null);
   const [anim] = useState(() => ['hop', 'spin', 'wave'][Math.floor(Math.random() * 3)]);
+  // Celebraciones especiales: unidad completada y subida de nivel.
+  const unitAch = ACHIEVEMENTS.find((a) => a.id.startsWith('unit-') && outcome.newAchievements.includes(a.id));
+  const levelNow = playerLevel(s.xp).level;
+  const levelUp = outcome.gained > 0 && playerLevel(s.xp - outcome.gained).level < levelNow;
   return (
     <div class="lesson">
-      <Confetti />
+      <Confetti count={unitAch ? 120 : 60} />
       <div class="lesson-body result">
-        <Mascot mood="cheer" anim={anim} className="big" />
-        <FocusH1>{review ? t('result.review') : perfect ? t('result.perfect') : t('result.done')}</FocusH1>
+        {unitAch ? (
+          <div class="unit-done">
+            <Badge ach={unitAch} got size={132} />
+            <Mascot mood="cheer" anim="hop" className="mini" />
+          </div>
+        ) : (
+          <Mascot mood="cheer" anim={anim} className="big" />
+        )}
+        <FocusH1>{unitAch ? t('result.unitDone', unitAch.vars) : review ? t('result.review') : perfect ? t('result.perfect') : t('result.done')}</FocusH1>
+        {unitAch && <p class="muted unit-done-sub">{perfect ? t('result.perfect') : t('result.done')}</p>}
         <div class="stats">
-          <div class="stat"><b>+{outcome.gained}</b><span>XP</span></div>
-          <div class="stat"><b>{fmtPct(acc / 100)}</b><span>{t('result.accuracy')}</span></div>
-          <div class="stat"><b>{s.streak.count}</b><span>{t('app.streakSr', { n: s.streak.count })}</span></div>
+          <div class="stat">
+            <b>+{outcome.gained}</b>
+            <span>XP</span>
+          </div>
+          <div class="stat">
+            <b>{fmtPct(acc / 100)}</b>
+            <span>{t('result.accuracy')}</span>
+          </div>
+          <div class="stat">
+            <b>{s.streak.count}</b>
+            <span>{t('app.streakSr', { n: s.streak.count })}</span>
+          </div>
         </div>
         {outcome.streakUp && s.streak.count > 1 && (
-          <div class="toast streak-up"><Icon name="flame" /> {t('result.streakUp', { n: s.streak.count })}</div>
+          <div class="toast streak-up">
+            <Icon name="flame" /> {t('result.streakUp', { n: s.streak.count })}
+          </div>
         )}
         {outcome.goalJustMet && (
-          <div class="toast"><Icon name="target" /> {t('result.goalMet')}</div>
+          <div class="toast">
+            <Icon name="target" /> {t('result.goalMet')}
+          </div>
         )}
-        {review && <div class="toast"><Icon name="bolt" /> {t('result.reviewEnergy')}</div>}
+        {review && (
+          <div class="toast">
+            <Icon name="bolt" /> {t('result.reviewEnergy')}
+          </div>
+        )}
+        {levelUp && (
+          <div class="toast level-up">
+            <Icon name="star" /> {t('result.levelUp', { n: levelNow })}
+          </div>
+        )}
         {outcome.newAchievements.map((id) => {
           const a = ACHIEVEMENTS.find((x) => x.id === id);
           return (
-            <div class="toast"><Icon name={a.icon} /> {t('result.achievement', { title: achTitle(a) })}</div>
+            <div class="toast ach-toast">
+              <Badge ach={a} got size={40} /> {t('result.achievement', { title: achTitle(a) })}
+            </div>
           );
         })}
         {lesson?.summary && (
           <div class="card summary" lang={stepLang(lesson.steps[0].id) !== lang ? stepLang(lesson.steps[0].id) : undefined}>
             <h2>{t('result.learned')}</h2>
-            <ul>{lesson.summary.map((line) => <li>{line}</li>)}</ul>
+            <ul>
+              {lesson.summary.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
           </div>
         )}
         <div style="margin-top:20px">

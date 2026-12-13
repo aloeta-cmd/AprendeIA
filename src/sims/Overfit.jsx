@@ -25,12 +25,25 @@ export function OverfitSim({ ex, value, onChange, locked }) {
   const bar = (v) => `${Math.max(2, Math.min(100, (v / maxE) * 100))}%`;
   return (
     <div class="sim">
-      <svg viewBox={`0 0 ${W} ${H}`} class="figure" role="img" aria-label={`Polinomio de grado ${degree}. Error de entrenamiento ${f4(train)}, error de validación ${f4(val)}.`}>
-        <defs><clipPath id={`ov-${ex.id}`}><rect x="0" y="0" width={W} height={H} /></clipPath></defs>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        class="figure"
+        role="img"
+        aria-label={`Polinomio de grado ${degree}. Error de entrenamiento ${f4(train)}, error de validación ${f4(val)}.`}
+      >
+        <defs>
+          <clipPath id={`ov-${ex.id}`}>
+            <rect x="0" y="0" width={W} height={H} />
+          </clipPath>
+        </defs>
         <rect x="0" y="0" width={W} height={H} class="fs" rx="12" />
         <polyline points={curve} class="sv" stroke-width="3" clip-path={`url(#ov-${ex.id})`} />
-        {ex.train.map((p) => <circle cx={sx(p.x)} cy={sy(p.y)} r="5.5" class="fv" stroke="var(--surface)" stroke-width="2" />)}
-        {ex.val.map((p) => <rect x={sx(p.x) - 5} y={sy(p.y) - 5} width="10" height="10" rx="2" class="fa" stroke="var(--surface)" stroke-width="2" />)}
+        {ex.train.map((p) => (
+          <circle cx={sx(p.x)} cy={sy(p.y)} r="5.5" class="fv" stroke="var(--surface)" stroke-width="2" />
+        ))}
+        {ex.val.map((p) => (
+          <rect x={sx(p.x) - 5} y={sy(p.y) - 5} width="10" height="10" rx="2" class="fa" stroke="var(--surface)" stroke-width="2" />
+        ))}
       </svg>
       <p class="hint">● datos de entrenamiento (los ve el modelo) · ■ datos de validación (no los ve).</p>
       {ex.controls.includes('degree') && (
@@ -49,10 +62,24 @@ export function OverfitSim({ ex, value, onChange, locked }) {
         />
       )}
       <div class="bars">
-        <div class="bar"><span>entrenam.</span><div class="track"><div class="fill" style={{ width: bar(train) }} /></div><output>{f4(train)}</output></div>
-        <div class="bar goal"><span>validación</span><div class="track"><div class="fill" style={{ width: bar(val), background: ok ? 'var(--ok)' : undefined }} /></div><output>{f4(val)}</output></div>
+        <div class="bar">
+          <span>entrenam.</span>
+          <div class="track">
+            <div class="fill" style={{ width: bar(train) }} />
+          </div>
+          <output>{f4(train)}</output>
+        </div>
+        <div class="bar goal">
+          <span>validación</span>
+          <div class="track">
+            <div class="fill" style={{ width: bar(val), background: ok ? 'var(--ok)' : undefined }} />
+          </div>
+          <output>{f4(val)}</output>
+        </div>
       </div>
-      <Meter>Error de validación {f4(val)} {ok ? '✓' : `(objetivo ≤ ${f4(ex.target)})`}</Meter>
+      <Meter>
+        Error de validación {f4(val)} {ok ? '✓' : `(objetivo ≤ ${f4(ex.target)})`}
+      </Meter>
     </div>
   );
 }

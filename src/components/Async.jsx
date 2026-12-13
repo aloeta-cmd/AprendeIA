@@ -29,8 +29,12 @@ export function Async({ load, children, label }) {
         <h1>{t('loading.errorTitle')}</h1>
         <p class="muted">{navigator.onLine === false ? t('loading.offline') : t('loading.errorBody')}</p>
         <div class="stack">
-          <button type="button" class="btn block" onClick={() => setAttempt((a) => a + 1)}>{t('loading.retry')}</button>
-          <a class="btn ghost block" href="#/">{t('loading.back')}</a>
+          <button type="button" class="btn block" onClick={() => setAttempt((a) => a + 1)}>
+            {t('loading.retry')}
+          </button>
+          <a class="btn ghost block" href="#/">
+            {t('loading.back')}
+          </a>
         </div>
       </div>
     );
@@ -40,7 +44,9 @@ export function Async({ load, children, label }) {
       <div class="state-screen" aria-busy="true">
         <div class="skeleton-bar" />
         <Mascot mood="think" anim="spin" className="big" />
-        <p class="muted" role="status">{label}</p>
+        <p class="muted" role="status">
+          {label}
+        </p>
         <div class="skeleton-line" />
         <div class="skeleton-line short" />
       </div>

@@ -74,11 +74,7 @@
           "id": "u8l1e5",
           "type": "fill",
           "prompt": "Un modelo no sabe nada de lo ocurrido después de su fecha de ___, salvo que se le dé esa información en el contexto.",
-          "options": [
-            "corte",
-            "inicio",
-            "contexto"
-          ],
+          "options": ["corte", "inicio", "contexto"],
           "answer": "corte",
           "explain": "Lo aprendido se fija al entrenar. Para datos actuales hay que dárselos (por ejemplo, con búsqueda o RAG)."
         },
@@ -130,10 +126,7 @@
           "id": "u8l2e2",
           "type": "classify",
           "prompt": "¿Mejora o empeora el prompt?",
-          "categories": [
-            "Mejora",
-            "Empeora"
-          ],
+          "categories": ["Mejora", "Empeora"],
           "items": [
             {
               "text": "Indicar el formato de salida deseado",
@@ -162,11 +155,7 @@
           "id": "u8l2e3",
           "type": "fill",
           "prompt": "Incluir algunos ejemplos de entrada y salida en el prompt se llama prompting ___.",
-          "options": [
-            "few-shot",
-            "zero-shot",
-            "random"
-          ],
+          "options": ["few-shot", "zero-shot", "random"],
           "answer": "few-shot",
           "explain": "*Few-shot* = pocos ejemplos. *Zero-shot* = sin ejemplos, solo la instrucción."
         },
@@ -181,12 +170,7 @@
           "id": "u8l2e5",
           "type": "classify",
           "prompt": "¿Qué parte de un prompt bien estructurado es cada frase?",
-          "categories": [
-            "Contexto",
-            "Tarea",
-            "Formato",
-            "Ejemplo"
-          ],
+          "categories": ["Contexto", "Tarea", "Formato", "Ejemplo"],
           "items": [
             {
               "text": "«Soy profesora de ciencias de secundaria.»",
@@ -246,27 +230,10 @@
           "prompt": "Ajusta top-p para que solo queden 2 candidatos posibles.",
           "hint": "Con p = 1 entran todos. Baja p poco a poco y mira cuántos quedan dentro.",
           "context": "Mañana el día estará…",
-          "tokens": [
-            "soleado",
-            "nublado",
-            "lluvioso",
-            "ventoso",
-            "nevado",
-            "tormentoso"
-          ],
-          "logits": [
-            2.2,
-            1.8,
-            1.2,
-            0.6,
-            -0.5,
-            -1.0
-          ],
+          "tokens": ["soleado", "nublado", "lluvioso", "ventoso", "nevado", "tormentoso"],
+          "logits": [2.2, 1.8, 1.2, 0.6, -0.5, -1.0],
           "range": {
-            "T": [
-              0.1,
-              2
-            ]
+            "T": [0.1, 2]
           },
           "initial": {
             "T": 1,
@@ -285,27 +252,10 @@
           "prompt": "Con temperatura alta aparecen opciones raras. Sin tocar la temperatura, ajusta top-p para que queden entre 3 y 4 candidatos y «tormentoso» quede fuera.",
           "hint": "La temperatura alta aplana las probabilidades. Baja top-p hasta descartar la cola de opciones improbables.",
           "context": "Mañana el día estará…",
-          "tokens": [
-            "soleado",
-            "nublado",
-            "lluvioso",
-            "ventoso",
-            "nevado",
-            "tormentoso"
-          ],
-          "logits": [
-            2.2,
-            1.8,
-            1.2,
-            0.6,
-            -0.5,
-            -1.0
-          ],
+          "tokens": ["soleado", "nublado", "lluvioso", "ventoso", "nevado", "tormentoso"],
+          "logits": [2.2, 1.8, 1.2, 0.6, -0.5, -1.0],
           "range": {
-            "T": [
-              0.1,
-              2
-            ]
+            "T": [0.1, 2]
           },
           "initial": {
             "T": 1.8,
@@ -322,10 +272,7 @@
           "id": "u8l3e3",
           "type": "classify",
           "prompt": "¿Temperatura baja o alta?",
-          "categories": [
-            "Baja",
-            "Alta"
-          ],
+          "categories": ["Baja", "Alta"],
           "items": [
             {
               "text": "Extraer datos de una factura a JSON",
@@ -471,10 +418,7 @@
           "id": "u8l4e4",
           "type": "classify",
           "prompt": "¿Ayuda a reducir el riesgo de alucinaciones?",
-          "categories": [
-            "Ayuda",
-            "No ayuda"
-          ],
+          "categories": ["Ayuda", "No ayuda"],
           "items": [
             {
               "text": "Darle los documentos relevantes y pedir que responda solo con ellos",
@@ -541,12 +485,7 @@
           "id": "u8l5e2",
           "type": "mc",
           "prompt": "Una empresa quiere que su asistente responda sobre sus manuales internos, que cambian cada semana. ¿Qué es lo más práctico?",
-          "options": [
-            "RAG sobre los manuales",
-            "Reentrenar el modelo desde cero cada semana",
-            "Subir la temperatura",
-            "Escribir las respuestas a mano"
-          ],
+          "options": ["RAG sobre los manuales", "Reentrenar el modelo desde cero cada semana", "Subir la temperatura", "Escribir las respuestas a mano"],
           "answer": 0,
           "explain": "Con RAG basta con actualizar el índice de documentos. Reentrenar es caro y lento."
         },
@@ -581,22 +520,10 @@
           "type": "match",
           "prompt": "Empareja.",
           "pairs": [
-            [
-              "RAG",
-              "Recupera documentos y responde con ellos"
-            ],
-            [
-              "Herramienta",
-              "Función externa que el modelo puede pedir"
-            ],
-            [
-              "Agente",
-              "Planifica y actúa en varios pasos"
-            ],
-            [
-              "Ventana de contexto",
-              "Lo que el modelo puede leer a la vez"
-            ]
+            ["RAG", "Recupera documentos y responde con ellos"],
+            ["Herramienta", "Función externa que el modelo puede pedir"],
+            ["Agente", "Planifica y actúa en varios pasos"],
+            ["Ventana de contexto", "Lo que el modelo puede leer a la vez"]
           ],
           "explain": "Muchas aplicaciones combinan las tres primeras: un agente que usa la búsqueda (RAG) como una de sus herramientas."
         },
@@ -619,9 +546,7 @@
       "id": "u8l6",
       "title": "Desafío: LLMs",
       "icon": "trophy",
-      "summary": [
-        "¡Unidad completada! Sabes cómo funcionan los LLM por dentro, cómo pedirles las cosas y cuándo desconfiar."
-      ],
+      "summary": ["¡Unidad completada! Sabes cómo funcionan los LLM por dentro, cómo pedirles las cosas y cuándo desconfiar."],
       "steps": [
         {
           "id": "u8l6e1",
@@ -688,11 +613,7 @@
           "id": "u8l6e4",
           "type": "fill",
           "prompt": "La técnica de recuperar documentos y añadirlos al contexto se llama ___.",
-          "options": [
-            "RAG",
-            "top-p",
-            "few-shot"
-          ],
+          "options": ["RAG", "top-p", "few-shot"],
           "answer": "RAG",
           "explain": "Retrieval-Augmented Generation: generación aumentada por recuperación."
         },
@@ -700,10 +621,7 @@
           "id": "u8l6e5",
           "type": "classify",
           "prompt": "¿Lo controla el prompt o la configuración de muestreo?",
-          "categories": [
-            "Prompt",
-            "Muestreo"
-          ],
+          "categories": ["Prompt", "Muestreo"],
           "items": [
             {
               "text": "El formato de la respuesta",

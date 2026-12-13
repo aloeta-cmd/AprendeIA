@@ -12,6 +12,8 @@ En español, con la interfaz y la unidad 1 también en inglés (beta).
 npm install
 npm run dev      # servidor de desarrollo
 npm test         # pruebas (Vitest): lógica, esquema del contenido, traducciones
+npm run lint     # ESLint
+npm run format   # Prettier
 npm run build    # compilación de producción en dist/
 npm run budget   # presupuesto de tamaño de la compilación
 npm run e2e      # prueba de humo en Chrome headless (requiere `npx vite preview --port 4391`)

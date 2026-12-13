@@ -79,11 +79,7 @@
           "id": "u7l1e5",
           "type": "fill",
           "prompt": "El conjunto de todos los tokens que conoce un modelo se llama ___.",
-          "options": [
-            "vocabulario",
-            "contexto",
-            "corpus"
-          ],
+          "options": ["vocabulario", "contexto", "corpus"],
           "answer": "vocabulario",
           "explain": "El corpus es el texto de entrenamiento; el contexto, lo que el modelo lee en cada momento; el vocabulario, la lista de tokens posibles."
         },
@@ -122,12 +118,7 @@
           "id": "u7l2e1",
           "type": "mc",
           "prompt": "En un buen espacio de embeddings, ¿qué palabra estará más cerca de «perro»?",
-          "options": [
-            "gato",
-            "democracia",
-            "lunes",
-            "azul"
-          ],
+          "options": ["gato", "democracia", "lunes", "azul"],
           "answer": 0,
           "explain": "«Perro» y «gato» aparecen en contextos muy parecidos (mascotas, animales), así que sus vectores acaban siendo cercanos."
         },
@@ -135,10 +126,7 @@
           "id": "u7l2e2",
           "type": "classify",
           "prompt": "¿Cerca o lejos en el espacio de embeddings?",
-          "categories": [
-            "Cerca",
-            "Lejos"
-          ],
+          "categories": ["Cerca", "Lejos"],
           "items": [
             {
               "text": "«auto» y «automóvil»",
@@ -167,12 +155,7 @@
           "id": "u7l2e3",
           "type": "mc",
           "prompt": "La famosa analogía «rey − hombre + mujer» da un vector cercano a…",
-          "options": [
-            "reina",
-            "príncipe",
-            "hombre",
-            "castillo"
-          ],
+          "options": ["reina", "príncipe", "hombre", "castillo"],
           "answer": 0,
           "explain": "En embeddings clásicos como word2vec, ciertas diferencias de vectores capturan relaciones (aquí, masculino → femenino). Es aproximado, no exacto, pero muestra que el espacio tiene estructura."
         },
@@ -187,11 +170,7 @@
           "id": "u7l2e5",
           "type": "fill",
           "prompt": "Un ___ es un vector de números que representa el significado de un texto.",
-          "options": [
-            "embedding",
-            "token",
-            "prompt"
-          ],
+          "options": ["embedding", "token", "prompt"],
           "answer": "embedding",
           "explain": "Se pueden calcular embeddings de tokens, frases o documentos enteros."
         },
@@ -199,12 +178,7 @@
           "id": "u7l2e6",
           "type": "mc",
           "prompt": "Buscas «cómo arreglar un pinchazo» y el buscador encuentra «reparar la rueda de la bici», aunque no comparten palabras. ¿Por qué?",
-          "options": [
-            "Compara embeddings: los significados son cercanos",
-            "Busca palabras exactas",
-            "Por casualidad",
-            "Porque ordena alfabéticamente"
-          ],
+          "options": ["Compara embeddings: los significados son cercanos", "Busca palabras exactas", "Por casualidad", "Porque ordena alfabéticamente"],
           "answer": 0,
           "explain": "La búsqueda semántica compara significados (vectores), no letras. Es la base de la recuperación en RAG."
         }
@@ -235,123 +209,19 @@
           "question": "¿A qué palabra presta más atención «cansado»?",
           "hint": "Toca «cansado» y mira qué palabra tiene el fondo más intenso.",
           "query": 8,
-          "choices": [
-            1,
-            3,
-            5
-          ],
+          "choices": [1, 3, 5],
           "goal": 1,
-          "tokens": [
-            "El",
-            "gato",
-            "no",
-            "cruzó",
-            "la",
-            "calle",
-            "porque",
-            "estaba",
-            "cansado"
-          ],
+          "tokens": ["El", "gato", "no", "cruzó", "la", "calle", "porque", "estaba", "cansado"],
           "weights": [
-            [
-              0.25,
-              0.519,
-              0.033,
-              0.033,
-              0.033,
-              0.033,
-              0.033,
-              0.033,
-              0.033
-            ],
-            [
-              0.274,
-              0.261,
-              0.034,
-              0.261,
-              0.034,
-              0.034,
-              0.034,
-              0.034,
-              0.034
-            ],
-            [
-              0.032,
-              0.097,
-              0.247,
-              0.464,
-              0.032,
-              0.032,
-              0.032,
-              0.032,
-              0.032
-            ],
-            [
-              0.027,
-              0.289,
-              0.168,
-              0.204,
-              0.027,
-              0.204,
-              0.027,
-              0.027,
-              0.027
-            ],
-            [
-              0.031,
-              0.031,
-              0.031,
-              0.092,
-              0.235,
-              0.487,
-              0.031,
-              0.031,
-              0.031
-            ],
-            [
-              0.032,
-              0.032,
-              0.032,
-              0.247,
-              0.314,
-              0.247,
-              0.032,
-              0.032,
-              0.032
-            ],
-            [
-              0.031,
-              0.031,
-              0.031,
-              0.334,
-              0.031,
-              0.092,
-              0.235,
-              0.184,
-              0.031
-            ],
-            [
-              0.029,
-              0.322,
-              0.029,
-              0.029,
-              0.029,
-              0.029,
-              0.087,
-              0.223,
-              0.223
-            ],
-            [
-              0.025,
-              0.452,
-              0.025,
-              0.025,
-              0.025,
-              0.025,
-              0.025,
-              0.203,
-              0.195
-            ]
+            [0.25, 0.519, 0.033, 0.033, 0.033, 0.033, 0.033, 0.033, 0.033],
+            [0.274, 0.261, 0.034, 0.261, 0.034, 0.034, 0.034, 0.034, 0.034],
+            [0.032, 0.097, 0.247, 0.464, 0.032, 0.032, 0.032, 0.032, 0.032],
+            [0.027, 0.289, 0.168, 0.204, 0.027, 0.204, 0.027, 0.027, 0.027],
+            [0.031, 0.031, 0.031, 0.092, 0.235, 0.487, 0.031, 0.031, 0.031],
+            [0.032, 0.032, 0.032, 0.247, 0.314, 0.247, 0.032, 0.032, 0.032],
+            [0.031, 0.031, 0.031, 0.334, 0.031, 0.092, 0.235, 0.184, 0.031],
+            [0.029, 0.322, 0.029, 0.029, 0.029, 0.029, 0.087, 0.223, 0.223],
+            [0.025, 0.452, 0.025, 0.025, 0.025, 0.025, 0.025, 0.203, 0.195]
           ],
           "explain": "«Cansado» atiende sobre todo a «gato»: un gato puede estar cansado; una calle, no. (Los pesos son ilustrativos: un modelo real tiene muchas cabezas y capas de atención.) (Aquí cada palabra ve toda la frase, como en un codificador.)"
         },
@@ -363,123 +233,19 @@
           "question": "¿A qué palabra presta más atención ahora «mojada»?",
           "hint": "Toca «mojada». ¿Qué puede estar mojada: el gato o la calle? Fíjate también en el género.",
           "query": 8,
-          "choices": [
-            1,
-            3,
-            5
-          ],
+          "choices": [1, 3, 5],
           "goal": 5,
-          "tokens": [
-            "El",
-            "gato",
-            "no",
-            "cruzó",
-            "la",
-            "calle",
-            "porque",
-            "estaba",
-            "mojada"
-          ],
+          "tokens": ["El", "gato", "no", "cruzó", "la", "calle", "porque", "estaba", "mojada"],
           "weights": [
-            [
-              0.25,
-              0.519,
-              0.033,
-              0.033,
-              0.033,
-              0.033,
-              0.033,
-              0.033,
-              0.033
-            ],
-            [
-              0.274,
-              0.261,
-              0.034,
-              0.261,
-              0.034,
-              0.034,
-              0.034,
-              0.034,
-              0.034
-            ],
-            [
-              0.032,
-              0.097,
-              0.247,
-              0.464,
-              0.032,
-              0.032,
-              0.032,
-              0.032,
-              0.032
-            ],
-            [
-              0.027,
-              0.289,
-              0.168,
-              0.204,
-              0.027,
-              0.204,
-              0.027,
-              0.027,
-              0.027
-            ],
-            [
-              0.031,
-              0.031,
-              0.031,
-              0.092,
-              0.235,
-              0.487,
-              0.031,
-              0.031,
-              0.031
-            ],
-            [
-              0.032,
-              0.032,
-              0.032,
-              0.247,
-              0.314,
-              0.247,
-              0.032,
-              0.032,
-              0.032
-            ],
-            [
-              0.031,
-              0.031,
-              0.031,
-              0.334,
-              0.031,
-              0.092,
-              0.235,
-              0.184,
-              0.031
-            ],
-            [
-              0.029,
-              0.029,
-              0.029,
-              0.029,
-              0.029,
-              0.322,
-              0.087,
-              0.223,
-              0.223
-            ],
-            [
-              0.025,
-              0.025,
-              0.025,
-              0.025,
-              0.025,
-              0.452,
-              0.025,
-              0.203,
-              0.195
-            ]
+            [0.25, 0.519, 0.033, 0.033, 0.033, 0.033, 0.033, 0.033, 0.033],
+            [0.274, 0.261, 0.034, 0.261, 0.034, 0.034, 0.034, 0.034, 0.034],
+            [0.032, 0.097, 0.247, 0.464, 0.032, 0.032, 0.032, 0.032, 0.032],
+            [0.027, 0.289, 0.168, 0.204, 0.027, 0.204, 0.027, 0.027, 0.027],
+            [0.031, 0.031, 0.031, 0.092, 0.235, 0.487, 0.031, 0.031, 0.031],
+            [0.032, 0.032, 0.032, 0.247, 0.314, 0.247, 0.032, 0.032, 0.032],
+            [0.031, 0.031, 0.031, 0.334, 0.031, 0.092, 0.235, 0.184, 0.031],
+            [0.029, 0.029, 0.029, 0.029, 0.029, 0.322, 0.087, 0.223, 0.223],
+            [0.025, 0.025, 0.025, 0.025, 0.025, 0.452, 0.025, 0.203, 0.195]
           ],
           "explain": "Con «mojada» (femenino), el referente pasa a ser «calle». La atención cambia con el contexto: esa flexibilidad es la clave de los transformers. (Aquí cada palabra ve toda la frase, como en un codificador.)"
         },
@@ -495,18 +261,9 @@
           "type": "match",
           "prompt": "En la atención, cada token produce tres vectores. Empareja.",
           "pairs": [
-            [
-              "Consulta (query)",
-              "Lo que el token está buscando"
-            ],
-            [
-              "Clave (key)",
-              "Lo que cada token ofrece para ser encontrado"
-            ],
-            [
-              "Valor (value)",
-              "La información que se mezcla en la salida"
-            ]
+            ["Consulta (query)", "Lo que el token está buscando"],
+            ["Clave (key)", "Lo que cada token ofrece para ser encontrado"],
+            ["Valor (value)", "La información que se mezcla en la salida"]
           ],
           "explain": "La puntuación entre dos tokens es el producto escalar de la consulta de uno con la clave del otro; luego se mezclan los valores según esos pesos."
         },
@@ -578,10 +335,7 @@
           "id": "u7l4e4",
           "type": "classify",
           "prompt": "¿Codificador (entiende texto) o decodificador (genera texto token a token)?",
-          "categories": [
-            "Tipo codificador",
-            "Tipo decodificador"
-          ],
+          "categories": ["Tipo codificador", "Tipo decodificador"],
           "items": [
             {
               "text": "Clasificar el sentimiento de una reseña",
@@ -606,11 +360,7 @@
           "id": "u7l4e5",
           "type": "fill",
           "prompt": "El artículo que presentó el transformer se tituló «Attention Is All You ___».",
-          "options": [
-            "Need",
-            "Want",
-            "Read"
-          ],
+          "options": ["Need", "Want", "Read"],
           "answer": "Need",
           "explain": "Publicado por investigadores de Google en 2017; hoy es la base de casi todos los modelos de lenguaje."
         },
@@ -633,31 +383,17 @@
       "id": "u7l5",
       "title": "Desafío: lenguaje",
       "icon": "trophy",
-      "summary": [
-        "¡Unidad completada! Ya sabes cómo un modelo convierte el texto en números y cómo la atención usa el contexto."
-      ],
+      "summary": ["¡Unidad completada! Ya sabes cómo un modelo convierte el texto en números y cómo la atención usa el contexto."],
       "steps": [
         {
           "id": "u7l5e1",
           "type": "match",
           "prompt": "Empareja.",
           "pairs": [
-            [
-              "Token",
-              "Trozo de texto del vocabulario"
-            ],
-            [
-              "Embedding",
-              "Vector que representa un significado"
-            ],
-            [
-              "Atención",
-              "Mezcla información de los tokens relevantes"
-            ],
-            [
-              "Posición",
-              "Indica el orden de los tokens"
-            ]
+            ["Token", "Trozo de texto del vocabulario"],
+            ["Embedding", "Vector que representa un significado"],
+            ["Atención", "Mezcla información de los tokens relevantes"],
+            ["Posición", "Indica el orden de los tokens"]
           ],
           "explain": "Estas cuatro ideas son los ingredientes básicos de un transformer."
         },
@@ -665,12 +401,7 @@
           "id": "u7l5e2",
           "type": "mc",
           "prompt": "Dos frases tienen embeddings con similitud del coseno 0,95. ¿Qué sugiere?",
-          "options": [
-            "Que significan algo muy parecido",
-            "Que tienen las mismas letras",
-            "Que una es traducción literal",
-            "Nada"
-          ],
+          "options": ["Que significan algo muy parecido", "Que tienen las mismas letras", "Que una es traducción literal", "Nada"],
           "answer": 0,
           "explain": "Una similitud cercana a 1 indica que los vectores apuntan en la misma dirección: significado similar."
         },
@@ -703,12 +434,7 @@
           "id": "u7l5e5",
           "type": "mc",
           "prompt": "En «Ana le dio el libro a Marta porque ella se lo pidió», ¿qué mecanismo ayuda al modelo a decidir a quién se refiere «ella»?",
-          "options": [
-            "La atención",
-            "La tokenización",
-            "La temperatura",
-            "La normalización"
-          ],
+          "options": ["La atención", "La tokenización", "La temperatura", "La normalización"],
           "answer": 0,
           "explain": "La atención relaciona «ella» con los candidatos del contexto y pondera cuál encaja (aquí, Marta, que es quien pidió el libro)."
         },
@@ -716,11 +442,7 @@
           "id": "u7l5e6",
           "type": "order",
           "prompt": "Ordena estos modelos por fecha de aparición.",
-          "items": [
-            "word2vec (embeddings de palabras)",
-            "Transformer",
-            "BERT (codificador)"
-          ],
+          "items": ["word2vec (embeddings de palabras)", "Transformer", "BERT (codificador)"],
           "explain": "word2vec en 2013, el transformer en 2017 y BERT en 2018."
         }
       ]

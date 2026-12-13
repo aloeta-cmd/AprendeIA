@@ -12,7 +12,9 @@ export function TokenizerSim({ ex, value, onChange, locked }) {
   const ratio = words ? (toks.length / words).toLocaleString(lang, { maximumFractionDigits: 2 }) : '—';
   return (
     <div class="sim">
-      <label class="hint" for={`tok-${ex.id}`}>Escribe aquí:</label>
+      <label class="hint" for={`tok-${ex.id}`}>
+        Escribe aquí:
+      </label>
       <input
         id={`tok-${ex.id}`}
         class="textin"
@@ -28,7 +30,11 @@ export function TokenizerSim({ ex, value, onChange, locked }) {
       <div class="tokens" role="group" aria-label="Tokens">
         {toks.map((t, i) => (
           <span class="tok" style={{ '--h': HUES[i % HUES.length] }} title={`id ${tokenId(t)}`}>
-            {t.space && <span class="sp" aria-hidden="true">·</span>}
+            {t.space && (
+              <span class="sp" aria-hidden="true">
+                ·
+              </span>
+            )}
             {t.text}
             <small aria-hidden="true">{tokenId(t)}</small>
           </span>

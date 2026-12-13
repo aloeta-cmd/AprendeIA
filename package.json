@@ -1,7 +1,7 @@
 {
   "name": "aprendeia",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "description": "Aprende Inteligencia Artificial con lecciones cortas, práctica diaria y mini simulaciones.",
   "scripts": {
@@ -13,13 +13,21 @@
     "icons": "node scripts/make-icons.mjs",
     "budget": "node scripts/check-budget.mjs",
     "e2e": "node e2e/smoke.mjs",
-    "lhci": "BASE=/ vite build && npx --yes @lhci/cli@0.17 autorun && vite build"
+    "lhci": "BASE=/ vite build && npx --yes @lhci/cli@0.17 autorun && vite build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "preact": "^11.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "ajv": "^8.20.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }

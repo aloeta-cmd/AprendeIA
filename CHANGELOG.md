@@ -2,9 +2,28 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [0.9.0] — 2026-12-13 · Premium
+
+### Añadido
+
+- **Bienvenida de la primera vez**: presentación de Nodo, meta diaria (con tiempo estimado) y elección entre empezar desde cero o hacer una **prueba de nivel** adaptativa (tramos de 2 unidades, 3 preguntas cada uno). Al superarla, el alumno empieza en la unidad que le corresponde y las anteriores quedan abiertas, sin regalar XP ni logros.
+- **Tema claro, oscuro o automático** con selector en Perfil, aplicado antes del primer pintado (sin destellos) y con la barra del navegador a juego.
+- **Sistema de diseño**: tokens de espaciado, tipografía, radios y movimiento (curvas y duraciones) junto a los de color.
+- **Insignias ilustradas** para cada logro (medallón con el color de su categoría o unidad, brillo y cinta; silueta con candado si está bloqueado).
+- **Celebraciones**: pantalla especial de unidad completada (insignia grande, más confeti y fanfarria propia) y aviso de subida de nivel.
+- **Sonido más cuidado**: timbre de campanita con armónicos y un bus maestro con filtro y compresor.
+- **Lint y formato**: ESLint 10 (incluida la regla `no-shadow`, que detecta variables que tapan funciones como `t`) y Prettier, ambos en CI.
+- La prueba de humo recorre la bienvenida y la prueba de nivel.
+
+### Cambiado
+
+- El aviso «Nueva versión disponible» ya no interrumpe las lecciones: aparece al volver a la ruta, como aviso inferior con opción «Más tarde».
+- Los usuarios con progreso anterior no ven la bienvenida.
+
 ## [0.8.0] — 2026-12-13 · Escalable
 
 ### Añadido
+
 - **Contenido validado por esquema**: `src/content/schema/unit.schema.json` y `course.schema.json` (JSON Schema 2020-12, un subesquema por tipo de paso). Las pruebas validan todas las unidades de todos los idiomas con Ajv, y los editores autocompletan gracias a `"$schema"`.
 - **Carga diferida por unidad**: el JS inicial solo lleva un índice ligero del temario (generado en compilación por `scripts/vite-content-plugin.js`). Cada unidad es un fragmento que se descarga al abrir una de sus lecciones, con estados de carga (esqueleto) y de error (reintento, aviso sin conexión) cuidados.
 - **Preparada para varios idiomas**: todos los textos de la interfaz pasan por `t()` (`src/i18n/es.json`, `en.json`), con plurales y formato de números, porcentajes y comillas según el idioma. Selector de idioma en el Perfil.
@@ -15,43 +34,60 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - `docs/ARQUITECTURA.md`: cómo añadir una lección, una unidad, un idioma o una simulación sin tocar el motor.
 
 ### Cambiado
+
 - El contenido pasa de `src/content/units/` a `src/content/<idioma>/units/`. El título y el subtítulo de cada unidad viven ahora en su propio archivo.
 - `rng` se separa en `src/lib/random.js`: la lógica pura ya no depende de la interfaz.
 
 ### Corregido
+
 - Las barras de probabilidad de «temperatura» y «top-p» se mostraban siempre llenas (ancho CSS no válido).
 - Los ejercicios de inyección de instrucciones de la unidad 10 no tenían enunciado (lo detectó el nuevo esquema).
 
 ## [0.7.0] — 2026-12-13
+
 ### Cambiado
+
 - Repaso técnico y de redacción de las 11 unidades (español neutro, explicaciones más precisas).
 - Accesibilidad: contraste, foco gestionado en cada pantalla y tras cada respuesta, roles ARIA revisados, objetivos táctiles de 24 px o más, atajos de teclado solo dentro de la lección, regiones vivas con retardo para los deslizadores.
 
 ## [0.6.0] — 2026-12-13
+
 ### Añadido
+
 - Unidad 9 (IA generativa de imágenes y difusión), unidad 10 (ética, sesgos y seguridad) y unidad 11 (IA en la práctica: llamadas a APIs, tokens y costo, buenas prácticas y evaluación). Curso completo.
 - Simulaciones: difusión (ruido y eliminación de ruido), equidad entre grupos con umbrales y calculadora de costo de una API.
 
 ## [0.5.0] — 2026-12-13
+
 ### Añadido
+
 - Unidad 5 (entrenamiento: pérdida, sobreajuste, regularización y curvas de aprendizaje) y unidad 6 (visión por computadora).
 - Simulaciones: sobreajuste polinómico, curvas de aprendizaje, píxeles y convolución con filtros.
 
 ## [0.4.0] — 2026-12-13
+
 ### Añadido
+
 - Unidades 7 (NLP, embeddings y transformers) y 8 (LLMs: tokens, contexto, prompting, temperatura, alucinaciones, RAG y agentes).
 - Pantalla de estadísticas, sonidos propios y animaciones de Nodo.
 
 ## [0.3.0] — 2026-12-13
+
 ### Añadido
+
 - Unidad 4 (redes neuronales) con una red que entrena en vivo y una retropropagación visual.
 
 ## [0.2.0] — 2026-12-13
+
 ### Añadido
+
 - Unidades 2 y 3 (datos, regresión y clasificación) con las simulaciones de recta de regresión y k-vecinos.
 
 ## [0.1.0] — 2026-12-13
+
 ### Añadido
+
 - Primera versión jugable: ruta de aprendizaje con nodos desbloqueables, motor de ejercicios (opción múltiple, verdadero/falso, ordenar, emparejar, completar, clasificar, simulaciones), unidad 1, XP, racha, energía, logros, repaso espaciado y PWA sin conexión.
 
-[0.8.0]: https://github.com/aloeta-cmd/AprendeIA/compare/62d4757...HEAD
+[0.9.0]: https://github.com/aloeta-cmd/AprendeIA/compare/c70a683...HEAD
+[0.8.0]: https://github.com/aloeta-cmd/AprendeIA/compare/62d4757...c70a683

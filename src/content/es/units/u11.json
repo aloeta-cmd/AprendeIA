@@ -26,22 +26,10 @@
           "type": "match",
           "prompt": "Empareja cada campo de la petición con su función.",
           "pairs": [
-            [
-              "model",
-              "Qué modelo responde"
-            ],
-            [
-              "messages",
-              "La conversación y la pregunta"
-            ],
-            [
-              "max_tokens",
-              "Límite de longitud de la respuesta"
-            ],
-            [
-              "temperature",
-              "Cuánta variedad al elegir tokens"
-            ]
+            ["model", "Qué modelo responde"],
+            ["messages", "La conversación y la pregunta"],
+            ["max_tokens", "Límite de longitud de la respuesta"],
+            ["temperature", "Cuánta variedad al elegir tokens"]
           ],
           "explain": "Los nombres exactos cambian entre proveedores, pero las ideas son las mismas."
         },
@@ -82,11 +70,7 @@
           "id": "u11l1e5",
           "type": "fill",
           "prompt": "El mensaje que fija el papel y las reglas del asistente se llama mensaje de ___.",
-          "options": [
-            "sistema",
-            "usuario",
-            "error"
-          ],
+          "options": ["sistema", "usuario", "error"],
           "answer": "sistema",
           "explain": "Por ejemplo: «Eres un asistente de soporte. Responde en español y en menos de 100 palabras»."
         }
@@ -157,12 +141,7 @@
           "id": "u11l2e2",
           "type": "mc",
           "prompt": "Precio: 1 $ por millón de tokens de entrada y 4 $ por millón de salida. Una llamada usa 1000 de entrada y 500 de salida. ¿Cuánto cuesta?",
-          "options": [
-            "0,003 $",
-            "0,0015 $",
-            "3 $",
-            "0,005 $"
-          ],
+          "options": ["0,003 $", "0,0015 $", "3 $", "0,005 $"],
           "answer": 0,
           "explain": "1000 × 1/1 000 000 + 500 × 4/1 000 000 = 0,001 + 0,002 = 0,003 $."
         },
@@ -177,10 +156,7 @@
           "id": "u11l2e4",
           "type": "classify",
           "prompt": "¿Reduce o aumenta el costo?",
-          "categories": [
-            "Reduce",
-            "Aumenta"
-          ],
+          "categories": ["Reduce", "Aumenta"],
           "items": [
             {
               "text": "Usar un modelo pequeño para tareas sencillas",
@@ -240,10 +216,7 @@
           "id": "u11l3e1",
           "type": "classify",
           "prompt": "¿Dónde puede ir la clave de API?",
-          "categories": [
-            "Bien",
-            "Mal"
-          ],
+          "categories": ["Bien", "Mal"],
           "items": [
             {
               "text": "Variable de entorno del servidor",
@@ -350,22 +323,10 @@
           "type": "match",
           "prompt": "Empareja cada métrica con lo que mide.",
           "pairs": [
-            [
-              "Exactitud",
-              "Respuestas correctas"
-            ],
-            [
-              "Latencia",
-              "Tiempo hasta la respuesta"
-            ],
-            [
-              "Costo por llamada",
-              "Dinero gastado en tokens"
-            ],
-            [
-              "Tasa de formato válido",
-              "JSON que pasa la validación"
-            ]
+            ["Exactitud", "Respuestas correctas"],
+            ["Latencia", "Tiempo hasta la respuesta"],
+            ["Costo por llamada", "Dinero gastado en tokens"],
+            ["Tasa de formato válido", "JSON que pasa la validación"]
           ],
           "explain": "Elegir modelo es equilibrar calidad, rapidez y costo para tu caso."
         },
@@ -393,10 +354,7 @@
           "id": "u11l4e5",
           "type": "classify",
           "prompt": "¿Dónde conviene usar un modelo pequeño y dónde uno grande?",
-          "categories": [
-            "Pequeño",
-            "Grande"
-          ],
+          "categories": ["Pequeño", "Grande"],
           "items": [
             {
               "text": "Clasificar correos en 5 categorías",
@@ -423,9 +381,7 @@
       "id": "u11l5",
       "title": "Desafío: en producción",
       "icon": "trophy",
-      "summary": [
-        "¡Has completado el curso! Ya sabes cómo funciona la IA por dentro y cómo usarla con criterio."
-      ],
+      "summary": ["¡Has completado el curso! Ya sabes cómo funciona la IA por dentro y cómo usarla con criterio."],
       "steps": [
         {
           "id": "u11l5e1",
@@ -490,22 +446,10 @@
           "type": "match",
           "prompt": "Empareja cada problema con su solución.",
           "pairs": [
-            [
-              "Error 429",
-              "Reintentar con espera exponencial"
-            ],
-            [
-              "Respuesta cortada",
-              "Subir max_tokens o pedir brevedad"
-            ],
-            [
-              "Costo disparado",
-              "Modelo más pequeño o menos contexto"
-            ],
-            [
-              "JSON con campos que faltan",
-              "Validar con un esquema"
-            ]
+            ["Error 429", "Reintentar con espera exponencial"],
+            ["Respuesta cortada", "Subir max_tokens o pedir brevedad"],
+            ["Costo disparado", "Modelo más pequeño o menos contexto"],
+            ["JSON con campos que faltan", "Validar con un esquema"]
           ],
           "explain": "Problemas típicos del primer mes en producción, y sus remedios."
         },

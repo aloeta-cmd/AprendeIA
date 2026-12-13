@@ -25,18 +25,9 @@
           "type": "match",
           "prompt": "Empareja cada tarea con su pérdida típica.",
           "pairs": [
-            [
-              "Predecir un precio",
-              "Error cuadrático medio"
-            ],
-            [
-              "Spam o no spam",
-              "Entropía cruzada binaria"
-            ],
-            [
-              "Reconocer 10 dígitos",
-              "Entropía cruzada categórica"
-            ]
+            ["Predecir un precio", "Error cuadrático medio"],
+            ["Spam o no spam", "Entropía cruzada binaria"],
+            ["Reconocer 10 dígitos", "Entropía cruzada categórica"]
           ],
           "explain": "La entropía cruzada compara la probabilidad que el modelo da a la clase correcta: cuanto menor, más pérdida."
         },
@@ -44,12 +35,7 @@
           "id": "u5l1e2",
           "type": "mc",
           "prompt": "Un clasificador da probabilidad 0,01 a la clase correcta. Con entropía cruzada, la pérdida de ese ejemplo es…",
-          "options": [
-            "Muy alta",
-            "Casi cero",
-            "Exactamente 0,01",
-            "Negativa"
-          ],
+          "options": ["Muy alta", "Casi cero", "Exactamente 0,01", "Negativa"],
           "answer": 0,
           "explain": "La entropía cruzada vale −log(p) de la clase correcta: −log(0,01) ≈ 4,6. Con p = 0,99 sería ≈ 0,01. Equivocarse con seguridad sale muy caro."
         },
@@ -64,10 +50,7 @@
           "id": "u5l1e4",
           "type": "classify",
           "prompt": "¿Se usa sobre todo como pérdida para entrenar o como métrica para informar?",
-          "categories": [
-            "Pérdida",
-            "Métrica"
-          ],
+          "categories": ["Pérdida", "Métrica"],
           "items": [
             {
               "text": "Entropía cruzada",
@@ -92,11 +75,7 @@
           "id": "u5l1e5",
           "type": "fill",
           "prompt": "Entrenar un modelo consiste en ___ la función de pérdida.",
-          "options": [
-            "minimizar",
-            "maximizar",
-            "ignorar"
-          ],
+          "options": ["minimizar", "maximizar", "ignorar"],
           "answer": "minimizar",
           "explain": "Bajar la pérdida en los datos de entrenamiento… sin perder de vista la validación, como veremos ahora."
         }
@@ -125,9 +104,7 @@
           "sim": "overfit",
           "prompt": "Elige el grado del polinomio que mejor generaliza: error de validación ≤ 0,0035.",
           "hint": "Con grado 1 la curva no se dobla lo suficiente; con grado 8 pasa por todos los puntos de entrenamiento pero se descontrola entre ellos. Busca un punto medio.",
-          "controls": [
-            "degree"
-          ],
+          "controls": ["degree"],
           "maxDegree": 8,
           "degree": 1,
           "initial": {
@@ -212,10 +189,7 @@
           "id": "u5l2e2",
           "type": "classify",
           "prompt": "¿Subajuste o sobreajuste?",
-          "categories": [
-            "Subajuste",
-            "Sobreajuste"
-          ],
+          "categories": ["Subajuste", "Sobreajuste"],
           "items": [
             {
               "text": "Entrenamiento 60 %, validación 58 % (en una tarea donde se logra ~95 %)",
@@ -247,12 +221,7 @@
           "id": "u5l2e4",
           "type": "mc",
           "prompt": "Tu modelo tiene subajuste. ¿Qué probarías primero?",
-          "options": [
-            "Un modelo más potente o mejores características",
-            "Menos datos de entrenamiento",
-            "Más regularización",
-            "Parar el entrenamiento antes"
-          ],
+          "options": ["Un modelo más potente o mejores características", "Menos datos de entrenamiento", "Más regularización", "Parar el entrenamiento antes"],
           "answer": 0,
           "explain": "El subajuste pide más capacidad. Más regularización o parar antes reducen capacidad: empeorarían el problema."
         },
@@ -260,11 +229,7 @@
           "id": "u5l2e5",
           "type": "fill",
           "prompt": "La capacidad de un modelo de funcionar bien con datos nuevos se llama ___.",
-          "options": [
-            "generalización",
-            "memorización",
-            "tokenización"
-          ],
+          "options": ["generalización", "memorización", "tokenización"],
           "answer": "generalización",
           "explain": "Es el objetivo real del aprendizaje automático: no acertar en el pasado, sino en lo que vendrá."
         }
@@ -292,9 +257,7 @@
           "sim": "overfit",
           "prompt": "Ahora el grado es 8 y está sobreajustando. Sin cambiar el grado, sube la regularización hasta que el error de validación sea ≤ 0,0035.",
           "hint": "Poca regularización deja la curva loca; demasiada la aplana tanto que ya no sigue los datos. Busca el punto intermedio.",
-          "controls": [
-            "lambda"
-          ],
+          "controls": ["lambda"],
           "maxDegree": 8,
           "degree": 8,
           "initial": {
@@ -401,10 +364,7 @@
           "id": "u5l3e4",
           "type": "classify",
           "prompt": "¿Es una técnica de regularización?",
-          "categories": [
-            "Sí",
-            "No"
-          ],
+          "categories": ["Sí", "No"],
           "items": [
             {
               "text": "Voltear y recortar fotos de entrenamiento",
@@ -433,11 +393,7 @@
           "id": "u5l3e5",
           "type": "fill",
           "prompt": "Si la regularización es demasiado fuerte, el modelo sufre ___.",
-          "options": [
-            "subajuste",
-            "sobreajuste",
-            "fuga de datos"
-          ],
+          "options": ["subajuste", "sobreajuste", "fuga de datos"],
           "answer": "subajuste",
           "explain": "Lo has visto en la simulación: con λ muy grande, la curva se aplana y falla en todos los datos."
         }
@@ -484,12 +440,7 @@
           "id": "u5l4e2",
           "type": "mc",
           "prompt": "La pérdida de entrenamiento baja y la de validación sube desde hace 10 épocas. ¿Qué ocurre?",
-          "options": [
-            "Sobreajuste",
-            "Subajuste",
-            "Tasa de aprendizaje demasiado pequeña",
-            "Todo va perfecto"
-          ],
+          "options": ["Sobreajuste", "Subajuste", "Tasa de aprendizaje demasiado pequeña", "Todo va perfecto"],
           "answer": 0,
           "explain": "Es la firma clásica del sobreajuste. Toca regularizar, conseguir más datos o parar antes."
         },
@@ -504,12 +455,7 @@
           "id": "u5l4e3",
           "type": "mc",
           "prompt": "En una validación cruzada con k = 5, ¿cuántas veces se entrena el modelo?",
-          "options": [
-            "5",
-            "1",
-            "25",
-            "Depende de la tasa de aprendizaje"
-          ],
+          "options": ["5", "1", "25", "Depende de la tasa de aprendizaje"],
           "answer": 0,
           "explain": "Una vez por partición: cada una de las 5 partes sirve de validación exactamente una vez."
         },
@@ -538,31 +484,17 @@
       "id": "u5l5",
       "title": "Desafío: entrenamiento",
       "icon": "trophy",
-      "summary": [
-        "¡Unidad completada! Sabes medir el error, detectar el sobreajuste y frenarlo."
-      ],
+      "summary": ["¡Unidad completada! Sabes medir el error, detectar el sobreajuste y frenarlo."],
       "steps": [
         {
           "id": "u5l5e1",
           "type": "match",
           "prompt": "Empareja el problema con su remedio.",
           "pairs": [
-            [
-              "Sobreajuste",
-              "Regularización o más datos"
-            ],
-            [
-              "Subajuste",
-              "Modelo con más capacidad"
-            ],
-            [
-              "Validación empeora tras la época 20",
-              "Parada temprana"
-            ],
-            [
-              "Pocos datos para validar",
-              "Validación cruzada"
-            ]
+            ["Sobreajuste", "Regularización o más datos"],
+            ["Subajuste", "Modelo con más capacidad"],
+            ["Validación empeora tras la época 20", "Parada temprana"],
+            ["Pocos datos para validar", "Validación cruzada"]
           ],
           "explain": "Diagnosticar primero (¿subajuste o sobreajuste?) evita aplicar el remedio contrario."
         },
@@ -590,11 +522,7 @@
           "id": "u5l5e4",
           "type": "fill",
           "prompt": "Crear variaciones de las imágenes de entrenamiento (girarlas, recortarlas) se llama aumento de ___.",
-          "options": [
-            "datos",
-            "pesos",
-            "capas"
-          ],
+          "options": ["datos", "pesos", "capas"],
           "answer": "datos",
           "explain": "*Data augmentation*: el modelo ve más variedad sin necesidad de etiquetar nuevas imágenes."
         },
@@ -602,12 +530,7 @@
           "id": "u5l5e5",
           "type": "mc",
           "prompt": "Con entropía cruzada, ¿qué predicción tiene MÁS pérdida si la clase correcta es «gato»?",
-          "options": [
-            "gato 5 %, perro 95 %",
-            "gato 60 %, perro 40 %",
-            "gato 90 %, perro 10 %",
-            "gato 99 %, perro 1 %"
-          ],
+          "options": ["gato 5 %, perro 95 %", "gato 60 %, perro 40 %", "gato 90 %, perro 10 %", "gato 99 %, perro 1 %"],
           "answer": 0,
           "explain": "Pérdida = −log(probabilidad de la clase correcta): −log(0,05) ≈ 3,0 es la mayor."
         }

@@ -22,10 +22,17 @@ export function KnnSim({ ex, value, onChange, locked }) {
 
   return (
     <div class="sim">
-      <svg viewBox={`0 0 ${S + PAD * 2} ${S + PAD * 2}`} class="figure" role="img" aria-label={`Punto nuevo y sus ${st.k} vecinos más cercanos: ${count(1)} de clase ${ex.classNames[1]} y ${count(0)} de clase ${ex.classNames[0]}. Predicción: ${ex.classNames[pred]}.`}>
+      <svg
+        viewBox={`0 0 ${S + PAD * 2} ${S + PAD * 2}`}
+        class="figure"
+        role="img"
+        aria-label={`Punto nuevo y sus ${st.k} vecinos más cercanos: ${count(1)} de clase ${ex.classNames[1]} y ${count(0)} de clase ${ex.classNames[0]}. Predicción: ${ex.classNames[pred]}.`}
+      >
         <rect x={PAD} y={PAD} width={S} height={S} class="fs" />
         <circle cx={px(ex.query.x)} cy={py(ex.query.y)} r={radius + 9} class="fas" opacity="0.6" />
-        {near.map((p) => <line x1={px(ex.query.x)} y1={py(ex.query.y)} x2={px(p.x)} y2={py(p.y)} class="sa" stroke-width="2" />)}
+        {near.map((p) => (
+          <line x1={px(ex.query.x)} y1={py(ex.query.y)} x2={px(p.x)} y2={py(p.y)} class="sa" stroke-width="2" />
+        ))}
         {ex.points.map((p) => shape(p))}
         <path
           d={`M${px(ex.query.x)} ${py(ex.query.y) - 12} l3.5 7.5 8 1 -6 5.5 1.5 8 -7-4 -7 4 1.5-8 -6-5.5 8-1z`}
@@ -34,7 +41,9 @@ export function KnnSim({ ex, value, onChange, locked }) {
           stroke-width="2.5"
         />
       </svg>
-      <p class="hint">★ = dato nuevo. ● {ex.classNames[1]} · ■ {ex.classNames[0]}. La estrella toma el color de la clase que predice.</p>
+      <p class="hint">
+        ★ = dato nuevo. ● {ex.classNames[1]} · ■ {ex.classNames[0]}. La estrella toma el color de la clase que predice.
+      </p>
       <div class="seg" role="radiogroup" aria-label="Número de vecinos k">
         {ex.ks.map((k) => (
           <button type="button" role="radio" aria-checked={st.k === k} disabled={locked} onClick={() => onChange({ k })}>

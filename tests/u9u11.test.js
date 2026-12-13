@@ -21,10 +21,19 @@ describe('difusión', () => {
     expect(Math.abs(v - 1)).toBeLessThan(0.15);
   });
   it('en t = 0 es la imagen; en t = T, solo ruido', () => {
-    const img = [[0, 1], [1, 0]];
+    const img = [
+      [0, 1],
+      [1, 0],
+    ];
     const eps = gaussianNoise(1, 2, 2);
-    expect(noisy(img, eps, 0, 10).flat().map((v) => +v.toFixed(6))).toEqual([-1, 1, 1, -1]);
-    noisy(img, eps, 10, 10).flat().forEach((v, i) => expect(v).toBeCloseTo(eps.flat()[i], 6));
+    expect(
+      noisy(img, eps, 0, 10)
+        .flat()
+        .map((v) => +v.toFixed(6)),
+    ).toEqual([-1, 1, 1, -1]);
+    noisy(img, eps, 10, 10)
+      .flat()
+      .forEach((v, i) => expect(v).toBeCloseTo(eps.flat()[i], 6));
   });
   it('el cruce señal/ruido es el primer paso con ᾱ < 0,5', () => {
     const c = crossoverStep(10);
@@ -40,7 +49,12 @@ describe('difusión', () => {
 });
 
 describe('equidad', () => {
-  const people = [{ s: 0.9, y: 1 }, { s: 0.4, y: 1 }, { s: 0.6, y: 0 }, { s: 0.1, y: 0 }];
+  const people = [
+    { s: 0.9, y: 1 },
+    { s: 0.4, y: 1 },
+    { s: 0.6, y: 0 },
+    { s: 0.1, y: 0 },
+  ];
   it('métricas por grupo', () => {
     expect(groupMetrics(people, 0.5)).toMatchObject({ tpr: 0.5, fpr: 0.5, rate: 0.5, correct: 2 });
     expect(groupMetrics(people, 0.35)).toMatchObject({ tpr: 1, fpr: 0.5, correct: 3 });
@@ -55,8 +69,14 @@ describe('equidad', () => {
 describe('costo de API', () => {
   const sc = {
     models: [{ id: 'm', priceIn: 1, priceOut: 4, quality: 2 }],
-    systemTokens: 500, questionTokens: 100, chunkTokens: 400, callsPerDay: 2000,
-    minQuality: 2, minChunks: 3, minOut: 300, budget: 200,
+    systemTokens: 500,
+    questionTokens: 100,
+    chunkTokens: 400,
+    callsPerDay: 2000,
+    minQuality: 2,
+    minChunks: 3,
+    minOut: 300,
+    budget: 200,
   };
   it('calcula tokens y costo', () => {
     expect(inputTokens(sc, 3)).toBe(1800);

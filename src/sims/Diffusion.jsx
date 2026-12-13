@@ -11,8 +11,20 @@ function Meters({ a }) {
   const fmt = (v) => v.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (
     <div class="bars">
-      <div class="bar"><span>señal</span><div class="track"><div class="fill" style={{ width: pct(Math.sqrt(a)) }} /></div><output>{fmt(Math.sqrt(a))}</output></div>
-      <div class="bar goal"><span>ruido</span><div class="track"><div class="fill" style={{ width: pct(Math.sqrt(1 - a)) }} /></div><output>{fmt(Math.sqrt(1 - a))}</output></div>
+      <div class="bar">
+        <span>señal</span>
+        <div class="track">
+          <div class="fill" style={{ width: pct(Math.sqrt(a)) }} />
+        </div>
+        <output>{fmt(Math.sqrt(a))}</output>
+      </div>
+      <div class="bar goal">
+        <span>ruido</span>
+        <div class="track">
+          <div class="fill" style={{ width: pct(Math.sqrt(1 - a)) }} />
+        </div>
+        <output>{fmt(Math.sqrt(1 - a))}</output>
+      </div>
     </div>
   );
 }
@@ -32,10 +44,15 @@ export function DiffusionSim({ ex, value, onChange, locked }) {
     const x = toDisplay(noisy(images[0], eps, st.t, T));
     return (
       <div class="sim">
-        <div class="diff-one"><Img data={x} label={`Imagen en el paso ${st.t} de ${T}`} /></div>
+        <div class="diff-one">
+          <Img data={x} label={`Imagen en el paso ${st.t} de ${T}`} />
+        </div>
         <Slider label="paso de ruido" min={0} max={T} step={1} value={st.t} disabled={locked} onInput={(t) => onChange({ t })} />
         <Meters a={a} />
-        <Meter>Paso {st.t} de {T}: peso de la señal {f2(Math.sqrt(a))} · peso del ruido {f2(Math.sqrt(1 - a))}{a < 0.5 ? ' (domina el ruido)' : ''}</Meter>
+        <Meter>
+          Paso {st.t} de {T}: peso de la señal {f2(Math.sqrt(a))} · peso del ruido {f2(Math.sqrt(1 - a))}
+          {a < 0.5 ? ' (domina el ruido)' : ''}
+        </Meter>
       </div>
     );
   }
@@ -55,7 +72,9 @@ export function DiffusionSim({ ex, value, onChange, locked }) {
           </button>
         ))}
       </div>
-      <div class="diff-one"><Img data={x} label={started ? `Generando «${ex.prompts[idx]?.label}»: paso ${st.t} de ${T}` : 'Ruido puro'} /></div>
+      <div class="diff-one">
+        <Img data={x} label={started ? `Generando «${ex.prompts[idx]?.label}»: paso ${st.t} de ${T}` : 'Ruido puro'} />
+      </div>
       <Meters a={a} />
       <div class="sim-actions">
         <button type="button" class="btn small" disabled={locked || !st.prompt || st.t === 0} onClick={() => onChange({ ...st, t: st.t - 1 })}>

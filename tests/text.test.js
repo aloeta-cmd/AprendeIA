@@ -23,7 +23,11 @@ describe('tokenizador', () => {
   });
   it('respeta mayúsculas y tildes al reconstruir', () => {
     const s = 'Ángela Tokeniza Rápidamente';
-    expect(tokenize(s).map((x) => (x.space ? ' ' : '') + x.text).join('')).toBe(s);
+    expect(
+      tokenize(s)
+        .map((x) => (x.space ? ' ' : '') + x.text)
+        .join(''),
+    ).toBe(s);
   });
   it('ids estables', () => {
     expect(tokenId({ text: 'gato', space: true })).toBe(tokenId({ text: 'Gato', space: true }));

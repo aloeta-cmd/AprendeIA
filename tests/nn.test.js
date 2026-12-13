@@ -34,10 +34,22 @@ describe('red neuronal', () => {
       mutate(b, -h);
       return (loss(a, xor) - loss(b, xor)) / (2 * h);
     };
-    expect(g.b2).toBeCloseTo(num((q, d) => (q.b2 += d)), 5);
-    expect(g.W2[1]).toBeCloseTo(num((q, d) => (q.W2[1] += d)), 5);
-    expect(g.W1[2][0]).toBeCloseTo(num((q, d) => (q.W1[2][0] += d)), 5);
-    expect(g.b1[0]).toBeCloseTo(num((q, d) => (q.b1[0] += d)), 5);
+    expect(g.b2).toBeCloseTo(
+      num((q, d) => (q.b2 += d)),
+      5,
+    );
+    expect(g.W2[1]).toBeCloseTo(
+      num((q, d) => (q.W2[1] += d)),
+      5,
+    );
+    expect(g.W1[2][0]).toBeCloseTo(
+      num((q, d) => (q.W1[2][0] += d)),
+      5,
+    );
+    expect(g.b1[0]).toBeCloseTo(
+      num((q, d) => (q.b1[0] += d)),
+      5,
+    );
   });
   it('un paso de gradiente reduce la pérdida', () => {
     const p = initNet(3, 2);

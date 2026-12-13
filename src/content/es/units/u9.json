@@ -67,12 +67,7 @@
           "id": "u9l1e3",
           "type": "mc",
           "prompt": "¿Qué queda al final del proceso directo?",
-          "options": [
-            "Ruido aleatorio sin rastro de la imagen",
-            "La misma imagen más nítida",
-            "Una imagen en blanco y negro",
-            "Una descripción en texto"
-          ],
+          "options": ["Ruido aleatorio sin rastro de la imagen", "La misma imagen más nítida", "Una imagen en blanco y negro", "Una descripción en texto"],
           "answer": 0,
           "explain": "Tras suficientes pasos, la imagen original es irreconocible: es ruido gaussiano."
         },
@@ -80,11 +75,7 @@
           "id": "u9l1e4",
           "type": "fill",
           "prompt": "En un modelo de difusión, la red aprende a predecir y quitar el ___ añadido.",
-          "options": [
-            "ruido",
-            "texto",
-            "color"
-          ],
+          "options": ["ruido", "texto", "color"],
           "answer": "ruido",
           "explain": "Durante el entrenamiento se sabe exactamente qué ruido se añadió, así que se puede comparar con lo que predice la red y calcular la pérdida."
         },
@@ -360,22 +351,10 @@
           "type": "match",
           "prompt": "Empareja cada pieza con su función.",
           "pairs": [
-            [
-              "Codificador de texto",
-              "Convierte el prompt en vectores"
-            ],
-            [
-              "Red de eliminación de ruido",
-              "Predice el ruido en cada paso"
-            ],
-            [
-              "Decodificador",
-              "Pasa del espacio latente a píxeles"
-            ],
-            [
-              "Semilla",
-              "Fija el ruido inicial"
-            ]
+            ["Codificador de texto", "Convierte el prompt en vectores"],
+            ["Red de eliminación de ruido", "Predice el ruido en cada paso"],
+            ["Decodificador", "Pasa del espacio latente a píxeles"],
+            ["Semilla", "Fija el ruido inicial"]
           ],
           "explain": "Juntas forman un sistema típico de texto a imagen."
         },
@@ -383,10 +362,7 @@
           "id": "u9l3e4",
           "type": "classify",
           "prompt": "¿Aumenta o reduce el tiempo de generación?",
-          "categories": [
-            "Más lento",
-            "Más rápido"
-          ],
+          "categories": ["Más lento", "Más rápido"],
           "items": [
             {
               "text": "Más pasos de eliminación de ruido",
@@ -411,11 +387,7 @@
           "id": "u9l3e5",
           "type": "fill",
           "prompt": "La versión comprimida de la imagen con la que trabaja el modelo se llama espacio ___.",
-          "options": [
-            "latente",
-            "de píxeles",
-            "de color"
-          ],
+          "options": ["latente", "de píxeles", "de color"],
           "answer": "latente",
           "explain": "«Latente» = oculto: no son píxeles, sino una representación interna aprendida."
         }
@@ -441,10 +413,7 @@
           "id": "u9l4e1",
           "type": "classify",
           "prompt": "¿Uso razonable o problemático?",
-          "categories": [
-            "Razonable",
-            "Problemático"
-          ],
+          "categories": ["Razonable", "Problemático"],
           "items": [
             {
               "text": "Bocetos para un proyecto de diseño propio",
@@ -489,11 +458,7 @@
           "id": "u9l4e4",
           "type": "fill",
           "prompt": "Un vídeo o imagen falsa y realista de una persona real se suele llamar ___.",
-          "options": [
-            "deepfake",
-            "prompt",
-            "embedding"
-          ],
+          "options": ["deepfake", "prompt", "embedding"],
           "answer": "deepfake",
           "explain": "Por eso conviene desconfiar de imágenes impactantes sin una fuente fiable."
         },
@@ -516,9 +481,7 @@
       "id": "u9l5",
       "title": "Desafío: difusión",
       "icon": "trophy",
-      "summary": [
-        "¡Unidad completada! Sabes cómo una red convierte ruido en imágenes guiadas por texto."
-      ],
+      "summary": ["¡Unidad completada! Sabes cómo una red convierte ruido en imágenes guiadas por texto."],
       "steps": [
         {
           "id": "u9l5e1",
@@ -610,22 +573,10 @@
           "type": "match",
           "prompt": "Empareja.",
           "pairs": [
-            [
-              "Proceso directo",
-              "Añadir ruido"
-            ],
-            [
-              "Proceso inverso",
-              "Quitar ruido"
-            ],
-            [
-              "Escala de guía",
-              "Cuánto pesa el texto"
-            ],
-            [
-              "Semilla",
-              "Ruido inicial reproducible"
-            ]
+            ["Proceso directo", "Añadir ruido"],
+            ["Proceso inverso", "Quitar ruido"],
+            ["Escala de guía", "Cuánto pesa el texto"],
+            ["Semilla", "Ruido inicial reproducible"]
           ],
           "explain": "Con estas cuatro ideas entiendes los controles de casi cualquier generador de imágenes."
         },
@@ -640,12 +591,7 @@
           "id": "u9l5e5",
           "type": "order",
           "prompt": "Ordena de más ruido a menos ruido.",
-          "items": [
-            "Ruido puro",
-            "Manchas difusas",
-            "Formas reconocibles",
-            "Imagen con detalles"
-          ],
+          "items": ["Ruido puro", "Manchas difusas", "Formas reconocibles", "Imagen con detalles"],
           "explain": "Primero aparece la composición general y los detalles finos llegan al final."
         }
       ]

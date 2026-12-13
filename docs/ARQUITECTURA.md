@@ -63,17 +63,17 @@ Las lecciones se desbloquean en el orden del archivo. El progreso guardado se re
 
 ### Tipos de paso
 
-| tipo | campos |
-| --- | --- |
-| `info` | `title`, `body` (admite `**negrita**` y `*cursiva*`), `figure` opcional |
-| `mc` | `prompt`, `options`, `answer` (índice) |
-| `tf` | `statement`, `answer` (booleano) |
-| `order` | `prompt`, `items` (en el orden correcto; se barajan al mostrarse) |
-| `match` | `prompt`, `pairs` (`[concepto, definición]`) |
-| `fill` | `prompt` con `___`, `options`, `answer`, `accept` opcional |
-| `classify` | `prompt`, `categories`, `items` (`{ text, cat }`) |
-| `spot` | `prompt`, `segments` (`{ text, wrong, why }`); opcionales `question`, `kindLabel`, `who`, `spotHint`, `groupLabel` |
-| `sim` | `sim` (nombre de la simulación), `prompt`, `hint`, `explain` + los parámetros de esa simulación (ver ejemplos en las unidades) |
+| tipo       | campos                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `info`     | `title`, `body` (admite `**negrita**` y `*cursiva*`), `figure` opcional                                                        |
+| `mc`       | `prompt`, `options`, `answer` (índice)                                                                                         |
+| `tf`       | `statement`, `answer` (booleano)                                                                                               |
+| `order`    | `prompt`, `items` (en el orden correcto; se barajan al mostrarse)                                                              |
+| `match`    | `prompt`, `pairs` (`[concepto, definición]`)                                                                                   |
+| `fill`     | `prompt` con `___`, `options`, `answer`, `accept` opcional                                                                     |
+| `classify` | `prompt`, `categories`, `items` (`{ text, cat }`)                                                                              |
+| `spot`     | `prompt`, `segments` (`{ text, wrong, why }`); opcionales `question`, `kindLabel`, `who`, `spotHint`, `groupLabel`             |
+| `sim`      | `sim` (nombre de la simulación), `prompt`, `hint`, `explain` + los parámetros de esa simulación (ver ejemplos en las unidades) |
 
 Todos llevan `id`, `type` y (salvo `info`) `explain`.
 
@@ -99,8 +99,15 @@ Es el único caso que requiere código:
 3. **Registro:** añádela a `SIMS` en `src/exercises/Exercise.jsx` y a la lista `sim` de `src/content/schema/unit.schema.json`. Una prueba falla si no coinciden.
 4. En `tests/content.test.js`, enseña a `solveSim` a resolverla, para que las pruebas garanticen que cada uso en el contenido tiene solución.
 
+## Diseño visual
+
+- **Tokens** en `src/styles.css` (`:root`): color (`--bg`, `--surface`, `--ink`, `--violet`, `--amber`, `--ok`, `--bad`…), espaciado (`--space-1…7`), tipografía (`--fs-xs…2xl`), radios (`--radius-*`) y movimiento (`--ease-out`, `--ease-spring`, `--dur-*`). Usa siempre tokens en estilos nuevos.
+- **Temas**: `:root[data-theme="dark"]` redefine los colores. `src/lib/theme.js` aplica la preferencia (automático, claro u oscuro), y un script en `index.html` la fija antes del primer pintado.
+- Las animaciones respetan `prefers-reduced-motion`.
+
 ## Calidad y CI
 
+- `npm run lint` y `npm run format:check`: ESLint 10 (con `no-shadow`) y Prettier.
 - `npm test`: Vitest con la lógica (puntuación, repaso espaciado, corrector, simulaciones), el esquema, la paridad de traducciones, la carga diferida y la accesibilidad de los datos.
 - `npm run budget`: presupuesto de tamaño en gzip (JS inicial ≤ 70 KB, cada unidad ≤ 12 KB, carga inicial ≤ 95 KB, total ≤ 400 KB).
 - `npm run e2e`: prueba de humo en Chrome headless (la lección 1 en cada idioma, progreso guardado, sin errores de consola, carga ≤ 1,5 s, animación ≥ 45 fps, service worker activo). Necesita la app servida en `http://localhost:4391/AprendeIA/` (`npx vite preview --port 4391`).

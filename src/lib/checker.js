@@ -3,7 +3,6 @@
 import { simSolved } from './sims.js';
 
 export { GRADED_TYPES } from '../content/types.js';
-import { GRADED_TYPES } from '../content/types.js';
 import { t } from '../i18n/index.js';
 
 export function normalize(s) {
@@ -38,11 +37,7 @@ export function checkAnswer(ex, response) {
       return ok.includes(normalize(response));
     }
     case 'classify':
-      return (
-        Array.isArray(response) &&
-        response.length === ex.items.length &&
-        ex.items.every((it, i) => response[i] === it.cat)
-      );
+      return Array.isArray(response) && response.length === ex.items.length && ex.items.every((it, i) => response[i] === it.cat);
     case 'sim':
       return simSolved(ex, response);
     case 'spot': {
@@ -69,10 +64,19 @@ export function correctAnswerText(ex) {
     case 'fill':
       return ex.answer;
     case 'spot':
-      return ex.segments.filter((s) => s.wrong).map((s) => `«${s.text.trim()}»${s.why ? ` (${s.why})` : ''}`).join(' · ');
+      return ex.segments
+        .filter((s) => s.wrong)
+        .map((s) => `«${s.text.trim()}»${s.why ? ` (${s.why})` : ''}`)
+        .join(' · ');
     case 'classify':
       return ex.categories
-        .map((c, ci) => `${c}: ${ex.items.filter((it) => it.cat === ci).map((it) => it.text).join(', ')}`)
+        .map(
+          (c, ci) =>
+            `${c}: ${ex.items
+              .filter((it) => it.cat === ci)
+              .map((it) => it.text)
+              .join(', ')}`,
+        )
         .join(' · ');
     default:
       return '';

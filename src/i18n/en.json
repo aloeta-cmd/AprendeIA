@@ -12,7 +12,8 @@
     "energyNextSr": ", +1 in {mins} minutes",
     "skip": "Skip to content",
     "update": "New version available",
-    "updateBtn": "Update"
+    "updateBtn": "Update",
+    "updateLater": "Later"
   },
   "tabs": {
     "path": "Path",
@@ -111,7 +112,9 @@
     "goalMet": "Daily goal reached! Come back tomorrow to keep your streak.",
     "reviewEnergy": "+1 energy for reviewing.",
     "achievement": "Achievement unlocked: {title}",
-    "learned": "What you learned"
+    "learned": "What you learned",
+    "unitDone": "Unit {n} complete!",
+    "levelUp": "You reached level {n}!"
   },
   "ach": {
     "first-lesson": {
@@ -224,7 +227,13 @@
     "languageNote": "English is in beta: unit 1 is translated; the other units are still in Spanish.",
     "local": "Your progress is saved only on this device.",
     "resetConfirm": "Delete all your progress? This can't be undone.",
-    "reset": "Delete progress"
+    "reset": "Delete progress",
+    "theme": "Theme",
+    "themes": {
+      "auto": "Automatic",
+      "light": "Light",
+      "dark": "Dark"
+    }
   },
   "stats": {
     "title": "Your progress",
@@ -343,5 +352,38 @@
   },
   "fmt": {
     "quote": "“{text}”"
+  },
+  "onb": {
+    "welcomeTitle": "Learn AI by playing, 5 minutes a day",
+    "welcomeLead": "I'm Nodo, a neuron who loves to teach. I'll guide you from the basics to LLMs.",
+    "point1": "Short lessons with clear explanations",
+    "point2": "Mini simulations to see how things work",
+    "point3": "Smart review of what you find hardest",
+    "start": "Get started",
+    "goalTitle": "How much do you want to practise?",
+    "goalLead": "You can change it any time in your profile.",
+    "minutes": {
+      "one": "≈ {n} minute a day",
+      "other": "≈ {n} minutes a day"
+    },
+    "continue": "Continue",
+    "levelTitle": "How much do you know about AI?",
+    "scratch": "I'm starting from scratch",
+    "scratchSub": "We'll go step by step from unit 1.",
+    "test": "I know a bit",
+    "testSub": "A 2-minute placement test to skip what you already know.",
+    "loadingTest": "Preparing the placement test…",
+    "testTitle": "Placement test",
+    "testKind": "Placement test · part {n} of {total}",
+    "testNote": "You don't spend energy or lose anything here: we're just finding your starting point.",
+    "skipTest": "Leave the test and start from scratch",
+    "right": "Correct",
+    "wrong": "Incorrect",
+    "placedTitle": "Nice level!",
+    "placedLead": "You start at unit {n}: “{title}”. The earlier ones stay open in case you want to review.",
+    "notPlacedTitle": "Perfect place to start!",
+    "notPlacedLead": "We'll begin with unit 1. You'll notice progress within days.",
+    "go": "Go to my path",
+    "stepOf": "Step {n} of {total}"
   }
 }

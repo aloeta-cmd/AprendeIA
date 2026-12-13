@@ -1,6 +1,6 @@
 name: CI
 
-# En cada pull request (y a mano): pruebas, compilación, presupuesto de tamaño,
+# En cada pull request (y a mano): lint y formato, pruebas, compilación, presupuesto de tamaño,
 # prueba de humo en Chrome y Lighthouse CI. Todo con herramientas gratuitas.
 on:
   pull_request:
@@ -26,6 +26,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Lint y formato
+        run: npm run lint && npm run format:check
       - run: npm test
       - run: npm run build
       - name: Presupuesto de tamaño

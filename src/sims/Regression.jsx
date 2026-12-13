@@ -21,8 +21,17 @@ export function RegressionSim({ ex, value, onChange, locked }) {
 
   return (
     <div class="sim">
-      <svg viewBox={`0 0 ${W} ${H}`} class="figure" role="img" aria-label={`Recta y = ${fmt(st.m)}·x + ${fmt(st.b)} sobre ${ex.points.length} puntos. Error cuadrático medio ${fmt(err)}.`}>
-        <defs><clipPath id="reg-plot"><rect x={PAD} y="10" width={W - PAD - 10} height={H - PAD - 10} /></clipPath></defs>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        class="figure"
+        role="img"
+        aria-label={`Recta y = ${fmt(st.m)}·x + ${fmt(st.b)} sobre ${ex.points.length} puntos. Error cuadrático medio ${fmt(err)}.`}
+      >
+        <defs>
+          <clipPath id="reg-plot">
+            <rect x={PAD} y="10" width={W - PAD - 10} height={H - PAD - 10} />
+          </clipPath>
+        </defs>
         <rect x={PAD} y="10" width={W - PAD - 10} height={H - PAD - 10} class="fs" />
         <g clip-path="url(#reg-plot)">
           {ex.points.map((p) => {
@@ -36,19 +45,45 @@ export function RegressionSim({ ex, value, onChange, locked }) {
             );
           })}
           <line x1={sx(0)} y1={sy(f(0))} x2={sx(ex.xMax)} y2={sy(f(ex.xMax))} class="sv" stroke-width="3" />
-          {ex.points.map((p) => <circle cx={sx(p.x)} cy={sy(p.y)} r="5" class="fv" />)}
+          {ex.points.map((p) => (
+            <circle cx={sx(p.x)} cy={sy(p.y)} r="5" class="fv" />
+          ))}
         </g>
-        <text x={PAD + (W - PAD) / 2} y={H - 8} text-anchor="middle" font-size="11" class="m">{ex.xLabel} →</text>
-        <text x="12" y={(H - PAD) / 2} text-anchor="middle" font-size="11" class="m" transform={`rotate(-90 12 ${(H - PAD) / 2})`}>{ex.yLabel} →</text>
+        <text x={PAD + (W - PAD) / 2} y={H - 8} text-anchor="middle" font-size="11" class="m">
+          {ex.xLabel} →
+        </text>
+        <text x="12" y={(H - PAD) / 2} text-anchor="middle" font-size="11" class="m" transform={`rotate(-90 12 ${(H - PAD) / 2})`}>
+          {ex.yLabel} →
+        </text>
       </svg>
       <p class="hint">Cada cuadrado ámbar es un error al cuadrado: el ECM es su área media. Hazlos lo más pequeños posible.</p>
       <div>
-        <Slider label="pendiente" min={ex.range.m[0]} max={ex.range.m[1]} step={ex.range.m[2]} value={st.m} disabled={locked} format={(v) => fmt(v)} onInput={(m) => onChange({ ...st, m })} />
-        <Slider label="corte" min={ex.range.b[0]} max={ex.range.b[1]} step={ex.range.b[2]} value={st.b} disabled={locked} format={(v) => fmt(v, 1)} onInput={(b) => onChange({ ...st, b })} />
+        <Slider
+          label="pendiente"
+          min={ex.range.m[0]}
+          max={ex.range.m[1]}
+          step={ex.range.m[2]}
+          value={st.m}
+          disabled={locked}
+          format={(v) => fmt(v)}
+          onInput={(m) => onChange({ ...st, m })}
+        />
+        <Slider
+          label="corte"
+          min={ex.range.b[0]}
+          max={ex.range.b[1]}
+          step={ex.range.b[2]}
+          value={st.b}
+          disabled={locked}
+          format={(v) => fmt(v, 1)}
+          onInput={(b) => onChange({ ...st, b })}
+        />
       </div>
       <div class="bar goal" aria-hidden="true">
         <span>ECM</span>
-        <div class="track"><div class="fill" style={{ width: `${barPct}%`, background: ok ? 'var(--ok)' : 'var(--amber-bright)' }} /></div>
+        <div class="track">
+          <div class="fill" style={{ width: `${barPct}%`, background: ok ? 'var(--ok)' : 'var(--amber-bright)' }} />
+        </div>
         <output>{fmt(err)}</output>
       </div>
       <Meter>

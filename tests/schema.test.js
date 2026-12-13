@@ -37,11 +37,20 @@ describe('esquema', () => {
     expect([...unitSchema.$defs.sim.properties.sim.enum].sort()).toEqual([...SIM_NAMES].sort());
   });
   it('el esquema detecta errores', () => {
-    const bad = { id: 'u1', title: 'x', subtitle: 'y', lessons: [{ id: 'u1l1', title: 't', icon: 'spark', summary: ['s'], steps: [{ id: 'u1l1e1', type: 'mc', prompt: 'p', options: ['a', 'b'], answer: 0 }] }] };
+    const bad = {
+      id: 'u1',
+      title: 'x',
+      subtitle: 'y',
+      lessons: [{ id: 'u1l1', title: 't', icon: 'spark', summary: ['s'], steps: [{ id: 'u1l1e1', type: 'mc', prompt: 'p', options: ['a', 'b'], answer: 0 }] }],
+    };
     expect(validateUnit(bad)).toBe(false); // falta «explain»
   });
   it('cada unidad del temario existe en el idioma por defecto', () => {
-    for (const u of course.units) expect(unitFiles.some((f) => f.locale === course.defaultLocale && f.unit.id === u.id), u.id).toBe(true);
+    for (const u of course.units)
+      expect(
+        unitFiles.some((f) => f.locale === course.defaultLocale && f.unit.id === u.id),
+        u.id,
+      ).toBe(true);
   });
 });
 
@@ -62,7 +71,10 @@ describe('traducciones', () => {
     for (const l of f.unit.lessons) for (const s of l.steps) if (s.type === 'fill') expect(s.options).toContain(s.answer);
   });
   it('los mensajes de la interfaz tienen las mismas claves en todos los idiomas', () => {
-    const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`])).sort();
+    const keys = (o, p = '') =>
+      Object.entries(o)
+        .flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`]))
+        .sort();
     expect(keys(en)).toEqual(keys(es));
   });
 });

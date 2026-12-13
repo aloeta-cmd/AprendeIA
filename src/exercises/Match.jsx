@@ -48,7 +48,13 @@ export function Match({ ex, value, onChange, locked }) {
               onClick={() => pickLeft(l)}
               aria-label={paired ? t('ex.pairedWith', { a, b: ex.pairs[map[l]][1] }) : a}
             >
-              {paired ? <span class="pairno" aria-hidden="true">{l + 1}</span> : <span class="dot" />}
+              {paired ? (
+                <span class="pairno" aria-hidden="true">
+                  {l + 1}
+                </span>
+              ) : (
+                <span class="dot" />
+              )}
               {a}
             </button>
           );
@@ -67,7 +73,13 @@ export function Match({ ex, value, onChange, locked }) {
               aria-label={owner >= 0 ? t('ex.pairedWith', { a: ex.pairs[r][1], b: ex.pairs[owner][0] }) : undefined}
               onClick={() => (active !== null || owner >= 0) && pickRight(r)}
             >
-              {owner >= 0 ? <span class="pairno" aria-hidden="true">{owner + 1}</span> : <span class="dot" />}
+              {owner >= 0 ? (
+                <span class="pairno" aria-hidden="true">
+                  {owner + 1}
+                </span>
+              ) : (
+                <span class="dot" />
+              )}
               {ex.pairs[r][1]}
             </button>
           );

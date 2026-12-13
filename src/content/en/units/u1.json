@@ -38,10 +38,7 @@
           "id": "u1l1e2",
           "type": "classify",
           "prompt": "AI or not? Sort each example.",
-          "categories": [
-            "Uses AI",
-            "Doesn't use AI"
-          ],
+          "categories": ["Uses AI", "Doesn't use AI"],
           "items": [
             {
               "text": "A spam filter that learns from the emails you flag",
@@ -88,11 +85,7 @@
           "id": "u1l1e4",
           "type": "fill",
           "prompt": "A program that can only play chess is an example of ___ AI.",
-          "options": [
-            "narrow",
-            "general",
-            "conscious"
-          ],
+          "options": ["narrow", "general", "conscious"],
           "answer": "narrow",
           "explain": "It specialises in a single task, so it is narrow AI, even if it plays better than any human."
         },
@@ -108,22 +101,10 @@
           "type": "match",
           "prompt": "Match each concept with its definition.",
           "pairs": [
-            [
-              "Narrow AI",
-              "Specialised in specific tasks"
-            ],
-            [
-              "General AI",
-              "Hypothetical: any human intellectual task"
-            ],
-            [
-              "Algorithm",
-              "A sequence of steps to solve a problem"
-            ],
-            [
-              "Model",
-              "What results from training on data and makes predictions"
-            ]
+            ["Narrow AI", "Specialised in specific tasks"],
+            ["General AI", "Hypothetical: any human intellectual task"],
+            ["Algorithm", "A sequence of steps to solve a problem"],
+            ["Model", "What results from training on data and makes predictions"]
           ],
           "explain": "A learning algorithm, applied to some data, produces a model. That model is what then makes predictions."
         }
@@ -163,10 +144,7 @@
           "id": "u1l2e2",
           "type": "classify",
           "prompt": "Hand-written rules or learned from examples?",
-          "categories": [
-            "Hand-written rules",
-            "Learns from examples"
-          ],
+          "categories": ["Hand-written rules", "Learns from examples"],
           "items": [
             {
               "text": "“If the email says FREE three times, it is spam”",
@@ -199,10 +177,7 @@
           "hint": "Rotate the line and shift it until every point is on its side.",
           "xLabel": "No. of links",
           "yLabel": "Words in CAPITALS",
-          "classNames": [
-            "Normal",
-            "Spam"
-          ],
+          "classNames": ["Normal", "Spam"],
           "target": 1,
           "initial": {
             "angle": 180,
@@ -303,11 +278,7 @@
           "id": "u1l2e4",
           "type": "order",
           "prompt": "Order from the broadest concept to the most specific.",
-          "items": [
-            "Artificial intelligence",
-            "Machine learning",
-            "Deep learning"
-          ],
+          "items": ["Artificial intelligence", "Machine learning", "Deep learning"],
           "explain": "Deep learning is a kind of machine learning, which in turn is a way of doing AI."
         },
         {
@@ -321,11 +292,7 @@
           "id": "u1l2e6",
           "type": "fill",
           "prompt": "In ___ learning, the model learns from examples that already come with the correct answer (labels).",
-          "options": [
-            "supervised",
-            "unsupervised",
-            "reinforcement"
-          ],
+          "options": ["supervised", "unsupervised", "reinforcement"],
           "answer": "supervised",
           "explain": "“Supervised” because each example comes with its label, like a teacher marking: this photo is a cat, this email is spam."
         },
@@ -334,18 +301,9 @@
           "type": "match",
           "prompt": "Match each type of learning with what it does.",
           "pairs": [
-            [
-              "Supervised",
-              "Learns from labelled examples"
-            ],
-            [
-              "Unsupervised",
-              "Finds groups or structure without labels"
-            ],
-            [
-              "Reinforcement",
-              "Learns by acting and receiving rewards"
-            ]
+            ["Supervised", "Learns from labelled examples"],
+            ["Unsupervised", "Finds groups or structure without labels"],
+            ["Reinforcement", "Learns by acting and receiving rewards"]
           ],
           "explain": "Supervised: predict labels. Unsupervised: discover structure (for example, grouping similar customers). Reinforcement: learn by trial and error with rewards (for example, games or robotics)."
         }
@@ -372,12 +330,7 @@
           "id": "u1l3e1",
           "type": "mc",
           "prompt": "Which 1956 event gave the field of “artificial intelligence” its name?",
-          "options": [
-            "The Dartmouth workshop",
-            "ELIZA at MIT",
-            "Deep Blue at IBM",
-            "AlphaGo at Google"
-          ],
+          "options": ["The Dartmouth workshop", "ELIZA at MIT", "Deep Blue at IBM", "AlphaGo at Google"],
           "answer": 0,
           "explain": "The proposal for the Dartmouth workshop (written in 1955 by John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon) used the term “artificial intelligence”; the workshop was held in 1956."
         },
@@ -401,56 +354,32 @@
           "sim": "neuron",
           "prompt": "Adjust the weights and bias so the neuron works like an “AND” gate: it only fires if both inputs are 1.",
           "hint": "With positive weights and a large enough negative bias, only the sum of both inputs crosses the threshold.",
-          "inputs": [
-            "x₁",
-            "x₂"
-          ],
+          "inputs": ["x₁", "x₂"],
           "rows": [
             {
-              "x": [
-                0,
-                0
-              ],
+              "x": [0, 0],
               "y": 0
             },
             {
-              "x": [
-                0,
-                1
-              ],
+              "x": [0, 1],
               "y": 0
             },
             {
-              "x": [
-                1,
-                0
-              ],
+              "x": [1, 0],
               "y": 0
             },
             {
-              "x": [
-                1,
-                1
-              ],
+              "x": [1, 1],
               "y": 1
             }
           ],
           "range": {
-            "w": [
-              -2,
-              2
-            ],
-            "b": [
-              -3,
-              3
-            ],
+            "w": [-2, 2],
+            "b": [-3, 3],
             "step": 0.5
           },
           "initial": {
-            "weights": [
-              0.5,
-              0.5
-            ],
+            "weights": [0.5, 0.5],
             "bias": 0
           },
           "explain": "For example w₁ = 1, w₂ = 1 and bias = −1.5: only with (1,1) is the sum (1 + 1 − 1.5 = 0.5) positive. Training a network means finding values like these automatically."
@@ -459,12 +388,7 @@
           "id": "u1l3e4",
           "type": "mc",
           "prompt": "In 1969, Minsky and Papert showed that a single-layer perceptron CANNOT learn…",
-          "options": [
-            "The XOR function (exclusive or)",
-            "The AND function",
-            "The OR function",
-            "To add numbers"
-          ],
+          "options": ["The XOR function (exclusive or)", "The AND function", "The OR function", "To add numbers"],
           "answer": 0,
           "explain": "XOR cannot be separated with a single line, so a simple perceptron cannot represent it. You need several layers: one of the reasons for the later interest in multi-layer networks."
         },
@@ -486,11 +410,7 @@
           "id": "u1l3e6",
           "type": "fill",
           "prompt": "In 2012, the ___ network greatly reduced the error in the ImageNet challenge and popularised deep learning.",
-          "options": [
-            "AlexNet",
-            "Deep Blue",
-            "ELIZA"
-          ],
+          "options": ["AlexNet", "Deep Blue", "ELIZA"],
           "answer": "AlexNet",
           "explain": "AlexNet, a convolutional neural network trained on GPUs, beat the other image recognition methods by a wide margin."
         },
@@ -499,22 +419,10 @@
           "type": "match",
           "prompt": "Match each system with its achievement.",
           "pairs": [
-            [
-              "ELIZA (1966)",
-              "Chatbot that imitated a therapist using rules"
-            ],
-            [
-              "Deep Blue (1997)",
-              "Beat the world chess champion"
-            ],
-            [
-              "AlphaGo (2016)",
-              "Beat Lee Sedol at Go"
-            ],
-            [
-              "Transformer (2017)",
-              "Architecture based on attention"
-            ]
+            ["ELIZA (1966)", "Chatbot that imitated a therapist using rules"],
+            ["Deep Blue (1997)", "Beat the world chess champion"],
+            ["AlphaGo (2016)", "Beat Lee Sedol at Go"],
+            ["Transformer (2017)", "Architecture based on attention"]
           ],
           "explain": "ELIZA used text patterns without learning anything; AlphaGo combined neural networks, search and reinforcement learning."
         }
@@ -534,11 +442,7 @@
           "id": "u1l4e1",
           "type": "classify",
           "prompt": "Which area does each application belong to?",
-          "categories": [
-            "Vision",
-            "Language",
-            "Image generation"
-          ],
+          "categories": ["Vision", "Language", "Image generation"],
           "items": [
             {
               "text": "Detecting pedestrians from a car",
@@ -596,25 +500,10 @@
           "prompt": "Complete “The sky today is…”. Adjust the temperature until “clear” has at least a 75% probability.",
           "hint": "For the favourite option to dominate, the temperature has to go down.",
           "context": "The sky today is…",
-          "tokens": [
-            "clear",
-            "cloudy",
-            "grey",
-            "blue",
-            "purple"
-          ],
-          "logits": [
-            2.0,
-            1.6,
-            1.0,
-            0.8,
-            -1.0
-          ],
+          "tokens": ["clear", "cloudy", "grey", "blue", "purple"],
+          "logits": [2.0, 1.6, 1.0, 0.8, -1.0],
           "range": {
-            "T": [
-              0.1,
-              2
-            ],
+            "T": [0.1, 2],
             "step": 0.1
           },
           "initial": {
@@ -631,11 +520,7 @@
           "id": "u1l4e4",
           "type": "fill",
           "prompt": "For more predictable, repeatable answers, it is best to use a ___ temperature.",
-          "options": [
-            "low",
-            "high",
-            "negative"
-          ],
+          "options": ["low", "high", "negative"],
           "answer": "low",
           "explain": "Low temperature = less randomness. It is useful for extracting data or answering precisely; a higher one helps with creative ideas."
         },
@@ -665,9 +550,7 @@
       "id": "u1l5",
       "title": "Unit challenge",
       "icon": "trophy",
-      "summary": [
-        "Unit 1 complete! You now know what AI is, how it relates to machine learning and where it comes from."
-      ],
+      "summary": ["Unit 1 complete! You now know what AI is, how it relates to machine learning and where it comes from."],
       "steps": [
         {
           "id": "u1l5e1",
@@ -686,13 +569,7 @@
           "id": "u1l5e2",
           "type": "order",
           "prompt": "Order the typical steps of a machine learning project.",
-          "items": [
-            "Collect data",
-            "Clean and label the data",
-            "Train the model",
-            "Evaluate it on data it has not seen",
-            "Put it into use"
-          ],
+          "items": ["Collect data", "Clean and label the data", "Train the model", "Evaluate it on data it has not seen", "Put it into use"],
           "explain": "Without good data there is no good model, and without evaluating on new data we do not know if it really generalises."
         },
         {
@@ -706,11 +583,7 @@
           "id": "u1l5e4",
           "type": "fill",
           "prompt": "The perceptron computes a ___ sum of its inputs and then applies a threshold.",
-          "options": [
-            "weighted",
-            "random",
-            "squared"
-          ],
+          "options": ["weighted", "random", "squared"],
           "answer": "weighted",
           "explain": "Each input is multiplied by its weight: that is a weighted sum. Then the bias is added and the result is compared with 0."
         },
@@ -718,12 +591,7 @@
           "id": "u1l5e5",
           "type": "mc",
           "prompt": "If you raise a language model's temperature a lot, its answers will be…",
-          "options": [
-            "More varied and unpredictable",
-            "Always identical",
-            "Shorter",
-            "More correct"
-          ],
+          "options": ["More varied and unpredictable", "Always identical", "Shorter", "More correct"],
           "answer": 0,
           "explain": "A high temperature spreads probability across more tokens, so the output varies more between runs."
         },
@@ -731,10 +599,7 @@
           "id": "u1l5e6",
           "type": "classify",
           "prompt": "Narrow AI or general AI?",
-          "categories": [
-            "Narrow AI",
-            "General AI"
-          ],
+          "categories": ["Narrow AI", "General AI"],
           "items": [
             {
               "text": "An automatic translator",
@@ -760,22 +625,10 @@
           "type": "match",
           "prompt": "Quick review: match.",
           "pairs": [
-            [
-              "Token",
-              "Piece of text a model processes"
-            ],
-            [
-              "Weight",
-              "Importance of an input in a neuron"
-            ],
-            [
-              "Label",
-              "Correct answer for an example"
-            ],
-            [
-              "Hallucination",
-              "Made-up answer that sounds believable"
-            ]
+            ["Token", "Piece of text a model processes"],
+            ["Weight", "Importance of an input in a neuron"],
+            ["Label", "Correct answer for an example"],
+            ["Hallucination", "Made-up answer that sounds believable"]
           ],
           "explain": "These four concepts will come back in the next units: neural networks, data and language models."
         }

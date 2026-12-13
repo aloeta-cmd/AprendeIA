@@ -2,7 +2,10 @@
 
 /** @param {{s:number,y:0|1}[]} people  @returns métricas para el umbral t (aprobado si s ≥ t). */
 export function groupMetrics(people, t) {
-  let tp = 0, fp = 0, tn = 0, fn = 0;
+  let tp = 0,
+    fp = 0,
+    tn = 0,
+    fn = 0;
   for (const p of people) {
     const yes = p.s >= t - 1e-9;
     if (yes && p.y) tp++;

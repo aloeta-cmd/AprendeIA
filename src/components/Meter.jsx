@@ -14,7 +14,9 @@ export function Meter({ children, as = 'p', class: cls = 'meter', live = true })
   return (
     <>
       {h(as, { class: cls, ref }, children)}
-      <span class="sr-only" aria-live="polite">{said}</span>
+      <span class="sr-only" aria-live="polite">
+        {said}
+      </span>
     </>
   );
 }
