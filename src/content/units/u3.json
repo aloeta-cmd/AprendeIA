@@ -1,0 +1,416 @@
+{
+  "id": "u3",
+  "title": "Regresión y clasificación",
+  "lessons": [
+    {
+      "id": "u3l1",
+      "title": "Regresión: predecir números",
+      "icon": "trend",
+      "summary": [
+        "La regresión predice un número (un precio, una temperatura).",
+        "La regresión lineal usa una recta: y = m·x + b.",
+        "Entrenar es encontrar la pendiente y el corte que minimizan el error."
+      ],
+      "steps": [
+        {
+          "id": "u3l1i1",
+          "type": "info",
+          "title": "Regresión o clasificación",
+          "body": "Las dos tareas más comunes del aprendizaje supervisado son:\n\n**Regresión**: predecir un **número** (el precio de una casa, los grados de mañana).\n**Clasificación**: predecir una **categoría** (spam o no spam, gato o perro)."
+        },
+        {
+          "id": "u3l1e1",
+          "type": "classify",
+          "prompt": "¿Regresión o clasificación?",
+          "categories": ["Regresión", "Clasificación"],
+          "items": [
+            { "text": "Predecir el precio de un piso", "cat": 0 },
+            { "text": "Detectar si una radiografía muestra neumonía", "cat": 1 },
+            { "text": "Estimar cuántos minutos tardará un pedido", "cat": 0 },
+            { "text": "Reconocer qué dígito (0–9) hay en una imagen", "cat": 1 },
+            { "text": "Predecir la temperatura de mañana", "cat": 0 }
+          ],
+          "explain": "Si la respuesta es una cantidad continua, es regresión. Si es elegir entre categorías (aunque sean dígitos), es clasificación."
+        },
+        {
+          "id": "u3l1i2",
+          "type": "info",
+          "title": "Una recta que predice",
+          "figure": "line",
+          "body": "La **regresión lineal** supone que la etiqueta crece (o decrece) de forma aproximadamente recta con la característica:\n\n**y = m·x + b**\n\n**m** es la **pendiente** (cuánto sube y por cada unidad de x) y **b** el **corte** (el valor de y cuando x = 0). Entrenar = encontrar los mejores m y b."
+        },
+        {
+          "id": "u3l1e2",
+          "type": "sim",
+          "sim": "regression",
+          "prompt": "Ajusta la recta a las ventas de helados según la temperatura. Consigue un error cuadrático medio (ECM) de 0,20 o menos.",
+          "hint": "Primero ajusta la pendiente para que la recta tenga la misma inclinación que la nube de puntos; luego súbela o bájala con el corte.",
+          "xLabel": "Temperatura",
+          "yLabel": "Helados vendidos",
+          "xMax": 10,
+          "yMax": 10,
+          "worst": 10,
+          "range": { "m": [0, 2, 0.05], "b": [-2, 5, 0.1] },
+          "initial": { "m": 0.2, "b": 4 },
+          "target": 0.2,
+          "points": [
+            { "x": 1, "y": 2.1 },
+            { "x": 2, "y": 2.2 },
+            { "x": 3, "y": 3.6 },
+            { "x": 4, "y": 4.1 },
+            { "x": 5, "y": 5.5 },
+            { "x": 6, "y": 5.5 },
+            { "x": 7, "y": 6.7 },
+            { "x": 8, "y": 6.9 },
+            { "x": 9, "y": 8.4 }
+          ],
+          "explain": "La mejor recta aquí es aproximadamente y = 0,78·x + 1,09 (ECM ≈ 0,10). Un algoritmo la encuentra solo: con una fórmula exacta (mínimos cuadrados) o bajando por el gradiente del error."
+        },
+        {
+          "id": "u3l1e3",
+          "type": "mc",
+          "prompt": "Si el modelo es «precio = 3 000 · metros + 20 000», ¿qué precio predice para un piso de 50 m²?",
+          "options": ["170 000", "150 000", "3 000 050", "20 050"],
+          "answer": 0,
+          "explain": "3 000 · 50 + 20 000 = 150 000 + 20 000 = 170 000."
+        },
+        {
+          "id": "u3l1e4",
+          "type": "fill",
+          "prompt": "En y = m·x + b, la m se llama ___.",
+          "options": ["pendiente", "etiqueta", "corte"],
+          "answer": "pendiente",
+          "explain": "La pendiente indica cuánto cambia y cuando x aumenta en 1. La b es el corte con el eje vertical."
+        },
+        {
+          "id": "u3l1e5",
+          "type": "tf",
+          "statement": "Una pendiente negativa significa que, al aumentar x, la predicción disminuye.",
+          "answer": true,
+          "explain": "Por ejemplo, el valor de un coche disminuye con los kilómetros: pendiente negativa."
+        },
+        {
+          "id": "u3l1e6",
+          "type": "tf",
+          "statement": "La regresión lineal puede usar varias características a la vez, no solo una.",
+          "answer": true,
+          "explain": "Con varias características la fórmula es y = w₁·x₁ + w₂·x₂ + … + b: un peso por característica. ¡Se parece mucho a una neurona!"
+        }
+      ]
+    },
+    {
+      "id": "u3l2",
+      "title": "Medir el error",
+      "icon": "ruler",
+      "summary": [
+        "Residuo = valor real − predicción.",
+        "ECM: media de los errores al cuadrado; castiga mucho los errores grandes.",
+        "EAM: media de los errores en valor absoluto; más robusto a valores atípicos."
+      ],
+      "steps": [
+        {
+          "id": "u3l2i1",
+          "type": "info",
+          "title": "¿Cómo de mal lo hago?",
+          "body": "Para mejorar un modelo necesitamos **medir su error** con un número. La diferencia entre el valor real y la predicción de un ejemplo es el **residuo**.\n\nNo basta con sumarlos: los positivos y negativos se cancelarían. Por eso se usan:\n**Error cuadrático medio (ECM o MSE)**: media de los residuos al cuadrado.\n**Error absoluto medio (EAM o MAE)**: media de los residuos sin signo."
+        },
+        {
+          "id": "u3l2e1",
+          "type": "mc",
+          "prompt": "Predicciones: 3 y 5. Valores reales: 4 y 7. ¿Cuál es el ECM?",
+          "options": ["2,5", "1,5", "3", "5"],
+          "answer": 0,
+          "explain": "Errores: 4 − 3 = 1 y 7 − 5 = 2. Al cuadrado: 1 y 4. Media: (1 + 4) / 2 = 2,5."
+        },
+        {
+          "id": "u3l2e2",
+          "type": "mc",
+          "prompt": "Con los mismos datos (errores de 1 y 2), ¿cuál es el EAM?",
+          "options": ["1,5", "2,5", "3", "0,5"],
+          "answer": 0,
+          "explain": "Media de los valores absolutos: (1 + 2) / 2 = 1,5."
+        },
+        {
+          "id": "u3l2e3",
+          "type": "tf",
+          "statement": "El ECM castiga proporcionalmente más un error grande que varios errores pequeños.",
+          "answer": true,
+          "explain": "Al elevar al cuadrado, un error de 10 cuenta 100, mientras que diez errores de 1 suman solo 10. Por eso el ECM es sensible a valores atípicos."
+        },
+        {
+          "id": "u3l2e4",
+          "type": "fill",
+          "prompt": "La diferencia entre el valor real y la predicción de un ejemplo se llama ___.",
+          "options": ["residuo", "sesgo", "gradiente"],
+          "answer": "residuo",
+          "explain": "En la simulación anterior, cada línea vertical entre un punto y la recta era un residuo."
+        },
+        {
+          "id": "u3l2e5",
+          "type": "match",
+          "prompt": "Empareja.",
+          "pairs": [
+            ["ECM", "Media de errores al cuadrado"],
+            ["EAM", "Media de errores en valor absoluto"],
+            ["Residuo", "Real menos predicción"],
+            ["Función de pérdida", "Número que el entrenamiento intenta minimizar"]
+          ],
+          "explain": "El ECM suele usarse como función de pérdida en regresión: entrenar consiste en hacerla lo más pequeña posible."
+        },
+        {
+          "id": "u3l2e6",
+          "type": "mc",
+          "prompt": "Tus datos tienen algunos valores atípicos que no quieres que dominen el ajuste. ¿Qué métrica es más robusta?",
+          "options": ["EAM", "ECM", "Ninguna, son iguales", "La exactitud"],
+          "answer": 0,
+          "explain": "El EAM no eleva al cuadrado, así que un atípico pesa menos. La exactitud es una métrica de clasificación, no de regresión."
+        }
+      ]
+    },
+    {
+      "id": "u3l3",
+      "title": "Clasificación y fronteras",
+      "icon": "split",
+      "summary": [
+        "Un clasificador divide el espacio en regiones con una frontera de decisión.",
+        "La regresión logística da una probabilidad entre 0 y 1 con la función sigmoide.",
+        "Con un umbral (por ejemplo 0,5) la probabilidad se convierte en una clase."
+      ],
+      "steps": [
+        {
+          "id": "u3l3i1",
+          "type": "info",
+          "title": "De números a probabilidades",
+          "figure": "sigmoid",
+          "body": "La **regresión logística** (pese a su nombre, ¡clasifica!) calcula una suma ponderada como la regresión lineal y la pasa por la **función sigmoide**, que la convierte en un número entre **0 y 1**: una **probabilidad**.\n\nLuego aplicamos un **umbral**: si p ≥ 0,5, predecimos la clase positiva."
+        },
+        {
+          "id": "u3l3e1",
+          "type": "mc",
+          "prompt": "La regresión logística se usa sobre todo para…",
+          "options": ["Clasificar (por ejemplo, sí/no)", "Predecir precios", "Agrupar datos sin etiquetas", "Generar imágenes"],
+          "answer": 0,
+          "explain": "Su salida es una probabilidad de pertenecer a una clase, así que es un clasificador, aunque se llame «regresión»."
+        },
+        {
+          "id": "u3l3e2",
+          "type": "sim",
+          "sim": "boundary",
+          "prompt": "¿Aprobará? Coloca la frontera para separar a quienes aprobaron (●) de quienes no (■).",
+          "hint": "Los aprobados están a la derecha: necesitas una frontera casi vertical. Gira la recta y luego desplázala.",
+          "xLabel": "Horas de estudio",
+          "yLabel": "Horas de sueño",
+          "classNames": ["Suspenso", "Aprobado"],
+          "target": 1,
+          "initial": { "angle": 90, "offset": 0 },
+          "points": [
+            { "x": 0.10, "y": 0.30, "label": 0 },
+            { "x": 0.20, "y": 0.70, "label": 0 },
+            { "x": 0.30, "y": 0.45, "label": 0 },
+            { "x": 0.35, "y": 0.85, "label": 0 },
+            { "x": 0.42, "y": 0.20, "label": 0 },
+            { "x": 0.25, "y": 0.10, "label": 0 },
+            { "x": 0.45, "y": 0.60, "label": 0 },
+            { "x": 0.65, "y": 0.30, "label": 1 },
+            { "x": 0.70, "y": 0.75, "label": 1 },
+            { "x": 0.80, "y": 0.50, "label": 1 },
+            { "x": 0.90, "y": 0.20, "label": 1 },
+            { "x": 0.62, "y": 0.90, "label": 1 },
+            { "x": 0.85, "y": 0.85, "label": 1 },
+            { "x": 0.75, "y": 0.10, "label": 1 }
+          ],
+          "explain": "Aquí lo que más separa a las clases son las horas de estudio, por eso la frontera queda casi vertical. La regresión logística encuentra esta frontera ajustando sus pesos para que las probabilidades encajen con las etiquetas."
+        },
+        {
+          "id": "u3l3e3",
+          "type": "tf",
+          "statement": "La salida de la función sigmoide siempre está entre 0 y 1.",
+          "answer": true,
+          "explain": "Por eso sirve para expresar probabilidades: valores muy negativos se acercan a 0 y muy positivos se acercan a 1."
+        },
+        {
+          "id": "u3l3e4",
+          "type": "mc",
+          "prompt": "Un modelo da p = 0,8 de que un correo sea spam y el umbral es 0,5. ¿Qué predice?",
+          "options": ["Spam", "No spam", "No puede decidir", "80 correos de spam"],
+          "answer": 0,
+          "explain": "0,8 ≥ 0,5, así que predice la clase positiva: spam."
+        },
+        {
+          "id": "u3l3e5",
+          "type": "fill",
+          "prompt": "La línea (o superficie) que separa las regiones de cada clase se llama frontera de ___.",
+          "options": ["decisión", "error", "datos"],
+          "answer": "decisión",
+          "explain": "En la regresión logística es una recta (o un plano); otros modelos, como las redes neuronales, pueden crear fronteras curvas."
+        },
+        {
+          "id": "u3l3e6",
+          "type": "tf",
+          "statement": "Una frontera recta puede separar cualquier conjunto de datos de dos clases.",
+          "answer": false,
+          "explain": "No siempre: recuerda XOR. Cuando las clases se entrelazan, hacen falta fronteras curvas (más características o modelos más potentes)."
+        }
+      ]
+    },
+    {
+      "id": "u3l4",
+      "title": "¿Cómo de bueno es mi clasificador?",
+      "icon": "grid",
+      "summary": [
+        "Matriz de confusión: verdaderos/falsos positivos y negativos.",
+        "Precisión: de lo que marqué como positivo, cuánto acerté. Exhaustividad: de los positivos reales, cuántos encontré.",
+        "Con clases desbalanceadas, la exactitud engaña."
+      ],
+      "steps": [
+        {
+          "id": "u3l4i1",
+          "type": "info",
+          "title": "La matriz de confusión",
+          "figure": "confusion",
+          "body": "Al comparar predicciones con la realidad hay cuatro casos:\n**VP** (verdadero positivo): dije «sí» y era «sí».\n**FP** (falso positivo): dije «sí» y era «no».\n**FN** (falso negativo): dije «no» y era «sí».\n**VN** (verdadero negativo): dije «no» y era «no».\n\n**Precisión** = VP / (VP + FP). **Exhaustividad** (*recall*) = VP / (VP + FN)."
+        },
+        {
+          "id": "u3l4e1",
+          "type": "mc",
+          "prompt": "Un detector marca 10 correos como spam; 8 lo eran de verdad. ¿Cuál es su precisión?",
+          "options": ["80 %", "8 %", "20 %", "No se puede saber"],
+          "answer": 0,
+          "explain": "Precisión = VP / (VP + FP) = 8 / (8 + 2) = 0,8."
+        },
+        {
+          "id": "u3l4e2",
+          "type": "mc",
+          "prompt": "Había 20 correos de spam en total y el detector encontró 8. ¿Cuál es su exhaustividad (recall)?",
+          "options": ["40 %", "80 %", "8 %", "100 %"],
+          "answer": 0,
+          "explain": "Exhaustividad = VP / (VP + FN) = 8 / 20 = 0,4. Detecta poco spam, aunque cuando avisa suele acertar."
+        },
+        {
+          "id": "u3l4e3",
+          "type": "classify",
+          "prompt": "¿Qué error es este? (positivo = tiene la enfermedad / es fraude)",
+          "categories": ["Falso positivo", "Falso negativo"],
+          "items": [
+            { "text": "Una prueba dice que una persona sana está enferma", "cat": 0 },
+            { "text": "No se detecta un fraude real", "cat": 1 },
+            { "text": "Se bloquea una compra legítima por sospecha de fraude", "cat": 0 },
+            { "text": "Una prueba no detecta a una persona enferma", "cat": 1 }
+          ],
+          "explain": "Falso positivo: alarma sin motivo. Falso negativo: se escapa un caso real. Según el problema, uno puede ser mucho más grave que el otro."
+        },
+        {
+          "id": "u3l4e4",
+          "type": "tf",
+          "statement": "En un cribado de una enfermedad grave suele preferirse alta exhaustividad, aunque aumenten los falsos positivos.",
+          "answer": true,
+          "explain": "Es preferible revisar de nuevo a algunas personas sanas que dejar sin detectar a una enferma. El coste de cada error guía la métrica a priorizar."
+        },
+        {
+          "id": "u3l4e5",
+          "type": "sim",
+          "sim": "knn",
+          "prompt": "Clasificador de fraude con k-NN: hay muy pocos fraudes (●). Con k = 9 la ★ se da por legítima. Elige un k que detecte el fraude.",
+          "hint": "Con k muy grande votan muchos puntos lejanos de la clase común. Reduce k para fijarte en la zona cercana.",
+          "classNames": ["Legítima", "Fraude"],
+          "query": { "x": 0.80, "y": 0.80 },
+          "ks": [3, 5, 7, 9],
+          "initial": { "k": 9 },
+          "goal": 1,
+          "points": [
+            { "x": 0.82, "y": 0.85, "label": 1 },
+            { "x": 0.76, "y": 0.78, "label": 1 },
+            { "x": 0.85, "y": 0.75, "label": 1 },
+            { "x": 0.60, "y": 0.60, "label": 0 },
+            { "x": 0.55, "y": 0.70, "label": 0 },
+            { "x": 0.65, "y": 0.50, "label": 0 },
+            { "x": 0.50, "y": 0.50, "label": 0 },
+            { "x": 0.70, "y": 0.40, "label": 0 },
+            { "x": 0.40, "y": 0.60, "label": 0 },
+            { "x": 0.45, "y": 0.35, "label": 0 },
+            { "x": 0.30, "y": 0.40, "label": 0 },
+            { "x": 0.35, "y": 0.20, "label": 0 },
+            { "x": 0.20, "y": 0.30, "label": 0 },
+            { "x": 0.60, "y": 0.25, "label": 0 }
+          ],
+          "explain": "Con k grande, la clase mayoritaria gana por número aunque esté lejos. Es el mismo problema del desbalanceo: por eso medimos la exhaustividad de la clase rara y no solo la exactitud."
+        },
+        {
+          "id": "u3l4e6",
+          "type": "match",
+          "prompt": "Empareja cada métrica con su pregunta.",
+          "pairs": [
+            ["Exactitud", "¿Qué fracción de todas las predicciones acerté?"],
+            ["Precisión", "Cuando digo «sí», ¿cuántas veces acierto?"],
+            ["Exhaustividad", "De todos los «sí» reales, ¿cuántos encontré?"]
+          ],
+          "explain": "Ninguna métrica cuenta toda la historia. Por eso se miran varias (y la matriz de confusión completa)."
+        }
+      ]
+    },
+    {
+      "id": "u3l5",
+      "title": "Desafío: predecir",
+      "icon": "trophy",
+      "summary": ["¡Unidad 3 completada! Ya distingues regresión de clasificación y sabes medir cómo de bien funciona un modelo."],
+      "steps": [
+        {
+          "id": "u3l5e1",
+          "type": "mc",
+          "prompt": "Quieres estimar el consumo eléctrico de mañana en kWh. ¿Qué tipo de tarea es?",
+          "options": ["Regresión", "Clasificación", "Agrupamiento", "Aprendizaje por refuerzo"],
+          "answer": 0,
+          "explain": "El resultado es una cantidad continua (kWh)."
+        },
+        {
+          "id": "u3l5e2",
+          "type": "mc",
+          "prompt": "Errores de un modelo: +2, −2, +1. ¿Cuál es el ECM?",
+          "options": ["3", "1/3", "5/3", "9"],
+          "answer": 0,
+          "explain": "Cuadrados: 4, 4 y 1. Suma 9. Media: 9 / 3 = 3."
+        },
+        {
+          "id": "u3l5e3",
+          "type": "order",
+          "prompt": "Ordena cómo clasifica la regresión logística un ejemplo nuevo.",
+          "items": [
+            "Calcular la suma ponderada de las características",
+            "Aplicar la sigmoide para obtener una probabilidad",
+            "Comparar la probabilidad con el umbral",
+            "Asignar la clase"
+          ],
+          "explain": "Suma ponderada → sigmoide → umbral → clase. ¡Es exactamente una neurona con activación sigmoide!"
+        },
+        {
+          "id": "u3l5e4",
+          "type": "tf",
+          "statement": "Si subo el umbral de 0,5 a 0,9, el modelo dirá «sí» con menos frecuencia: suele subir la precisión y bajar la exhaustividad.",
+          "answer": true,
+          "explain": "Solo marca como positivo lo que ve muy claro: menos falsas alarmas, pero se le escapan más casos."
+        },
+        {
+          "id": "u3l5e5",
+          "type": "classify",
+          "prompt": "¿Métrica de regresión o de clasificación?",
+          "categories": ["Regresión", "Clasificación"],
+          "items": [
+            { "text": "Error cuadrático medio", "cat": 0 },
+            { "text": "Exhaustividad", "cat": 1 },
+            { "text": "Error absoluto medio", "cat": 0 },
+            { "text": "Precisión", "cat": 1 }
+          ],
+          "explain": "Las métricas de regresión miden distancias entre números; las de clasificación cuentan aciertos y tipos de error."
+        },
+        {
+          "id": "u3l5e6",
+          "type": "fill",
+          "prompt": "La función que convierte cualquier número en un valor entre 0 y 1 se llama ___.",
+          "options": ["sigmoide", "pendiente", "residuo"],
+          "answer": "sigmoide",
+          "explain": "σ(z) = 1 / (1 + e^(−z)). La volverás a ver en las redes neuronales."
+        }
+      ]
+    }
+  ]
+}

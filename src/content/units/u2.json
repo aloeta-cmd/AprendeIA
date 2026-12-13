@@ -1,0 +1,410 @@
+{
+  "id": "u2",
+  "title": "Datos y aprendizaje automático",
+  "lessons": [
+    {
+      "id": "u2l1",
+      "title": "Ejemplos, características y etiquetas",
+      "icon": "table",
+      "summary": [
+        "Un dataset es una colección de ejemplos; cada ejemplo se describe con características.",
+        "La etiqueta es la respuesta que queremos predecir.",
+        "Un modelo aprende la relación entre características y etiqueta."
+      ],
+      "steps": [
+        {
+          "id": "u2l1i1",
+          "type": "info",
+          "title": "Una tabla con muchas filas",
+          "figure": "dataset",
+          "body": "Un **conjunto de datos** (*dataset*) suele verse como una tabla. Cada **fila** es un **ejemplo** (una casa, un correo, un paciente). Cada **columna** es una **característica** (*feature*): metros cuadrados, número de habitaciones, barrio…\n\nLa columna que queremos predecir es la **etiqueta** (*label*): por ejemplo, el precio."
+        },
+        {
+          "id": "u2l1e1",
+          "type": "mc",
+          "prompt": "En un dataset de casas para predecir su precio, ¿qué es el precio?",
+          "options": ["La etiqueta", "Una característica", "El modelo", "El algoritmo"],
+          "answer": 0,
+          "explain": "El precio es lo que queremos predecir: la etiqueta. Los metros, las habitaciones o el barrio son características que usamos como pistas."
+        },
+        {
+          "id": "u2l1e2",
+          "type": "classify",
+          "prompt": "Queremos predecir si un correo es spam. ¿Característica o etiqueta?",
+          "categories": ["Característica", "Etiqueta"],
+          "items": [
+            { "text": "Número de enlaces del correo", "cat": 0 },
+            { "text": "«Es spam» / «No es spam»", "cat": 1 },
+            { "text": "Si el remitente está en tus contactos", "cat": 0 },
+            { "text": "Longitud del asunto", "cat": 0 }
+          ],
+          "explain": "Las características describen cada correo; la etiqueta es la respuesta correcta que el modelo intentará predecir."
+        },
+        {
+          "id": "u2l1e3",
+          "type": "tf",
+          "statement": "Las características de un ejemplo pueden ser números, categorías, texto o incluso píxeles de una imagen.",
+          "answer": true,
+          "explain": "Sí. Antes de entrenar, todo se convierte en números: las categorías se codifican, el texto se trocea en tokens y una imagen ya es una cuadrícula de números (píxeles)."
+        },
+        {
+          "id": "u2l1e4",
+          "type": "fill",
+          "prompt": "Cada fila de un dataset es un ___ y cada columna, una característica.",
+          "options": ["ejemplo", "modelo", "algoritmo"],
+          "answer": "ejemplo",
+          "explain": "Filas = ejemplos (también llamados muestras u observaciones). Columnas = características."
+        },
+        {
+          "id": "u2l1i2",
+          "type": "info",
+          "title": "Todo son números",
+          "body": "Un modelo solo entiende números. Por eso una característica como el color («rojo», «azul», «verde») se transforma, por ejemplo, en tres columnas de 0 y 1: **codificación one-hot**.\n\nY conviene poner las características en escalas parecidas (**normalizar**) para que una no domine solo por tener números más grandes."
+        },
+        {
+          "id": "u2l1e5",
+          "type": "mc",
+          "prompt": "¿Cómo se representaría el color «azul» con codificación one-hot si los colores posibles son [rojo, azul, verde]?",
+          "options": ["[0, 1, 0]", "[2]", "[1, 1, 0]", "«azul»"],
+          "answer": 0,
+          "explain": "One-hot usa una posición por categoría y pone un 1 solo en la que corresponde. Usar «2» sugeriría un orden (verde > azul > rojo) que no existe."
+        },
+        {
+          "id": "u2l1e6",
+          "type": "match",
+          "prompt": "Empareja cada término con su significado.",
+          "pairs": [
+            ["Dataset", "Colección de ejemplos"],
+            ["Característica", "Dato que describe a un ejemplo"],
+            ["Etiqueta", "Respuesta que queremos predecir"],
+            ["Normalizar", "Llevar las características a escalas parecidas"]
+          ],
+          "explain": "Con este vocabulario puedes leer casi cualquier descripción de un proyecto de aprendizaje automático."
+        }
+      ]
+    },
+    {
+      "id": "u2l2",
+      "title": "Entrenar y probar",
+      "icon": "split",
+      "summary": [
+        "Separamos los datos: entrenamiento para aprender, prueba para evaluar.",
+        "La validación sirve para ajustar decisiones sin tocar la prueba.",
+        "Evaluar con datos ya vistos da una imagen demasiado optimista."
+      ],
+      "steps": [
+        {
+          "id": "u2l2i1",
+          "type": "info",
+          "title": "No vale estudiar con el examen",
+          "figure": "split",
+          "body": "Si un estudiante memoriza las preguntas del examen, sacará un 10… sin haber aprendido. Con los modelos pasa lo mismo.\n\nPor eso dividimos los datos: el **conjunto de entrenamiento** (por ejemplo, el 80 %) para aprender y el **conjunto de prueba** (el 20 % restante) para evaluar con ejemplos que el modelo **nunca ha visto**."
+        },
+        {
+          "id": "u2l2e1",
+          "type": "mc",
+          "prompt": "¿Para qué sirve el conjunto de prueba?",
+          "options": [
+            "Para estimar cómo funcionará el modelo con datos nuevos",
+            "Para entrenar más rápido",
+            "Para tener más datos de entrenamiento",
+            "Para elegir las etiquetas"
+          ],
+          "answer": 0,
+          "explain": "La prueba simula el mundo real: datos que el modelo no usó para aprender. Su resultado estima la capacidad de generalizar."
+        },
+        {
+          "id": "u2l2e2",
+          "type": "tf",
+          "statement": "Si un modelo acierta el 100 % en los datos de entrenamiento, seguro que funcionará igual de bien con datos nuevos.",
+          "answer": false,
+          "explain": "Puede haber memorizado los ejemplos (sobreajuste). Solo la evaluación con datos no vistos lo confirma."
+        },
+        {
+          "id": "u2l2i2",
+          "type": "info",
+          "title": "Un tercer conjunto: validación",
+          "body": "Mientras desarrollamos, tomamos muchas decisiones: qué modelo usar, cuánto entrenar, qué valor de *k*… Si las tomamos mirando la prueba, la estamos «gastando».\n\nPor eso se reserva un **conjunto de validación** para esas decisiones, y la **prueba** se usa **una sola vez, al final**."
+        },
+        {
+          "id": "u2l2e3",
+          "type": "order",
+          "prompt": "Ordena el flujo de trabajo correcto.",
+          "items": [
+            "Dividir los datos en entrenamiento, validación y prueba",
+            "Entrenar con el conjunto de entrenamiento",
+            "Ajustar decisiones mirando la validación",
+            "Evaluar una única vez con la prueba"
+          ],
+          "explain": "Separar primero evita que información de la prueba se cuele en el entrenamiento o en las decisiones."
+        },
+        {
+          "id": "u2l2e4",
+          "type": "mc",
+          "prompt": "Un modelo predice ventas usando, sin querer, una columna con el total de ventas del mes siguiente. ¿Qué ha pasado?",
+          "options": [
+            "Fuga de datos: usa información que no tendría al predecir",
+            "Normalización incorrecta",
+            "El modelo es demasiado simple",
+            "Faltan etiquetas"
+          ],
+          "answer": 0,
+          "explain": "Es una **fuga de datos** (*data leakage*): el modelo parece excelente en las pruebas, pero en la realidad esa información no existe aún."
+        },
+        {
+          "id": "u2l2e5",
+          "type": "fill",
+          "prompt": "Cuando un modelo memoriza el entrenamiento y falla con datos nuevos, decimos que hay ___.",
+          "options": ["sobreajuste", "normalización", "etiquetado"],
+          "answer": "sobreajuste",
+          "explain": "Sobreajuste (*overfitting*): el modelo aprende el ruido y los detalles de los ejemplos en lugar del patrón general."
+        },
+        {
+          "id": "u2l2e6",
+          "type": "classify",
+          "prompt": "¿Buena o mala práctica?",
+          "categories": ["Buena práctica", "Mala práctica"],
+          "items": [
+            { "text": "Separar la prueba antes de explorar los datos", "cat": 0 },
+            { "text": "Repetir el entrenamiento hasta que la prueba salga bien", "cat": 1 },
+            { "text": "Usar validación para elegir hiperparámetros", "cat": 0 },
+            { "text": "Incluir ejemplos de prueba en el entrenamiento", "cat": 1 }
+          ],
+          "explain": "Si ajustas mirando la prueba una y otra vez, acabas sobreajustando a la prueba y su resultado deja de ser fiable."
+        }
+      ]
+    },
+    {
+      "id": "u2l3",
+      "title": "Datos de calidad",
+      "icon": "filter",
+      "summary": [
+        "Basura entra, basura sale: la calidad de los datos limita al modelo.",
+        "Cuidado con datos faltantes, erróneos, desbalanceados o poco representativos.",
+        "Un modelo hereda los sesgos de sus datos."
+      ],
+      "steps": [
+        {
+          "id": "u2l3i1",
+          "type": "info",
+          "title": "Basura entra, basura sale",
+          "body": "Un modelo solo puede aprender lo que hay en sus datos. Si los datos tienen **errores**, **huecos**, **duplicados** o **no representan** bien a la población real, el modelo aprenderá esos problemas.\n\nPor eso gran parte del trabajo real de aprendizaje automático es **limpiar y entender los datos**."
+        },
+        {
+          "id": "u2l3e1",
+          "type": "classify",
+          "prompt": "¿Qué problema de datos describe cada caso?",
+          "categories": ["Valores faltantes", "Desbalanceo", "Muestra no representativa"],
+          "items": [
+            { "text": "El 30 % de las fichas no tiene la edad", "cat": 0 },
+            { "text": "Solo el 1 % de las transacciones son fraude", "cat": 1 },
+            { "text": "Un reconocedor de voz entrenado solo con voces de adultos", "cat": 2 },
+            { "text": "Encuestas hechas solo a usuarios de una app", "cat": 2 },
+            { "text": "Muchas filas con el campo «ingresos» vacío", "cat": 0 }
+          ],
+          "explain": "Faltantes: huecos en los datos. Desbalanceo: una clase es muy rara. No representativa: los datos no se parecen a las situaciones donde se usará el modelo."
+        },
+        {
+          "id": "u2l3e2",
+          "type": "mc",
+          "prompt": "Con un 99 % de transacciones legítimas, un modelo que SIEMPRE dice «legítima» tiene una exactitud del…",
+          "options": ["99 %, aunque no detecta ningún fraude", "50 %", "1 %", "100 %"],
+          "answer": 0,
+          "explain": "Acierta el 99 % de las veces sin servir para nada. Con clases desbalanceadas, la exactitud engaña: veremos métricas mejores en la unidad 3."
+        },
+        {
+          "id": "u2l3e3",
+          "type": "tf",
+          "statement": "Si los datos históricos reflejan decisiones injustas, un modelo entrenado con ellos puede repetir esa injusticia.",
+          "answer": true,
+          "explain": "El modelo aprende los patrones de los datos, incluidos los sesgos. Hay que revisarlos activamente; lo verás en la unidad de ética."
+        },
+        {
+          "id": "u2l3e4",
+          "type": "order",
+          "prompt": "Ordena estos pasos de preparación de datos.",
+          "items": [
+            "Recoger los datos",
+            "Explorarlos y detectar problemas",
+            "Limpiar: errores, duplicados y faltantes",
+            "Transformar: codificar y normalizar"
+          ],
+          "explain": "Primero hay que mirar los datos para saber qué limpiar; después se transforman al formato que el modelo necesita."
+        },
+        {
+          "id": "u2l3e5",
+          "type": "fill",
+          "prompt": "La regla «basura entra, basura ___» resume por qué los datos importan tanto.",
+          "options": ["sale", "aprende", "mejora"],
+          "answer": "sale",
+          "explain": "En inglés, *garbage in, garbage out*: ningún algoritmo arregla unos datos malos."
+        },
+        {
+          "id": "u2l3e6",
+          "type": "mc",
+          "prompt": "¿Qué es más probable que mejore un modelo de visión que falla con fotos nocturnas?",
+          "options": [
+            "Añadir más fotos nocturnas etiquetadas al entrenamiento",
+            "Entrenar más veces con las mismas fotos diurnas",
+            "Quitar las fotos nocturnas de la prueba",
+            "Subir la resolución de la pantalla"
+          ],
+          "answer": 0,
+          "explain": "El modelo falla donde no tiene ejemplos. Quitar casos difíciles de la prueba solo esconde el problema."
+        }
+      ]
+    },
+    {
+      "id": "u2l4",
+      "title": "Aprender de los vecinos",
+      "icon": "dots",
+      "summary": [
+        "k vecinos más cercanos (k-NN): un punto nuevo toma la clase de la mayoría de sus k vecinos.",
+        "k pequeño es sensible al ruido; k muy grande ignora los detalles.",
+        "k es un hiperparámetro: lo elegimos nosotros, con validación."
+      ],
+      "steps": [
+        {
+          "id": "u2l4i1",
+          "type": "info",
+          "title": "Dime con quién andas…",
+          "figure": "knn",
+          "body": "Uno de los algoritmos más sencillos es **k vecinos más cercanos** (*k-NN*). Para clasificar un dato nuevo, busca los **k ejemplos más parecidos** (más cercanos) del entrenamiento y **vota**: gana la clase mayoritaria.\n\nNo hay fórmula complicada: «aprender» es simplemente guardar los ejemplos."
+        },
+        {
+          "id": "u2l4e1",
+          "type": "sim",
+          "sim": "knn",
+          "prompt": "¿Le gustará esta película a Lucía? Cerca de la ★ hay una valoración rara. Elige un k que no se deje engañar por ella.",
+          "hint": "Con k = 1 manda un único vecino, aunque sea una excepción. Prueba con más vecinos.",
+          "classNames": ["No le gusta", "Le gusta"],
+          "query": { "x": 0.55, "y": 0.55 },
+          "ks": [1, 3, 5, 7],
+          "initial": { "k": 1 },
+          "goal": 1,
+          "points": [
+            { "x": 0.57, "y": 0.53, "label": 0 },
+            { "x": 0.60, "y": 0.62, "label": 1 },
+            { "x": 0.50, "y": 0.62, "label": 1 },
+            { "x": 0.64, "y": 0.50, "label": 1 },
+            { "x": 0.70, "y": 0.70, "label": 1 },
+            { "x": 0.75, "y": 0.60, "label": 1 },
+            { "x": 0.62, "y": 0.78, "label": 1 },
+            { "x": 0.82, "y": 0.80, "label": 1 },
+            { "x": 0.20, "y": 0.25, "label": 0 },
+            { "x": 0.30, "y": 0.18, "label": 0 },
+            { "x": 0.15, "y": 0.40, "label": 0 },
+            { "x": 0.32, "y": 0.35, "label": 0 },
+            { "x": 0.25, "y": 0.10, "label": 0 },
+            { "x": 0.40, "y": 0.25, "label": 0 }
+          ],
+          "explain": "Con k = 1 la predicción depende solo del vecino más cercano: aquí, una valoración atípica. Con k = 3 o más, la mayoría de la zona decide «Le gusta»."
+        },
+        {
+          "id": "u2l4e2",
+          "type": "mc",
+          "prompt": "En k-NN, ¿qué significa la «k»?",
+          "options": [
+            "Cuántos vecinos cercanos votan la predicción",
+            "Cuántas clases hay",
+            "Cuántas veces se entrena el modelo",
+            "El número de características"
+          ],
+          "answer": 0,
+          "explain": "k es el número de vecinos que se consultan. No se aprende de los datos: lo fijamos nosotros (es un hiperparámetro)."
+        },
+        {
+          "id": "u2l4e3",
+          "type": "tf",
+          "statement": "En k-NN, si las características tienen escalas muy distintas (euros y metros), conviene normalizarlas.",
+          "answer": true,
+          "explain": "k-NN mide distancias. Sin normalizar, una característica con números grandes (por ejemplo, el precio en euros) dominaría la distancia."
+        },
+        {
+          "id": "u2l4e4",
+          "type": "fill",
+          "prompt": "Un valor que elegimos antes de entrenar, como la k de k-NN, se llama ___.",
+          "options": ["hiperparámetro", "etiqueta", "característica"],
+          "answer": "hiperparámetro",
+          "explain": "Los parámetros los aprende el modelo; los hiperparámetros los elegimos nosotros, idealmente comparando resultados en validación."
+        },
+        {
+          "id": "u2l4e5",
+          "type": "match",
+          "prompt": "Empareja.",
+          "pairs": [
+            ["k = 1", "Muy sensible a ejemplos raros"],
+            ["k enorme", "Casi siempre predice la clase más común"],
+            ["Distancia", "Mide lo parecidos que son dos ejemplos"],
+            ["Votación", "Decide la clase por mayoría"]
+          ],
+          "explain": "Elegir k es buscar el equilibrio entre fijarse en el ruido (k pequeño) y no ver los detalles (k demasiado grande)."
+        }
+      ]
+    },
+    {
+      "id": "u2l5",
+      "title": "Desafío: datos",
+      "icon": "trophy",
+      "summary": ["¡Unidad 2 completada! Ya sabes cómo se preparan los datos y por qué se separan entrenamiento, validación y prueba."],
+      "steps": [
+        {
+          "id": "u2l5e1",
+          "type": "mc",
+          "prompt": "Un hospital quiere predecir si un paciente reingresará en 30 días. ¿Qué es la etiqueta?",
+          "options": ["Si reingresó o no en 30 días", "La edad del paciente", "El número de visitas previas", "El hospital"],
+          "answer": 0,
+          "explain": "La etiqueta es el resultado a predecir. Edad o visitas previas son características."
+        },
+        {
+          "id": "u2l5e2",
+          "type": "tf",
+          "statement": "La prueba debería usarse una sola vez, al final, para no sobreajustar a ella.",
+          "answer": true,
+          "explain": "Cada vez que tomas una decisión mirando la prueba, su resultado se vuelve menos fiable como estimación del mundo real."
+        },
+        {
+          "id": "u2l5e3",
+          "type": "classify",
+          "prompt": "¿Parámetro (lo aprende el modelo) o hiperparámetro (lo elegimos)?",
+          "categories": ["Parámetro", "Hiperparámetro"],
+          "items": [
+            { "text": "Los pesos de una neurona", "cat": 0 },
+            { "text": "La k de k-NN", "cat": 1 },
+            { "text": "La pendiente aprendida de una recta", "cat": 0 },
+            { "text": "Cuántas vueltas de entrenamiento hacer", "cat": 1 }
+          ],
+          "explain": "Pesos y pendientes salen del entrenamiento. k o el número de vueltas (épocas) los fijamos antes."
+        },
+        {
+          "id": "u2l5e4",
+          "type": "mc",
+          "prompt": "¿Qué problema tiene entrenar un detector de fraude solo con datos de un país y usarlo en otro?",
+          "options": [
+            "Los datos pueden no ser representativos del nuevo país",
+            "Ninguno: el fraude es igual en todas partes",
+            "El modelo se volverá más rápido",
+            "Habrá demasiadas etiquetas"
+          ],
+          "answer": 0,
+          "explain": "Si los hábitos de compra cambian, el modelo verá datos distintos a los de su entrenamiento y puede fallar."
+        },
+        {
+          "id": "u2l5e5",
+          "type": "order",
+          "prompt": "Ordena los conjuntos según cuándo se usan.",
+          "items": ["Entrenamiento", "Validación", "Prueba"],
+          "explain": "Aprender → decidir → evaluar una vez al final."
+        },
+        {
+          "id": "u2l5e6",
+          "type": "fill",
+          "prompt": "Usar sin querer información del futuro para entrenar se llama fuga de ___.",
+          "options": ["datos", "memoria", "energía"],
+          "answer": "datos",
+          "explain": "La fuga de datos produce resultados de prueba demasiado buenos para ser verdad."
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,16 @@ const P = {
   play: 'M8 5v14l11-7L8 5z',
   battery: 'M3 8h15v8H3V8zM21 11v2M6 11h3v2H6z',
   undo: 'M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3',
+  table: 'M3 5h18v14H3V5zM3 10h18M3 15h18M9 5v14',
+  split: 'M4 4h7v16H4V4zM15 4h5v16h-5V4z',
+  filter: 'M3 5h18l-7 8v6l-4 2v-8L3 5z',
+  dots: 'M6 7h.01M12 5h.01M17 9h.01M8 13h.01M15 15h.01M11 19h.01M12 12a6 6 0 100 0',
+  trend: 'M3 20L9 13l4 3 8-10M15 6h6v6',
+  ruler: 'M3 17L17 3l4 4L7 21l-4-4zM7 13l2 2M10 10l2 2M13 7l2 2',
+  grid: 'M4 4h7v7H4V4zM13 4h7v7h-7V4zM4 13h7v7H4v-7zM13 13h7v7h-7v-7z',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  sound: 'M4 9h4l5-4v14l-5-4H4V9zM17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11',
+  mute: 'M4 9h4l5-4v14l-5-4H4V9zM17 9l5 6M22 9l-5 6',
   refresh: 'M20 11A8 8 0 104 13M20 4v7h-7',
 };
 

@@ -24,6 +24,18 @@ function solveSim(s) {
     const [lo, hi] = s.range.T;
     for (let T = lo; T <= hi + 1e-9; T += s.range.step) if (simSolved(s, { T })) return { T };
   }
+  if (s.sim === 'regression') {
+    const [m0, m1, ms] = s.range.m;
+    const [b0, b1, bs] = s.range.b;
+    for (let i = 0; m0 + i * ms <= m1 + 1e-9; i++)
+      for (let j = 0; b0 + j * bs <= b1 + 1e-9; j++) {
+        const st = { m: m0 + i * ms, b: b0 + j * bs };
+        if (simSolved(s, st)) return st;
+      }
+  }
+  if (s.sim === 'knn') {
+    for (const k of s.ks) if (simSolved(s, { k })) return { k };
+  }
   return null;
 }
 

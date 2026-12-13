@@ -1,4 +1,7 @@
 // Logros: cada uno es un predicado sobre el estado del progreso.
+import { units } from '../content/index.js';
+
+const UNIT_TITLES = { u1: 'Fundamentos', u2: 'Domador de datos', u3: 'Trazador de rectas', u4: 'Arquitecto neuronal', u7: 'Atento a todo', u8: 'Susurrador de modelos' };
 export const ACHIEVEMENTS = [
   { id: 'first-lesson', icon: 'spark', title: 'Primera chispa', desc: 'Completa tu primera lección.', test: (s) => Object.keys(s.completed).length >= 1 },
   { id: 'perfect', icon: 'star', title: 'Sin un fallo', desc: 'Termina una lección sin errores.', test: (s) => s.stats.perfectLessons >= 1 },
@@ -9,8 +12,19 @@ export const ACHIEVEMENTS = [
   { id: 'lab-3', icon: 'flask', title: 'Científica de datos', desc: 'Resuelve 3 mini simulaciones.', test: (s) => s.stats.simsSolved >= 3 },
   { id: 'review-1', icon: 'loop', title: 'Repetir es aprender', desc: 'Completa una sesión de repaso.', test: (s) => s.stats.reviews >= 1 },
   { id: 'goal-1', icon: 'target', title: 'Meta cumplida', desc: 'Cumple tu meta diaria.', test: (s) => s.stats.goalsMet >= 1 },
-  { id: 'unit-u1', icon: 'trophy', title: 'Fundamentos', desc: 'Completa la unidad 1.', test: (s) => !!s.completed.u1l5 },
 ];
+
+// Un logro por cada unidad disponible: completar su última lección.
+for (const u of units.filter((x) => x.ready && x.lessons.length)) {
+  const last = u.lessons[u.lessons.length - 1].id;
+  ACHIEVEMENTS.push({
+    id: `unit-${u.id}`,
+    icon: 'trophy',
+    title: UNIT_TITLES[u.id] ?? u.title,
+    desc: `Completa la unidad ${u.index + 1}.`,
+    test: (s) => !!s.completed[last],
+  });
+}
 
 /** Ids de logros recién conseguidos (cumplidos y aún no registrados). */
 export function newlyUnlocked(state) {

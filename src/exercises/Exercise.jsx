@@ -7,6 +7,8 @@ import { Classify } from './Classify.jsx';
 import { NeuronSim } from '../sims/Neuron.jsx';
 import { BoundarySim } from '../sims/Boundary.jsx';
 import { TemperatureSim } from '../sims/Temperature.jsx';
+import { RegressionSim } from '../sims/Regression.jsx';
+import { KnnSim } from '../sims/Knn.jsx';
 
 export const KIND_LABEL = {
   mc: 'Elige la respuesta',
@@ -18,7 +20,7 @@ export const KIND_LABEL = {
   sim: 'Laboratorio',
 };
 
-const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim };
+const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim };
 
 /** ¿La respuesta está completa como para poder comprobarla? */
 export function isComplete(ex, v) {

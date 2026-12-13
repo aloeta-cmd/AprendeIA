@@ -49,6 +49,45 @@ export function sampleIndex(probs, u) {
   return probs.length - 1;
 }
 
+/** Error cuadrático medio de la recta y = m·x + b sobre los puntos. */
+export function mse(m, b, points) {
+  if (!points.length) return 0;
+  return points.reduce((acc, p) => acc + (m * p.x + b - p.y) ** 2, 0) / points.length;
+}
+
+/** Recta de mínimos cuadrados (solución exacta), útil para pruebas y pistas. */
+export function leastSquares(points) {
+  const n = points.length;
+  const mx = points.reduce((a, p) => a + p.x, 0) / n;
+  const my = points.reduce((a, p) => a + p.y, 0) / n;
+  let num = 0;
+  let den = 0;
+  for (const p of points) {
+    num += (p.x - mx) * (p.y - my);
+    den += (p.x - mx) ** 2;
+  }
+  const m = den ? num / den : 0;
+  return { m, b: my - m * mx };
+}
+
+/** Los k vecinos más cercanos a q (distancia euclídea), del más cercano al más lejano. */
+export function nearest(points, q, k) {
+  return points
+    .map((p, i) => ({ ...p, i, d: Math.hypot(p.x - q.x, p.y - q.y) }))
+    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .slice(0, k);
+}
+
+/** Predicción de k-vecinos por mayoría; en caso de empate decide el vecino más cercano. */
+export function knnPredict(points, q, k) {
+  const near = nearest(points, q, k);
+  const votes = new Map();
+  for (const p of near) votes.set(p.label, (votes.get(p.label) ?? 0) + 1);
+  const best = Math.max(...votes.values());
+  const tied = [...votes.entries()].filter(([, v]) => v === best).map(([l]) => l);
+  return tied.length === 1 ? tied[0] : near.find((p) => tied.includes(p.label)).label;
+}
+
 /** Comprueba si el estado de una simulación cumple el objetivo del ejercicio. */
 export function simSolved(ex, state) {
   if (!state) return false;
@@ -62,6 +101,10 @@ export function simSolved(ex, state) {
       const p = probs[ex.goal.token];
       return ex.goal.op === 'min' ? p >= ex.goal.value : p <= ex.goal.value;
     }
+    case 'regression':
+      return mse(state.m, state.b, ex.points) <= ex.target;
+    case 'knn':
+      return knnPredict(ex.points, ex.query, state.k) === ex.goal;
     default:
       return false;
   }

@@ -164,6 +164,115 @@ function NextToken() {
   );
 }
 
+
+function Dataset() {
+  const head = ['m²', 'hab.', 'barrio', 'precio'];
+  const rows = [
+    ['70', '2', 'Centro', '210 k'],
+    ['95', '3', 'Norte', '245 k'],
+    ['50', '1', 'Sur', '130 k'],
+  ];
+  const cw = [60, 56, 84, 80];
+  let acc = 20;
+  const cols = cw.map((w) => { const x = acc; acc += w; return x; });
+  return (
+    <svg viewBox="0 0 320 170" role="img" aria-label="Tabla: cada fila es una casa (ejemplo); m², habitaciones y barrio son características; el precio es la etiqueta">
+      <rect x={cols[3]} y="20" width={cw[3]} height="124" rx="8" class="fas" />
+      {head.map((h, i) => <T x={cols[i] + cw[i] / 2} y="40">{h}</T>)}
+      <line x1="20" y1="50" x2="300" y2="50" class="si" stroke-width="1.5" />
+      {rows.map((r, j) => r.map((c, i) => <T x={cols[i] + cw[i] / 2} y={74 + j * 26} class={i === 3 ? '' : 'm'}>{c}</T>))}
+      <T x={(cols[0] + cols[3]) / 2} y="164" class="m" font-size="11">características</T>
+      <path d={`M${cols[0] + 6} 150 L${cols[3] - 6} 150`} class="sv" stroke-width="2" />
+      <T x={cols[3] + cw[3] / 2} y="164" font-size="11">etiqueta</T>
+    </svg>
+  );
+}
+
+function Split() {
+  return (
+    <svg viewBox="0 0 320 110" role="img" aria-label="Los datos se dividen: 70 % entrenamiento, 15 % validación y 15 % prueba">
+      <rect x="10" y="30" width="210" height="40" rx="8" class="fv" />
+      <rect x="224" y="30" width="41" height="40" rx="8" class="fvs" />
+      <rect x="269" y="30" width="41" height="40" rx="8" class="fa" />
+      <T x="115" y="55" class="w">Entrenamiento</T>
+      <T x="244" y="92" class="m" font-size="10">validación</T>
+      <T x="290" y="92" class="m" font-size="10">prueba</T>
+      <T x="160" y="18" class="m" font-size="10">todos los datos, separados antes de empezar</T>
+    </svg>
+  );
+}
+
+function KnnFig() {
+  const pts = [[60, 50, 1], [90, 40, 1], [80, 80, 1], [200, 110, 0], [230, 90, 0], [250, 120, 0], [120, 70, 0]];
+  return (
+    <svg viewBox="0 0 320 150" role="img" aria-label="Un punto nuevo y sus tres vecinos más cercanos; la mayoría decide su clase">
+      <circle cx="100" cy="62" r="40" class="fas" />
+      {pts.map(([x, y, l]) => (l ? <circle cx={x} cy={y} r="7" class="fv" /> : <rect x={x - 6} y={y - 6} width="12" height="12" rx="2" fill="var(--ink-soft)" />))}
+      <T x="100" y="67" font-size="16">★</T>
+      <T x="230" y="40" class="m" font-size="11">k = 3 → 2 ● y 1 ■</T>
+      <T x="230" y="56" font-size="11">predicción: ●</T>
+    </svg>
+  );
+}
+
+function LineFig() {
+  return (
+    <svg viewBox="0 0 320 160" role="img" aria-label="Recta y = m·x + b: b es el corte con el eje vertical y m la pendiente">
+      <line x1="30" y1="140" x2="300" y2="140" class="si" stroke-width="1.5" />
+      <line x1="30" y1="140" x2="30" y2="10" class="si" stroke-width="1.5" />
+      <line x1="30" y1="110" x2="290" y2="30" class="sv" stroke-width="3" />
+      <circle cx="30" cy="110" r="5" class="fa" />
+      <T x="58" y="124" font-size="11">b (corte)</T>
+      <path d="M160 70 L220 70 L220 51.5" class="sa" stroke-width="2" stroke-dasharray="4 3" />
+      <T x="190" y="86" class="m" font-size="10">+1 en x</T>
+      <T x="262" y="66" font-size="11">+m en y</T>
+      {[[70, 92], [110, 92], [150, 70], [190, 70], [235, 40], [260, 46]].map(([x, y]) => <circle cx={x} cy={y} r="4" class="fvs" />)}
+    </svg>
+  );
+}
+
+function SigmoidFig() {
+  const pts = Array.from({ length: 61 }, (_, i) => {
+    const z = (i - 30) / 5;
+    return `${30 + i * 4.5},${130 - 110 / (1 + Math.exp(-z))}`;
+  }).join(' ');
+  return (
+    <svg viewBox="0 0 320 160" role="img" aria-label="Curva sigmoide: transforma cualquier número en una probabilidad entre 0 y 1; el umbral 0,5 separa las clases">
+      <line x1="30" y1="130" x2="300" y2="130" class="si" stroke-width="1.5" />
+      <line x1="30" y1="75" x2="300" y2="75" class="sa" stroke-width="1.5" stroke-dasharray="5 4" />
+      <polyline points={pts} class="sv" stroke-width="3" />
+      <T x="14" y="24" class="m" font-size="10">1</T>
+      <T x="14" y="134" class="m" font-size="10">0</T>
+      <T x="270" y="70" font-size="10">umbral 0,5</T>
+      <T x="80" y="150" class="m" font-size="10">clase 0</T>
+      <T x="250" y="150" class="m" font-size="10">clase 1</T>
+    </svg>
+  );
+}
+
+function Confusion() {
+  const cell = (x, y, t, d, cls) => (
+    <g>
+      <rect x={x} y={y} width="96" height="46" rx="8" class={cls} />
+      <T x={x + 48} y={y + 21}>{t}</T>
+      <T x={x + 48} y={y + 37} class="m" font-size="9">{d}</T>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 320 150" role="img" aria-label="Matriz de confusión con verdaderos positivos, falsos positivos, falsos negativos y verdaderos negativos">
+      <T x="208" y="14" class="m" font-size="10">realidad</T>
+      <T x="160" y="32" font-size="10">sí</T>
+      <T x="258" y="32" font-size="10">no</T>
+      <T x="40" y="68" font-size="10">dije sí</T>
+      <T x="40" y="118" font-size="10">dije no</T>
+      {cell(112, 40, 'VP', 'acierto', 'fvs')}
+      {cell(212, 40, 'FP', 'falsa alarma', 'fas')}
+      {cell(112, 90, 'FN', 'se escapa', 'fas')}
+      {cell(212, 90, 'VN', 'acierto', 'fvs')}
+    </svg>
+  );
+}
+
 const FIGS = {
   'ai-tasks': AiTasks,
   'narrow-general': NarrowGeneral,
@@ -172,6 +281,12 @@ const FIGS = {
   timeline: Timeline,
   perceptron: Perceptron,
   'next-token': NextToken,
+  dataset: Dataset,
+  split: Split,
+  knn: KnnFig,
+  line: LineFig,
+  sigmoid: SigmoidFig,
+  confusion: Confusion,
 };
 
 export function Figure({ name }) {
