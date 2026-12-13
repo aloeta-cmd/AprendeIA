@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { allLessons, isLessonUnlocked, units } from '../src/content/index.js';
 import { checkAnswer } from '../src/lib/checker.js';
 import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
+import { gdStep, initNet, loss, step } from '../src/lib/nn.js';
 
 const steps = allLessons.flatMap((l) => l.steps.map((s) => ({ ...s, lesson: l.id })));
 
@@ -32,6 +33,23 @@ function solveSim(s) {
         const st = { m: m0 + i * ms, b: b0 + j * bs };
         if (simSolved(s, st)) return st;
       }
+  }
+  if (s.sim === 'network') {
+    // Entrenar con la configuración inicial del ejercicio debe alcanzar el objetivo a tiempo.
+    let params = initNet(s.hidden, s.seed);
+    for (let e = 0; e < s.maxEpochs; e++) {
+      if (loss(params, s.data) <= s.target) return { params };
+      params = step(params, s.data, s.lr);
+    }
+  }
+  if (s.sim === 'gradient') {
+    for (let lr = s.range[0]; lr <= s.range[1] + 1e-9; lr += s.range[2]) {
+      let w = s.initial.w;
+      for (let steps = 1; steps <= (s.maxSteps ?? 50); steps++) {
+        w = gdStep(s.f, w, lr);
+        if (simSolved(s, { w, steps })) return { w, steps, lr };
+      }
+    }
   }
   if (s.sim === 'knn') {
     for (const k of s.ks) if (simSolved(s, { k })) return { k };

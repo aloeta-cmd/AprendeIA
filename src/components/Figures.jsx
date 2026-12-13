@@ -273,6 +273,62 @@ function Confusion() {
   );
 }
 
+
+function Activations() {
+  const plot = (x0, title, f, lo, hi) => {
+    const pts = Array.from({ length: 41 }, (_, i) => {
+      const z = -4 + (8 * i) / 40;
+      return `${x0 + 6 + i * 2.2},${100 - ((f(z) - lo) / (hi - lo)) * 70}`;
+    }).join(' ');
+    return (
+      <g>
+        <rect x={x0} y="20" width="100" height="90" rx="10" class="fs" />
+        <line x1={x0 + 6} y1="65" x2={x0 + 94} y2="65" class="si" stroke-width="0.8" />
+        <polyline points={pts} class="sv" stroke-width="2.5" />
+        <T x={x0 + 50} y="128" font-size="11">{title}</T>
+      </g>
+    );
+  };
+  return (
+    <svg viewBox="0 0 320 140" role="img" aria-label="Gráficas de las activaciones sigmoide, tanh y ReLU">
+      {plot(4, 'sigmoide', (z) => 1 / (1 + Math.exp(-z)), -1, 1)}
+      {plot(110, 'tanh', Math.tanh, -1, 1)}
+      {plot(216, 'ReLU', (z) => Math.max(0, z) / 4, -1, 1)}
+    </svg>
+  );
+}
+
+function Layers() {
+  const cols = [[60, 100], [35, 80, 125, 170].map((y) => y - 7), [50, 100, 150], [100]];
+  const X = [30, 115, 200, 285];
+  const cls = ['fvs', 'fv', 'fv', 'fa'];
+  return (
+    <svg viewBox="0 0 320 190" role="img" aria-label="Red con capa de entrada de 2 neuronas, dos capas ocultas y una salida">
+      {cols.slice(0, -1).map((col, c) => col.map((y1) => cols[c + 1].map((y2) => <line x1={X[c]} y1={y1} x2={X[c + 1]} y2={y2} class="si" stroke-width="1" opacity="0.6" />)))}
+      {cols.map((col, c) => col.map((y) => <circle cx={X[c]} cy={y} r="11" class={cls[c]} />))}
+      <T x={X[0]} y="184" class="m" font-size="10">entrada</T>
+      <T x={(X[1] + X[2]) / 2} y="184" class="m" font-size="10">capas ocultas</T>
+      <T x={X[3]} y="184" class="m" font-size="10">salida</T>
+    </svg>
+  );
+}
+
+function Backprop() {
+  const X = [40, 140, 240];
+  return (
+    <svg viewBox="0 0 320 150" role="img" aria-label="Hacia delante se calcula la predicción; hacia atrás se propaga el error con la regla de la cadena">
+      <path d="M40 40 L270 40" class="sv" stroke-width="3" />
+      <path d="M262 33 L272 40 L262 47" class="sv" stroke-width="3" />
+      <T x="150" y="28" font-size="11">hacia delante: predicción</T>
+      {X.map((x, i) => <circle cx={x} cy="75" r="16" class={i === 2 ? 'fa' : 'fv'} />)}
+      <T x="290" y="80" font-size="11">pérdida</T>
+      <path d="M270 112 L40 112" class="sa" stroke-width="3" stroke-dasharray="7 5" />
+      <path d="M48 105 L38 112 L48 119" class="sa" stroke-width="3" />
+      <T x="150" y="138" font-size="11">hacia atrás: gradientes (regla de la cadena)</T>
+    </svg>
+  );
+}
+
 const FIGS = {
   'ai-tasks': AiTasks,
   'narrow-general': NarrowGeneral,
@@ -287,6 +343,9 @@ const FIGS = {
   line: LineFig,
   sigmoid: SigmoidFig,
   confusion: Confusion,
+  activations: Activations,
+  layers: Layers,
+  backprop: Backprop,
 };
 
 export function Figure({ name }) {

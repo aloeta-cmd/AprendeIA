@@ -1,0 +1,414 @@
+{
+  "id": "u4",
+  "title": "Redes neuronales",
+  "lessons": [
+    {
+      "id": "u4l1",
+      "title": "La neurona artificial",
+      "icon": "spark",
+      "summary": [
+        "Una neurona: suma ponderada de entradas + sesgo, y luego una función de activación.",
+        "Activaciones típicas: sigmoide (0 a 1), tanh (−1 a 1) y ReLU (max(0, z)).",
+        "Sin activaciones no lineales, apilar capas no añade poder."
+      ],
+      "steps": [
+        {
+          "id": "u4l1i1",
+          "type": "info",
+          "title": "Del perceptrón a la neurona moderna",
+          "figure": "perceptron",
+          "body": "Ya conoces la idea: cada entrada se multiplica por un **peso**, se suma todo con un **sesgo** y el resultado **z** pasa por una **función de activación**.\n\nEl perceptrón usaba un escalón (0 o 1). Las redes modernas usan funciones **suaves**, porque para entrenarlas necesitamos saber cuánto cambia la salida si movemos un poco cada peso."
+        },
+        {
+          "id": "u4l1e1",
+          "type": "sim",
+          "sim": "neuron",
+          "prompt": "Calentamiento: haz que la neurona funcione como una puerta «O» (OR): se activa si al menos una entrada es 1.",
+          "hint": "Necesitas que una sola entrada a 1 ya supere el umbral, pero que (0, 0) no lo haga: sesgo negativo pequeño y pesos positivos.",
+          "inputs": ["x₁", "x₂"],
+          "rows": [
+            { "x": [0, 0], "y": 0 },
+            { "x": [0, 1], "y": 1 },
+            { "x": [1, 0], "y": 1 },
+            { "x": [1, 1], "y": 1 }
+          ],
+          "range": { "w": [-2, 2], "b": [-3, 3], "step": 0.5 },
+          "initial": { "weights": [0.5, -1], "bias": 1 },
+          "explain": "Por ejemplo w₁ = w₂ = 1 y sesgo = −0,5: con cualquier entrada a 1 la suma es positiva; con (0, 0) queda en −0,5."
+        },
+        {
+          "id": "u4l1i2",
+          "type": "info",
+          "title": "Funciones de activación",
+          "figure": "activations",
+          "body": "**Sigmoide**: aplasta cualquier número entre 0 y 1.\n**Tanh**: parecida, pero entre −1 y 1 y centrada en 0.\n**ReLU**: deja pasar los positivos tal cual y convierte los negativos en 0: **max(0, z)**. Es simple, rápida y la más usada en capas ocultas."
+        },
+        {
+          "id": "u4l1e2",
+          "type": "mc",
+          "prompt": "¿Cuánto vale ReLU(−3)?",
+          "options": ["0", "−3", "3", "0,05"],
+          "answer": 0,
+          "explain": "ReLU(z) = max(0, z). Para cualquier número negativo, el resultado es 0."
+        },
+        {
+          "id": "u4l1e3",
+          "type": "mc",
+          "prompt": "Una neurona tiene entradas (2, 1), pesos (0,5; −1) y sesgo 1. ¿Cuál es la salida con ReLU?",
+          "options": ["1", "0", "2", "−1"],
+          "answer": 0,
+          "explain": "z = 2·0,5 + 1·(−1) + 1 = 1 − 1 + 1 = 1. ReLU(1) = 1."
+        },
+        {
+          "id": "u4l1e4",
+          "type": "match",
+          "prompt": "Empareja cada activación con su rango de salida.",
+          "pairs": [
+            ["Sigmoide", "Entre 0 y 1"],
+            ["Tanh", "Entre −1 y 1"],
+            ["ReLU", "De 0 a infinito"],
+            ["Escalón", "Solo 0 o 1"]
+          ],
+          "explain": "La sigmoide es útil en la salida para dar probabilidades; ReLU domina en las capas ocultas de las redes profundas."
+        },
+        {
+          "id": "u4l1e5",
+          "type": "tf",
+          "statement": "Si una red no usa funciones de activación no lineales, apilar muchas capas equivale a una sola capa lineal.",
+          "answer": true,
+          "explain": "Combinar funciones lineales da otra función lineal. La no linealidad es lo que permite a las redes aprender fronteras curvas."
+        },
+        {
+          "id": "u4l1e6",
+          "type": "fill",
+          "prompt": "La función de activación ___ devuelve max(0, z).",
+          "options": ["ReLU", "sigmoide", "tanh"],
+          "answer": "ReLU",
+          "explain": "ReLU significa *Rectified Linear Unit*, unidad lineal rectificada."
+        }
+      ]
+    },
+    {
+      "id": "u4l2",
+      "title": "Capas y más capas",
+      "icon": "layers",
+      "summary": [
+        "Una red se organiza en capas: entrada, ocultas y salida.",
+        "Cada neurona de una capa densa se conecta con todas las de la siguiente.",
+        "«Profundo» significa muchas capas ocultas; cada una construye rasgos más abstractos."
+      ],
+      "steps": [
+        {
+          "id": "u4l2i1",
+          "type": "info",
+          "title": "Una red en capas",
+          "figure": "layers",
+          "body": "Una **red neuronal** conecta neuronas en **capas**:\n**Capa de entrada**: recibe las características (no calcula nada).\n**Capas ocultas**: transforman los datos paso a paso.\n**Capa de salida**: da la predicción.\n\nEn una capa **densa**, cada neurona recibe todas las salidas de la capa anterior."
+        },
+        {
+          "id": "u4l2e1",
+          "type": "order",
+          "prompt": "Ordena el recorrido de los datos en una red (propagación hacia delante).",
+          "items": ["Capa de entrada", "Primera capa oculta", "Segunda capa oculta", "Capa de salida"],
+          "explain": "Los datos fluyen de la entrada a la salida. Esa pasada se llama *forward pass* o propagación hacia delante."
+        },
+        {
+          "id": "u4l2e2",
+          "type": "mc",
+          "prompt": "¿Cuántos parámetros (pesos + sesgos) tiene una red densa 2 → 3 → 1?",
+          "options": ["13", "6", "9", "5"],
+          "answer": 0,
+          "explain": "Entrada→oculta: 2·3 pesos + 3 sesgos = 9. Oculta→salida: 3·1 pesos + 1 sesgo = 4. Total: 13."
+        },
+        {
+          "id": "u4l2e3",
+          "type": "tf",
+          "statement": "Una red con al menos una capa oculta no lineal puede resolver XOR, aunque un perceptrón solo no pueda.",
+          "answer": true,
+          "explain": "Las neuronas ocultas crean nuevas representaciones donde las clases ya sí son separables. Lo verás entrenando en vivo más adelante."
+        },
+        {
+          "id": "u4l2e4",
+          "type": "fill",
+          "prompt": "Llamamos «aprendizaje ___» al que usa redes con muchas capas ocultas.",
+          "options": ["profundo", "supervisado", "rápido"],
+          "answer": "profundo",
+          "explain": "*Deep learning*: «profundo» por la profundidad, es decir, el número de capas."
+        },
+        {
+          "id": "u4l2e5",
+          "type": "classify",
+          "prompt": "En una red que reconoce caras, ¿qué detectaría cada tipo de capa?",
+          "categories": ["Primeras capas", "Capas profundas"],
+          "items": [
+            { "text": "Bordes y cambios de brillo", "cat": 0 },
+            { "text": "Ojos, narices y bocas", "cat": 1 },
+            { "text": "Texturas sencillas", "cat": 0 },
+            { "text": "Una cara completa", "cat": 1 }
+          ],
+          "explain": "Cada capa combina los rasgos de la anterior: de bordes a partes, y de partes a objetos. Esta jerarquía es una de las claves del aprendizaje profundo."
+        },
+        {
+          "id": "u4l2e6",
+          "type": "mc",
+          "prompt": "Para clasificar entre 10 dígitos, ¿cuántas neuronas suele tener la capa de salida?",
+          "options": ["10, una por clase", "1", "2", "Tantas como píxeles"],
+          "answer": 0,
+          "explain": "Una por clase, normalmente con una función *softmax* que convierte las 10 salidas en probabilidades que suman 1."
+        }
+      ]
+    },
+    {
+      "id": "u4l3",
+      "title": "Bajar la montaña",
+      "icon": "trend",
+      "summary": [
+        "Entrenar es minimizar una función de pérdida ajustando los parámetros.",
+        "El gradiente apunta hacia donde la pérdida sube: damos pasos en sentido contrario.",
+        "La tasa de aprendizaje controla el tamaño del paso: ni muy pequeña ni muy grande."
+      ],
+      "steps": [
+        {
+          "id": "u4l3i1",
+          "type": "info",
+          "title": "Descenso del gradiente",
+          "body": "Imagina que estás en una montaña con niebla y quieres llegar al valle. Tanteas el suelo, notas hacia dónde baja y das un paso. Repites.\n\nEso es el **descenso del gradiente**: el **gradiente** indica hacia dónde **sube** la pérdida, así que movemos cada peso un poco en **sentido contrario**:\n**w ← w − tasa · gradiente**"
+        },
+        {
+          "id": "u4l3e1",
+          "type": "sim",
+          "sim": "gradient",
+          "prompt": "Lleva la bola al fondo de la curva de pérdida en 5 pasos o menos. Elige bien la tasa de aprendizaje.",
+          "hint": "Con una tasa muy pequeña avanzas poquito; con una enorme te pasas al otro lado (¡o sales disparado!). Pulsa «Reiniciar» y prueba otra.",
+          "f": { "a": 0.25, "opt": 3, "c": 0.5 },
+          "domain": [-3, 9],
+          "range": [0.1, 4.5, 0.1],
+          "initial": { "w": -2, "lr": 0.2 },
+          "tol": 0.15,
+          "maxSteps": 5,
+          "explain": "Aquí el gradiente es 0,5·(w − 3). Con tasas entre ~1 y ~3 llegas en pocos pasos; con 2, ¡en uno! Por encima de 4 cada paso te aleja más: el entrenamiento diverge."
+        },
+        {
+          "id": "u4l3e2",
+          "type": "mc",
+          "prompt": "Si el gradiente de la pérdida respecto a un peso es positivo, ¿qué hace el descenso del gradiente con ese peso?",
+          "options": ["Lo disminuye", "Lo aumenta", "Lo deja igual", "Lo pone a cero"],
+          "answer": 0,
+          "explain": "Gradiente positivo = la pérdida sube si el peso sube. Para bajar la pérdida restamos: w ← w − tasa · gradiente."
+        },
+        {
+          "id": "u4l3e3",
+          "type": "classify",
+          "prompt": "¿Qué síntoma corresponde a cada tasa de aprendizaje?",
+          "categories": ["Demasiado pequeña", "Demasiado grande"],
+          "items": [
+            { "text": "La pérdida baja muy, muy despacio", "cat": 0 },
+            { "text": "La pérdida oscila o crece", "cat": 1 },
+            { "text": "Tras horas apenas hay mejora", "cat": 0 },
+            { "text": "Los pesos se disparan a valores enormes", "cat": 1 }
+          ],
+          "explain": "Elegir la tasa de aprendizaje es uno de los ajustes más importantes del entrenamiento."
+        },
+        {
+          "id": "u4l3e4",
+          "type": "mc",
+          "prompt": "w = 4, gradiente = 2, tasa de aprendizaje = 0,5. ¿Cuál es el nuevo w?",
+          "options": ["3", "5", "2", "4,5"],
+          "answer": 0,
+          "explain": "w ← 4 − 0,5 · 2 = 3."
+        },
+        {
+          "id": "u4l3e5",
+          "type": "tf",
+          "statement": "En la práctica, el gradiente se suele calcular con pequeños lotes de ejemplos (mini-lotes) en vez de con todo el dataset.",
+          "answer": true,
+          "explain": "Es el descenso del gradiente estocástico por mini-lotes: más rápido y con memoria limitada. Una pasada completa por los datos se llama **época**."
+        },
+        {
+          "id": "u4l3e6",
+          "type": "fill",
+          "prompt": "Una pasada completa por todos los datos de entrenamiento se llama ___.",
+          "options": ["época", "lote", "capa"],
+          "answer": "época",
+          "explain": "Entrenar suele llevar muchas épocas; en cada una el modelo ve todos los ejemplos una vez."
+        }
+      ]
+    },
+    {
+      "id": "u4l4",
+      "title": "Retropropagación en vivo",
+      "icon": "loop",
+      "summary": [
+        "La retropropagación calcula el gradiente de cada peso yendo de la salida hacia la entrada.",
+        "Usa la regla de la cadena: cada capa pasa hacia atrás cuánto contribuyó al error.",
+        "Repetir forward → pérdida → backward → actualizar es entrenar."
+      ],
+      "steps": [
+        {
+          "id": "u4l4i1",
+          "type": "info",
+          "title": "El error viaja hacia atrás",
+          "figure": "backprop",
+          "body": "Una red puede tener millones de pesos. ¿Cómo saber cuánto mover cada uno? Con la **retropropagación** (*backpropagation*):\n\n1. **Hacia delante**: calculamos la predicción.\n2. Medimos la **pérdida**.\n3. **Hacia atrás**: con la **regla de la cadena**, cada capa calcula cuánto contribuyó al error y se lo pasa a la anterior.\n4. **Actualizamos** todos los pesos con el descenso del gradiente."
+        },
+        {
+          "id": "u4l4e1",
+          "type": "order",
+          "prompt": "Ordena un paso de entrenamiento.",
+          "items": [
+            "Propagación hacia delante",
+            "Calcular la pérdida",
+            "Retropropagación de los gradientes",
+            "Actualizar los pesos"
+          ],
+          "explain": "Este ciclo se repite miles o millones de veces durante el entrenamiento."
+        },
+        {
+          "id": "u4l4e2",
+          "type": "sim",
+          "sim": "network",
+          "prompt": "Entrena una red 2 → 3 → 1 para resolver XOR. Pulsa «Entrenar» y observa cómo cambian los pesos, los gradientes y la frontera. Objetivo: pérdida ≤ 0,05.",
+          "hint": "Pulsa «Entrenar» y espera. Si va lento, sube la tasa de aprendizaje; si la pérdida salta, bájala.",
+          "hidden": 3,
+          "seed": 3,
+          "lr": 0.5,
+          "target": 0.05,
+          "epochsPerFrame": 2,
+          "maxEpochs": 4000,
+          "data": [
+            { "x": [0, 0], "y": 0 },
+            { "x": [0, 1], "y": 1 },
+            { "x": [1, 0], "y": 1 },
+            { "x": [1, 1], "y": 0 }
+          ],
+          "explain": "Las neuronas ocultas aprenden rasgos intermedios (algo como «x₁ O x₂» y «x₁ Y x₂») y la salida los combina. Al principio los gradientes son grandes; cuando la red acierta, se apagan."
+        },
+        {
+          "id": "u4l4e3",
+          "type": "tf",
+          "statement": "La retropropagación es el algoritmo que calcula los gradientes; el descenso del gradiente es el que los usa para actualizar los pesos.",
+          "answer": true,
+          "explain": "Se confunden a menudo, pero son dos piezas distintas: una calcula cuánto mover cada peso, la otra los mueve."
+        },
+        {
+          "id": "u4l4e4",
+          "type": "mc",
+          "prompt": "¿En qué regla matemática se basa la retropropagación?",
+          "options": ["La regla de la cadena de las derivadas", "El teorema de Pitágoras", "La ley de los grandes números", "La regla de tres"],
+          "answer": 0,
+          "explain": "La red es una composición de funciones; la regla de la cadena permite derivar la pérdida respecto a cada peso multiplicando derivadas capa a capa."
+        },
+        {
+          "id": "u4l4e5",
+          "type": "sim",
+          "sim": "network",
+          "prompt": "Ahora algo más difícil: separa los puntos del centro (●) del anillo exterior (■) con una red 2 → 4 → 1. Objetivo: pérdida ≤ 0,10.",
+          "hint": "Una frontera recta no sirve: la red tiene que «doblarla» hasta rodear el centro. Prueba una tasa de 2 a 3.",
+          "hidden": 4,
+          "seed": 1,
+          "lr": 2,
+          "target": 0.1,
+          "epochsPerFrame": 4,
+          "maxEpochs": 4000,
+          "data": [
+            { "x": [0.64, 0.54], "y": 1 },
+            { "x": [0.53, 0.65], "y": 1 },
+            { "x": [0.39, 0.6], "y": 1 },
+            { "x": [0.36, 0.46], "y": 1 },
+            { "x": [0.47, 0.35], "y": 1 },
+            { "x": [0.61, 0.4], "y": 1 },
+            { "x": [0.5, 0.5], "y": 1 },
+            { "x": [0.9, 0.5], "y": 0 },
+            { "x": [0.82, 0.74], "y": 0 },
+            { "x": [0.62, 0.88], "y": 0 },
+            { "x": [0.38, 0.88], "y": 0 },
+            { "x": [0.18, 0.74], "y": 0 },
+            { "x": [0.1, 0.5], "y": 0 },
+            { "x": [0.18, 0.26], "y": 0 },
+            { "x": [0.38, 0.12], "y": 0 },
+            { "x": [0.62, 0.12], "y": 0 },
+            { "x": [0.82, 0.26], "y": 0 }
+          ],
+          "explain": "Cada neurona oculta traza una frontera recta; la salida las combina para formar una región cerrada alrededor del centro. Con más neuronas, la forma puede ser más fina."
+        },
+        {
+          "id": "u4l4e6",
+          "type": "mc",
+          "prompt": "Durante el entrenamiento, los gradientes se van haciendo muy pequeños cuando…",
+          "options": [
+            "La red ya acierta y la pérdida está cerca de su mínimo",
+            "La tasa de aprendizaje es grande",
+            "Añadimos más datos",
+            "La red está empezando"
+          ],
+          "answer": 0,
+          "explain": "Cerca de un mínimo la pendiente es casi plana, así que los gradientes (y los cambios de pesos) se reducen. En la simulación, las líneas rojas se apagan."
+        }
+      ]
+    },
+    {
+      "id": "u4l5",
+      "title": "Desafío: redes",
+      "icon": "trophy",
+      "summary": ["¡Unidad 4 completada! Entiendes cómo calcula una red, cómo se mide su error y cómo aprende con la retropropagación."],
+      "steps": [
+        {
+          "id": "u4l5e1",
+          "type": "mc",
+          "prompt": "¿Cuántos parámetros tiene una capa densa con 4 entradas y 5 neuronas?",
+          "options": ["25", "20", "9", "45"],
+          "answer": 0,
+          "explain": "4·5 pesos + 5 sesgos = 25."
+        },
+        {
+          "id": "u4l5e2",
+          "type": "tf",
+          "statement": "Inicializar todos los pesos de una capa con el mismo valor hace que todas sus neuronas aprendan lo mismo.",
+          "answer": true,
+          "explain": "Recibirían los mismos gradientes y seguirían siendo idénticas. Por eso los pesos se inicializan con valores aleatorios pequeños."
+        },
+        {
+          "id": "u4l5e3",
+          "type": "match",
+          "prompt": "Empareja.",
+          "pairs": [
+            ["Pérdida", "Mide cuánto se equivoca la red"],
+            ["Gradiente", "Dirección en que la pérdida sube"],
+            ["Tasa de aprendizaje", "Tamaño de cada paso"],
+            ["Retropropagación", "Calcula los gradientes de todos los pesos"]
+          ],
+          "explain": "Con estas cuatro piezas puedes explicar cómo se entrena casi cualquier red neuronal, incluidos los grandes modelos de lenguaje."
+        },
+        {
+          "id": "u4l5e4",
+          "type": "mc",
+          "prompt": "Tu red acierta el 99 % en entrenamiento y el 70 % en validación. ¿Qué ocurre probablemente?",
+          "options": ["Sobreajuste", "Tasa de aprendizaje demasiado pequeña", "Faltan capas", "Todo va perfecto"],
+          "answer": 0,
+          "explain": "Una gran diferencia entre entrenamiento y validación indica que la red memoriza en vez de generalizar."
+        },
+        {
+          "id": "u4l5e5",
+          "type": "classify",
+          "prompt": "¿Ayuda a reducir el sobreajuste?",
+          "categories": ["Sí ayuda", "No ayuda"],
+          "items": [
+            { "text": "Conseguir más datos de entrenamiento", "cat": 0 },
+            { "text": "Parar el entrenamiento cuando la validación empeora", "cat": 0 },
+            { "text": "Entrenar muchas más épocas sin mirar la validación", "cat": 1 },
+            { "text": "Dropout: apagar neuronas al azar al entrenar", "cat": 0 }
+          ],
+          "explain": "Más datos, parada temprana y regularización (como dropout) ayudan a generalizar. Entrenar sin control suele empeorar el sobreajuste."
+        },
+        {
+          "id": "u4l5e6",
+          "type": "fill",
+          "prompt": "La propagación hacia delante calcula la predicción; la ___ calcula los gradientes.",
+          "options": ["retropropagación", "normalización", "tokenización"],
+          "answer": "retropropagación",
+          "explain": "Hacia delante para predecir; hacia atrás para aprender."
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import { BoundarySim } from '../sims/Boundary.jsx';
 import { TemperatureSim } from '../sims/Temperature.jsx';
 import { RegressionSim } from '../sims/Regression.jsx';
 import { KnnSim } from '../sims/Knn.jsx';
+import { NetworkSim } from '../sims/Network.jsx';
+import { GradientSim } from '../sims/Gradient.jsx';
 
 export const KIND_LABEL = {
   mc: 'Elige la respuesta',
@@ -20,7 +22,7 @@ export const KIND_LABEL = {
   sim: 'Laboratorio',
 };
 
-const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim };
+const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim, network: NetworkSim, gradient: GradientSim };
 
 /** ¿La respuesta está completa como para poder comprobarla? */
 export function isComplete(ex, v) {

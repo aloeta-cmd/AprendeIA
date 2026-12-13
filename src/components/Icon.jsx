@@ -30,6 +30,7 @@ const P = {
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   sound: 'M4 9h4l5-4v14l-5-4H4V9zM17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11',
   mute: 'M4 9h4l5-4v14l-5-4H4V9zM17 9l5 6M22 9l-5 6',
+  layers: 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5',
   refresh: 'M20 11A8 8 0 104 13M20 4v7h-7',
 };
 

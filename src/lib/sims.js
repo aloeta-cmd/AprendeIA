@@ -1,4 +1,5 @@
 // Matemática de las mini simulaciones (sin UI), para poder probarla.
+import { loss as nnLoss } from './nn.js';
 
 export const step = (z) => (z >= 0 ? 1 : 0);
 
@@ -105,6 +106,10 @@ export function simSolved(ex, state) {
       return mse(state.m, state.b, ex.points) <= ex.target;
     case 'knn':
       return knnPredict(ex.points, ex.query, state.k) === ex.goal;
+    case 'network':
+      return !!state.params && nnLoss(state.params, ex.data) <= ex.target;
+    case 'gradient':
+      return Math.abs(state.w - ex.f.opt) <= ex.tol && state.steps <= (ex.maxSteps ?? Infinity);
     default:
       return false;
   }

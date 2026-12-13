@@ -1,7 +1,7 @@
 {
   "name": "aprendeia",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Aprende Inteligencia Artificial con lecciones cortas, práctica diaria y mini simulaciones.",
   "scripts": {

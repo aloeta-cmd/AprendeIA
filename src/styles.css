@@ -332,3 +332,9 @@ input[type='range'] { width: 100%; accent-color: var(--violet); height: 32px; }
 .figure text.w { fill: #fff; }
 .figure text.d { fill: #2b1a00; }
 .figure text.m { fill: var(--ink-soft); font-weight: 600; }
+
+/* Red neuronal */
+.net-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; align-items: center; }
+.lossplot { height: 64px; }
+.flow { animation: flow 0.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: 14; } }
