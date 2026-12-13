@@ -1,0 +1,343 @@
+{
+  "id": "u11",
+  "title": "IA en la práctica",
+  "lessons": [
+    {
+      "id": "u11l1",
+      "title": "Anatomía de una llamada",
+      "icon": "chat",
+      "summary": [
+        "Una API recibe una petición (modelo, mensajes, parámetros) y devuelve una respuesta.",
+        "La clave de API identifica y cobra tu cuenta: es secreta.",
+        "La respuesta incluye el texto, el motivo de parada y los tokens usados."
+      ],
+      "steps": [
+        {
+          "id": "u11l1i1",
+          "type": "info",
+          "title": "Pedir y recibir",
+          "figure": "api-call",
+          "body": "Para usar un modelo desde tu programa se envía una **petición HTTP** a la **API** del proveedor. Suele llevar:\n**Clave de API** (en una cabecera): quién eres y a quién cobrar.\n**Modelo**: cuál quieres usar.\n**Mensajes**: instrucciones del sistema y la conversación (usuario / asistente).\n**Parámetros**: máximo de tokens de salida, temperatura…\n\nLa **respuesta** trae el texto generado, por qué se detuvo y cuántos **tokens** se usaron."
+        },
+        {
+          "id": "u11l1e1",
+          "type": "match",
+          "prompt": "Empareja cada campo de la petición con su función.",
+          "pairs": [
+            ["model", "Qué modelo responde"],
+            ["messages", "La conversación y la pregunta"],
+            ["max_tokens", "Límite de longitud de la respuesta"],
+            ["temperature", "Cuánta variedad al elegir tokens"]
+          ],
+          "explain": "Los nombres exactos cambian entre proveedores, pero las ideas son las mismas."
+        },
+        {
+          "id": "u11l1e2",
+          "type": "order",
+          "prompt": "Ordena lo que ocurre en una llamada.",
+          "items": [
+            "Tu programa arma la petición con mensajes y parámetros",
+            "La envía a la API con la clave en una cabecera",
+            "El modelo genera la respuesta token a token",
+            "La API devuelve el texto y el uso de tokens",
+            "Tu programa valida y muestra el resultado"
+          ],
+          "explain": "Validar la respuesta antes de usarla es tan importante como hacer la petición."
+        },
+        {
+          "id": "u11l1e3",
+          "type": "mc",
+          "prompt": "La respuesta indica que se detuvo por «max_tokens». ¿Qué significa?",
+          "options": ["Se cortó al alcanzar el límite de salida: puede estar incompleta", "Terminó de forma natural", "Hubo un error de red", "La clave de API ha caducado"],
+          "answer": 0,
+          "explain": "Si pasa a menudo, sube el límite o pide respuestas más breves."
+        },
+        {
+          "id": "u11l1e4",
+          "type": "tf",
+          "statement": "La API recuerda automáticamente las conversaciones anteriores aunque no las envíes.",
+          "answer": false,
+          "explain": "En las API de chat habituales cada llamada es independiente: para continuar una conversación, tu programa reenvía los mensajes previos (y esos tokens también cuentan)."
+        },
+        {
+          "id": "u11l1e5",
+          "type": "fill",
+          "prompt": "El mensaje que fija el papel y las reglas del asistente se llama mensaje de ___.",
+          "options": ["sistema", "usuario", "error"],
+          "answer": "sistema",
+          "explain": "Por ejemplo: «Eres un asistente de soporte. Responde en español y en menos de 100 palabras»."
+        }
+      ]
+    },
+    {
+      "id": "u11l2",
+      "title": "Tokens y costo",
+      "icon": "bolt",
+      "summary": [
+        "Se paga por tokens de entrada y de salida; la salida suele ser más cara.",
+        "Todo lo que envías cuenta: instrucciones, historial y documentos de contexto.",
+        "Elegir el modelo adecuado y recortar contexto puede dividir el costo."
+      ],
+      "steps": [
+        {
+          "id": "u11l2i1",
+          "type": "info",
+          "title": "Cada token cuenta",
+          "body": "Las API suelen cobrar por **millón de tokens**, con un precio para la **entrada** (todo lo que envías: instrucciones, historial, documentos) y otro, normalmente **más alto**, para la **salida**.\n\nCosto de una llamada = tokens de entrada × precio de entrada + tokens de salida × precio de salida.\n\nMultiplica por miles de llamadas al día y cada decisión importa. En esta lección los precios son **ficticios**, pero las proporciones son realistas."
+        },
+        {
+          "id": "u11l2e1",
+          "type": "sim",
+          "sim": "apicost",
+          "prompt": "Un chatbot de soporte con 2000 llamadas al día. Cumple los cuatro requisitos con un presupuesto de 200 $ al mes.",
+          "hint": "El modelo grande es demasiado caro para tanto volumen. Prueba el mediano y recorta contexto y respuesta hasta el mínimo exigido.",
+          "models": [
+            { "id": "pequeno", "name": "Pequeño", "priceIn": 0.2, "priceOut": 0.8, "quality": 1 },
+            { "id": "mediano", "name": "Mediano", "priceIn": 1, "priceOut": 4, "quality": 2 },
+            { "id": "grande", "name": "Grande", "priceIn": 5, "priceOut": 20, "quality": 3 }
+          ],
+          "systemTokens": 500,
+          "questionTokens": 100,
+          "chunkTokens": 400,
+          "maxChunks": 10,
+          "callsPerDay": 2000,
+          "minQuality": 2,
+          "minChunks": 3,
+          "minOut": 300,
+          "budget": 200,
+          "initial": { "model": "grande", "chunks": 8, "outTokens": 1000 },
+          "explain": "Mediano, 3 fragmentos y 300 tokens: 1800 tokens de entrada y 300 de salida cuestan 0,003 $ por llamada, unos 180 $ al mes. Con el modelo grande y la configuración inicial serían unos 2340 $."
+        },
+        {
+          "id": "u11l2e2",
+          "type": "mc",
+          "prompt": "Precio: 1 $ por millón de tokens de entrada y 4 $ por millón de salida. Una llamada usa 1000 de entrada y 500 de salida. ¿Cuánto cuesta?",
+          "options": ["0,003 $", "0,0015 $", "3 $", "0,005 $"],
+          "answer": 0,
+          "explain": "1000 × 1/1 000 000 + 500 × 4/1 000 000 = 0,001 + 0,002 = 0,003 $."
+        },
+        {
+          "id": "u11l2e3",
+          "type": "tf",
+          "statement": "En una conversación larga, cada nueva llamada cuesta más porque se reenvía todo el historial.",
+          "answer": true,
+          "explain": "Por eso se resumen o recortan conversaciones largas. Algunas API ofrecen además caché de prompts para abaratar el contenido repetido."
+        },
+        {
+          "id": "u11l2e4",
+          "type": "classify",
+          "prompt": "¿Reduce o aumenta el costo?",
+          "categories": ["Reduce", "Aumenta"],
+          "items": [
+            { "text": "Usar un modelo pequeño para tareas sencillas", "cat": 0 },
+            { "text": "Enviar documentos enteros en vez de los fragmentos relevantes", "cat": 1 },
+            { "text": "Pedir respuestas concisas", "cat": 0 },
+            { "text": "Reenviar un historial cada vez más largo", "cat": 1 },
+            { "text": "Guardar en caché respuestas a preguntas repetidas", "cat": 0 }
+          ],
+          "explain": "Un patrón común: modelo pequeño para clasificar o resumir, modelo grande solo cuando hace falta."
+        },
+        {
+          "id": "u11l2e5",
+          "type": "mc",
+          "prompt": "¿Qué ocurre si el texto que envías supera la ventana de contexto del modelo?",
+          "options": ["La API da un error o hay que recortar el texto", "El modelo lo lee igual, solo que más despacio", "Se cobra el doble y funciona", "El modelo amplía su memoria automáticamente"],
+          "answer": 0,
+          "explain": "La ventana de contexto es un límite duro de tokens (entrada + salida). Hay que resumir, trocear o usar RAG."
+        }
+      ]
+    },
+    {
+      "id": "u11l3",
+      "title": "Buenas prácticas",
+      "icon": "check",
+      "summary": [
+        "La clave de API va en el servidor o en variables de entorno, nunca en el código del navegador ni en el repositorio.",
+        "Ante errores temporales (límite de peticiones, servidor saturado): reintentos con espera exponencial.",
+        "Pide salidas estructuradas (JSON) y valídalas antes de usarlas."
+      ],
+      "steps": [
+        {
+          "id": "u11l3i1",
+          "type": "info",
+          "title": "Del prototipo a algo fiable",
+          "body": "**Secretos**: la clave de API se guarda en variables de entorno o en un gestor de secretos, en el **servidor**. Si va en el código de una web, cualquiera puede copiarla y gastar a tu costa.\n\n**Errores**: las API devuelven errores como 429 (demasiadas peticiones) o 5xx (problema del servidor). Se reintenta con **espera exponencial** (1 s, 2 s, 4 s…) y un límite.\n\n**Salidas**: pide **JSON** con un esquema y **valídalo**. Y nunca ejecutes a ciegas lo que genere el modelo."
+        },
+        {
+          "id": "u11l3e1",
+          "type": "classify",
+          "prompt": "¿Dónde puede ir la clave de API?",
+          "categories": ["Bien", "Mal"],
+          "items": [
+            { "text": "Variable de entorno del servidor", "cat": 0 },
+            { "text": "Código JavaScript de la página web", "cat": 1 },
+            { "text": "Gestor de secretos", "cat": 0 },
+            { "text": "Subida al repositorio público «para no perderla»", "cat": 1 },
+            { "text": "Pegada en un canal de chat del equipo", "cat": 1 }
+          ],
+          "explain": "Si una clave se filtra: revócala de inmediato y crea otra. Borrarla del código no basta, porque queda en el historial."
+        },
+        {
+          "id": "u11l3e2",
+          "type": "mc",
+          "prompt": "La API responde 429 (demasiadas peticiones). ¿Qué hace tu programa?",
+          "options": ["Esperar y reintentar con esperas crecientes", "Reintentar al instante en bucle sin fin", "Mostrar el error y no volver a intentarlo nunca", "Cambiar la clave de API por otra robada"],
+          "answer": 0,
+          "explain": "Espera exponencial con un poco de aleatoriedad y un máximo de intentos: así no saturas aún más el servicio."
+        },
+        {
+          "id": "u11l3e3",
+          "type": "tf",
+          "statement": "Si pides al modelo que responda en JSON, puedes usar su respuesta sin validarla.",
+          "answer": false,
+          "explain": "Puede faltar un campo o venir un valor inesperado. Valida contra un esquema y ten un plan si falla (reintentar o avisar)."
+        },
+        {
+          "id": "u11l3e4",
+          "type": "order",
+          "prompt": "Ordena una estrategia de reintentos razonable.",
+          "items": ["Hacer la petición", "Si hay error temporal, esperar 1 s", "Reintentar; si vuelve a fallar, esperar 2 s", "Reintentar; si falla, esperar 4 s", "Tras el máximo de intentos, mostrar un error claro"],
+          "explain": "Solo se reintentan errores temporales (429, 5xx, red). Un error 400 (petición mal hecha) no se arregla reintentando."
+        },
+        {
+          "id": "u11l3e5",
+          "type": "mc",
+          "prompt": "¿Para qué sirve el «streaming» de respuestas?",
+          "options": ["Mostrar el texto a medida que se genera, sin esperar al final", "Abaratar los tokens a la mitad", "Ocultar la clave de API", "Hacer que el modelo piense más"],
+          "answer": 0,
+          "explain": "El usuario empieza a leer antes: el tiempo de espera percibido baja mucho aunque el total sea similar."
+        }
+      ]
+    },
+    {
+      "id": "u11l4",
+      "title": "Evaluar y mejorar",
+      "icon": "chart",
+      "summary": [
+        "Antes de cambiar el prompt o el modelo, crea un conjunto de casos de prueba (evals).",
+        "Mide la calidad con criterios claros: exactitud, formato, tono, costo y latencia.",
+        "Supervisa en producción y aprende de los fallos reales."
+      ],
+      "steps": [
+        {
+          "id": "u11l4i1",
+          "type": "info",
+          "title": "Lo que no se mide, no mejora",
+          "body": "Las respuestas de un LLM varían, así que «lo probé dos veces y funcionó» no basta. Se crean **evaluaciones** (*evals*): decenas o cientos de **casos de prueba** con la respuesta esperada o criterios para puntuarla.\n\nCon ellas puedes comparar **prompts**, **modelos** o cambios de **RAG** con números: porcentaje de aciertos, formato correcto, costo y **latencia**. Algunos criterios los puntúa otra IA (*LLM como juez*), revisada por personas."
+        },
+        {
+          "id": "u11l4e1",
+          "type": "mc",
+          "prompt": "Cambias el prompt de tu asistente. ¿Cómo sabes si es mejor?",
+          "options": ["Ejecutando el mismo conjunto de casos de prueba con ambos prompts y comparando", "Probando una pregunta y ya", "Preguntándole al modelo si su prompt es bueno", "Por intuición"],
+          "answer": 0,
+          "explain": "Las mejoras en un caso pueden empeorar otros: solo un conjunto variado de pruebas lo detecta."
+        },
+        {
+          "id": "u11l4e2",
+          "type": "match",
+          "prompt": "Empareja cada métrica con lo que mide.",
+          "pairs": [
+            ["Exactitud", "Respuestas correctas"],
+            ["Latencia", "Tiempo hasta la respuesta"],
+            ["Costo por llamada", "Dinero gastado en tokens"],
+            ["Tasa de formato válido", "JSON que pasa la validación"]
+          ],
+          "explain": "Elegir modelo es equilibrar calidad, rapidez y costo para tu caso."
+        },
+        {
+          "id": "u11l4e3",
+          "type": "tf",
+          "statement": "Las preguntas reales de los usuarios que salieron mal son buenos candidatos para nuevos casos de prueba.",
+          "answer": true,
+          "explain": "Así el conjunto de pruebas crece con los problemas que importan y evitas que vuelvan."
+        },
+        {
+          "id": "u11l4e4",
+          "type": "order",
+          "prompt": "Ordena un ciclo de mejora.",
+          "items": ["Definir qué es una buena respuesta", "Crear casos de prueba", "Medir la versión actual", "Cambiar prompt, modelo o datos", "Volver a medir y comparar"],
+          "explain": "Es el mismo espíritu que el conjunto de validación de la unidad 5: medir con datos que representen la realidad."
+        },
+        {
+          "id": "u11l4e5",
+          "type": "classify",
+          "prompt": "¿Dónde conviene usar un modelo pequeño y dónde uno grande?",
+          "categories": ["Pequeño", "Grande"],
+          "items": [
+            { "text": "Clasificar correos en 5 categorías", "cat": 0 },
+            { "text": "Razonar sobre un contrato complejo", "cat": 1 },
+            { "text": "Extraer la fecha de un texto corto", "cat": 0 },
+            { "text": "Planificar y programar una aplicación entera", "cat": 1 }
+          ],
+          "explain": "Las tareas simples y repetitivas no necesitan el modelo más potente (ni más caro). Tus evals te dirán dónde está el límite."
+        }
+      ]
+    },
+    {
+      "id": "u11l5",
+      "title": "Desafío: en producción",
+      "icon": "trophy",
+      "summary": ["¡Has completado el curso! Ya sabes cómo funciona la IA por dentro y cómo usarla con criterio."],
+      "steps": [
+        {
+          "id": "u11l5e1",
+          "type": "sim",
+          "sim": "apicost",
+          "prompt": "Un asistente legal interno: solo 200 llamadas al día, pero necesita la máxima calidad. Presupuesto: 170 $ al mes.",
+          "hint": "Con poco volumen sí cabe el modelo grande. Ajusta contexto y respuesta al mínimo exigido.",
+          "models": [
+            { "id": "pequeno", "name": "Pequeño", "priceIn": 0.2, "priceOut": 0.8, "quality": 1 },
+            { "id": "mediano", "name": "Mediano", "priceIn": 1, "priceOut": 4, "quality": 2 },
+            { "id": "grande", "name": "Grande", "priceIn": 5, "priceOut": 20, "quality": 3 }
+          ],
+          "systemTokens": 800,
+          "questionTokens": 200,
+          "chunkTokens": 500,
+          "maxChunks": 10,
+          "callsPerDay": 200,
+          "minQuality": 3,
+          "minChunks": 4,
+          "minOut": 500,
+          "budget": 170,
+          "initial": { "model": "mediano", "chunks": 6, "outTokens": 800 },
+          "explain": "Grande con 4 fragmentos y 500 tokens: 3000 de entrada y 500 de salida cuestan 0,025 $ por llamada, unos 150 $ al mes. El volumen manda: el mismo modelo con 2000 llamadas al día costaría 10 veces más."
+        },
+        {
+          "id": "u11l5e2",
+          "type": "mc",
+          "prompt": "Descubres tu clave de API en un repositorio público. ¿Qué haces primero?",
+          "options": ["Revocarla y crear una nueva", "Borrar el archivo y seguir usándola", "Cambiar el nombre del repositorio", "Esperar a ver si alguien la usa"],
+          "answer": 0,
+          "explain": "Una clave expuesta debe considerarse comprometida: hay bots que buscan claves en repositorios públicos en minutos."
+        },
+        {
+          "id": "u11l5e3",
+          "type": "match",
+          "prompt": "Empareja cada problema con su solución.",
+          "pairs": [
+            ["Error 429", "Reintentar con espera exponencial"],
+            ["Respuesta cortada", "Subir max_tokens o pedir brevedad"],
+            ["Costo disparado", "Modelo más pequeño o menos contexto"],
+            ["JSON con campos que faltan", "Validar con un esquema"]
+          ],
+          "explain": "Problemas típicos del primer mes en producción, y sus remedios."
+        },
+        {
+          "id": "u11l5e4",
+          "type": "tf",
+          "statement": "Para una conversación de varios turnos, tu programa debe enviar el historial en cada llamada.",
+          "answer": true,
+          "explain": "Las API de chat no guardan estado por defecto: el contexto es lo que envías."
+        },
+        {
+          "id": "u11l5e5",
+          "type": "order",
+          "prompt": "Ordena los pasos para lanzar una función con IA en tu aplicación.",
+          "items": ["Definir la tarea y qué es una buena respuesta", "Prototipar el prompt con pocos ejemplos", "Crear evals y elegir modelo por calidad y costo", "Añadir validación, reintentos y límites", "Lanzar y supervisar con datos reales"],
+          "explain": "¡Enhorabuena! Has recorrido desde qué es la IA hasta cómo llevarla a producción."
+        }
+      ]
+    }
+  ]
+}

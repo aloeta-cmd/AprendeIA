@@ -1,0 +1,653 @@
+{
+  "id": "u9",
+  "title": "IA generativa de imágenes",
+  "lessons": [
+    {
+      "id": "u9l1",
+      "title": "Añadir ruido",
+      "icon": "dots",
+      "summary": [
+        "Los modelos de difusión aprenden a partir de imágenes a las que se añade ruido poco a poco.",
+        "Tras muchos pasos, la imagen se convierte en ruido puro.",
+        "Ese «proceso directo» es fácil: no hace falta aprender nada para estropear una imagen."
+      ],
+      "steps": [
+        {
+          "id": "u9l1i1",
+          "type": "info",
+          "title": "Estropear para aprender",
+          "figure": "diffusion",
+          "body": "Los modelos de **difusión** (como los que generan imágenes a partir de texto) parten de una idea curiosa.\n\nPrimero, el **proceso directo**: se toma una imagen y se le añade **ruido aleatorio** en muchos pasos pequeños, hasta que solo queda ruido.\n\nLuego se entrena una red para hacer lo contrario: **quitar un poco de ruido** en cada paso."
+        },
+        {
+          "id": "u9l1e1",
+          "type": "sim",
+          "sim": "diffusion",
+          "mode": "forward",
+          "goal": "crossover",
+          "T": 10,
+          "seed": 5,
+          "prompts": [
+            {
+              "id": "casa",
+              "label": "una casa",
+              "image": [
+                "000000000000",
+                "000009900000",
+                "000099990000",
+                "000999999000",
+                "009999999900",
+                "000666666000",
+                "000666666000",
+                "000660066000",
+                "000660066000",
+                "000660066000",
+                "000000000000",
+                "000000000000"
+              ]
+            }
+          ],
+          "initial": {
+            "t": 0
+          },
+          "prompt": "Añade ruido paso a paso. Detente en el PRIMER paso en el que el ruido pesa más que la señal.",
+          "hint": "Mira las dos barras: para en cuanto la barra de ruido supere a la de señal.",
+          "explain": "En cada paso, la imagen es √ᾱ · imagen + √(1−ᾱ) · ruido: las barras muestran esos dos pesos. En el paso 5 el del ruido ya supera al de la señal, aunque todavía intuyes la casa. Al final (paso 10) solo queda ruido."
+        },
+        {
+          "id": "u9l1e2",
+          "type": "tf",
+          "statement": "Para el proceso directo (añadir ruido) hace falta una red neuronal entrenada.",
+          "answer": false,
+          "explain": "Añadir ruido es una fórmula sencilla. Lo difícil, y lo que se aprende, es el camino inverso."
+        },
+        {
+          "id": "u9l1e3",
+          "type": "mc",
+          "prompt": "¿Qué queda al final del proceso directo?",
+          "options": [
+            "Ruido aleatorio sin rastro de la imagen",
+            "La misma imagen más nítida",
+            "Una imagen en blanco y negro",
+            "Una descripción en texto"
+          ],
+          "answer": 0,
+          "explain": "Tras suficientes pasos, la imagen original es irreconocible: es ruido gaussiano."
+        },
+        {
+          "id": "u9l1e4",
+          "type": "fill",
+          "prompt": "En un modelo de difusión, la red aprende a predecir y quitar el ___ añadido.",
+          "options": [
+            "ruido",
+            "texto",
+            "color"
+          ],
+          "answer": "ruido",
+          "explain": "Durante el entrenamiento se sabe exactamente qué ruido se añadió, así que se puede comparar con lo que predice la red y calcular la pérdida."
+        },
+        {
+          "id": "u9l1e5",
+          "type": "sim",
+          "sim": "diffusion",
+          "mode": "forward",
+          "goal": "pure",
+          "T": 10,
+          "seed": 9,
+          "prompts": [
+            {
+              "id": "arbol",
+              "label": "un árbol",
+              "image": [
+                "000009900000",
+                "000099990000",
+                "000999999000",
+                "009999999900",
+                "000999999000",
+                "009999999900",
+                "099999999990",
+                "000006600000",
+                "000006600000",
+                "000006600000",
+                "000006600000",
+                "000000000000"
+              ]
+            }
+          ],
+          "initial": {
+            "t": 3
+          },
+          "prompt": "Lleva el árbol hasta el final del proceso: ruido puro, sin nada de señal.",
+          "hint": "Sube el paso hasta que la señal valga 0.",
+          "explain": "En el último paso la señal es 0: es el punto de partida para generar imágenes nuevas."
+        }
+      ]
+    },
+    {
+      "id": "u9l2",
+      "title": "Quitar ruido",
+      "icon": "spark",
+      "summary": [
+        "Para generar, se parte de ruido puro y se quita ruido paso a paso.",
+        "El texto (prompt) guía qué imagen va apareciendo.",
+        "Distinto ruido inicial (semilla) produce imágenes distintas para el mismo texto."
+      ],
+      "steps": [
+        {
+          "id": "u9l2i1",
+          "type": "info",
+          "title": "Del ruido a la imagen",
+          "body": "Para **generar** una imagen nueva:\n1. Se empieza con **ruido aleatorio**.\n2. La red mira el ruido **y el texto** y predice qué ruido sobra.\n3. Se quita una parte y se repite durante decenas de pasos.\n\nPoco a poco emergen formas, luego detalles. El texto actúa como **guía**: con otro texto, el mismo ruido acaba siendo otra imagen."
+        },
+        {
+          "id": "u9l2e1",
+          "type": "sim",
+          "sim": "diffusion",
+          "mode": "reverse",
+          "goal": "corazon",
+          "T": 10,
+          "seed": 21,
+          "prompts": [
+            {
+              "id": "casa",
+              "label": "una casa",
+              "image": [
+                "000000000000",
+                "000009900000",
+                "000099990000",
+                "000999999000",
+                "009999999900",
+                "000666666000",
+                "000666666000",
+                "000660066000",
+                "000660066000",
+                "000660066000",
+                "000000000000",
+                "000000000000"
+              ]
+            },
+            {
+              "id": "corazon",
+              "label": "un corazón",
+              "image": [
+                "000000000000",
+                "009900009900",
+                "099990099990",
+                "999999999999",
+                "999999999999",
+                "999999999999",
+                "099999999990",
+                "009999999900",
+                "000999999000",
+                "000099990000",
+                "000009900000",
+                "000000000000"
+              ]
+            },
+            {
+              "id": "arbol",
+              "label": "un árbol",
+              "image": [
+                "000009900000",
+                "000099990000",
+                "000999999000",
+                "009999999900",
+                "000999999000",
+                "009999999900",
+                "099999999990",
+                "000006600000",
+                "000006600000",
+                "000006600000",
+                "000006600000",
+                "000000000000"
+              ]
+            }
+          ],
+          "initial": {
+            "t": 10,
+            "prompt": null
+          },
+          "prompt": "Genera «un corazón»: elige el texto y quita el ruido paso a paso hasta el final.",
+          "hint": "Elige «un corazón» y pulsa «Quitar ruido» hasta que no queden pasos.",
+          "explain": "Es una versión simplificada: aquí el «modelo» acierta siempre la imagen limpia. Uno real predice el ruido con errores en cada paso, y por eso necesita muchos pasos pequeños."
+        },
+        {
+          "id": "u9l2e2",
+          "type": "order",
+          "prompt": "Ordena cómo se genera una imagen con difusión.",
+          "items": [
+            "Escribir el texto (prompt)",
+            "Generar ruido aleatorio",
+            "Predecir el ruido que sobra, guiado por el texto",
+            "Quitar parte del ruido y repetir",
+            "Obtener la imagen final"
+          ],
+          "explain": "El bucle de predecir y quitar ruido se repite muchas veces (normalmente entre 20 y 50 pasos en los sistemas actuales, a veces menos)."
+        },
+        {
+          "id": "u9l2e3",
+          "type": "tf",
+          "statement": "Con el mismo texto y una semilla (ruido inicial) distinta, se obtienen imágenes distintas.",
+          "answer": true,
+          "explain": "El ruido inicial decide muchos detalles. Fijar la semilla permite repetir exactamente un resultado."
+        },
+        {
+          "id": "u9l2e4",
+          "type": "mc",
+          "prompt": "¿Qué papel tiene el texto en la generación?",
+          "options": [
+            "Condiciona en cada paso qué ruido quitar",
+            "Se pega encima de la imagen final",
+            "Solo da nombre al archivo",
+            "Sustituye al ruido inicial"
+          ],
+          "answer": 0,
+          "explain": "El texto se convierte en embeddings que la red consulta (por ejemplo, con atención cruzada) en cada paso de limpieza."
+        },
+        {
+          "id": "u9l2e5",
+          "type": "sim",
+          "sim": "diffusion",
+          "mode": "reverse",
+          "goal": "arbol",
+          "T": 10,
+          "seed": 21,
+          "prompts": [
+            {
+              "id": "casa",
+              "label": "una casa",
+              "image": [
+                "000000000000",
+                "000009900000",
+                "000099990000",
+                "000999999000",
+                "009999999900",
+                "000666666000",
+                "000666666000",
+                "000660066000",
+                "000660066000",
+                "000660066000",
+                "000000000000",
+                "000000000000"
+              ]
+            },
+            {
+              "id": "corazon",
+              "label": "un corazón",
+              "image": [
+                "000000000000",
+                "009900009900",
+                "099990099990",
+                "999999999999",
+                "999999999999",
+                "999999999999",
+                "099999999990",
+                "009999999900",
+                "000999999000",
+                "000099990000",
+                "000009900000",
+                "000000000000"
+              ]
+            },
+            {
+              "id": "arbol",
+              "label": "un árbol",
+              "image": [
+                "000009900000",
+                "000099990000",
+                "000999999000",
+                "009999999900",
+                "000999999000",
+                "009999999900",
+                "099999999990",
+                "000006600000",
+                "000006600000",
+                "000006600000",
+                "000006600000",
+                "000000000000"
+              ]
+            }
+          ],
+          "initial": {
+            "t": 10,
+            "prompt": null
+          },
+          "prompt": "Mismo ruido inicial, otro texto: genera ahora «un árbol».",
+          "hint": "Elige «un árbol» y quita el ruido hasta el final.",
+          "explain": "El ruido de partida es idéntico al del corazón: solo ha cambiado la guía del texto."
+        }
+      ]
+    },
+    {
+      "id": "u9l3",
+      "title": "Guía y espacio latente",
+      "icon": "layers",
+      "summary": [
+        "La escala de guía decide cuánto se ciñe la imagen al texto.",
+        "Muchos modelos trabajan en un espacio latente comprimido, no en píxeles: es mucho más barato.",
+        "Un decodificador convierte el resultado latente en la imagen final."
+      ],
+      "steps": [
+        {
+          "id": "u9l3i1",
+          "type": "info",
+          "title": "Trucos que lo hacen posible",
+          "body": "**Guía sin clasificador** (*classifier-free guidance*): en cada paso se compara la predicción **con** texto y **sin** texto, y se exagera la diferencia. Una **escala de guía** alta sigue el texto con más fidelidad, pero puede dar imágenes saturadas o poco variadas.\n\n**Difusión latente**: en vez de limpiar millones de píxeles, se trabaja en una versión **comprimida** de la imagen (el espacio latente). Al final, un **decodificador** la convierte en píxeles."
+        },
+        {
+          "id": "u9l3e1",
+          "type": "mc",
+          "prompt": "Subes mucho la escala de guía. ¿Qué es más probable?",
+          "options": [
+            "La imagen se ciñe más al texto, con menos variedad y a veces colores exagerados",
+            "La imagen ignora el texto",
+            "La generación es instantánea",
+            "La imagen sale siempre en blanco y negro"
+          ],
+          "answer": 0,
+          "explain": "Es un compromiso: fidelidad al texto frente a naturalidad y variedad."
+        },
+        {
+          "id": "u9l3e2",
+          "type": "tf",
+          "statement": "La difusión latente es más eficiente porque trabaja con una representación comprimida de la imagen.",
+          "answer": true,
+          "explain": "Una imagen de 512 × 512 × 3 se puede comprimir, por ejemplo, a 64 × 64 × 4 valores latentes: unas 48 veces menos números."
+        },
+        {
+          "id": "u9l3e3",
+          "type": "match",
+          "prompt": "Empareja cada pieza con su función.",
+          "pairs": [
+            [
+              "Codificador de texto",
+              "Convierte el prompt en vectores"
+            ],
+            [
+              "Red de eliminación de ruido",
+              "Predice el ruido en cada paso"
+            ],
+            [
+              "Decodificador",
+              "Pasa del espacio latente a píxeles"
+            ],
+            [
+              "Semilla",
+              "Fija el ruido inicial"
+            ]
+          ],
+          "explain": "Juntas forman un sistema típico de texto a imagen."
+        },
+        {
+          "id": "u9l3e4",
+          "type": "classify",
+          "prompt": "¿Aumenta o reduce el tiempo de generación?",
+          "categories": [
+            "Más lento",
+            "Más rápido"
+          ],
+          "items": [
+            {
+              "text": "Más pasos de eliminación de ruido",
+              "cat": 0
+            },
+            {
+              "text": "Trabajar en el espacio latente",
+              "cat": 1
+            },
+            {
+              "text": "Generar a mayor resolución",
+              "cat": 0
+            },
+            {
+              "text": "Usar menos pasos con un muestreador mejor",
+              "cat": 1
+            }
+          ],
+          "explain": "Muchas mejoras recientes consiguen buena calidad con muy pocos pasos."
+        },
+        {
+          "id": "u9l3e5",
+          "type": "fill",
+          "prompt": "La versión comprimida de la imagen con la que trabaja el modelo se llama espacio ___.",
+          "options": [
+            "latente",
+            "vectorial",
+            "de color"
+          ],
+          "answer": "latente",
+          "explain": "«Latente» = oculto: no son píxeles, sino una representación interna aprendida."
+        }
+      ]
+    },
+    {
+      "id": "u9l4",
+      "title": "Usos y riesgos",
+      "icon": "eye",
+      "summary": [
+        "La IA generativa de imágenes sirve para bocetos, diseño, edición e ilustración.",
+        "Plantea problemas de derechos de autor, consentimiento y desinformación (deepfakes).",
+        "Marcas de agua y metadatos de procedencia ayudan a identificar contenido generado."
+      ],
+      "steps": [
+        {
+          "id": "u9l4i1",
+          "type": "info",
+          "title": "Potente… y delicado",
+          "body": "Además de crear imágenes desde cero, la difusión permite **editar** (rellenar una zona, ampliar los bordes, cambiar el estilo).\n\nRiesgos: imágenes falsas de personas reales (**deepfakes**), **desinformación**, dudas sobre **derechos de autor** de los datos de entrenamiento y **sesgos** (por ejemplo, estereotipos en profesiones). Para identificar contenido generado existen **marcas de agua** y estándares de **procedencia** (metadatos firmados), aunque ninguno es infalible."
+        },
+        {
+          "id": "u9l4e1",
+          "type": "classify",
+          "prompt": "¿Uso razonable o problemático?",
+          "categories": [
+            "Razonable",
+            "Problemático"
+          ],
+          "items": [
+            {
+              "text": "Bocetos para un proyecto de diseño propio",
+              "cat": 0
+            },
+            {
+              "text": "Una foto falsa de un político en un acto que no ocurrió",
+              "cat": 1
+            },
+            {
+              "text": "Ilustrar un cuento infantil, indicándolo",
+              "cat": 0
+            },
+            {
+              "text": "Imágenes íntimas de una persona real sin su consentimiento",
+              "cat": 1
+            }
+          ],
+          "explain": "El consentimiento, la transparencia y el riesgo de engañar marcan la diferencia."
+        },
+        {
+          "id": "u9l4e2",
+          "type": "tf",
+          "statement": "Si una imagen no tiene marca de agua, podemos estar seguros de que es una foto real.",
+          "answer": false,
+          "explain": "Muchas herramientas no añaden marcas, y algunas se pueden eliminar. Hay que contrastar la fuente y el contexto."
+        },
+        {
+          "id": "u9l4e3",
+          "type": "mc",
+          "prompt": "Un modelo genera casi siempre hombres cuando le pides «una persona que dirige una empresa». ¿Qué lo explica mejor?",
+          "options": [
+            "Refleja sesgos de las imágenes con las que se entrenó",
+            "Los modelos no pueden dibujar mujeres",
+            "Es un error aleatorio sin causa",
+            "El texto estaba mal escrito"
+          ],
+          "answer": 0,
+          "explain": "Los modelos aprenden las proporciones de sus datos, incluidos los estereotipos. Lo veremos a fondo en la siguiente unidad."
+        },
+        {
+          "id": "u9l4e4",
+          "type": "fill",
+          "prompt": "Un vídeo o imagen falsa y realista de una persona real se suele llamar ___.",
+          "options": [
+            "deepfake",
+            "prompt",
+            "embedding"
+          ],
+          "answer": "deepfake",
+          "explain": "Por eso conviene desconfiar de imágenes impactantes sin una fuente fiable."
+        },
+        {
+          "id": "u9l4e5",
+          "type": "mc",
+          "prompt": "Ves una imagen viral sorprendente. ¿Qué haces primero?",
+          "options": [
+            "Buscar la fuente original y si medios fiables la confirman",
+            "Compartirla rápido",
+            "Fiarte si tiene muchos «me gusta»",
+            "Asumir que es real si tiene buena resolución"
+          ],
+          "answer": 0,
+          "explain": "La calidad de imagen ya no es una prueba de autenticidad. La fuente y la verificación sí cuentan."
+        }
+      ]
+    },
+    {
+      "id": "u9l5",
+      "title": "Desafío: difusión",
+      "icon": "trophy",
+      "summary": [
+        "¡Unidad completada! Sabes cómo una red convierte ruido en imágenes guiadas por texto."
+      ],
+      "steps": [
+        {
+          "id": "u9l5e1",
+          "type": "sim",
+          "sim": "diffusion",
+          "mode": "reverse",
+          "goal": "casa",
+          "T": 10,
+          "seed": 33,
+          "prompts": [
+            {
+              "id": "casa",
+              "label": "una casa",
+              "image": [
+                "000000000000",
+                "000009900000",
+                "000099990000",
+                "000999999000",
+                "009999999900",
+                "000666666000",
+                "000666666000",
+                "000660066000",
+                "000660066000",
+                "000660066000",
+                "000000000000",
+                "000000000000"
+              ]
+            },
+            {
+              "id": "corazon",
+              "label": "un corazón",
+              "image": [
+                "000000000000",
+                "009900009900",
+                "099990099990",
+                "999999999999",
+                "999999999999",
+                "999999999999",
+                "099999999990",
+                "009999999900",
+                "000999999000",
+                "000099990000",
+                "000009900000",
+                "000000000000"
+              ]
+            },
+            {
+              "id": "arbol",
+              "label": "un árbol",
+              "image": [
+                "000009900000",
+                "000099990000",
+                "000999999000",
+                "009999999900",
+                "000999999000",
+                "009999999900",
+                "099999999990",
+                "000006600000",
+                "000006600000",
+                "000006600000",
+                "000006600000",
+                "000000000000"
+              ]
+            }
+          ],
+          "initial": {
+            "t": 10,
+            "prompt": null
+          },
+          "prompt": "Genera «una casa» con una semilla nueva.",
+          "hint": "Elige el texto y quita el ruido hasta el paso 0.",
+          "explain": "Cada paso combina menos ruido y más imagen predicha, hasta que la señal es total."
+        },
+        {
+          "id": "u9l5e2",
+          "type": "mc",
+          "prompt": "¿Qué aprende exactamente la red de un modelo de difusión durante el entrenamiento?",
+          "options": [
+            "A predecir el ruido que se añadió a una imagen",
+            "A copiar imágenes de internet",
+            "A buscar imágenes por palabras clave",
+            "A comprimir archivos JPG"
+          ],
+          "answer": 0,
+          "explain": "Se añade ruido conocido a imágenes reales y la red aprende a estimarlo; la pérdida compara su predicción con el ruido real."
+        },
+        {
+          "id": "u9l5e3",
+          "type": "match",
+          "prompt": "Empareja.",
+          "pairs": [
+            [
+              "Proceso directo",
+              "Añadir ruido"
+            ],
+            [
+              "Proceso inverso",
+              "Quitar ruido"
+            ],
+            [
+              "Escala de guía",
+              "Cuánto pesa el texto"
+            ],
+            [
+              "Semilla",
+              "Ruido inicial reproducible"
+            ]
+          ],
+          "explain": "Con estas cuatro ideas entiendes los controles de casi cualquier generador de imágenes."
+        },
+        {
+          "id": "u9l5e4",
+          "type": "tf",
+          "statement": "Para generar una imagen nueva, el modelo empieza siempre desde ruido aleatorio.",
+          "answer": true,
+          "explain": "En generación desde cero, sí. En edición de imágenes se parte de una imagen existente con algo de ruido añadido."
+        },
+        {
+          "id": "u9l5e5",
+          "type": "order",
+          "prompt": "Ordena de más ruido a menos ruido.",
+          "items": [
+            "Ruido puro",
+            "Manchas difusas",
+            "Formas reconocibles",
+            "Imagen con detalles"
+          ],
+          "explain": "Primero aparece la composición general y los detalles finos llegan al final."
+        }
+      ]
+    }
+  ]
+}

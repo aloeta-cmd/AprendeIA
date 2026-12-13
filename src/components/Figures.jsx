@@ -529,6 +529,55 @@ function VisionTasks() {
   );
 }
 
+
+function DiffusionFig() {
+  const cells = [0, 1, 2, 3, 4];
+  const r = (i, j) => ((i * 7 + j * 13) % 10) / 10;
+  return (
+    <svg viewBox="0 0 320 130" role="img" aria-label="Proceso directo: la imagen se llena de ruido paso a paso. Proceso inverso: desde el ruido, la red lo quita paso a paso hasta obtener una imagen">
+      {cells.map((k) => {
+        const x = 8 + k * 62;
+        return (
+          <g>
+            <rect x={x} y="34" width="54" height="54" rx="8" class="fs" />
+            <path d={`M${x + 8} ${74} L${x + 27} ${48} L${x + 46} ${74} Z`} class="fv" opacity={1 - k * 0.22} />
+            {Array.from({ length: 12 }, (_, j) => (
+              <circle cx={x + 6 + ((j * 17 + k * 5) % 44)} cy={40 + ((j * 23 + k * 11) % 44)} r={1.5 + r(j, k) * 2} class="fa" opacity={k * 0.24} />
+            ))}
+          </g>
+        );
+      })}
+      <path d="M20 20 H300" class="sa" stroke-width="2" marker-end="url(#df-a)" />
+      <path d="M300 108 H20" class="sv" stroke-width="2" marker-end="url(#df-b)" />
+      <defs>
+        <marker id="df-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--amber)" /></marker>
+        <marker id="df-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--violet)" /></marker>
+      </defs>
+      <T x="160" y="14" font-size="10">añadir ruido (directo)</T>
+      <T x="160" y="124" font-size="10">quitar ruido guiado por el texto (inverso)</T>
+    </svg>
+  );
+}
+
+function ApiCallFig() {
+  return (
+    <svg viewBox="0 0 320 170" role="img" aria-label="Tu programa envía una petición con clave, modelo, mensajes y parámetros; la API devuelve el texto, el motivo de parada y los tokens usados">
+      <rect x="6" y="10" width="140" height="150" rx="12" class="fs" />
+      <T x="76" y="28" font-size="11">petición</T>
+      {['🔑 clave (cabecera)', 'model', 'messages', 'max_tokens', 'temperature'].map((t, i) => (
+        <g><rect x="16" y={38 + i * 23} width="120" height="18" rx="5" class="fvs" /><text x="24" y={51 + i * 23} font-size="10">{t}</text></g>
+      ))}
+      <path d="M150 60 H170" class="sv" stroke-width="2" />
+      <rect x="170" y="10" width="144" height="150" rx="12" class="fs" />
+      <T x="242" y="28" font-size="11">respuesta</T>
+      {['texto generado', 'motivo de parada', 'tokens de entrada', 'tokens de salida'].map((t, i) => (
+        <g><rect x="180" y={38 + i * 23} width="124" height="18" rx="5" class={i === 0 ? 'fa' : 'fvs'} opacity={i === 0 ? 0.8 : 1} /><text x="188" y={51 + i * 23} font-size="10">{t}</text></g>
+      ))}
+      <T x="242" y="148" class="m" font-size="9">el uso de tokens decide el costo</T>
+    </svg>
+  );
+}
+
 const FIGS = {
   'ai-tasks': AiTasks,
   'narrow-general': NarrowGeneral,
@@ -557,6 +606,8 @@ const FIGS = {
   conv: ConvFig,
   cnn: CnnFig,
   'vision-tasks': VisionTasks,
+  diffusion: DiffusionFig,
+  'api-call': ApiCallFig,
 };
 
 export const FIGURE_NAMES = Object.keys(FIGS);

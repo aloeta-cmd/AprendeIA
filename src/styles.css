@@ -419,3 +419,17 @@ input[type='range'] { width: 100%; accent-color: var(--violet); height: 32px; }
 .kcell.pos { background: var(--violet-soft); border-color: var(--violet); }
 .kcell.neg { background: var(--amber-soft); border-color: var(--amber); }
 .kcell:disabled { cursor: default; }
+
+/* Difusión, equidad y costo de API */
+.diff-one { width: min(220px, 70%); margin: 0 auto; }
+.sim-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.fair-group { display: grid; gap: 4px; }
+.fair-head { margin: 0; font-size: 0.9rem; }
+.api-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.api-sum div { display: grid; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px; }
+.api-sum span, .api-sum small { font-size: 0.72rem; color: var(--ink-soft); }
+.api-sum b { font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.92rem; }
+.checks li.ok span { color: var(--ok); }
+.checks li.bad span { color: var(--bad); }
+.checks li span[aria-hidden] { font-weight: 900; display: inline-block; width: 1.2em; }

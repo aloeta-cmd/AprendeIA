@@ -187,7 +187,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
           </div>
         ) : (
           <div class={last && !last.correct && phase === 'feedback' ? 'shake' : ''}>
-            <p class="kind">{isRetry ? 'Otra oportunidad · ' : ''}{KIND_LABEL[step.type]}</p>
+            <p class="kind">{isRetry ? 'Otra oportunidad · ' : ''}{step.kindLabel ?? KIND_LABEL[step.type]}</p>
             <h2 id="step-title" class="prompt" tabIndex={-1} ref={headRef}>
               {step.type === 'tf' ? '¿Es correcta esta afirmación?' : step.type === 'fill' ? 'Completa la frase' : step.prompt}
             </h2>

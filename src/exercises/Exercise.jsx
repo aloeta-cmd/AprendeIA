@@ -19,6 +19,9 @@ import { OverfitSim } from '../sims/Overfit.jsx';
 import { CurvesSim } from '../sims/Curves.jsx';
 import { PixelsSim } from '../sims/Pixels.jsx';
 import { ConvolutionSim } from '../sims/Convolution.jsx';
+import { DiffusionSim } from '../sims/Diffusion.jsx';
+import { FairnessSim } from '../sims/Fairness.jsx';
+import { ApiCostSim } from '../sims/ApiCost.jsx';
 
 export const KIND_LABEL = {
   mc: 'Elige la respuesta',
@@ -31,7 +34,7 @@ export const KIND_LABEL = {
   spot: 'Detecta la alucinación',
 };
 
-const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim, network: NetworkSim, gradient: GradientSim, tokenizer: TokenizerSim, attention: AttentionSim, topp: TopPSim, overfit: OverfitSim, curves: CurvesSim, pixels: PixelsSim, convolution: ConvolutionSim };
+const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim, network: NetworkSim, gradient: GradientSim, tokenizer: TokenizerSim, attention: AttentionSim, topp: TopPSim, overfit: OverfitSim, curves: CurvesSim, pixels: PixelsSim, convolution: ConvolutionSim, diffusion: DiffusionSim, fairness: FairnessSim, apicost: ApiCostSim };
 
 /** ¿La respuesta está completa como para poder comprobarla? */
 export function isComplete(ex, v) {

@@ -83,6 +83,23 @@ function solveSim(s) {
     const k = KERNELS[s.goal.edges].k;
     return k.flat().every((v) => Number.isInteger(v) && Math.abs(v) <= 2) && simSolved(s, { kernel: k }) ? { kernel: k } : null;
   }
+  if (s.sim === 'diffusion') {
+    for (let t = 0; t <= s.T; t++) for (const p of s.prompts) if (simSolved(s, { t, prompt: p.id })) return { t, prompt: p.id };
+    return null;
+  }
+  if (s.sim === 'fairness') {
+    for (let a = 0.05; a <= 0.951; a += 0.05)
+      for (let b = 0.05; b <= 0.951; b += 0.05) {
+        const st = { thresholds: [Math.round(a * 100) / 100, Math.round(b * 100) / 100] };
+        if (simSolved(s, st)) return st;
+      }
+    return null;
+  }
+  if (s.sim === 'apicost') {
+    for (const m of s.models) for (let chunks = 0; chunks <= s.maxChunks; chunks++) for (let outTokens = 100; outTokens <= 1000; outTokens += 100)
+      if (simSolved(s, { model: m.id, chunks, outTokens })) return { model: m.id, chunks, outTokens };
+    return null;
+  }
   if (s.sim === 'knn') {
     for (const k of s.ks) if (simSolved(s, { k })) return { k };
   }

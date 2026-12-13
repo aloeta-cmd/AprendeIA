@@ -5,8 +5,8 @@ export function Spot({ ex, value, onChange, locked, result }) {
   return (
     <div class="spot">
       {ex.question && <p class="ask"><b>Pregunta:</b> {ex.question}</p>}
-      <div class="bubble" role="group" aria-label="Respuesta del asistente: toca las frases falsas">
-        <span class="who">Asistente (simulado)</span>
+      <div class="bubble" role="group" aria-label={ex.groupLabel ?? 'Respuesta del asistente: toca las frases falsas'}>
+        <span class="who">{ex.who ?? 'Asistente (simulado)'}</span>
         {ex.segments.map((seg, i) => {
           const picked = sel.includes(i);
           let cls = picked ? 'picked' : '';
@@ -18,7 +18,7 @@ export function Spot({ ex, value, onChange, locked, result }) {
           );
         })}
       </div>
-      <p class="hint">Toca todas las frases que sean falsas o inventadas. Pueden ser una o varias.</p>
+      <p class="hint">{ex.spotHint ?? 'Toca todas las frases que sean falsas o inventadas. Pueden ser una o varias.'}</p>
     </div>
   );
 }

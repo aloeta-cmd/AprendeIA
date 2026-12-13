@@ -2,7 +2,10 @@
 import { loss as nnLoss } from './nn.js';
 import { tokenize, wordCount } from './tokenizer.js';
 import { bestEpoch, fitErrors } from './fit.js';
-import { convolve, detectsEdges, parseImage } from './vision.js';
+import { detectsEdges } from './vision.js';
+import { crossoverStep } from './diffusion.js';
+import { fairnessReport } from './fairness.js';
+import { apiChecks } from './apicost.js';
 
 export const step = (z) => (z >= 0 ? 1 : 0);
 
@@ -150,6 +153,15 @@ export function simSolved(ex, state) {
       if (ex.goal.edges) return detectsEdges(state.kernel, ex.goal.edges);
       if (ex.goal.preset) return state.preset === ex.goal.preset;
       return false;
+    case 'diffusion':
+      if (ex.mode === 'forward') return state.t === (ex.goal === 'pure' ? ex.T : crossoverStep(ex.T));
+      return state.t === 0 && state.prompt === ex.goal;
+    case 'fairness': {
+      const r = fairnessReport(ex.groups, state.thresholds);
+      return r.gap <= ex.maxGap + 1e-9 && r.accuracy >= ex.minAccuracy - 1e-9;
+    }
+    case 'apicost':
+      return Object.values(apiChecks(ex, state)).every(Boolean);
     case 'gradient':
       return Math.abs(state.w - ex.f.opt) <= ex.tol && state.steps <= (ex.maxSteps ?? Infinity);
     default:

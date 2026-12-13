@@ -8,8 +8,8 @@
     { "id": "u6", "title": "Visión por computadora", "subtitle": "Píxeles, convoluciones y detección", "hue": 185, "ready": true },
     { "id": "u7", "title": "Lenguaje: embeddings y transformers", "subtitle": "Vectores de palabras y atención", "hue": 235, "ready": true },
     { "id": "u8", "title": "Modelos de lenguaje (LLMs)", "subtitle": "Tokens, contexto, prompting, temperatura, RAG y agentes", "hue": 280, "ready": true },
-    { "id": "u9", "title": "IA generativa de imágenes", "subtitle": "Del ruido a la imagen: difusión", "hue": 330, "ready": false },
-    { "id": "u10", "title": "Ética, sesgos y seguridad", "subtitle": "Usar la IA con responsabilidad", "hue": 45, "ready": false },
-    { "id": "u11", "title": "IA en la práctica", "subtitle": "Usar modelos mediante APIs", "hue": 210, "ready": false }
+    { "id": "u9", "title": "IA generativa de imágenes", "subtitle": "Del ruido a la imagen: difusión", "hue": 330, "ready": true },
+    { "id": "u10", "title": "Ética, sesgos y seguridad", "subtitle": "Usar la IA con responsabilidad", "hue": 45, "ready": true },
+    { "id": "u11", "title": "IA en la práctica", "subtitle": "Usar modelos mediante APIs", "hue": 210, "ready": true }
   ]
 }

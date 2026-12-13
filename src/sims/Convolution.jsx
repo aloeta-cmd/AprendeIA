@@ -3,7 +3,7 @@ import { convolve, KERNELS, parseImage } from '../lib/vision.js';
 
 const CYCLE = [0, 1, 2, -2, -1];
 
-function Img({ data, signed, label }) {
+export function Img({ data, signed, label }) {
   const h = data.length;
   const w = data[0].length;
   const max = Math.max(1e-9, ...data.flat().map(Math.abs));
