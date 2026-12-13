@@ -16,8 +16,8 @@ export function initialState(now = Date.now()) {
     completed: {}, // lessonId -> { bestAccuracy, times }
     cards: {}, // stepId -> tarjeta SRS
     achievements: {}, // id -> timestamp
-    stats: { perfectLessons: 0, simsSolved: 0, reviews: 0, goalsMet: 0, lessons: 0 },
-    settings: { reducedMotion: false, onboarded: false },
+    stats: { perfectLessons: 0, simsSolved: 0, reviews: 0, goalsMet: 0, lessons: 0, answered: 0, firstTryCorrect: 0 },
+    settings: { sound: false },
   };
 }
 
@@ -38,11 +38,15 @@ export function migrate(raw, now = Date.now()) {
 
 export const xpToday = (s, now) => s.xpByDay[dayKey(now)] ?? 0;
 
-/** Registra una respuesta corregida (primer intento) en el repaso espaciado. */
-export function applyAnswer(s, stepId, correct, now) {
+/**
+ * Registra una respuesta corregida (primer intento) en el repaso espaciado y las estadísticas.
+ * En los repasos (`review`) fallar no gasta energía.
+ */
+export function applyAnswer(s, stepId, correct, now, { review = false } = {}) {
   const cards = { ...s.cards, [stepId]: recordAnswer(s.cards[stepId], correct, now) };
-  const hearts = correct ? s.hearts : loseHeart(s.hearts, now);
-  return { ...s, cards, hearts };
+  const hearts = correct || review ? s.hearts : loseHeart(s.hearts, now);
+  const stats = { ...s.stats, answered: s.stats.answered + 1, firstTryCorrect: s.stats.firstTryCorrect + (correct ? 1 : 0) };
+  return { ...s, cards, hearts, stats };
 }
 
 /**

@@ -7,12 +7,12 @@ const MOODS = {
   sleepy: { eyes: 'closed', mouth: 'M29 42 Q32 44 35 42' },
 };
 
-export function Mascot({ mood = 'happy', size, className = '', label }) {
+export function Mascot({ mood = 'happy', size, className = '', label, anim }) {
   const m = MOODS[mood] ?? MOODS.happy;
   const pupilDy = m.eyes === 'up' ? -1.4 : 0.6;
   return (
     <svg
-      class={`mascot ${mood === 'cheer' ? 'cheer' : ''} ${className}`}
+      class={`mascot ${anim ? `anim-${anim}` : mood === 'cheer' ? 'anim-hop' : ''} ${className}`}
       viewBox="0 0 64 64"
       width={size}
       height={size}

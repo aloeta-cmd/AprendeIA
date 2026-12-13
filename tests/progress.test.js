@@ -33,3 +33,13 @@ describe('progreso', () => {
     expect(migrate({ xp: 50, stats: { reviews: 2 } }).stats).toMatchObject({ reviews: 2, simsSolved: 0 });
   });
 });
+
+describe('estadísticas y repaso', () => {
+  it('cuenta respuestas y en repaso no gasta energía', () => {
+    let s = applyAnswer(initialState(now), 'a', true, now);
+    s = applyAnswer(s, 'b', false, now, { review: true });
+    expect(s.stats).toMatchObject({ answered: 2, firstTryCorrect: 1 });
+    expect(s.hearts.hearts).toBe(MAX_HEARTS);
+    expect(s.cards.b.box).toBe(0);
+  });
+});

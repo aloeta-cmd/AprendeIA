@@ -1,5 +1,6 @@
 // Matemática de las mini simulaciones (sin UI), para poder probarla.
 import { loss as nnLoss } from './nn.js';
+import { tokenize, wordCount } from './tokenizer.js';
 
 export const step = (z) => (z >= 0 ? 1 : 0);
 
@@ -89,6 +90,19 @@ export function knnPredict(points, q, k) {
   return tied.length === 1 ? tied[0] : near.find((p) => tied.includes(p.label)).label;
 }
 
+/** Núcleo de top-p: índices de los tokens más probables cuya probabilidad acumulada alcanza p. */
+export function nucleus(probs, p) {
+  const order = probs.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+  const keep = [];
+  let acc = 0;
+  for (const [v, i] of order) {
+    keep.push(i);
+    acc += v;
+    if (acc >= p - 1e-9) break;
+  }
+  return keep;
+}
+
 /** Comprueba si el estado de una simulación cumple el objetivo del ejercicio. */
 export function simSolved(ex, state) {
   if (!state) return false;
@@ -108,6 +122,20 @@ export function simSolved(ex, state) {
       return knnPredict(ex.points, ex.query, state.k) === ex.goal;
     case 'network':
       return !!state.params && nnLoss(state.params, ex.data) <= ex.target;
+    case 'tokenizer': {
+      const text = state.text ?? '';
+      const words = wordCount(text);
+      const n = tokenize(text).length;
+      const g = ex.goal;
+      return words >= (g.minWords ?? 1) && words <= (g.maxWords ?? Infinity) && n >= (g.minTokens ?? 0) && n <= (g.maxTokens ?? Infinity);
+    }
+    case 'attention':
+      return state.pick === ex.goal;
+    case 'topp': {
+      const n = nucleus(softmax(ex.logits, state.T), state.p);
+      const g = ex.goal;
+      return n.length >= g.min && n.length <= g.max && (g.exclude === undefined || !n.includes(g.exclude));
+    }
     case 'gradient':
       return Math.abs(state.w - ex.f.opt) <= ex.tol && state.steps <= (ex.maxSteps ?? Infinity);
     default:

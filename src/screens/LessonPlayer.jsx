@@ -4,7 +4,7 @@ import { getLesson, getStep, isGraded } from '../content/index.js';
 import { checkAnswer, correctAnswerText, hashString } from '../lib/checker.js';
 import { applyAnswer, finishSession } from '../lib/progress.js';
 import { loseHeart, regenHearts } from '../lib/scoring.js';
-import { recordAnswer } from '../lib/srs.js';
+import { play } from '../lib/sound.js';
 import { getState, setState } from '../lib/store.js';
 import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
 import { Figure } from '../components/Figures.jsx';
@@ -97,15 +97,14 @@ export function LessonPlayer({ lessonId, reviewIds }) {
         mistakes: t.mistakes + (correct ? 0 : 1),
         simsSolved: t.simsSolved + (correct && step.type === 'sim' ? 1 : 0),
       }));
-      setState((s) =>
-        review ? { ...s, cards: { ...s.cards, [step.id]: recordAnswer(s.cards[step.id], correct, now) } } : applyAnswer(s, step.id, correct, now),
-      );
+      setState((s) => applyAnswer(s, step.id, correct, now, { review }));
     } else {
       if (correct && step.type === 'sim') setTally((t) => ({ ...t, simsSolved: t.simsSolved + 1 }));
       if (!correct && !review && step.type !== 'sim') setState((s) => ({ ...s, hearts: loseHeart(s.hearts, now) }));
     }
     // Los fallos (salvo en simulaciones, que se reintentan en el sitio) vuelven al final de la cola.
     if (!correct && step.type !== 'sim') setQueue((q) => [...q, step.id]);
+    play(correct ? 'correct' : 'wrong', getState().settings.sound);
     const list = correct ? PRAISE : OOPS;
     setLast({ correct, msg: list[Math.floor(Math.random() * list.length)] });
     setPhase('feedback');
@@ -134,8 +133,12 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     let res;
     setState((s) => {
       res = finishSession(s, { ...tally, lessonId, review }, now);
+      res.streakUp = res.state.streak.count !== s.streak.count || res.state.streak.lastDay !== s.streak.lastDay;
       return res.state;
     });
+    const snd = getState().settings.sound;
+    play('complete', snd);
+    if (res.newAchievements.length) setTimeout(() => play('achievement', snd), 600);
     setOutcome(res);
     setPhase('done');
   };
@@ -195,10 +198,13 @@ export function LessonPlayer({ lessonId, reviewIds }) {
 
       {phase === 'feedback' && last ? (
         <div class={`feedback ${last.correct ? 'ok' : 'bad'}`} role="status">
-          <h3 tabIndex={-1} ref={feedRef}>
-            <Icon name={last.correct ? 'check' : 'x'} width="26" height="26" />
-            {last.msg}
-          </h3>
+          <div class="fb-head">
+            <Mascot mood={last.correct ? 'cheer' : 'oops'} anim={last.correct ? 'hop' : 'shake'} className="mini" />
+            <h3 tabIndex={-1} ref={feedRef}>
+              <Icon name={last.correct ? 'check' : 'x'} width="26" height="26" />
+              {last.msg}
+            </h3>
+          </div>
           {!last.correct && step.type === 'sim' ? (
             <p>{step.hint}</p>
           ) : (
@@ -249,17 +255,21 @@ function Result({ outcome, tally, lesson, review }) {
   const perfect = !review && tally.mistakes === 0;
   const btn = useRef(null);
   useEffect(() => btn.current?.focus(), []);
+  const [anim] = useState(() => ['hop', 'spin', 'wave'][Math.floor(Math.random() * 3)]);
   return (
     <div class="lesson">
       <Confetti />
       <div class="lesson-body result" role="status">
-        <Mascot mood="cheer" className="big" />
+        <Mascot mood="cheer" anim={anim} className="big" />
         <h1>{review ? '¡Repaso completado!' : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h1>
         <div class="stats">
           <div class="stat"><b>+{outcome.gained}</b><span>XP</span></div>
           <div class="stat"><b>{acc} %</b><span>Precisión</span></div>
           <div class="stat"><b>{s.streak.count}</b><span>{s.streak.count === 1 ? 'día de racha' : 'días de racha'}</span></div>
         </div>
+        {outcome.streakUp && s.streak.count > 1 && (
+          <div class="toast streak-up"><Icon name="flame" /> ¡Racha de {s.streak.count} días! Sigue así.</div>
+        )}
         {outcome.goalJustMet && (
           <div class="toast"><Icon name="target" /> ¡Meta diaria cumplida! Vuelve mañana para mantener la racha.</div>
         )}

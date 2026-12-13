@@ -35,6 +35,7 @@ Cada lección tiene `id`, `title`, `icon`, `summary` y `steps`. Tipos de paso:
 | `match` | `prompt`, `pairs` (`[concepto, definición]`) |
 | `fill` | `prompt` con `___`, `options`, `answer`, `accept` opcional |
 | `classify` | `prompt`, `categories`, `items` (`{ text, cat }`) |
-| `sim` | `sim`: `neuron`, `boundary` o `temperature` + sus parámetros |
+| `spot` | «Detecta la alucinación»: `question`, `segments` (`{ text, wrong, why }`) |
+| `sim` | `sim`: `neuron`, `boundary`, `temperature`, `regression`, `knn`, `gradient`, `network`, `tokenizer`, `attention` o `topp` + sus parámetros (ver ejemplos en `src/content/units/`) |
 
-Todo ejercicio lleva `explain` (el porqué). `npm test` valida la estructura de todo el contenido y comprueba que cada simulación tenga solución.
+Todo ejercicio lleva `explain` (el porqué). Las figuras disponibles están en `src/components/Figures.jsx`. `npm test` valida la estructura de todo el contenido y comprueba que cada simulación tenga solución.

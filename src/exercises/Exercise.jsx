@@ -11,6 +11,10 @@ import { RegressionSim } from '../sims/Regression.jsx';
 import { KnnSim } from '../sims/Knn.jsx';
 import { NetworkSim } from '../sims/Network.jsx';
 import { GradientSim } from '../sims/Gradient.jsx';
+import { TokenizerSim } from '../sims/Tokenizer.jsx';
+import { AttentionSim } from '../sims/Attention.jsx';
+import { TopPSim } from '../sims/TopP.jsx';
+import { Spot } from './Spot.jsx';
 
 export const KIND_LABEL = {
   mc: 'Elige la respuesta',
@@ -20,9 +24,10 @@ export const KIND_LABEL = {
   fill: 'Completa',
   classify: 'Clasifica',
   sim: 'Laboratorio',
+  spot: 'Detecta la alucinación',
 };
 
-const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim, network: NetworkSim, gradient: GradientSim };
+const SIMS = { neuron: NeuronSim, boundary: BoundarySim, temperature: TemperatureSim, regression: RegressionSim, knn: KnnSim, network: NetworkSim, gradient: GradientSim, tokenizer: TokenizerSim, attention: AttentionSim, topp: TopPSim };
 
 /** ¿La respuesta está completa como para poder comprobarla? */
 export function isComplete(ex, v) {
@@ -41,6 +46,8 @@ export function isComplete(ex, v) {
       return Array.isArray(v) && v.length === ex.items.length && v.every((x) => x !== null);
     case 'sim':
       return true;
+    case 'spot':
+      return Array.isArray(v) && v.length > 0;
     default:
       return false;
   }
@@ -61,6 +68,8 @@ export function Exercise(props) {
       return <Match {...props} />;
     case 'classify':
       return <Classify {...props} />;
+    case 'spot':
+      return <Spot {...props} />;
     case 'sim': {
       const Sim = SIMS[ex.sim];
       return Sim ? <Sim {...props} /> : <p>Simulación no disponible.</p>;

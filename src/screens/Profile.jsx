@@ -6,6 +6,7 @@ import { masteryLevel, masteryOf } from '../lib/srs.js';
 import { resetProgress, setState } from '../lib/store.js';
 import { Icon } from '../components/Icon.jsx';
 import { Mascot } from '../components/Mascot.jsx';
+import { play } from '../lib/sound.js';
 
 const V = __APP_VERSION__;
 const DOW = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
@@ -85,7 +86,11 @@ export function Profile({ state, now }) {
 
       <section class="card">
         <h2>Ajustes</h2>
-        <p class="muted" style="margin-top:0">Tu progreso se guarda solo en este dispositivo.</p>
+        <label class="switch">
+          <span><Icon name={state.settings.sound ? 'sound' : 'mute'} width="20" height="20" style="vertical-align:-4px" /> Sonidos suaves</span>
+          <input type="checkbox" checked={!!state.settings.sound} onChange={(e) => { const on = e.currentTarget.checked; setState((s) => ({ ...s, settings: { ...s.settings, sound: on } })); play('correct', on); }} />
+        </label>
+        <p class="muted">Tu progreso se guarda solo en este dispositivo.</p>
         <button
           type="button"
           class="btn ghost block"

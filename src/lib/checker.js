@@ -2,7 +2,7 @@
 // contenido (la UI puede barajar la presentación, pero traduce antes de corregir).
 import { simSolved } from './sims.js';
 
-export const GRADED_TYPES = ['mc', 'tf', 'order', 'match', 'fill', 'classify', 'sim'];
+export const GRADED_TYPES = ['mc', 'tf', 'order', 'match', 'fill', 'classify', 'sim', 'spot'];
 
 export function normalize(s) {
   return String(s ?? '')
@@ -43,6 +43,11 @@ export function checkAnswer(ex, response) {
       );
     case 'sim':
       return simSolved(ex, response);
+    case 'spot': {
+      // response: índices de los fragmentos marcados como falsos
+      const wrong = ex.segments.map((s, i) => (s.wrong ? i : -1)).filter((i) => i >= 0);
+      return Array.isArray(response) && response.length === wrong.length && wrong.every((i) => response.includes(i));
+    }
     default:
       return false;
   }
@@ -61,6 +66,8 @@ export function correctAnswerText(ex) {
       return ex.pairs.map(([a, b]) => `${a} = ${b}`).join(' · ');
     case 'fill':
       return ex.answer;
+    case 'spot':
+      return ex.segments.filter((s) => s.wrong).map((s) => `«${s.text.trim()}»${s.why ? ` (${s.why})` : ''}`).join(' · ');
     case 'classify':
       return ex.categories
         .map((c, ci) => `${c}: ${ex.items.filter((it) => it.cat === ci).map((it) => it.text).join(', ')}`)

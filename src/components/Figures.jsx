@@ -329,6 +329,107 @@ function Backprop() {
   );
 }
 
+
+function Embeddings() {
+  const words = [
+    ['perro', 60, 50], ['gato', 92, 64], ['caballo', 70, 92],
+    ['lunes', 220, 40], ['martes', 252, 58], ['viernes', 232, 82],
+    ['París', 170, 130], ['Roma', 205, 142], ['Madrid', 150, 150],
+  ];
+  return (
+    <svg viewBox="0 0 320 175" role="img" aria-label="Mapa de embeddings: animales, días de la semana y capitales forman grupos separados">
+      <ellipse cx="78" cy="70" rx="58" ry="40" class="fvs" />
+      <ellipse cx="236" cy="60" rx="58" ry="38" class="fvs" />
+      <ellipse cx="178" cy="142" rx="62" ry="26" class="fas" />
+      {words.map(([w, x, y]) => (
+        <g>
+          <circle cx={x} cy={y} r="4" class="fv" />
+          <T x={x} y={y - 8} font-size="10">{w}</T>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function AttentionFig() {
+  const toks = ['El', 'gato', '…', 'estaba', 'cansado'];
+  const xs = [30, 90, 150, 210, 280];
+  const w = [0.05, 0.5, 0.05, 0.2, 0.2];
+  return (
+    <svg viewBox="0 0 320 120" role="img" aria-label="La palabra cansado presta más atención a gato que a las demás">
+      {xs.slice(0, 4).map((x, i) => (
+        <path d={`M280 80 Q ${(280 + x) / 2} ${80 - 30 - (280 - x) / 5} ${x} 80`} class="sv" stroke-width={1 + w[i] * 12} opacity={0.3 + w[i]} />
+      ))}
+      {toks.map((t, i) => (
+        <g>
+          <rect x={xs[i] - 28} y="82" width="56" height="26" rx="8" class={i === 4 ? 'fa' : 'fvs'} />
+          <T x={xs[i]} y="99" font-size="11" class={i === 4 ? 'd' : ''}>{t}</T>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function TransformerFig() {
+  const box = (y, t, cls = 'fvs') => (
+    <g>
+      <rect x="80" y={y} width="160" height="26" rx="8" class={cls} />
+      <T x="160" y={y + 17} font-size="11" class={cls === 'fv' ? 'w' : cls === 'fa' ? 'd' : ''}>{t}</T>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 320 220" role="img" aria-label="Transformer: tokens, embeddings más posición, bloques repetidos de atención y feed-forward, y probabilidades del siguiente token">
+      {box(186, 'tokens')}
+      {box(150, 'embeddings + posición')}
+      <rect x="64" y="46" width="192" height="94" rx="12" class="fs" />
+      {box(96, 'autoatención', 'fv')}
+      {box(58, 'red feed-forward', 'fv')}
+      <T x="282" y="98" class="m" font-size="11">× N</T>
+      {box(10, 'probabilidad del siguiente token', 'fa')}
+      <path d="M160 186 L160 176 M160 150 L160 140 M160 46 L160 36" class="si" stroke-width="2" />
+    </svg>
+  );
+}
+
+function ContextFig() {
+  const blocks = ['sistema', 'mensaje 1', 'respuesta 1', 'mensaje 2', 'documento', 'respuesta'];
+  return (
+    <svg viewBox="0 0 320 110" role="img" aria-label="Ventana de contexto: instrucciones, mensajes, documentos y respuesta deben caber dentro">
+      <rect x="40" y="20" width="270" height="52" rx="10" class="sa" stroke-width="2.5" stroke-dasharray="6 4" />
+      <T x="175" y="14" class="m" font-size="10">ventana de contexto (en tokens)</T>
+      <rect x="4" y="32" width="30" height="28" rx="6" class="fs" opacity="0.5" />
+      <T x="19" y="88" class="m" font-size="9">fuera</T>
+      {blocks.map((b, i) => (
+        <g>
+          <rect x={46 + i * 44} y="32" width="40" height="28" rx="6" class={i === 5 ? 'fa' : 'fvs'} />
+          <text x={66 + i * 44} y="50" text-anchor="middle" font-size="7.5" class={i === 5 ? 'd' : ''}>{b}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function RagFig() {
+  const step = (x, t, cls = 'fvs') => (
+    <g>
+      <rect x={x} y="40" width="70" height="40" rx="8" class={cls} />
+      <T x={x + 35} y="64" font-size="10" class={cls === 'fa' ? 'd' : cls === 'fv' ? 'w' : ''}>{t}</T>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 320 120" role="img" aria-label="RAG: pregunta, búsqueda en documentos, contexto ampliado y respuesta con citas">
+      {step(4, 'pregunta')}
+      {step(84, 'buscar docs', 'fs')}
+      {step(164, 'prompt + docs')}
+      {step(244, 'respuesta', 'fa')}
+      <path d="M74 60 L84 60 M154 60 L164 60 M234 60 L244 60" class="si" stroke-width="2" />
+      <rect x="92" y="90" width="54" height="22" rx="4" class="fs" />
+      <T x="119" y="105" class="m" font-size="9">tus documentos</T>
+      <T x="279" y="100" class="m" font-size="9">con citas</T>
+    </svg>
+  );
+}
+
 const FIGS = {
   'ai-tasks': AiTasks,
   'narrow-general': NarrowGeneral,
@@ -346,7 +447,14 @@ const FIGS = {
   activations: Activations,
   layers: Layers,
   backprop: Backprop,
+  embeddings: Embeddings,
+  attention: AttentionFig,
+  transformer: TransformerFig,
+  context: ContextFig,
+  rag: RagFig,
 };
+
+export const FIGURE_NAMES = Object.keys(FIGS);
 
 export function Figure({ name }) {
   const F = FIGS[name];

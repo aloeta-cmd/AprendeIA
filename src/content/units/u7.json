@@ -1,0 +1,727 @@
+{
+  "id": "u7",
+  "title": "Lenguaje: embeddings y transformers",
+  "lessons": [
+    {
+      "id": "u7l1",
+      "title": "Del texto a los tokens",
+      "icon": "text",
+      "summary": [
+        "Los modelos no leen letras: trocean el texto en tokens y los convierten en números (ids).",
+        "Palabras comunes suelen ser un token; palabras raras se dividen en varios trozos.",
+        "El número de tokens depende del idioma y del tokenizador."
+      ],
+      "steps": [
+        {
+          "id": "u7l1i1",
+          "type": "info",
+          "title": "Trocear el texto",
+          "body": "Un modelo de lenguaje no ve letras ni palabras, sino **tokens**: trozos de texto de un **vocabulario** fijo (decenas o cientos de miles). Cada token tiene un **id** numérico.\n\nLas palabras frecuentes suelen ser un único token; las raras se dividen en **subpalabras** («tok» + «en» + «iza» + «dor»). Así el modelo puede representar cualquier texto, incluso palabras inventadas."
+        },
+        {
+          "id": "u7l1e1",
+          "type": "sim",
+          "sim": "tokenizer",
+          "prompt": "Escribe UNA sola palabra (real o inventada) que se divida en al menos 4 tokens.",
+          "hint": "Prueba palabras largas o poco comunes, con prefijos y sufijos: «des…», «…ización», «anti…».",
+          "placeholder": "Una palabra larga…",
+          "initial": {
+            "text": "gato"
+          },
+          "goal": {
+            "minWords": 1,
+            "maxWords": 1,
+            "minTokens": 4
+          },
+          "example": "desinternacionalización",
+          "explain": "Las palabras raras o largas se descomponen en trozos conocidos. Por eso un modelo puede manejar palabras que nunca vio, aunque le cueste más tokens."
+        },
+        {
+          "id": "u7l1e2",
+          "type": "mc",
+          "prompt": "¿Por qué los tokenizadores usan subpalabras en vez de palabras completas?",
+          "options": [
+            "Para representar cualquier palabra con un vocabulario de tamaño limitado",
+            "Porque los ordenadores no pueden guardar palabras",
+            "Para que el texto ocupe menos en pantalla",
+            "Porque así el modelo no necesita entrenarse"
+          ],
+          "answer": 0,
+          "explain": "Con palabras completas harían falta millones de entradas y aun así faltarían nombres, errores o palabras nuevas. Las subpalabras combinan bien eficiencia y cobertura."
+        },
+        {
+          "id": "u7l1e3",
+          "type": "tf",
+          "statement": "Un mismo texto puede ocupar un número distinto de tokens según el idioma y el tokenizador.",
+          "answer": true,
+          "explain": "Muchos tokenizadores se entrenaron con más texto en inglés, así que otros idiomas suelen necesitar algo más de tokens para decir lo mismo."
+        },
+        {
+          "id": "u7l1e4",
+          "type": "sim",
+          "sim": "tokenizer",
+          "prompt": "Ahora al revés: escribe una frase de al menos 5 palabras que ocupe como mucho 7 tokens.",
+          "hint": "Usa palabras muy comunes y cortas: «el», «la», «es», «muy», «casa», «perro»…",
+          "placeholder": "Una frase sencilla…",
+          "initial": {
+            "text": ""
+          },
+          "goal": {
+            "minWords": 5,
+            "maxTokens": 7
+          },
+          "example": "el perro es muy grande",
+          "explain": "Las palabras frecuentes casi siempre son un solo token. El texto «raro» (nombres, tecnicismos, faltas) consume más tokens."
+        },
+        {
+          "id": "u7l1e5",
+          "type": "fill",
+          "prompt": "El conjunto de todos los tokens que conoce un modelo se llama ___.",
+          "options": [
+            "vocabulario",
+            "contexto",
+            "corpus"
+          ],
+          "answer": "vocabulario",
+          "explain": "El corpus es el texto de entrenamiento; el contexto, lo que el modelo lee en cada momento; el vocabulario, la lista de tokens posibles."
+        },
+        {
+          "id": "u7l1e6",
+          "type": "order",
+          "prompt": "Ordena lo que ocurre cuando un modelo lee tu texto.",
+          "items": [
+            "Dividir el texto en tokens",
+            "Convertir cada token en su id",
+            "Buscar el vector (embedding) de cada id",
+            "Procesar los vectores en la red"
+          ],
+          "explain": "Texto → tokens → ids → vectores. A partir de ahí todo son operaciones con números."
+        }
+      ]
+    },
+    {
+      "id": "u7l2",
+      "title": "Embeddings: palabras como vectores",
+      "icon": "dots",
+      "summary": [
+        "Un embedding es una lista de números que representa el significado de un token o un texto.",
+        "Significados parecidos quedan cerca; la similitud del coseno mide esa cercanía.",
+        "Los embeddings se aprenden durante el entrenamiento."
+      ],
+      "steps": [
+        {
+          "id": "u7l2i1",
+          "type": "info",
+          "title": "Un mapa de significados",
+          "figure": "embeddings",
+          "body": "Cada token se convierte en un **embedding**: un **vector** de cientos o miles de números. No los elige nadie a mano: se **aprenden** durante el entrenamiento.\n\nEl resultado es un «mapa» donde palabras de **significado parecido** quedan **cerca** («perro» junto a «gato»; «lunes» junto a «martes») y ciertas direcciones capturan relaciones como el género o el plural."
+        },
+        {
+          "id": "u7l2e1",
+          "type": "mc",
+          "prompt": "En un buen espacio de embeddings, ¿qué palabra estará más cerca de «perro»?",
+          "options": [
+            "gato",
+            "democracia",
+            "lunes",
+            "azul"
+          ],
+          "answer": 0,
+          "explain": "«Perro» y «gato» aparecen en contextos muy parecidos (mascotas, animales), así que sus vectores acaban siendo cercanos."
+        },
+        {
+          "id": "u7l2e2",
+          "type": "classify",
+          "prompt": "¿Cerca o lejos en el espacio de embeddings?",
+          "categories": [
+            "Cerca",
+            "Lejos"
+          ],
+          "items": [
+            {
+              "text": "«coche» y «automóvil»",
+              "cat": 0
+            },
+            {
+              "text": "«feliz» y «contento»",
+              "cat": 0
+            },
+            {
+              "text": "«tenedor» y «galaxia»",
+              "cat": 1
+            },
+            {
+              "text": "«París» y «Roma»",
+              "cat": 0
+            },
+            {
+              "text": "«volcán» y «impuesto»",
+              "cat": 1
+            }
+          ],
+          "explain": "Los sinónimos y las palabras del mismo tipo (capitales, días…) quedan cerca. Palabras sin relación quedan lejos."
+        },
+        {
+          "id": "u7l2e3",
+          "type": "mc",
+          "prompt": "La famosa analogía «rey − hombre + mujer» da un vector cercano a…",
+          "options": [
+            "reina",
+            "príncipe",
+            "hombre",
+            "castillo"
+          ],
+          "answer": 0,
+          "explain": "En embeddings clásicos como word2vec, ciertas diferencias de vectores capturan relaciones (aquí, masculino → femenino). Es aproximado, no exacto, pero muestra que el espacio tiene estructura."
+        },
+        {
+          "id": "u7l2e4",
+          "type": "tf",
+          "statement": "La similitud del coseno compara la dirección de dos vectores: vale 1 si apuntan igual y 0 si son perpendiculares.",
+          "answer": true,
+          "explain": "Es la medida más usada para comparar embeddings, por ejemplo en los buscadores semánticos y en RAG."
+        },
+        {
+          "id": "u7l2e5",
+          "type": "fill",
+          "prompt": "Un ___ es un vector de números que representa el significado de un texto.",
+          "options": [
+            "embedding",
+            "token",
+            "prompt"
+          ],
+          "answer": "embedding",
+          "explain": "Se pueden calcular embeddings de tokens, frases o documentos enteros."
+        },
+        {
+          "id": "u7l2e6",
+          "type": "mc",
+          "prompt": "Buscas «cómo arreglar un pinchazo» y el buscador encuentra «reparar la rueda de la bici», aunque no comparten palabras. ¿Por qué?",
+          "options": [
+            "Compara embeddings: los significados son cercanos",
+            "Busca palabras exactas",
+            "Por casualidad",
+            "Porque ordena alfabéticamente"
+          ],
+          "answer": 0,
+          "explain": "La búsqueda semántica compara significados (vectores), no letras. Es la base de la recuperación en RAG."
+        }
+      ]
+    },
+    {
+      "id": "u7l3",
+      "title": "Atención",
+      "icon": "eye",
+      "summary": [
+        "La atención permite que cada token mire a los demás y tome información de los más relevantes.",
+        "Los pesos de atención de cada token suman 1.",
+        "Así el modelo resuelve a qué se refiere cada palabra según el contexto."
+      ],
+      "steps": [
+        {
+          "id": "u7l3i1",
+          "type": "info",
+          "title": "¿A quién miro?",
+          "figure": "attention",
+          "body": "En «El gato no cruzó la calle porque estaba cansado», ¿quién estaba cansado? Tú lo sabes por el contexto. Los transformers lo resuelven con la **atención**:\n\nCada token calcula una **puntuación** con todos los demás (¿cuánto me importa?), las convierte en **pesos que suman 1** (con softmax) y mezcla la información de los demás según esos pesos."
+        },
+        {
+          "id": "u7l3e1",
+          "type": "sim",
+          "sim": "attention",
+          "prompt": "Explora la atención en esta frase.",
+          "question": "¿A qué palabra presta más atención «cansado»?",
+          "hint": "Toca «cansado» y mira qué palabra tiene el fondo más intenso.",
+          "query": 8,
+          "choices": [
+            1,
+            3,
+            5
+          ],
+          "goal": 1,
+          "tokens": [
+            "El",
+            "gato",
+            "no",
+            "cruzó",
+            "la",
+            "calle",
+            "porque",
+            "estaba",
+            "cansado"
+          ],
+          "weights": [
+            [
+              0.25,
+              0.519,
+              0.033,
+              0.033,
+              0.033,
+              0.033,
+              0.033,
+              0.033,
+              0.033
+            ],
+            [
+              0.274,
+              0.261,
+              0.034,
+              0.261,
+              0.034,
+              0.034,
+              0.034,
+              0.034,
+              0.034
+            ],
+            [
+              0.032,
+              0.097,
+              0.247,
+              0.464,
+              0.032,
+              0.032,
+              0.032,
+              0.032,
+              0.032
+            ],
+            [
+              0.027,
+              0.289,
+              0.168,
+              0.204,
+              0.027,
+              0.204,
+              0.027,
+              0.027,
+              0.027
+            ],
+            [
+              0.031,
+              0.031,
+              0.031,
+              0.092,
+              0.235,
+              0.487,
+              0.031,
+              0.031,
+              0.031
+            ],
+            [
+              0.032,
+              0.032,
+              0.032,
+              0.247,
+              0.314,
+              0.247,
+              0.032,
+              0.032,
+              0.032
+            ],
+            [
+              0.031,
+              0.031,
+              0.031,
+              0.334,
+              0.031,
+              0.092,
+              0.235,
+              0.184,
+              0.031
+            ],
+            [
+              0.029,
+              0.322,
+              0.029,
+              0.029,
+              0.029,
+              0.029,
+              0.087,
+              0.223,
+              0.223
+            ],
+            [
+              0.025,
+              0.452,
+              0.025,
+              0.025,
+              0.025,
+              0.025,
+              0.025,
+              0.203,
+              0.195
+            ]
+          ],
+          "explain": "«Cansado» atiende sobre todo a «gato»: un gato puede estar cansado; una calle, no. (Los pesos son ilustrativos: un modelo real tiene muchas cabezas y capas de atención.)"
+        },
+        {
+          "id": "u7l3e2",
+          "type": "sim",
+          "sim": "attention",
+          "prompt": "Cambiamos una sola palabra: «mojada».",
+          "question": "¿A qué palabra presta más atención ahora «mojada»?",
+          "hint": "Toca «mojada». ¿Qué puede estar mojada: el gato o la calle? Fíjate también en el género.",
+          "query": 8,
+          "choices": [
+            1,
+            3,
+            5
+          ],
+          "goal": 5,
+          "tokens": [
+            "El",
+            "gato",
+            "no",
+            "cruzó",
+            "la",
+            "calle",
+            "porque",
+            "estaba",
+            "mojada"
+          ],
+          "weights": [
+            [
+              0.25,
+              0.519,
+              0.033,
+              0.033,
+              0.033,
+              0.033,
+              0.033,
+              0.033,
+              0.033
+            ],
+            [
+              0.274,
+              0.261,
+              0.034,
+              0.261,
+              0.034,
+              0.034,
+              0.034,
+              0.034,
+              0.034
+            ],
+            [
+              0.032,
+              0.097,
+              0.247,
+              0.464,
+              0.032,
+              0.032,
+              0.032,
+              0.032,
+              0.032
+            ],
+            [
+              0.027,
+              0.289,
+              0.168,
+              0.204,
+              0.027,
+              0.204,
+              0.027,
+              0.027,
+              0.027
+            ],
+            [
+              0.031,
+              0.031,
+              0.031,
+              0.092,
+              0.235,
+              0.487,
+              0.031,
+              0.031,
+              0.031
+            ],
+            [
+              0.032,
+              0.032,
+              0.032,
+              0.247,
+              0.314,
+              0.247,
+              0.032,
+              0.032,
+              0.032
+            ],
+            [
+              0.031,
+              0.031,
+              0.031,
+              0.334,
+              0.031,
+              0.092,
+              0.235,
+              0.184,
+              0.031
+            ],
+            [
+              0.029,
+              0.029,
+              0.029,
+              0.029,
+              0.029,
+              0.322,
+              0.087,
+              0.223,
+              0.223
+            ],
+            [
+              0.025,
+              0.025,
+              0.025,
+              0.025,
+              0.025,
+              0.452,
+              0.025,
+              0.203,
+              0.195
+            ]
+          ],
+          "explain": "Con «mojada» (femenino), el referente pasa a ser «calle». La atención cambia con el contexto: esa flexibilidad es la clave de los transformers."
+        },
+        {
+          "id": "u7l3e3",
+          "type": "tf",
+          "statement": "Los pesos de atención de un token sobre todos los demás suman 1.",
+          "answer": true,
+          "explain": "Se obtienen con softmax, como las probabilidades. Por eso se pueden leer como «qué fracción de atención va a cada token»."
+        },
+        {
+          "id": "u7l3e4",
+          "type": "match",
+          "prompt": "En la atención, cada token produce tres vectores. Empareja.",
+          "pairs": [
+            [
+              "Consulta (query)",
+              "Lo que el token está buscando"
+            ],
+            [
+              "Clave (key)",
+              "Lo que cada token ofrece para ser encontrado"
+            ],
+            [
+              "Valor (value)",
+              "La información que se mezcla en la salida"
+            ]
+          ],
+          "explain": "La puntuación entre dos tokens es el producto de la consulta de uno con la clave del otro; luego se mezclan los valores según esos pesos."
+        },
+        {
+          "id": "u7l3e5",
+          "type": "mc",
+          "prompt": "¿Qué significa «atención multicabeza»?",
+          "options": [
+            "Varias atenciones en paralelo, cada una puede fijarse en relaciones distintas",
+            "Que el modelo tiene varias pantallas",
+            "Que varias personas revisan la respuesta",
+            "Que solo atiende a la primera palabra"
+          ],
+          "answer": 0,
+          "explain": "Una cabeza puede seguir relaciones gramaticales, otra referencias, otra posiciones cercanas… y luego se combinan."
+        }
+      ]
+    },
+    {
+      "id": "u7l4",
+      "title": "El transformer",
+      "icon": "layers",
+      "summary": [
+        "Transformer (2017): embeddings + posición + bloques de atención y red feed-forward, repetidos muchas veces.",
+        "Procesa todos los tokens en paralelo; por eso necesita codificar la posición.",
+        "Los LLM actuales son transformers de tipo decodificador: predicen el siguiente token."
+      ],
+      "steps": [
+        {
+          "id": "u7l4i1",
+          "type": "info",
+          "title": "La arquitectura que lo cambió todo",
+          "figure": "transformer",
+          "body": "El **transformer** se presentó en 2017 en el artículo «Attention Is All You Need». Su receta:\n1. **Embeddings** de los tokens + información de **posición**.\n2. Un **bloque** con **autoatención** y una pequeña **red feed-forward**.\n3. Repetir el bloque decenas de veces.\n4. Una capa final que da la probabilidad de cada token siguiente."
+        },
+        {
+          "id": "u7l4e1",
+          "type": "order",
+          "prompt": "Ordena el recorrido dentro de un transformer de texto.",
+          "items": [
+            "Tokenizar el texto",
+            "Embeddings + codificación de posición",
+            "Bloques de atención y feed-forward (repetidos)",
+            "Probabilidades del siguiente token"
+          ],
+          "explain": "Cada bloque refina la representación de cada token usando el contexto de los demás."
+        },
+        {
+          "id": "u7l4e2",
+          "type": "mc",
+          "prompt": "¿Por qué un transformer necesita codificar la posición de cada token?",
+          "options": [
+            "Porque la atención por sí sola no distingue el orden de las palabras",
+            "Para contar las palabras",
+            "Para traducir más rápido",
+            "Porque los tokens no tienen id"
+          ],
+          "answer": 0,
+          "explain": "Sin posición, «el perro muerde al hombre» y «el hombre muerde al perro» serían el mismo conjunto de tokens."
+        },
+        {
+          "id": "u7l4e3",
+          "type": "tf",
+          "statement": "A diferencia de las redes recurrentes, el transformer puede procesar todos los tokens de una secuencia en paralelo durante el entrenamiento.",
+          "answer": true,
+          "explain": "Esa paralelización en GPU permitió entrenar modelos muchísimo más grandes."
+        },
+        {
+          "id": "u7l4e4",
+          "type": "classify",
+          "prompt": "¿Codificador (entiende texto) o decodificador (genera texto token a token)?",
+          "categories": [
+            "Tipo codificador",
+            "Tipo decodificador"
+          ],
+          "items": [
+            {
+              "text": "Clasificar el sentimiento de una reseña",
+              "cat": 0
+            },
+            {
+              "text": "Un chatbot que escribe respuestas",
+              "cat": 1
+            },
+            {
+              "text": "Calcular embeddings para un buscador",
+              "cat": 0
+            },
+            {
+              "text": "Autocompletar código",
+              "cat": 1
+            }
+          ],
+          "explain": "Los codificadores (como BERT) miran toda la frase para entenderla; los decodificadores (como los LLM de chat) generan prediciendo el siguiente token."
+        },
+        {
+          "id": "u7l4e5",
+          "type": "fill",
+          "prompt": "El artículo que presentó el transformer se tituló «Attention Is All You ___».",
+          "options": [
+            "Need",
+            "Want",
+            "Read"
+          ],
+          "answer": "Need",
+          "explain": "Publicado por investigadores de Google en 2017; hoy es la base de casi todos los modelos de lenguaje."
+        },
+        {
+          "id": "u7l4e6",
+          "type": "mc",
+          "prompt": "Un decodificador, al generar, ¿puede mirar los tokens que vienen después?",
+          "options": [
+            "No: solo atiende a los tokens anteriores (atención causal)",
+            "Sí, mira toda la frase futura",
+            "Solo los fines de semana",
+            "Solo si la temperatura es alta"
+          ],
+          "answer": 0,
+          "explain": "Los tokens futuros aún no existen al generar, y durante el entrenamiento se ocultan con una máscara para que el modelo aprenda a predecirlos."
+        }
+      ]
+    },
+    {
+      "id": "u7l5",
+      "title": "Desafío: lenguaje",
+      "icon": "trophy",
+      "summary": [
+        "¡Unidad completada! Ya sabes cómo un modelo convierte el texto en números y cómo la atención usa el contexto."
+      ],
+      "steps": [
+        {
+          "id": "u7l5e1",
+          "type": "match",
+          "prompt": "Empareja.",
+          "pairs": [
+            [
+              "Token",
+              "Trozo de texto del vocabulario"
+            ],
+            [
+              "Embedding",
+              "Vector que representa un significado"
+            ],
+            [
+              "Atención",
+              "Mezcla información de los tokens relevantes"
+            ],
+            [
+              "Posición",
+              "Indica el orden de los tokens"
+            ]
+          ],
+          "explain": "Estas cuatro ideas son los ingredientes básicos de un transformer."
+        },
+        {
+          "id": "u7l5e2",
+          "type": "mc",
+          "prompt": "Dos frases tienen embeddings con similitud del coseno 0,95. ¿Qué sugiere?",
+          "options": [
+            "Que significan algo muy parecido",
+            "Que tienen las mismas letras",
+            "Que una es traducción literal",
+            "Nada"
+          ],
+          "answer": 0,
+          "explain": "Una similitud cercana a 1 indica que los vectores apuntan en la misma dirección: significado similar."
+        },
+        {
+          "id": "u7l5e3",
+          "type": "tf",
+          "statement": "Los embeddings de un modelo se escriben a mano en un diccionario.",
+          "answer": false,
+          "explain": "Se aprenden durante el entrenamiento, ajustándolos con descenso del gradiente como cualquier otro peso."
+        },
+        {
+          "id": "u7l5e4",
+          "type": "sim",
+          "sim": "tokenizer",
+          "prompt": "Reto: escribe una frase de exactamente 3 palabras que ocupe al menos 8 tokens.",
+          "hint": "Usa palabras largas o inventadas: cuanto más raras, más trozos.",
+          "placeholder": "Tres palabras…",
+          "initial": {
+            "text": ""
+          },
+          "goal": {
+            "minWords": 3,
+            "maxWords": 3,
+            "minTokens": 8
+          },
+          "example": "supercalifragilístico antiinflamatorio desinternacionalización",
+          "explain": "La longitud en tokens no es la longitud en palabras: importa mucho cuánto se parece tu texto a lo que el tokenizador vio al crearse."
+        },
+        {
+          "id": "u7l5e5",
+          "type": "mc",
+          "prompt": "En «Ana le dio el libro a Marta porque ella se lo pidió», ¿qué mecanismo ayuda al modelo a decidir a quién se refiere «ella»?",
+          "options": [
+            "La atención",
+            "La tokenización",
+            "La temperatura",
+            "La normalización"
+          ],
+          "answer": 0,
+          "explain": "La atención relaciona «ella» con los candidatos del contexto y pondera cuál encaja (aquí, Marta, que es quien pidió el libro)."
+        },
+        {
+          "id": "u7l5e6",
+          "type": "order",
+          "prompt": "Ordena estos modelos por fecha de aparición.",
+          "items": [
+            "word2vec (embeddings de palabras)",
+            "Transformer",
+            "BERT (codificador)"
+          ],
+          "explain": "word2vec en 2013, el transformer en 2017 y BERT en 2018."
+        }
+      ]
+    }
+  ]
+}

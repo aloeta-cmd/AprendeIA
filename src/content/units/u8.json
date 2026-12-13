@@ -1,0 +1,503 @@
+{
+  "id": "u8",
+  "title": "Modelos de lenguaje (LLMs)",
+  "lessons": [
+    {
+      "id": "u8l1",
+      "title": "Tokens y ventana de contexto",
+      "icon": "text",
+      "summary": [
+        "Un LLM es un transformer enorme entrenado para predecir el siguiente token.",
+        "La ventana de contexto es cuánto texto (en tokens) puede considerar a la vez.",
+        "Lo que queda fuera del contexto, el modelo no lo «ve»."
+      ],
+      "steps": [
+        {
+          "id": "u8l1i1",
+          "type": "info",
+          "title": "Grandes modelos de lenguaje",
+          "figure": "context",
+          "body": "Un **LLM** (*Large Language Model*) es un transformer con miles de millones de parámetros, **preentrenado** con enormes cantidades de texto para **predecir el siguiente token**. Después se **ajusta** (con ejemplos y valoraciones humanas) para seguir instrucciones y conversar.\n\nEn cada respuesta solo puede tener en cuenta lo que cabe en su **ventana de contexto**: tus mensajes, los suyos, documentos adjuntos… medido en **tokens**."
+        },
+        {
+          "id": "u8l1e1",
+          "type": "mc",
+          "prompt": "¿Qué es la ventana de contexto de un LLM?",
+          "options": [
+            "La cantidad máxima de tokens que puede considerar a la vez",
+            "La ventana del navegador donde se usa",
+            "El número de usuarios simultáneos",
+            "La fecha hasta la que tiene datos"
+          ],
+          "answer": 0,
+          "explain": "Incluye todo: instrucciones, historial de la conversación, documentos y la propia respuesta. La fecha de los datos es otra cosa: la fecha de corte del entrenamiento."
+        },
+        {
+          "id": "u8l1e2",
+          "type": "tf",
+          "statement": "Si una conversación es más larga que la ventana de contexto, el modelo deja de tener en cuenta lo que queda fuera.",
+          "answer": true,
+          "explain": "Las aplicaciones suelen recortar o resumir los mensajes antiguos. Por eso, en chats muy largos, el modelo puede «olvidar» detalles del principio."
+        },
+        {
+          "id": "u8l1e3",
+          "type": "sim",
+          "sim": "tokenizer",
+          "prompt": "Los LLM cobran y limitan por tokens. Escribe una pregunta de al menos 6 palabras que ocupe 10 tokens o menos.",
+          "hint": "Palabras corrientes = menos tokens. Evita nombres raros y palabras muy largas.",
+          "placeholder": "Tu pregunta…",
+          "initial": { "text": "" },
+          "goal": { "minWords": 6, "maxTokens": 10 },
+          "example": "qué tiempo hace hoy en mi ciudad",
+          "explain": "Las APIs de modelos cobran por tokens de entrada y de salida, así que escribir de forma clara y concisa también ahorra."
+        },
+        {
+          "id": "u8l1e4",
+          "type": "order",
+          "prompt": "Ordena las etapas típicas para crear un asistente de chat.",
+          "items": [
+            "Preentrenamiento: predecir el siguiente token en enormes cantidades de texto",
+            "Ajuste con instrucciones: ejemplos de preguntas y buenas respuestas",
+            "Ajuste con preferencias humanas: qué respuestas se prefieren",
+            "Uso: responder a las personas"
+          ],
+          "explain": "El preentrenamiento da conocimiento general del lenguaje; los ajustes posteriores le enseñan a ser un asistente útil y seguro."
+        },
+        {
+          "id": "u8l1e5",
+          "type": "fill",
+          "prompt": "Un modelo no sabe nada de lo ocurrido después de su fecha de ___, salvo que se le dé esa información en el contexto.",
+          "options": ["corte", "inicio", "contexto"],
+          "answer": "corte",
+          "explain": "Lo aprendido se fija al entrenar. Para datos actuales hay que dárselos (por ejemplo, con búsqueda o RAG)."
+        },
+        {
+          "id": "u8l1e6",
+          "type": "mc",
+          "prompt": "¿Por qué un LLM puede equivocarse al contar las letras de una palabra?",
+          "options": [
+            "Porque ve tokens (trozos), no letras individuales",
+            "Porque no sabe contar hasta diez",
+            "Porque la palabra está en otro idioma",
+            "Porque la temperatura es baja"
+          ],
+          "answer": 0,
+          "explain": "Una palabra puede ser un único token: el modelo no «ve» directamente sus letras. Las tareas a nivel de carácter le cuestan más."
+        }
+      ]
+    },
+    {
+      "id": "u8l2",
+      "title": "El arte del prompt",
+      "icon": "chat",
+      "summary": [
+        "Un buen prompt da contexto, una tarea clara, el formato deseado y, si ayuda, ejemplos.",
+        "Few-shot: incluir ejemplos de entrada y salida para guiar al modelo.",
+        "Pedir que razone paso a paso puede mejorar problemas de varios pasos."
+      ],
+      "steps": [
+        {
+          "id": "u8l2i1",
+          "type": "info",
+          "title": "Pedir bien",
+          "body": "El **prompt** es todo lo que le das al modelo. Un buen prompt suele incluir:\n**Contexto**: quién eres, para qué es.\n**Tarea** clara y concreta.\n**Formato** de salida (lista, tabla, JSON, extensión).\n**Ejemplos** de lo que quieres (*few-shot*).\n\nUn modelo no adivina lo que no le dices."
+        },
+        {
+          "id": "u8l2e1",
+          "type": "mc",
+          "prompt": "¿Cuál es el mejor prompt?",
+          "options": [
+            "«Resume este artículo en 3 viñetas para un público de 12 años, sin tecnicismos.»",
+            "«Resume.»",
+            "«Haz algo con este texto.»",
+            "«Artículo.»"
+          ],
+          "answer": 0,
+          "explain": "Indica tarea, extensión, formato y público. Cuanto más claro el encargo, más útil la respuesta."
+        },
+        {
+          "id": "u8l2e2",
+          "type": "classify",
+          "prompt": "¿Mejora o empeora el prompt?",
+          "categories": ["Mejora", "Empeora"],
+          "items": [
+            { "text": "Indicar el formato de salida deseado", "cat": 0 },
+            { "text": "Mezclar varias peticiones sin relación en una frase", "cat": 1 },
+            { "text": "Dar un ejemplo de respuesta ideal", "cat": 0 },
+            { "text": "Ser ambiguo para «dejarle libertad»", "cat": 1 },
+            { "text": "Explicar el contexto y el objetivo", "cat": 0 }
+          ],
+          "explain": "Claridad, contexto, formato y ejemplos. Si necesitas creatividad, dilo explícitamente en vez de ser ambiguo."
+        },
+        {
+          "id": "u8l2e3",
+          "type": "fill",
+          "prompt": "Incluir algunos ejemplos de entrada y salida en el prompt se llama prompting ___.",
+          "options": ["few-shot", "zero-shot", "random"],
+          "answer": "few-shot",
+          "explain": "*Few-shot* = pocos ejemplos. *Zero-shot* = sin ejemplos, solo la instrucción."
+        },
+        {
+          "id": "u8l2e4",
+          "type": "tf",
+          "statement": "En problemas de varios pasos (como cálculos), pedir al modelo que razone paso a paso antes de responder suele ayudar.",
+          "answer": true,
+          "explain": "Al escribir los pasos intermedios, cada token siguiente se apoya en los anteriores. Muchos modelos actuales ya lo hacen internamente."
+        },
+        {
+          "id": "u8l2e5",
+          "type": "order",
+          "prompt": "Ordena un prompt bien estructurado.",
+          "items": [
+            "Contexto: «Soy profesora de ciencias de secundaria.»",
+            "Tarea: «Crea 5 preguntas sobre fotosíntesis.»",
+            "Formato: «Opción múltiple con 4 respuestas y la correcta marcada.»",
+            "Ejemplo: «Pregunta 1: ¿Qué gas absorben las plantas? …»"
+          ],
+          "explain": "No es una regla rígida, pero este orden (contexto → tarea → formato → ejemplos) es claro y fácil de mantener."
+        },
+        {
+          "id": "u8l2e6",
+          "type": "mc",
+          "prompt": "Un mensaje de sistema (system prompt) sirve para…",
+          "options": [
+            "Fijar instrucciones generales y el comportamiento del asistente en toda la conversación",
+            "Reiniciar el ordenador",
+            "Aumentar la ventana de contexto",
+            "Desactivar la tokenización"
+          ],
+          "answer": 0,
+          "explain": "Las aplicaciones lo usan para definir el papel, el tono, las normas y las herramientas disponibles."
+        }
+      ]
+    },
+    {
+      "id": "u8l3",
+      "title": "Temperatura y top-p",
+      "icon": "flame",
+      "summary": [
+        "Temperatura: afila (baja) o aplana (alta) la distribución de probabilidades.",
+        "Top-p: solo se elige entre los tokens más probables que suman una probabilidad p.",
+        "Para precisión: valores bajos. Para variedad: valores más altos."
+      ],
+      "steps": [
+        {
+          "id": "u8l3i1",
+          "type": "info",
+          "title": "Dos mandos para el azar",
+          "figure": "next-token",
+          "body": "Tras calcular las probabilidades del siguiente token, hay que **elegir uno**. Dos ajustes controlan ese sorteo:\n**Temperatura**: reparte más o menos las probabilidades.\n**Top-p** (*nucleus sampling*): ordena los tokens de más a menos probable y se queda solo con los primeros cuya probabilidad **sumada llegue a p**. El resto queda fuera."
+        },
+        {
+          "id": "u8l3e1",
+          "type": "sim",
+          "sim": "topp",
+          "prompt": "Ajusta top-p para que solo queden 2 candidatos posibles.",
+          "hint": "Con p = 1 entran todos. Baja p poco a poco y mira cuántos quedan dentro.",
+          "context": "Mañana el día estará…",
+          "tokens": ["soleado", "nublado", "lluvioso", "ventoso", "nevado", "tormentoso"],
+          "logits": [2.2, 1.8, 1.2, 0.6, -0.5, -1.0],
+          "range": { "T": [0.1, 2] },
+          "initial": { "T": 1, "p": 1 },
+          "goal": { "min": 2, "max": 2 },
+          "explain": "Con T = 1, «soleado» tiene ~43 % y «nublado» ~29 %: juntos ~71 %. Con p entre 0,45 y 0,70 solo esos dos entran en el núcleo."
+        },
+        {
+          "id": "u8l3e2",
+          "type": "sim",
+          "sim": "topp",
+          "prompt": "Con temperatura alta aparecen opciones raras. Sin tocar la temperatura, ajusta top-p para que queden entre 3 y 4 candidatos y «tormentoso» quede fuera.",
+          "hint": "La temperatura alta aplana las probabilidades. Baja top-p hasta descartar la cola de opciones improbables.",
+          "context": "Mañana el día estará…",
+          "tokens": ["soleado", "nublado", "lluvioso", "ventoso", "nevado", "tormentoso"],
+          "logits": [2.2, 1.8, 1.2, 0.6, -0.5, -1.0],
+          "range": { "T": [0.1, 2] },
+          "initial": { "T": 1.8, "p": 1 },
+          "goal": { "min": 3, "max": 4, "exclude": 5 },
+          "explain": "Top-p corta la «cola» de tokens improbables aunque la temperatura sea alta: así se gana variedad sin que aparezcan disparates."
+        },
+        {
+          "id": "u8l3e3",
+          "type": "classify",
+          "prompt": "¿Temperatura baja o alta?",
+          "categories": ["Baja", "Alta"],
+          "items": [
+            { "text": "Extraer datos de una factura a JSON", "cat": 0 },
+            { "text": "Lluvia de ideas para nombres de una tienda", "cat": 1 },
+            { "text": "Responder preguntas sobre un manual", "cat": 0 },
+            { "text": "Escribir poemas con variaciones", "cat": 1 }
+          ],
+          "explain": "Precisión y repetibilidad → baja. Creatividad y variedad → más alta."
+        },
+        {
+          "id": "u8l3e4",
+          "type": "mc",
+          "prompt": "Con top-p = 0,9, ¿entre qué tokens se elige?",
+          "options": [
+            "Entre los más probables cuya probabilidad acumulada llega al 90 %",
+            "Entre los 9 tokens más probables",
+            "Solo el token más probable",
+            "Entre cualquier token con probabilidad superior al 90 %"
+          ],
+          "answer": 0,
+          "explain": "El número de candidatos cambia según lo segura que esté la distribución. Elegir siempre un número fijo de candidatos (k) es otra técnica: top-k."
+        },
+        {
+          "id": "u8l3e5",
+          "type": "tf",
+          "statement": "Con temperatura cercana a 0, el modelo elige casi siempre el token más probable, así que repite la misma respuesta.",
+          "answer": true,
+          "explain": "Es el muestreo casi «voraz». Útil para tareas deterministas, aunque a veces produce textos repetitivos."
+        }
+      ]
+    },
+    {
+      "id": "u8l4",
+      "title": "Detecta la alucinación",
+      "icon": "eye",
+      "summary": [
+        "Los LLM generan texto probable, no necesariamente verdadero.",
+        "Las alucinaciones suenan seguras: fechas, cifras, citas o datos inventados.",
+        "Verifica lo importante y pide fuentes que puedas comprobar."
+      ],
+      "steps": [
+        {
+          "id": "u8l4i1",
+          "type": "info",
+          "title": "Seguro… pero falso",
+          "body": "Un modelo de lenguaje aprende a producir **texto plausible**. Casi siempre lo plausible coincide con lo verdadero, pero no siempre: a veces **inventa** cifras, fechas, citas, nombres o referencias con total aplomo. Son las **alucinaciones**.\n\nJuego: en cada respuesta del asistente simulado, **toca las frases falsas**."
+        },
+        {
+          "id": "u8l4e1",
+          "type": "spot",
+          "prompt": "Encuentra el error en la respuesta.",
+          "question": "Háblame de la Torre Eiffel.",
+          "segments": [
+            { "text": "La Torre Eiffel está en París.", "wrong": false },
+            { "text": "Se inauguró en 1889 para la Exposición Universal.", "wrong": false },
+            { "text": "Mide unos 3 kilómetros de altura.", "wrong": true, "why": "mide unos 330 metros" },
+            { "text": "La construyó la empresa del ingeniero Gustave Eiffel.", "wrong": false }
+          ],
+          "explain": "La torre mide unos 330 metros (con antenas). Un error de magnitud así es típico: la frase «suena» bien, pero el dato es inventado."
+        },
+        {
+          "id": "u8l4e2",
+          "type": "spot",
+          "prompt": "Encuentra el error en la respuesta.",
+          "question": "¿Qué sabes del agua?",
+          "segments": [
+            { "text": "Al nivel del mar, el agua hierve a 100 °C.", "wrong": false },
+            { "text": "Su fórmula química es H₂O.", "wrong": false },
+            { "text": "Cada molécula tiene dos átomos de oxígeno y uno de hidrógeno.", "wrong": true, "why": "son dos de hidrógeno y uno de oxígeno" },
+            { "text": "El hielo flota porque es menos denso que el agua líquida.", "wrong": false }
+          ],
+          "explain": "H₂O: dos átomos de hidrógeno (H₂) y uno de oxígeno (O). El error contradice incluso la frase anterior: las alucinaciones pueden ser incoherentes."
+        },
+        {
+          "id": "u8l4e3",
+          "type": "spot",
+          "prompt": "Aquí puede haber más de un error. Encuéntralos todos.",
+          "question": "¿Quién fue Marie Curie?",
+          "segments": [
+            { "text": "Marie Curie nació en Varsovia.", "wrong": false },
+            { "text": "Fue la primera mujer en ganar un Premio Nobel.", "wrong": false },
+            { "text": "Ganó el Nobel de Física y el de Química.", "wrong": false },
+            { "text": "También descubrió la penicilina en 1928.", "wrong": true, "why": "fue Alexander Fleming" },
+            { "text": "Además fue la primera persona en ganar el Nobel de Matemáticas.", "wrong": true, "why": "no existe un Nobel de Matemáticas" }
+          ],
+          "explain": "La penicilina la descubrió Alexander Fleming en 1928, y no existe un Premio Nobel de Matemáticas. Mezclar datos ciertos con inventados hace que lo falso parezca creíble."
+        },
+        {
+          "id": "u8l4e4",
+          "type": "classify",
+          "prompt": "¿Ayuda a reducir el riesgo de alucinaciones?",
+          "categories": ["Ayuda", "No ayuda"],
+          "items": [
+            { "text": "Darle los documentos relevantes y pedir que responda solo con ellos", "cat": 0 },
+            { "text": "Permitirle decir «no lo sé»", "cat": 0 },
+            { "text": "Subir mucho la temperatura", "cat": 1 },
+            { "text": "Pedir citas que puedas comprobar y comprobarlas", "cat": 0 },
+            { "text": "Creerlo porque suena muy seguro", "cat": 1 }
+          ],
+          "explain": "Contexto fiable, permiso para la incertidumbre y verificación humana reducen el problema; no lo eliminan del todo."
+        },
+        {
+          "id": "u8l4e5",
+          "type": "tf",
+          "statement": "Si un modelo da una referencia bibliográfica con autores, revista y año, seguro que existe.",
+          "answer": false,
+          "explain": "Las referencias inventadas son una alucinación clásica: tienen el formato perfecto, pero el artículo no existe. Búscalas siempre."
+        }
+      ]
+    },
+    {
+      "id": "u8l5",
+      "title": "RAG, herramientas y agentes",
+      "icon": "branch",
+      "summary": [
+        "RAG: recuperar documentos relevantes y dárselos al modelo para que responda con ellos.",
+        "Herramientas: el modelo puede pedir que se ejecute una función (buscar, calcular, consultar una API).",
+        "Agente: un modelo que planifica y usa herramientas en bucle hasta cumplir un objetivo."
+      ],
+      "steps": [
+        {
+          "id": "u8l5i1",
+          "type": "info",
+          "title": "Responder con tus documentos: RAG",
+          "figure": "rag",
+          "body": "**RAG** (*Retrieval-Augmented Generation*, generación aumentada por recuperación):\n1. Tus documentos se trocean y se guardan con sus **embeddings**.\n2. Con la pregunta, se **recuperan** los fragmentos más parecidos.\n3. Se meten en el **contexto** junto a la pregunta.\n4. El modelo **responde basándose en ellos** (y puede citarlos).\n\nAsí responde con información actual o privada sin reentrenar."
+        },
+        {
+          "id": "u8l5e1",
+          "type": "order",
+          "prompt": "Ordena los pasos de RAG al recibir una pregunta.",
+          "items": [
+            "Calcular el embedding de la pregunta",
+            "Buscar los fragmentos más similares",
+            "Añadirlos al prompt junto a la pregunta",
+            "Generar la respuesta citando los fragmentos"
+          ],
+          "explain": "Recuperar → aumentar el prompt → generar. Los fragmentos se indexaron antes, una sola vez."
+        },
+        {
+          "id": "u8l5e2",
+          "type": "mc",
+          "prompt": "Una empresa quiere que su asistente responda sobre sus manuales internos, que cambian cada semana. ¿Qué es lo más práctico?",
+          "options": [
+            "RAG sobre los manuales",
+            "Reentrenar el modelo desde cero cada semana",
+            "Subir la temperatura",
+            "Escribir las respuestas a mano"
+          ],
+          "answer": 0,
+          "explain": "Con RAG basta con actualizar el índice de documentos. Reentrenar es caro y lento."
+        },
+        {
+          "id": "u8l5i2",
+          "type": "info",
+          "title": "Herramientas y agentes",
+          "body": "Un modelo puede recibir una lista de **herramientas** (funciones con su descripción): buscar en la web, hacer cálculos, consultar el tiempo… En vez de inventar, **pide** usar una; la aplicación la ejecuta y le devuelve el resultado.\n\nUn **agente** repite este ciclo —**pensar, actuar con una herramienta, observar el resultado**— hasta cumplir un objetivo de varios pasos."
+        },
+        {
+          "id": "u8l5e3",
+          "type": "order",
+          "prompt": "Ordena el bucle de un agente que debe reservar mesa en un restaurante.",
+          "items": [
+            "Entender el objetivo y planificar",
+            "Usar la herramienta de búsqueda de restaurantes",
+            "Leer los resultados y elegir uno",
+            "Usar la herramienta de reservas",
+            "Confirmar el resultado a la persona"
+          ],
+          "explain": "Planificar → actuar → observar → volver a actuar… y comprobar antes de dar por terminada la tarea."
+        },
+        {
+          "id": "u8l5e4",
+          "type": "tf",
+          "statement": "Cuando un modelo «usa una herramienta», en realidad genera una petición estructurada y es la aplicación la que ejecuta la función.",
+          "answer": true,
+          "explain": "El modelo solo produce texto (por ejemplo, un JSON con el nombre de la función y sus argumentos). La aplicación decide si la ejecuta y le devuelve el resultado."
+        },
+        {
+          "id": "u8l5e5",
+          "type": "match",
+          "prompt": "Empareja.",
+          "pairs": [
+            ["RAG", "Recupera documentos y responde con ellos"],
+            ["Herramienta", "Función externa que el modelo puede pedir"],
+            ["Agente", "Planifica y actúa en varios pasos"],
+            ["Ventana de contexto", "Lo que el modelo puede leer a la vez"]
+          ],
+          "explain": "Muchas aplicaciones combinan las tres cosas: un agente que usa la búsqueda (RAG) como una de sus herramientas."
+        },
+        {
+          "id": "u8l5e6",
+          "type": "mc",
+          "prompt": "¿Qué precaución es importante al dar a un agente herramientas que pueden hacer cambios (pagar, borrar, enviar)?",
+          "options": [
+            "Pedir confirmación humana antes de las acciones importantes",
+            "Darle todos los permisos para que vaya más rápido",
+            "Ocultarle qué hace cada herramienta",
+            "Subir la temperatura"
+          ],
+          "answer": 0,
+          "explain": "Los agentes pueden equivocarse o ser engañados por texto malicioso (inyección de prompts). Permisos mínimos y confirmación humana reducen el riesgo."
+        }
+      ]
+    },
+    {
+      "id": "u8l6",
+      "title": "Desafío: LLMs",
+      "icon": "trophy",
+      "summary": ["¡Unidad completada! Sabes cómo funcionan los LLM por dentro, cómo pedirles las cosas y cuándo desconfiar."],
+      "steps": [
+        {
+          "id": "u8l6e1",
+          "type": "spot",
+          "prompt": "Última ronda: encuentra el error.",
+          "question": "Dame tres datos de astronomía.",
+          "segments": [
+            { "text": "La Luna está a unos 384 000 km de la Tierra.", "wrong": false },
+            { "text": "La luz del Sol tarda unos 8 minutos en llegar a la Tierra.", "wrong": false },
+            { "text": "La Gran Muralla China se ve a simple vista desde la Luna.", "wrong": true, "why": "es un mito: no se distingue" }
+          ],
+          "explain": "Es un mito muy repetido, y por eso un modelo puede reproducirlo: aprende lo que aparece mucho en los textos, sea cierto o no."
+        },
+        {
+          "id": "u8l6e2",
+          "type": "spot",
+          "prompt": "Encuentra el error.",
+          "question": "¿Qué es Python?",
+          "segments": [
+            { "text": "Python es un lenguaje de programación creado por Guido van Rossum.", "wrong": false },
+            { "text": "Su primera versión pública apareció en 1991.", "wrong": false },
+            { "text": "Su nombre viene de una serpiente pitón que Guido tenía como mascota.", "wrong": true, "why": "viene del grupo cómico Monty Python" },
+            { "text": "Hoy es muy usado en ciencia de datos e inteligencia artificial.", "wrong": false }
+          ],
+          "explain": "El nombre homenajea a Monty Python, el grupo de humor británico. La «explicación» de la mascota es una invención plausible."
+        },
+        {
+          "id": "u8l6e3",
+          "type": "mc",
+          "prompt": "Quieres que un asistente responda sobre la normativa de tu empresa con citas exactas. ¿Qué combinación es mejor?",
+          "options": [
+            "RAG con los documentos + temperatura baja + pedir que cite la fuente",
+            "Temperatura alta y sin documentos",
+            "Un prompt de una palabra",
+            "Que invente si no sabe"
+          ],
+          "answer": 0,
+          "explain": "Contexto fiable, poca aleatoriedad y citas verificables: la receta para respuestas fieles."
+        },
+        {
+          "id": "u8l6e4",
+          "type": "fill",
+          "prompt": "La técnica de recuperar documentos y añadirlos al contexto se llama ___.",
+          "options": ["RAG", "top-p", "few-shot"],
+          "answer": "RAG",
+          "explain": "Retrieval-Augmented Generation: generación aumentada por recuperación."
+        },
+        {
+          "id": "u8l6e5",
+          "type": "classify",
+          "prompt": "¿Lo controla el prompt o la configuración de muestreo?",
+          "categories": ["Prompt", "Muestreo"],
+          "items": [
+            { "text": "El formato de la respuesta", "cat": 0 },
+            { "text": "La temperatura", "cat": 1 },
+            { "text": "Los ejemplos few-shot", "cat": 0 },
+            { "text": "El top-p", "cat": 1 }
+          ],
+          "explain": "El prompt dice qué hacer; los parámetros de muestreo, cuánto azar usar al elegir cada token."
+        },
+        {
+          "id": "u8l6e6",
+          "type": "tf",
+          "statement": "Un LLM entrenado hasta cierta fecha puede responder sobre noticias de ayer si se le dan en el contexto.",
+          "answer": true,
+          "explain": "Lo que está en el contexto sí lo puede usar. Por eso la búsqueda y RAG amplían tanto lo que un modelo puede hacer."
+        }
+      ]
+    }
+  ]
+}

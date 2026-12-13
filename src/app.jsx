@@ -9,6 +9,7 @@ import { PathMap } from './screens/PathMap.jsx';
 import { LessonPlayer } from './screens/LessonPlayer.jsx';
 import { Review } from './screens/Review.jsx';
 import { Profile } from './screens/Profile.jsx';
+import { Stats } from './screens/Stats.jsx';
 
 function TopBar({ state, now }) {
   const streak = currentStreak(state.streak, dayKey(now));
@@ -35,6 +36,7 @@ function TabBar({ path, due }) {
   const tabs = [
     ['/', 'map', 'Ruta'],
     ['/repaso', 'loop', 'Repaso'],
+    ['/progreso', 'chart', 'Progreso'],
     ['/perfil', 'user', 'Perfil'],
   ];
   return (
@@ -83,6 +85,7 @@ export function App() {
   const due = dueIds(state.cards, now).length;
   let screen;
   if (path === '/repaso') screen = <Review />;
+  else if (path === '/progreso') screen = <Stats state={state} now={now} />;
   else if (path === '/perfil') screen = <Profile state={state} now={now} />;
   else screen = <PathMap state={state} now={now} />;
 

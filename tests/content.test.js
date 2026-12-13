@@ -4,6 +4,7 @@ import { allLessons, isLessonUnlocked, units } from '../src/content/index.js';
 import { checkAnswer } from '../src/lib/checker.js';
 import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
 import { gdStep, initNet, loss, step } from '../src/lib/nn.js';
+import { FIGURE_NAMES } from '../src/components/Figures.jsx';
 
 const steps = allLessons.flatMap((l) => l.steps.map((s) => ({ ...s, lesson: l.id })));
 
@@ -50,6 +51,16 @@ function solveSim(s) {
         if (simSolved(s, { w, steps })) return { w, steps, lr };
       }
     }
+  }
+  if (s.sim === 'tokenizer') return simSolved(s, { text: s.example }) ? { text: s.example } : null;
+  if (s.sim === 'attention') return simSolved(s, { pick: s.goal }) ? { pick: s.goal } : null;
+  if (s.sim === 'topp') {
+    for (let T = s.range.T[0]; T <= s.range.T[1] + 1e-9; T += 0.1)
+      for (let p = 0.1; p <= 1 + 1e-9; p += 0.05) {
+        // la segunda variante pide no tocar la temperatura: probamos primero con la inicial
+        const st = { T: s.initial.T, p: Math.round(p * 100) / 100 };
+        if (simSolved(s, st)) return st;
+      }
   }
   if (s.sim === 'knn') {
     for (const k of s.ks) if (simSolved(s, { k })) return { k };
@@ -107,7 +118,21 @@ describe('contenido', () => {
         // cada categoría tiene al menos un ejemplo
         s.categories.forEach((_, ci) => expect(s.items.some((it) => it.cat === ci)).toBe(true));
         break;
+      case 'spot':
+        expect(s.segments.length).toBeGreaterThanOrEqual(3);
+        expect(s.segments.some((x) => x.wrong)).toBe(true);
+        expect(s.segments.some((x) => !x.wrong)).toBe(true);
+        for (const x of s.segments.filter((y) => y.wrong)) expect(x.why, 'cada error explica por qué').toBeTruthy();
+        expect(checkAnswer(s, s.segments.map((x, i) => (x.wrong ? i : -1)).filter((i) => i >= 0))).toBe(true);
+        break;
       case 'sim': {
+        if (s.sim === 'attention') {
+          for (const r of s.weights) expect(r.reduce((a, b) => a + b)).toBeCloseTo(1, 2);
+          expect(s.weights).toHaveLength(s.tokens.length);
+          const row = s.weights[s.query];
+          const best = s.choices.reduce((a, b) => (row[b] > row[a] ? b : a));
+          expect(best, 'la respuesta es la palabra con más atención').toBe(s.goal);
+        }
         const sol = solveSim(s);
         expect(sol, 'la simulación debe tener solución con los controles disponibles').not.toBeNull();
         expect(simSolved(s, s.initial), 'no debe empezar resuelta').toBe(false);
@@ -117,6 +142,9 @@ describe('contenido', () => {
       default:
         throw new Error(`tipo desconocido: ${s.type}`);
     }
+  });
+  it('todas las figuras referenciadas existen', () => {
+    for (const s of steps.filter((x) => x.figure)) expect(FIGURE_NAMES, s.id).toContain(s.figure);
   });
   it('desbloqueo secuencial', () => {
     expect(isLessonUnlocked(allLessons[0].id, {})).toBe(true);
