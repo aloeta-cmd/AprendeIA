@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "pcu1",
+  "title": "Argumentos y falacias",
+  "subtitle": "Cómo se razona bien (y cómo se razona mal)",
+  "badge": "Lógica afilada",
+  "lessons": [
+    {
+      "id": "pcu1l1",
+      "title": "Anatomía de un argumento",
+      "icon": "chat",
+      "summary": [
+        "Un argumento tiene premisas (razones) y una conclusión.",
+        "Es válido si la conclusión se sigue necesariamente de las premisas.",
+        "Es sólido si además todas sus premisas son verdaderas."
+      ],
+      "steps": [
+        {
+          "id": "pcu1l1i1",
+          "type": "info",
+          "title": "Premisas y conclusión",
+          "body": "Un **argumento** intenta apoyar una afirmación (la **conclusión**) con razones (las **premisas**).\n\nPalabras que suelen anunciar la conclusión: «por lo tanto», «así que», «luego». Y las que anuncian una premisa: «porque», «ya que», «dado que».\n\n- Un argumento es **válido** si, *en caso* de que las premisas fueran verdaderas, la conclusión tendría que serlo también.\n- Es **sólido** si es válido **y** sus premisas son realmente verdaderas."
+        },
+        {
+          "id": "pcu1l1e1",
+          "type": "mc",
+          "prompt": "«Llovió toda la noche, así que el partido de hoy se suspenderá.» ¿Cuál es la conclusión?",
+          "options": ["El partido de hoy se suspenderá", "Llovió toda la noche", "«Así que»", "No tiene conclusión"],
+          "answer": 0,
+          "explain": "«Así que» anuncia la conclusión: que el partido se suspenderá. Que lloviera toda la noche es la premisa que la apoya."
+        },
+        {
+          "id": "pcu1l1e2",
+          "type": "classify",
+          "prompt": "«Todos los mamíferos tienen pulmones. Las ballenas son mamíferos. Por lo tanto, las ballenas tienen pulmones.» ¿Premisa o conclusión?",
+          "categories": ["Premisa", "Conclusión"],
+          "items": [
+            {
+              "text": "Todos los mamíferos tienen pulmones",
+              "cat": 0
+            },
+            {
+              "text": "Las ballenas son mamíferos",
+              "cat": 0
+            },
+            {
+              "text": "Las ballenas tienen pulmones",
+              "cat": 1
+            }
+          ],
+          "explain": "Las dos primeras frases son razones; «por lo tanto» introduce lo que se concluye de ellas."
+        },
+        {
+          "id": "pcu1l1e3",
+          "type": "tf",
+          "statement": "«Todos los peces vuelan. Nemo es un pez. Luego Nemo vuela.» Este argumento es válido.",
+          "answer": true,
+          "explain": "Es válido: si las premisas fueran verdaderas, la conclusión también lo sería. Pero no es sólido, porque la primera premisa es falsa. La validez mira la forma; la solidez, también la verdad de las premisas."
+        },
+        {
+          "id": "pcu1l1i2",
+          "type": "info",
+          "title": "Una conclusión verdadera no basta",
+          "body": "«Si llueve, el suelo se moja. El suelo está mojado. Luego, llovió.»\n\nParece razonable, pero es **inválido**: el suelo pudo mojarse por un aspersor o por alguien que lo fregó. Esta forma se llama **afirmar el consecuente**.\n\nLa conclusión puede ser verdadera por casualidad, pero las premisas **no la garantizan**. Al evaluar un argumento, pregúntate: ¿hay alguna forma de que las premisas sean ciertas y la conclusión falsa?"
+        },
+        {
+          "id": "pcu1l1e4",
+          "type": "mc",
+          "prompt": "«Si estudio, apruebo. Aprobé. Por lo tanto, estudié.» ¿Qué le pasa a este razonamiento?",
+          "options": ["Es inválido: pude aprobar por otro motivo", "Es válido y sólido", "Es válido porque la conclusión es cierta", "No tiene premisas"],
+          "answer": 0,
+          "explain": "Es la misma forma que el ejemplo del suelo mojado: afirmar el consecuente. Las premisas pueden ser ciertas (por ejemplo, el examen era muy fácil) sin que hayas estudiado."
+        },
+        {
+          "id": "pcu1l1e5",
+          "type": "match",
+          "prompt": "Empareja cada término con su definición.",
+          "pairs": [
+            ["Premisa", "Razón que apoya la conclusión"],
+            ["Conclusión", "Lo que se quiere demostrar"],
+            ["Válido", "La conclusión se sigue necesariamente de las premisas"],
+            ["Sólido", "Válido y con premisas verdaderas"]
+          ],
+          "explain": "Distinguir validez y solidez te permite criticar un argumento de dos maneras: atacando su forma o atacando sus premisas."
+        },
+        {
+          "id": "pcu1l1e6",
+          "type": "fill",
+          "prompt": "Un argumento válido con alguna premisa falsa no es ___.",
+          "options": ["sólido", "válido", "un argumento"],
+          "answer": "sólido",
+          "explain": "Sigue siendo válido (su forma es correcta), pero no es sólido, así que no garantiza que la conclusión sea verdadera."
+        },
+        {
+          "id": "pcu1l1e7",
+          "type": "classify",
+          "prompt": "¿Forma válida o inválida?",
+          "categories": ["Válida", "Inválida"],
+          "items": [
+            {
+              "text": "Todos los A son B; x es A; luego x es B",
+              "cat": 0
+            },
+            {
+              "text": "Si p, entonces q; p; luego q",
+              "cat": 0
+            },
+            {
+              "text": "Si p, entonces q; q; luego p",
+              "cat": 1
+            },
+            {
+              "text": "Algunos A son B; x es A; luego x es B",
+              "cat": 1
+            }
+          ],
+          "explain": "Las dos primeras garantizan la conclusión. «Si p, entonces q; q; luego p» es afirmar el consecuente, y que «algunos» A sean B no dice nada de un A concreto."
+        }
+      ]
+    },
+    {
+      "id": "pcu1l2",
+      "title": "Falacias frecuentes",
+      "icon": "eye",
+      "summary": [
+        "Una falacia es un razonamiento que parece convincente pero no sostiene su conclusión.",
+        "Ad hominem, hombre de paja, falso dilema, pendiente resbaladiza, popularidad y autoridad irrelevante son de las más comunes.",
+        "Detectar una falacia no demuestra que la conclusión sea falsa."
+      ],
+      "steps": [
+        {
+          "id": "pcu1l2i1",
+          "type": "info",
+          "title": "Trampas que parecen razones",
+          "body": "Una **falacia** es un razonamiento que parece convincente pero no sostiene su conclusión. Algunas de las más comunes:\n\n- **Ad hominem**: atacar a la persona en lugar de a su argumento.\n- **Hombre de paja**: deformar la postura del otro para que sea más fácil de atacar.\n- **Falso dilema**: presentar solo dos opciones cuando hay más.\n- **Pendiente resbaladiza**: afirmar, sin pruebas, que un paso llevará a una cadena de desastres.\n- **Apelación a la popularidad**: «mucha gente lo cree, así que es verdad».\n- **Autoridad irrelevante**: citar a alguien famoso o experto en *otro* campo."
+        },
+        {
+          "id": "pcu1l2e1",
+          "type": "match",
+          "prompt": "Empareja cada falacia con su ejemplo.",
+          "pairs": [
+            ["Ad hominem", "«No le hagas caso: ni siquiera terminó la carrera.»"],
+            ["Hombre de paja", "«¿Quieres menos coches en el centro? O sea, quieres prohibir los coches.»"],
+            ["Falso dilema", "«O estás conmigo o estás contra mí.»"],
+            ["Apelación a la popularidad", "«Millones de personas lo usan, así que funciona.»"]
+          ],
+          "explain": "En cada caso la frase parece una razón, pero no aporta pruebas sobre la cuestión de fondo."
+        },
+        {
+          "id": "pcu1l2e2",
+          "type": "mc",
+          "prompt": "«Si permitimos llegar cinco minutos tarde, pronto nadie vendrá a trabajar.» ¿Qué falacia es?",
+          "options": ["Pendiente resbaladiza", "Ad hominem", "Hombre de paja", "Falso dilema"],
+          "answer": 0,
+          "explain": "Encadena consecuencias cada vez peores sin mostrar por qué un paso llevaría necesariamente al siguiente."
+        },
+        {
+          "id": "pcu1l2e3",
+          "type": "spot",
+          "prompt": "Encuentra las frases con falacias.",
+          "kindLabel": "Detecta la falacia",
+          "who": "Comentario en un foro vecinal",
+          "groupLabel": "Comentario: toca las frases con falacias",
+          "spotHint": "Toca las frases que razonan mal; deja las que aportan datos o razones.",
+          "question": "Debate: ¿debería la ciudad ampliar los carriles bici?",
+          "segments": [
+            {
+              "text": "Según los conteos del ayuntamiento, hay un 20 % más de ciclistas que hace dos años.",
+              "wrong": false
+            },
+            {
+              "text": "Quien lo propone ni siquiera tiene coche, así que no sabe de lo que habla.",
+              "wrong": true,
+              "why": "Ad hominem: ataca a la persona en lugar de a su propuesta."
+            },
+            {
+              "text": "O ampliamos los carriles bici o la ciudad colapsará de tráfico.",
+              "wrong": true,
+              "why": "Falso dilema: hay más opciones, como mejorar el transporte público."
+            },
+            {
+              "text": "Habría que estudiar cómo afectaría al reparto de mercancías.",
+              "wrong": false
+            },
+            {
+              "text": "Todo el mundo sabe que las bicis son peligrosas.",
+              "wrong": true,
+              "why": "Apelación a la popularidad: que «todo el mundo lo sepa» no es una prueba."
+            }
+          ],
+          "explain": "Los datos de los conteos y la pregunta sobre el reparto aportan algo que se puede comprobar o estudiar. Las otras tres frases intentan convencer sin pruebas."
+        },
+        {
+          "id": "pcu1l2e4",
+          "type": "tf",
+          "statement": "Si un argumento contiene una falacia, su conclusión es falsa.",
+          "answer": false,
+          "explain": "Solo demuestra que ese argumento no la sostiene. La conclusión puede ser verdadera por otras razones. Rechazarla solo por eso es, a su vez, un error conocido como «falacia de la falacia»."
+        },
+        {
+          "id": "pcu1l2e5",
+          "type": "mc",
+          "prompt": "Un actor famoso recomienda un tratamiento médico en un anuncio. ¿Por qué es un argumento débil?",
+          "options": [
+            "Es una autoridad fuera de su campo",
+            "Porque los actores siempre mienten",
+            "Porque ataca a una persona",
+            "No es débil: si es famoso, sabe"
+          ],
+          "answer": 0,
+          "explain": "La fama no da conocimiento médico. Lo que importa son las pruebas (por ejemplo, ensayos clínicos) y la opinión de especialistas del área. Decir que «los actores siempre mienten» sería un ad hominem."
+        },
+        {
+          "id": "pcu1l2e6",
+          "type": "classify",
+          "prompt": "¿Falacia o crítica razonable?",
+          "categories": ["Falacia", "Razonable"],
+          "items": [
+            {
+              "text": "«Este método funciona: lo usan todos mis amigos.»",
+              "cat": 0
+            },
+            {
+              "text": "«Si no te gusta esta propuesta, es que no te importa el medio ambiente.»",
+              "cat": 0
+            },
+            {
+              "text": "«El estudio tenía solo 12 participantes; sus resultados son poco fiables.»",
+              "cat": 1
+            },
+            {
+              "text": "«El fabricante pagó el estudio; conviene buscar estudios independientes.»",
+              "cat": 1
+            }
+          ],
+          "explain": "Las dos primeras son popularidad y falso dilema. Señalar una muestra pequeña o un conflicto de interés es razonable: no descarta la conclusión, pero pide más pruebas."
+        },
+        {
+          "id": "pcu1l2e7",
+          "type": "fill",
+          "prompt": "Deformar la postura de alguien para atacarla con más facilidad es la falacia del ___.",
+          "options": ["hombre de paja", "falso dilema", "ad hominem"],
+          "answer": "hombre de paja",
+          "explain": "Se ataca a un «muñeco» que se parece a la postura original pero es más fácil de derribar. Para evitarla, resume la postura del otro de forma que la otra persona la acepte."
+        }
+      ]
+    }
+  ]
+}

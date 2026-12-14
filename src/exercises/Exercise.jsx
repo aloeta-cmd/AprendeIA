@@ -24,6 +24,8 @@ import { ConvolutionSim } from '../sims/Convolution.jsx';
 import { DiffusionSim } from '../sims/Diffusion.jsx';
 import { FairnessSim } from '../sims/Fairness.jsx';
 import { ApiCostSim } from '../sims/ApiCost.jsx';
+import { CompoundSim } from '../sims/Compound.jsx';
+import { BaseRateSim } from '../sims/BaseRate.jsx';
 
 /** Etiqueta de cada tipo de ejercicio en el idioma activo. */
 export const KIND_LABEL = () => Object.fromEntries(GRADED_TYPES.map((k) => [k, t(`kind.${k}`)]));
@@ -46,6 +48,8 @@ const SIMS = {
   diffusion: DiffusionSim,
   fairness: FairnessSim,
   apicost: ApiCostSim,
+  compound: CompoundSim,
+  baserate: BaseRateSim,
 };
 /** Simulaciones registradas (deben coincidir con el esquema de contenido). */
 export const SIM_NAMES = Object.keys(SIMS);

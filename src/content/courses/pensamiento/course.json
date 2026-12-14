@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/course.schema.json",
+  "id": "pensamiento",
+  "idPrefix": "pc",
+  "hue": 20,
+  "icon": "search",
+  "title": {
+    "es": "Pensamiento crítico",
+    "en": "Critical thinking"
+  },
+  "tagline": {
+    "es": "Argumentos, falacias, causas y probabilidades sin trampas",
+    "en": "Arguments, fallacies, causes and probabilities without traps"
+  },
+  "units": [
+    {
+      "id": "pcu1",
+      "hue": 20
+    },
+    {
+      "id": "pcu2",
+      "hue": 280
+    }
+  ]
+}

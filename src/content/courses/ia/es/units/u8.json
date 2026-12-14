@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u8",
   "title": "Modelos de lenguaje (LLMs)",
   "subtitle": "Tokens, contexto, prompting, temperatura, RAG y agentes",
+  "badge": "Diálogo con modelos",
   "lessons": [
     {
       "id": "u8l1",

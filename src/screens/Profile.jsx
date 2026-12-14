@@ -1,14 +1,15 @@
 // Perfil: nivel, racha, meta diaria, dominio por unidad, logros, ajustes (sonido, idioma) y versión.
-import { gradedIdsOfUnit, units } from '../content/index.js';
-import { ACHIEVEMENTS, achDesc, achTitle } from '../lib/achievements.js';
+import { getCourse, gradedIdsOfUnit, unitsOf } from '../content/index.js';
+import { achievementsFor, achDesc, achTitle } from '../lib/achievements.js';
 import { currentStreak, DAILY_GOALS, dayKey, playerLevel } from '../lib/scoring.js';
 import { masteryLevel, masteryOf } from '../lib/srs.js';
 import { resetProgress, setState } from '../lib/store.js';
-import { lang, t } from '../i18n/index.js';
+import { BRAND, lang, t } from '../i18n/index.js';
 import { LOCALES, setLocale } from '../i18n/locale.js';
 import { useState } from 'preact/hooks';
 import { getThemePref, setThemePref, THEMES } from '../lib/theme.js';
 import { Icon } from '../components/Icon.jsx';
+import { ReminderSettings } from '../components/ReminderSettings.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Mascot } from '../components/Mascot.jsx';
 import { play } from '../lib/sound.js';
@@ -91,7 +92,8 @@ export function Profile({ state, now }) {
 
       <section class="card" aria-labelledby="h-mastery">
         <h2 id="h-mastery">{t('profile.mastery')}</h2>
-        {units
+        <p class="muted course-of">{getCourse(state.currentCourse)?.title}</p>
+        {unitsOf(state.currentCourse)
           .filter((u) => u.ready)
           .map((u) => {
             const m = masteryOf(state.cards, gradedIdsOfUnit(u.id));
@@ -121,8 +123,9 @@ export function Profile({ state, now }) {
 
       <section aria-labelledby="h-ach">
         <h2 id="h-ach">{t('profile.achievements')}</h2>
+        <p class="muted course-of">{t('profile.achScope', { course: getCourse(state.currentCourse)?.title })}</p>
         <div class="grid-ach">
-          {ACHIEVEMENTS.map((a) => {
+          {achievementsFor(state.currentCourse).map((a) => {
             const got = !!state.achievements[a.id];
             return (
               <div class={`ach ${got ? '' : 'locked'}`}>
@@ -135,6 +138,8 @@ export function Profile({ state, now }) {
           })}
         </div>
       </section>
+
+      <ReminderSettings state={state} />
 
       <section class="card" aria-labelledby="h-settings">
         <h2 id="h-settings">{t('profile.settings')}</h2>
@@ -180,7 +185,7 @@ export function Profile({ state, now }) {
       </section>
 
       <p class="version">
-        AprendeIA {V.version} · {V.commit} · {V.date}
+        {BRAND.name} {V.version} · {V.commit} · {V.date}
       </p>
     </div>
   );

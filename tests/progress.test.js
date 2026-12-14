@@ -43,3 +43,54 @@ describe('estadísticas y repaso', () => {
     expect(s.cards.b.box).toBe(0);
   });
 });
+
+describe('migración del progreso v1 → v2 (cursos)', () => {
+  // Estado real de la v1.0 (un solo curso), tal como estaba guardado en localStorage.
+  const v1 = {
+    v: 1,
+    xp: 640,
+    xpByDay: { '2026-12-12': 90, '2026-12-13': 50 },
+    dailyGoal: 40,
+    streak: { count: 2, best: 5, lastDay: '2026-12-13' },
+    hearts: { hearts: 3, lastRegen: 1 },
+    completed: { u1l1: { bestAccuracy: 1, times: 2 }, u1l2: { bestAccuracy: 0.8, times: 1 } },
+    cards: { u1l1e1: { box: 2, due: 5, seen: 3, lapses: 0 } },
+    achievements: { 'first-lesson': 10, course: 99, 'unit-u1': 50 },
+    stats: { perfectLessons: 3, simsSolved: 4, reviews: 1, goalsMet: 2, lessons: 7, answered: 40, firstTryCorrect: 33 },
+    settings: { sound: true },
+    onboarded: true,
+    placement: { unit: 'u3', at: 7 },
+  };
+  const m = migrate(structuredClone(v1), now);
+  it('conserva todo el progreso', () => {
+    expect(m.xp).toBe(640);
+    expect(m.xpByDay).toEqual(v1.xpByDay);
+    expect(m.dailyGoal).toBe(40);
+    expect(m.streak).toEqual(v1.streak);
+    expect(m.hearts).toEqual(v1.hearts);
+    expect(m.completed).toEqual(v1.completed);
+    expect(m.cards).toEqual(v1.cards);
+    expect(m.stats).toEqual(v1.stats);
+    expect(m.settings.sound).toBe(true);
+    expect(m.onboarded).toBe(true);
+  });
+  it('lo asigna al curso de IA', () => {
+    expect(m.v).toBe(2);
+    expect(m.currentCourse).toBe('ia');
+    expect(m.placements).toEqual({ ia: { unit: 'u3', at: 7 } });
+    expect('placement' in m).toBe(false);
+  });
+  it('renombra el logro de curso completado sin perder la fecha', () => {
+    expect(m.achievements).toEqual({ 'first-lesson': 10, 'course-ia': 99, 'unit-u1': 50 });
+  });
+  it('añade la configuración nueva con valores por defecto', () => {
+    expect(m.settings.reminder).toEqual({ enabled: false, time: '20:00' });
+  });
+  it('es idempotente: migrar un estado v2 no lo cambia', () => {
+    expect(migrate(structuredClone(m), now)).toEqual(m);
+  });
+  it('un estado v1 sin nivel asignado queda sin niveles', () => {
+    const { placement: _p, ...noPlacement } = v1;
+    expect(migrate(noPlacement, now).placements).toEqual({});
+  });
+});

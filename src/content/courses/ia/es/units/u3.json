@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u3",
   "title": "Regresión y clasificación",
   "subtitle": "Predecir números y categorías",
+  "badge": "Trazos rectos",
   "lessons": [
     {
       "id": "u3l1",

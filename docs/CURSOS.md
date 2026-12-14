@@ -1,0 +1,95 @@
+# Cómo añadir un curso
+
+Un **curso** es un conjunto de unidades sobre un tema («Inteligencia Artificial», «Finanzas personales», «Pensamiento crítico»…). La XP, la racha, la energía, la meta diaria y el repaso espaciado son **globales**. El progreso del mapa, la prueba de nivel y los logros de unidad y de curso son **de cada curso**.
+
+No hace falta tocar código: un curso son archivos JSON validados por esquema.
+
+## 1. Crea la carpeta del curso
+
+```
+src/content/courses/<id>/
+├── course.json
+└── es/units/
+    ├── <prefijo>u1.json
+    └── <prefijo>u2.json
+```
+
+`course.json`:
+
+```json
+{
+  "$schema": "../../schema/course.schema.json",
+  "id": "cocina",
+  "idPrefix": "coc",
+  "hue": 12,
+  "icon": "flask",
+  "title": { "es": "Ciencia en la cocina", "en": "Kitchen science" },
+  "tagline": { "es": "Por qué el pan sube y el huevo cuaja", "en": "Why bread rises and eggs set" },
+  "units": [
+    { "id": "cocu1", "hue": 12 },
+    { "id": "cocu2", "hue": 40 }
+  ]
+}
+```
+
+- **`id`**: identificador estable del curso. Va en el progreso guardado: no lo cambies después de publicarlo.
+- **`idPrefix`**: prefijo de **todos** los ids de unidades, lecciones y pasos del curso (`cocu1`, `cocu1l2`, `cocu1l2e3`). Tiene que ser único: los ids de todos los cursos conviven en el mismo progreso. Solo el curso de IA, que es el original, no tiene prefijo.
+- **`hue`**: tono (0–360) del color del curso; cada unidad tiene el suyo para el mapa.
+- **`icon`**: un nombre de `src/components/Icon.jsx` (`ICON_NAMES`).
+- **`title`** y **`tagline`**: un texto, o un texto por idioma. Si falta un idioma, se usa el español.
+
+## 2. Escribe las unidades
+
+Cada unidad sigue `src/content/schema/unit.schema.json`, como las del curso de IA:
+
+```json
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "cocu1",
+  "title": "La química del horno",
+  "subtitle": "Calor, azúcares y proteínas",
+  "badge": "Maestro panadero",
+  "lessons": [ … ]
+}
+```
+
+- **`badge`** es el nombre del logro que se gana al terminar la unidad.
+- Los tipos de paso y sus campos están en [ARQUITECTURA.md](ARQUITECTURA.md#tipos-de-paso). Cada lección necesita un resumen y **al menos 5 ejercicios corregibles**, y todo ejercicio lleva `explain` (el porqué).
+- Puedes usar cualquier simulación existente o crear una nueva (ver «Cómo añadir una simulación» en ARQUITECTURA.md). Las de los cursos cortos son `compound` (interés compuesto) y `baserate` (tasa base).
+
+## 3. Regístralo en el catálogo
+
+Añade el id a `courses` en `src/content/catalog.json`, en el orden en que quieras que aparezca:
+
+```json
+{ "courses": ["ia", "finanzas", "pensamiento", "cocina"] }
+```
+
+## 4. Comprueba
+
+```sh
+npm test
+```
+
+Las pruebas validan, entre otras cosas, que:
+
+- el curso y sus unidades cumplen su esquema y cada unidad listada existe en español;
+- los ids empiezan por el prefijo del curso y no chocan con los de otros cursos;
+- las lecciones tienen resumen, al menos 5 ejercicios y explicaciones;
+- cada simulación **tiene solución** con sus controles y no empieza resuelta;
+- las traducciones (si las hay) tienen la misma estructura que el original.
+
+Con eso, el curso aparece en el selector (pestaña «Camino» → «Cambiar»), en la bienvenida, con su logro por unidad y su logro «Maestría: <curso>».
+
+## Rigor del contenido
+
+Antes de publicar, revisa:
+
+- **Corrección**: cada afirmación es verificable; los números de los ejemplos y las simulaciones están calculados (mejor con una prueba, como `tests/newsims.test.js`).
+- **Una sola respuesta correcta**: las demás opciones son plausibles pero claramente incorrectas; evita los ejercicios de ordenar con orden discutible.
+- **El porqué**: `explain` dice por qué la correcta lo es y, si hace falta, por qué falla la trampa más tentadora.
+- **Temas sensibles** (salud, dinero, derecho): aclara que es contenido educativo y no asesoría personalizada.
+
+## Marca
+
+El nombre, la mascota, los colores del manifiesto y la ruta de publicación están en `brand.config.json`, en la raíz. Los textos de la interfaz usan `{brand}` y `{mascot}`, así que cambiar la marca no exige tocar las traducciones.

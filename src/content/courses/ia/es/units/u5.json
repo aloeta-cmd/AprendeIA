@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u5",
   "title": "Entrenamiento",
   "subtitle": "Pérdida, gradiente y sobreajuste",
+  "badge": "Paciencia de entrenador",
   "lessons": [
     {
       "id": "u5l1",

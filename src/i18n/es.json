@@ -1,6 +1,6 @@
 {
   "app": {
-    "homeLabel": "AprendeIA, inicio",
+    "homeLabel": "{brand}, inicio",
     "streakTitle": "Racha de días",
     "streakSr": {
       "one": "día de racha",
@@ -28,7 +28,8 @@
     "review": "Repaso",
     "progress": "Progreso",
     "profile": "Perfil",
-    "lesson": "Lección"
+    "lesson": "Lección",
+    "courses": "Cursos"
   },
   "loading": {
     "lesson": "Cargando la lección…",
@@ -40,7 +41,7 @@
     "back": "Volver a la ruta"
   },
   "mascot": {
-    "label": "Nodo, la mascota de AprendeIA"
+    "label": "{mascot}, la mascota de {brand}"
   },
   "mastery": {
     "none": "Sin empezar",
@@ -51,13 +52,13 @@
     "master": "Maestría"
   },
   "path": {
-    "h1": "Ruta de aprendizaje",
+    "h1": "Ruta de aprendizaje: {course}",
     "noEnergy": "Sin energía. Se recarga 1 en {min} min, o haz un repaso para recuperar 1.",
     "goalDone": "¡Meta de hoy cumplida!",
     "keepGoing": "¡Sigamos!",
-    "hello": "¡Hola! Soy Nodo.",
+    "hello": "¡Hola! Soy {mascot}.",
     "goalLine": "Meta diaria: {today} / {goal} XP",
-    "intro": "Aprende IA en 5 minutos al día. Empieza por la primera lección.",
+    "intro": "Lecciones de 5 minutos al día. Empieza por la primera.",
     "goal": "Meta diaria",
     "goalValue": "{today} de {goal} XP",
     "continue": "Continuar",
@@ -157,44 +158,10 @@
       "title": "Meta cumplida",
       "desc": "Cumple tu meta diaria."
     },
-    "course": {
-      "title": "Curso completado",
-      "desc": "Completa todas las lecciones del curso."
-    },
-    "unit-u1": {
-      "title": "Fundamentos"
-    },
-    "unit-u2": {
-      "title": "Doma de datos"
-    },
-    "unit-u3": {
-      "title": "Trazos rectos"
-    },
-    "unit-u4": {
-      "title": "Arquitectura neuronal"
-    },
-    "unit-u5": {
-      "title": "Paciencia de entrenador"
-    },
-    "unit-u6": {
-      "title": "Ojo de halcón"
-    },
-    "unit-u7": {
-      "title": "Atención total"
-    },
-    "unit-u8": {
-      "title": "Diálogo con modelos"
-    },
-    "unit-u9": {
-      "title": "Del ruido al arte"
-    },
-    "unit-u10": {
-      "title": "Brújula ética"
-    },
-    "unit-u11": {
-      "title": "Listo para producción"
-    },
-    "unitDesc": "Completa la unidad {n}."
+    "unitTitle": "Unidad {n}",
+    "unitDesc": "Completa la unidad {n} de {course}.",
+    "courseTitle": "Maestría: {course}",
+    "courseDesc": "Completa todas las lecciones de {course}."
   },
   "goals": {
     "20": "Tranquila",
@@ -233,7 +200,8 @@
       "auto": "Automático",
       "light": "Claro",
       "dark": "Oscuro"
-    }
+    },
+    "achScope": "Generales y de {course}"
   },
   "stats": {
     "title": "Tu progreso",
@@ -307,7 +275,40 @@
     "sample5": "Generar 5 veces",
     "sampleHint": "Prueba a muestrear con distintas temperaturas.",
     "boundaryLegend": "Zona ámbar = el modelo dice «{pos}». ● {pos} · ■ {neg} · borde rojo = mal clasificado.",
-    "rowsOk": "{ok} de {n} filas correctas"
+    "rowsOk": "{ok} de {n} filas correctas",
+    "meets": " (cumple)",
+    "fails": " (no cumple)",
+    "compound": {
+      "rate": "Interés {rate} anual, capitalización mensual. Capital inicial: {start}.",
+      "monthly": "aporte mensual",
+      "years": "años",
+      "chart": "Gráfico: en {years} años tendrías {total}.",
+      "goal": "Meta {target}",
+      "contributed": "Aportado",
+      "interest": "Intereses",
+      "total": "Total",
+      "reach": "Llegar a {target}",
+      "maxMonthly": "Aporte de {max} al mes como máximo",
+      "maxYears": {
+        "one": "En {n} año como máximo",
+        "other": "En {n} años como máximo"
+      }
+    },
+    "baserate": {
+      "fpr": "tasa de falsos positivos",
+      "prevalence": "prevalencia",
+      "grid": "1000 personas: {sick} enfermas; dan positivo {tp} enfermas y {fp} sanas.",
+      "tp": "Enfermo y positivo",
+      "fp": "Sano pero positivo",
+      "fn": "Enfermo y negativo",
+      "result": "De {pos} positivos, {tp} están realmente enfermos: {ppv}.",
+      "goal": "Objetivo: entre {min} y {max} de los positivos son reales.",
+      "fixed": {
+        "prevalence": "Prevalencia {v}",
+        "sensitivity": "sensibilidad {v}",
+        "fpr": "falsos positivos {v}"
+      }
+    }
   },
   "fig": {
     "see": "Ver",
@@ -354,8 +355,8 @@
     "quote": "«{text}»"
   },
   "onb": {
-    "welcomeTitle": "Aprende IA jugando, 5 minutos al día",
-    "welcomeLead": "Soy Nodo, una neurona con ganas de enseñar. Te acompaño de lo básico a los LLMs.",
+    "welcomeTitle": "Aprende jugando, 5 minutos al día",
+    "welcomeLead": "Soy {mascot}, una neurona con ganas de enseñar. Elige un tema y te acompaño de lo básico a lo avanzado.",
     "point1": "Lecciones cortas con explicaciones claras",
     "point2": "Mini simulaciones para tocar cómo funciona",
     "point3": "Repaso inteligente de lo que más te cuesta",
@@ -367,7 +368,7 @@
       "other": "≈ {n} minutos al día"
     },
     "continue": "Continuar",
-    "levelTitle": "¿Cuánto sabes de IA?",
+    "levelTitle": "¿Cuánto sabes de {course}?",
     "scratch": "Empiezo desde cero",
     "scratchSub": "Vamos paso a paso desde la unidad 1.",
     "test": "Ya sé algo",
@@ -385,5 +386,51 @@
     "notPlacedLead": "Arrancamos desde la unidad 1. En pocos días notarás el avance.",
     "go": "Ir a mi ruta",
     "stepOf": "Paso {n} de {total}"
+  },
+  "courses": {
+    "title": "Cursos",
+    "lead": "Tu XP, tu racha y tu energía se comparten entre todos los cursos.",
+    "current": "Curso",
+    "change": "Cambiar",
+    "units": {
+      "one": "{n} unidad",
+      "other": "{n} unidades"
+    },
+    "progress": "{pct} completado",
+    "new": "Sin empezar",
+    "active": "Actual",
+    "pick": "¿Qué quieres aprender?",
+    "pickLead": "Puedes cambiar de curso cuando quieras."
+  },
+  "reminder": {
+    "notifTitle": "{brand}: tu práctica de hoy",
+    "notifStreak": {
+      "one": "Tu racha de {n} día te espera. 5 minutos bastan.",
+      "other": "Tu racha de {n} días te espera. 5 minutos bastan."
+    },
+    "notifBody": "5 minutos al día marcan la diferencia. ¿Una lección?",
+    "atRiskTitle": {
+      "one": "¡Tu racha de {n} día está en peligro!",
+      "other": "¡Tu racha de {n} días está en peligro!"
+    },
+    "atRiskBody": {
+      "one": "Te queda {n} hora para hacer una lección hoy.",
+      "other": "Te quedan {n} horas para hacer una lección hoy."
+    },
+    "atRiskCta": "Salvar la racha",
+    "title": "Recordatorio diario",
+    "lead": "Elige una hora y te avisamos si aún no practicaste ese día.",
+    "enable": "Avisarme cada día",
+    "time": "Hora",
+    "on": "Activo: te avisaremos a las {time} si no has practicado.",
+    "denied": "El navegador bloqueó las notificaciones. Puedes permitirlas en los ajustes del sitio o usar el calendario.",
+    "unsupported": "Este navegador no permite notificaciones. Usa el calendario.",
+    "openOnly": "Funciona con la app abierta o en segundo plano. Si la instalas en Android, también puede avisarte con la app cerrada.",
+    "periodic": "Avisos con la app cerrada: activados.",
+    "calendarTitle": "O añádelo a tu calendario",
+    "ics": "Descargar evento (.ics)",
+    "google": "Google Calendar",
+    "calEventTitle": "Practicar en {brand}",
+    "calEventBody": "Una lección de 5 minutos para mantener la racha."
   }
 }

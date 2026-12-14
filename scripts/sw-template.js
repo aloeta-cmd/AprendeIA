@@ -1,6 +1,8 @@
 /* Service worker de AprendeIA (generado en el build). Caché versionada: cada build crea una nueva. */
 const CACHE = 'aprendeia-' + __CACHE_ID__;
 const PRECACHE = __PRECACHE__;
+// Resumen del recordatorio que deja la app (src/lib/notify.js); no se borra al cambiar de versión.
+const META = 'aprendeia-meta';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
@@ -15,7 +17,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('aprendeia-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('aprendeia-') && k !== CACHE && k !== META).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -41,5 +43,39 @@ self.addEventListener('fetch', (event) => {
           return res;
         }),
     ),
+  );
+});
+
+// --- Recordatorio de racha (Periodic Background Sync, solo con la app instalada en navegadores compatibles) ---
+const pad = (n) => String(n).padStart(2, '0');
+const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+async function maybeRemind() {
+  const c = await caches.open(META);
+  const res = await c.match('reminder.json');
+  if (!res) return;
+  const r = await res.json();
+  const now = new Date();
+  const today = dayKey(now);
+  const [h, m] = String(r.time || '20:00')
+    .split(':')
+    .map(Number);
+  const due = now.getHours() > h || (now.getHours() === h && now.getMinutes() >= m);
+  if (!r.enabled || !due || r.lastDay === today || r.notifiedDay === today) return;
+  await self.registration.showNotification(r.title, { body: r.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'streak', data: { url: './' } });
+  await c.put('reminder.json', new Response(JSON.stringify({ ...r, notifiedDay: today }), { headers: { 'Content-Type': 'application/json' } }));
+}
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'aprendeia-streak') event.waitUntil(maybeRemind());
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      const open = list.find((w) => 'focus' in w);
+      return open ? open.focus() : self.clients.openWindow(event.notification.data?.url || './');
+    }),
   );
 });

@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u1",
   "title": "What is AI?",
   "subtitle": "Concepts, types and history",
+  "badge": "Foundations",
   "lessons": [
     {
       "id": "u1l1",

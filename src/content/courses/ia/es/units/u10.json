@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u10",
   "title": "Ética, sesgos y seguridad",
   "subtitle": "Usar la IA con responsabilidad",
+  "badge": "Brújula ética",
   "lessons": [
     {
       "id": "u10l1",

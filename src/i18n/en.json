@@ -1,6 +1,6 @@
 {
   "app": {
-    "homeLabel": "AprendeIA, home",
+    "homeLabel": "{brand}, home",
     "streakTitle": "Day streak",
     "streakSr": {
       "one": "day streak",
@@ -28,7 +28,8 @@
     "review": "Review",
     "progress": "Progress",
     "profile": "Profile",
-    "lesson": "Lesson"
+    "lesson": "Lesson",
+    "courses": "Courses"
   },
   "loading": {
     "lesson": "Loading lesson…",
@@ -40,7 +41,7 @@
     "back": "Back to the path"
   },
   "mascot": {
-    "label": "Nodo, the AprendeIA mascot"
+    "label": "{mascot}, the {brand} mascot"
   },
   "mastery": {
     "none": "Not started",
@@ -51,13 +52,13 @@
     "master": "Mastery"
   },
   "path": {
-    "h1": "Learning path",
+    "h1": "Learning path: {course}",
     "noEnergy": "Out of energy. 1 recharges in {min} min, or do a review to get 1 back.",
     "goalDone": "Today's goal reached!",
     "keepGoing": "Let's keep going!",
-    "hello": "Hi! I'm Nodo.",
+    "hello": "Hi! I'm {mascot}.",
     "goalLine": "Daily goal: {today} / {goal} XP",
-    "intro": "Learn AI in 5 minutes a day. Start with the first lesson.",
+    "intro": "5-minute lessons a day. Start with the first one.",
     "goal": "Daily goal",
     "goalValue": "{today} of {goal} XP",
     "continue": "Continue",
@@ -157,44 +158,10 @@
       "title": "Goal reached",
       "desc": "Reach your daily goal."
     },
-    "course": {
-      "title": "Course complete",
-      "desc": "Finish every lesson in the course."
-    },
-    "unit-u1": {
-      "title": "Foundations"
-    },
-    "unit-u2": {
-      "title": "Data tamer"
-    },
-    "unit-u3": {
-      "title": "Straight lines"
-    },
-    "unit-u4": {
-      "title": "Neural architecture"
-    },
-    "unit-u5": {
-      "title": "Patient trainer"
-    },
-    "unit-u6": {
-      "title": "Hawk eye"
-    },
-    "unit-u7": {
-      "title": "Full attention"
-    },
-    "unit-u8": {
-      "title": "Model whisperer"
-    },
-    "unit-u9": {
-      "title": "From noise to art"
-    },
-    "unit-u10": {
-      "title": "Ethical compass"
-    },
-    "unit-u11": {
-      "title": "Ready for production"
-    },
-    "unitDesc": "Complete unit {n}."
+    "unitTitle": "Unit {n}",
+    "unitDesc": "Complete unit {n} of {course}.",
+    "courseTitle": "Mastery: {course}",
+    "courseDesc": "Finish every lesson of {course}."
   },
   "goals": {
     "20": "Relaxed",
@@ -233,7 +200,8 @@
       "auto": "Automatic",
       "light": "Light",
       "dark": "Dark"
-    }
+    },
+    "achScope": "General and {course}"
   },
   "stats": {
     "title": "Your progress",
@@ -307,7 +275,40 @@
     "sample5": "Sample 5 times",
     "sampleHint": "Try sampling at different temperatures.",
     "boundaryLegend": "Amber area = the model says “{pos}”. ● {pos} · ■ {neg} · red outline = misclassified.",
-    "rowsOk": "{ok} of {n} rows correct"
+    "rowsOk": "{ok} of {n} rows correct",
+    "meets": " (met)",
+    "fails": " (not met)",
+    "compound": {
+      "rate": "{rate} yearly interest, compounded monthly. Starting balance: {start}.",
+      "monthly": "monthly contribution",
+      "years": "years",
+      "chart": "Chart: in {years} years you would have {total}.",
+      "goal": "Goal {target}",
+      "contributed": "Contributed",
+      "interest": "Interest",
+      "total": "Total",
+      "reach": "Reach {target}",
+      "maxMonthly": "At most {max} a month",
+      "maxYears": {
+        "one": "Within {n} year",
+        "other": "Within {n} years"
+      }
+    },
+    "baserate": {
+      "fpr": "false positive rate",
+      "prevalence": "prevalence",
+      "grid": "1000 people: {sick} sick; positives: {tp} sick and {fp} healthy.",
+      "tp": "Sick and positive",
+      "fp": "Healthy but positive",
+      "fn": "Sick and negative",
+      "result": "Of {pos} positives, {tp} are really sick: {ppv}.",
+      "goal": "Goal: between {min} and {max} of positives are real.",
+      "fixed": {
+        "prevalence": "Prevalence {v}",
+        "sensitivity": "sensitivity {v}",
+        "fpr": "false positives {v}"
+      }
+    }
   },
   "fig": {
     "see": "See",
@@ -354,8 +355,8 @@
     "quote": "“{text}”"
   },
   "onb": {
-    "welcomeTitle": "Learn AI by playing, 5 minutes a day",
-    "welcomeLead": "I'm Nodo, a neuron who loves to teach. I'll guide you from the basics to LLMs.",
+    "welcomeTitle": "Learn by playing, 5 minutes a day",
+    "welcomeLead": "I'm {mascot}, a neuron who loves to teach. Pick a topic and I'll guide you from the basics to advanced.",
     "point1": "Short lessons with clear explanations",
     "point2": "Mini simulations to see how things work",
     "point3": "Smart review of what you find hardest",
@@ -367,7 +368,7 @@
       "other": "≈ {n} minutes a day"
     },
     "continue": "Continue",
-    "levelTitle": "How much do you know about AI?",
+    "levelTitle": "How much do you know about {course}?",
     "scratch": "I'm starting from scratch",
     "scratchSub": "We'll go step by step from unit 1.",
     "test": "I know a bit",
@@ -385,5 +386,51 @@
     "notPlacedLead": "We'll begin with unit 1. You'll notice progress within days.",
     "go": "Go to my path",
     "stepOf": "Step {n} of {total}"
+  },
+  "courses": {
+    "title": "Courses",
+    "lead": "Your XP, streak and energy are shared across all courses.",
+    "current": "Course",
+    "change": "Change",
+    "units": {
+      "one": "{n} unit",
+      "other": "{n} units"
+    },
+    "progress": "{pct} complete",
+    "new": "Not started",
+    "active": "Current",
+    "pick": "What do you want to learn?",
+    "pickLead": "You can switch courses any time."
+  },
+  "reminder": {
+    "notifTitle": "{brand}: today's practice",
+    "notifStreak": {
+      "one": "Your {n}-day streak is waiting. 5 minutes is enough.",
+      "other": "Your {n}-day streak is waiting. 5 minutes is enough."
+    },
+    "notifBody": "5 minutes a day makes a difference. One lesson?",
+    "atRiskTitle": {
+      "one": "Your {n}-day streak is at risk!",
+      "other": "Your {n}-day streak is at risk!"
+    },
+    "atRiskBody": {
+      "one": "You have {n} hour left to do a lesson today.",
+      "other": "You have {n} hours left to do a lesson today."
+    },
+    "atRiskCta": "Save my streak",
+    "title": "Daily reminder",
+    "lead": "Pick a time and we'll nudge you if you haven't practiced that day.",
+    "enable": "Remind me every day",
+    "time": "Time",
+    "on": "On: we'll remind you at {time} if you haven't practiced.",
+    "denied": "Your browser blocked notifications. Allow them in site settings or use your calendar.",
+    "unsupported": "This browser doesn't support notifications. Use your calendar.",
+    "openOnly": "Works while the app is open or in the background. Installed on Android, it can also remind you when closed.",
+    "periodic": "Reminders while closed: on.",
+    "calendarTitle": "Or add it to your calendar",
+    "ics": "Download event (.ics)",
+    "google": "Google Calendar",
+    "calEventTitle": "Practice on {brand}",
+    "calEventBody": "A 5-minute lesson to keep your streak."
   }
 }

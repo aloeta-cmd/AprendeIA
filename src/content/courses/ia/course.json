@@ -1,7 +1,17 @@
 {
-  "$schema": "./schema/course.schema.json",
-  "defaultLocale": "es",
-  "locales": ["es", "en"],
+  "$schema": "../../schema/course.schema.json",
+  "id": "ia",
+  "idPrefix": "",
+  "hue": 262,
+  "icon": "spark",
+  "title": {
+    "es": "Inteligencia Artificial",
+    "en": "Artificial Intelligence"
+  },
+  "tagline": {
+    "es": "De qué es la IA a los LLMs, la difusión y la ética",
+    "en": "From what AI is to LLMs, diffusion and ethics"
+  },
   "units": [
     {
       "id": "u1",

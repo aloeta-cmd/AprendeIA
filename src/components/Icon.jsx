@@ -34,6 +34,13 @@ const P = {
   text: 'M4 6h16M4 12h10M4 18h13',
   eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',
   refresh: 'M20 11A8 8 0 104 13M20 4v7h-7',
+  coin: 'M12 21a9 9 0 110-18 9 9 0 010 18zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2',
+  wallet: 'M4 7h15a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2h11v3M16 13h.01',
+  scale: 'M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 006 0L5 8zM19 8l-3 6a3 3 0 006 0l-3-6z',
+  search: 'M10.5 17a6.5 6.5 0 110-13 6.5 6.5 0 010 13zM15.5 15.5L21 21',
+  bell: 'M6 16V11a6 6 0 0112 0v5l2 2H4l2-2zM10 21h4',
+  calendar: 'M4 6h16v15H4V6zM4 10h16M8 3v5M16 3v5M8 14h2M14 14h2M8 17h2',
+  shield: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4',
 };
 
 /** Iconos disponibles (las lecciones los referencian por nombre en su JSON). */

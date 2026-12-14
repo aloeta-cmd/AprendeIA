@@ -3,7 +3,9 @@ import { recordAnswer } from './srs.js';
 import { bumpStreak, dayKey, gainHeart, loseHeart, MAX_HEARTS, regenHearts, sessionXp } from './scoring.js';
 import { newlyUnlocked } from './achievements.js';
 
-export const SCHEMA_VERSION = 1;
+// v1: un solo curso. v2: varios cursos (curso activo, nivel por curso, logro de curso por curso), recordatorios.
+export const SCHEMA_VERSION = 2;
+export const DEFAULT_COURSE_ID = 'ia';
 
 export function initialState(now = Date.now()) {
   return {
@@ -17,26 +19,46 @@ export function initialState(now = Date.now()) {
     cards: {}, // stepId -> tarjeta SRS
     achievements: {}, // id -> timestamp
     stats: { perfectLessons: 0, simsSolved: 0, reviews: 0, goalsMet: 0, lessons: 0, answered: 0, firstTryCorrect: 0 },
-    settings: { sound: false },
+    settings: { sound: false, reminder: { enabled: false, time: '20:00' } },
     onboarded: false, // ¿ya vio la bienvenida?
-    placement: null, // { unit, at }: resultado de la prueba de nivel
+    currentCourse: DEFAULT_COURSE_ID,
+    placements: {}, // courseId -> { unit, at }: resultado de la prueba de nivel de cada curso
   };
 }
 
-/** Rellena campos que falten si el estado guardado es de una versión anterior. */
+/** v1 → v2: el contenido existente pasa a ser el curso «ia». Los ids de lecciones y ejercicios no cambian. */
+function v1toV2(raw) {
+  const { placement, ...rest } = raw;
+  const achievements = { ...raw.achievements };
+  if ('course' in achievements) {
+    achievements[`course-${DEFAULT_COURSE_ID}`] = achievements.course;
+    delete achievements.course;
+  }
+  return {
+    ...rest,
+    achievements,
+    currentCourse: DEFAULT_COURSE_ID,
+    placements: placement ? { [DEFAULT_COURSE_ID]: placement } : {},
+  };
+}
+
+/** Lleva un estado guardado de cualquier versión anterior a la actual y rellena los campos que falten. */
 export function migrate(raw, now = Date.now()) {
   const base = initialState(now);
   if (!raw || typeof raw !== 'object') return base;
+  let s = raw;
+  if ((s.v ?? 1) < 2) s = v1toV2(s);
   return {
     ...base,
-    ...raw,
+    ...s,
     v: SCHEMA_VERSION,
     // Quien ya tenía progreso guardado antes de existir la bienvenida no la vuelve a ver.
-    onboarded: raw.onboarded ?? true,
-    streak: { ...base.streak, ...raw.streak },
-    hearts: { ...base.hearts, ...raw.hearts },
-    stats: { ...base.stats, ...raw.stats },
-    settings: { ...base.settings, ...raw.settings },
+    onboarded: s.onboarded ?? true,
+    streak: { ...base.streak, ...s.streak },
+    hearts: { ...base.hearts, ...s.hearts },
+    stats: { ...base.stats, ...s.stats },
+    settings: { ...base.settings, ...s.settings, reminder: { ...base.settings.reminder, ...s.settings?.reminder } },
+    placements: { ...s.placements },
   };
 }
 

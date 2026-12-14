@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u7",
   "title": "Lenguaje: embeddings y transformers",
   "subtitle": "Vectores de palabras y atención",
+  "badge": "Atención total",
   "lessons": [
     {
       "id": "u7l1",

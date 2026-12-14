@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/course.schema.json",
+  "id": "finanzas",
+  "idPrefix": "fin",
+  "hue": 168,
+  "icon": "coin",
+  "title": {
+    "es": "Finanzas personales",
+    "en": "Personal finance"
+  },
+  "tagline": {
+    "es": "Presupuesto, deudas, interés compuesto e inversión con cabeza",
+    "en": "Budgeting, debt, compound interest and sensible investing"
+  },
+  "units": [
+    {
+      "id": "finu1",
+      "hue": 168
+    },
+    {
+      "id": "finu2",
+      "hue": 45
+    }
+  ]
+}

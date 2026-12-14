@@ -1,14 +1,38 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Temario de AprendeIA",
-  "description": "Orden de las unidades, su color y los idiomas disponibles. El contenido de cada unidad vive en src/content/<idioma>/units/<id>.json",
+  "title": "Curso de AprendeIA",
+  "description": "Metadatos de un curso y orden de sus unidades. Vive en src/content/courses/<id>/course.json; sus unidades, en src/content/courses/<id>/<idioma>/units/.",
   "type": "object",
-  "required": ["defaultLocale", "locales", "units"],
+  "required": ["id", "idPrefix", "hue", "icon", "title", "tagline", "units"],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
-    "defaultLocale": { "type": "string" },
-    "locales": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z]{2}$" } },
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "idPrefix": {
+      "type": "string",
+      "pattern": "^[a-z]*$",
+      "description": "Prefijo de los ids de unidades, lecciones y pasos (único en el catálogo; vacío solo para el primer curso)"
+    },
+    "hue": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 360
+    },
+    "icon": {
+      "type": "string",
+      "description": "Icono de src/components/Icon.jsx"
+    },
+    "title": {
+      "$ref": "#/$defs/localized"
+    },
+    "tagline": {
+      "$ref": "#/$defs/localized"
+    },
     "units": {
       "type": "array",
       "minItems": 1,
@@ -16,8 +40,37 @@
         "type": "object",
         "required": ["id", "hue"],
         "additionalProperties": false,
-        "properties": { "id": { "type": "string", "pattern": "^u[0-9]+$" }, "hue": { "type": "integer", "minimum": 0, "maximum": 360 } }
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]*u[0-9]+$"
+          },
+          "hue": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 360
+          }
+        }
       }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": ["es"],
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ],
+      "description": "Texto, o un texto por idioma: { \"es\": \"…\", \"en\": \"…\" }"
     }
   }
 }

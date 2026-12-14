@@ -4,6 +4,7 @@
 import es from './es.json';
 import en from './en.json';
 import { getLocale } from './locale.js';
+import brand from 'virtual:brand';
 
 export const MESSAGES = { es, en };
 export const lang = getLocale() in MESSAGES ? getLocale() : 'es';
@@ -19,9 +20,12 @@ export function translate(dict, key, vars = {}) {
     if (fb !== undefined) return translate(es, key, vars);
     return key;
   }
-  return msg.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
+  // {brand} y {mascot} salen de brand.config.json: la marca se cambia sin tocar los textos.
+  const all = { brand: brand.name, mascot: brand.mascot, ...vars };
+  return msg.replace(/\{(\w+)\}/g, (_, k) => (k in all ? String(all[k]) : `{${k}}`));
 }
 
+export const BRAND = brand;
 export const t = (key, vars) => translate(MESSAGES[lang], key, vars);
 /** Número con el formato del idioma activo. */
 export const fmtNum = (v, opts) => Number(v).toLocaleString(lang, opts);

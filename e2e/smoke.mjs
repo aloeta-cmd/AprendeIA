@@ -139,7 +139,7 @@ async function answer(s, ui) {
 for (const locale of ['es', 'en']) {
   console.log(`\n— ${locale} —`);
   const ui = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url)));
-  const unit = JSON.parse(readFileSync(new URL(`../src/content/${locale}/units/u1.json`, import.meta.url)));
+  const unit = JSON.parse(readFileSync(new URL(`../src/content/courses/ia/${locale}/units/u1.json`, import.meta.url)));
   const lesson = unit.lessons[0];
   errors.length = 0;
   await send('Page.navigate', { url: URL_BASE });
@@ -149,13 +149,17 @@ for (const locale of ['es', 'en']) {
   // Bienvenida: en español, prueba de nivel (aprueba el tramo 1 y falla el 2 → unidad 3); en inglés, desde cero.
   await waitFor(`document.querySelector('.onb-next')`);
   await ev(`document.querySelector('.onb-next').click()`);
+  // Elección de curso: el primero (IA) viene marcado.
+  await waitFor(`document.querySelector('.course-card[aria-checked="true"]')`);
+  check((await ev(`document.querySelectorAll('.course-card').length`)) >= 3, 'la bienvenida ofrece varios cursos');
+  await ev(`document.querySelector('.onb-next').click()`);
   await waitFor(`document.querySelector('.goal-pick')`);
   await ev(`document.querySelector('.onb-next').click()`);
   await waitFor(`document.querySelector('.onb-test')`);
   if (locale === 'es') {
     await ev(`document.querySelector('.onb-test').click()`);
-    const ids = JSON.parse(readFileSync(new URL('../src/content/course.json', import.meta.url))).units.map((u) => u.id);
-    const unitOf = (id) => JSON.parse(readFileSync(new URL(`../src/content/es/units/${id}.json`, import.meta.url)));
+    const ids = JSON.parse(readFileSync(new URL('../src/content/courses/ia/course.json', import.meta.url))).units.map((u) => u.id);
+    const unitOf = (id) => JSON.parse(readFileSync(new URL(`../src/content/courses/ia/es/units/${id}.json`, import.meta.url)));
     const tiers = placementTiers(ids);
     for (const [ti, wantRight] of [
       [0, true],
@@ -176,7 +180,7 @@ for (const locale of ['es', 'en']) {
     await waitFor(`document.querySelector('.onb .onb-next')`);
     await ev(`document.querySelector('.onb-next').click()`);
     await waitFor(`document.querySelector('.unit')`);
-    const placed = await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1')).placement?.unit`);
+    const placed = await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1')).placements?.ia?.unit`);
     check(placed === 'u3', `prueba de nivel: empieza en ${placed} (esperado u3)`);
   } else {
     await ev(`document.querySelector('.onb-scratch').click()`);

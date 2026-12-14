@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u1",
   "title": "¿Qué es la IA?",
   "subtitle": "Conceptos, tipos e historia",
+  "badge": "Fundamentos",
   "lessons": [
     {
       "id": "u1l1",

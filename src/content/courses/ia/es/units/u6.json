@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u6",
   "title": "Visión por computadora",
   "subtitle": "Píxeles, convoluciones y detección",
+  "badge": "Ojo de halcón",
   "lessons": [
     {
       "id": "u6l1",

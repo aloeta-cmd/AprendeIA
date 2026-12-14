@@ -20,7 +20,7 @@ const rel = (f) => f.slice(DIST.length);
 const html = readFileSync(join(DIST, 'index.html'), 'utf8');
 const entry = files.filter((f) => /assets\/index-.*\.js$/.test(f) && html.includes(rel(f)));
 const css = files.filter((f) => f.endsWith('.css'));
-const units = files.filter((f) => /assets\/u\d+-.*\.js$/.test(f));
+const units = files.filter((f) => /assets\/[a-z]*u\d+-.*\.js$/.test(f));
 const sum = (fs) => fs.reduce((a, f) => a + gz(f), 0);
 
 const rows = [

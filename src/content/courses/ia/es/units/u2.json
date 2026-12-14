@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u2",
   "title": "Datos y aprendizaje automático",
   "subtitle": "Datasets, etiquetas, entrenamiento y prueba",
+  "badge": "Doma de datos",
   "lessons": [
     {
       "id": "u2l1",

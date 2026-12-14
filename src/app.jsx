@@ -3,7 +3,10 @@ import { currentStreak, dayKey, regenHearts } from './lib/scoring.js';
 import { dueIds } from './lib/srs.js';
 import { useNow, useStore } from './lib/store.js';
 import { useRoute } from './router.js';
-import { t } from './i18n/index.js';
+import { useEffect } from 'preact/hooks';
+import { BRAND, t } from './i18n/index.js';
+import { setState } from './lib/store.js';
+import { syncReminders } from './lib/notify.js';
 import { Icon } from './components/Icon.jsx';
 import { UpdateBanner } from './components/UpdateBanner.jsx';
 import { Async } from './components/Async.jsx';
@@ -13,6 +16,7 @@ import { Review } from './screens/Review.jsx';
 import { Profile } from './screens/Profile.jsx';
 import { Stats } from './screens/Stats.jsx';
 import { Onboarding } from './screens/Onboarding.jsx';
+import { Courses } from './screens/Courses.jsx';
 
 function TopBar({ state, now }) {
   const streak = currentStreak(state.streak, dayKey(now));
@@ -21,7 +25,8 @@ function TopBar({ state, now }) {
   return (
     <header class="topbar">
       <a class="brand" href="#/" aria-label={t('app.homeLabel')}>
-        Aprende<b>IA</b>
+        {BRAND.wordmark[0]}
+        <b>{BRAND.wordmark[1]}</b>
       </a>
       <span class={`chip streak ${streak ? '' : 'off'}`} title={t('app.streakTitle')}>
         <Icon name="flame" /> {streak}
@@ -80,6 +85,12 @@ export function App() {
   const now = useNow(30000);
   const path = useRoute();
 
+  // Recordatorio diario: se reprograma al cambiar la configuración o al practicar.
+  const r = state.settings.reminder;
+  useEffect(() => {
+    syncReminders(state, (d) => setState((s) => ({ ...s, settings: { ...s.settings, reminder: { ...s.settings.reminder, notifiedDay: dayKey(d) } } })));
+  }, [r.enabled, r.time, r.notifiedDay, state.streak.lastDay, state.streak.count]);
+
   if (!state.onboarded) {
     return (
       <>
@@ -114,6 +125,7 @@ export function App() {
   if (path === '/repaso') screen = <Review />;
   else if (path === '/progreso') screen = <Stats state={state} now={now} />;
   else if (path === '/perfil') screen = <Profile state={state} now={now} />;
+  else if (path === '/cursos') screen = <Courses state={state} />;
   else screen = <PathMap state={state} now={now} />;
 
   return (

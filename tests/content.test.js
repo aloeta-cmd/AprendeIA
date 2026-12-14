@@ -1,6 +1,6 @@
 // Valida que todo el contenido tenga una estructura correcta y que las simulaciones tengan solución.
 import { describe, expect, it } from 'vitest';
-import { allLessons, isLessonUnlocked, units } from '../src/content/index.js';
+import { allLessons, courseOfUnit, courseProgress, courses, isLessonUnlocked, nextLessonId, units, unitsOf } from '../src/content/index.js';
 import { lessonsOf, unitFiles } from './helpers/content.js';
 import { checkAnswer } from '../src/lib/checker.js';
 import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
@@ -9,7 +9,7 @@ import { FIGURE_NAMES } from '../src/components/Figures.jsx';
 import { KERNELS } from '../src/lib/vision.js';
 
 // Lecciones completas de todos los idiomas (las traducciones se validan igual que el original).
-const fullLessons = [...new Set(unitFiles.map((f) => f.locale))].flatMap(lessonsOf);
+const fullLessons = [...new Set(unitFiles.map((f) => f.locale))].flatMap((loc) => lessonsOf(loc));
 const steps = fullLessons.flatMap((l) => l.steps.map((s) => ({ ...s, lesson: l.id, key: `${l.locale}:${s.id}` })));
 
 function solveSim(s) {
@@ -102,6 +102,28 @@ function solveSim(s) {
       for (let chunks = 0; chunks <= s.maxChunks; chunks++)
         for (let outTokens = 100; outTokens <= 1000; outTokens += 100)
           if (simSolved(s, { model: m.id, chunks, outTokens })) return { model: m.id, chunks, outTokens };
+    return null;
+  }
+  if (s.sim === 'compound') {
+    const [m0, m1, ms] = s.limits.monthly;
+    const [y0, y1] = s.limits.years;
+    for (let monthly = m0; monthly <= m1; monthly += ms)
+      for (let years = y0; years <= y1; years++) {
+        const st = {
+          ...s.initial,
+          monthly: s.controls.includes('monthly') ? monthly : s.initial.monthly,
+          years: s.controls.includes('years') ? years : s.initial.years,
+        };
+        if (simSolved(s, st)) return st;
+      }
+    return null;
+  }
+  if (s.sim === 'baserate') {
+    const [lo, hi, inc] = s.limits;
+    for (let i = 0; lo + i * inc <= hi + 1e-9; i++) {
+      const st = { [s.control]: Math.round((lo + i * inc) * 1e6) / 1e6 };
+      if (simSolved(s, st)) return st;
+    }
     return null;
   }
   if (s.sim === 'knn') {
@@ -208,5 +230,31 @@ describe('contenido', () => {
   });
   it('softmax de cada simulación de temperatura suma 1', () => {
     for (const s of steps.filter((x) => x.sim === 'temperature')) expect(softmax(s.logits, 1).reduce((a, b) => a + b)).toBeCloseTo(1);
+  });
+});
+
+describe('varios cursos', () => {
+  it('el desbloqueo es independiente por curso', () => {
+    // La primera lección de cada curso está abierta desde el principio.
+    expect(isLessonUnlocked('finu1l1', {})).toBe(true);
+    expect(isLessonUnlocked('pcu1l1', {})).toBe(true);
+    expect(isLessonUnlocked('finu1l2', {})).toBe(false);
+    expect(isLessonUnlocked('finu1l2', { finu1l1: {} })).toBe(true);
+    // Terminar la última lección de IA no abre nada en otro curso.
+    expect(isLessonUnlocked('finu2l1', { u11l5: {} })).toBe(false);
+  });
+  it('la prueba de nivel de un curso no afecta a otro', () => {
+    expect(isLessonUnlocked('u3l1', {}, 'u3')).toBe(true);
+    expect(isLessonUnlocked('finu2l1', {}, 'u3')).toBe(false);
+  });
+  it('siguiente lección y progreso por curso', () => {
+    expect(nextLessonId({}, null, 'finanzas')).toBe('finu1l1');
+    expect(nextLessonId({ finu1l1: {} }, null, 'finanzas')).toBe('finu1l2');
+    expect(nextLessonId({}, null, 'pensamiento')).toBe('pcu1l1');
+    expect(courseProgress('finanzas', { finu1l1: {}, u1l1: {} })).toEqual({ done: 1, total: 4, ratio: 0.25 });
+  });
+  it('cada lección pertenece a un único curso', () => {
+    for (const c of courses) for (const u of unitsOf(c.id)) expect(courseOfUnit(u.id)).toBe(c.id);
+    expect(allLessons.every((l) => courses.some((c) => c.id === l.courseId))).toBe(true);
   });
 });

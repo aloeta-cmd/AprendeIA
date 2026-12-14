@@ -28,7 +28,10 @@ npm run icons    # regenera los iconos PNG de la PWA
 
 ## En resumen
 
-- **Contenido** en `src/content/<idioma>/units/uN.json`, validado por `src/content/schema/unit.schema.json`. Se carga por unidad, bajo demanda.
+- **Cursos**: Inteligencia Artificial (11 unidades), Finanzas personales y Pensamiento crítico (2 unidades cada uno). Para añadir uno, ver [docs/CURSOS.md](docs/CURSOS.md).
+- **Contenido** en `src/content/courses/<curso>/<idioma>/units/*.json`, validado por esquemas JSON. Se carga por unidad, bajo demanda.
+- **Marca** configurable en `brand.config.json` (nombre, mascota, colores, ruta).
+- **Recordatorios** de racha sin servidor (notificaciones, sincronización periódica, calendario); el push real está descrito en [docs/PUSH.md](docs/PUSH.md).
 - **Lógica pura y probada** en `src/lib/`: repaso espaciado, puntuación, corrector y simulaciones.
 - **Interfaz** en Preact: `src/screens/`, `src/exercises/`, `src/sims/`, `src/components/`. Textos en `src/i18n/`.
 - **CI** en cada pull request: pruebas, compilación, presupuesto de tamaño, prueba de humo y Lighthouse.

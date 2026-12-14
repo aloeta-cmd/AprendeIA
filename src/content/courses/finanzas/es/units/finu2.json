@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "finu2",
+  "title": "Hacer crecer tu dinero",
+  "subtitle": "Interés compuesto, inflación y riesgo",
+  "badge": "Paciencia compuesta",
+  "lessons": [
+    {
+      "id": "finu2l1",
+      "title": "El interés compuesto",
+      "icon": "trend",
+      "summary": [
+        "Con interés compuesto, los intereses se suman al capital y también generan intereses.",
+        "Regla del 72: el dinero se duplica en unos 72 ÷ tasa anual años.",
+        "Empezar antes suele pesar más que aportar mucho más tarde."
+      ],
+      "steps": [
+        {
+          "id": "finu2l1i1",
+          "type": "info",
+          "title": "Interés sobre interés",
+          "body": "Con **interés simple** solo ganas sobre lo que pusiste al principio. Con **interés compuesto**, los intereses se suman al saldo y **también generan intereses**.\n\nEjemplo: 1000 $ al 10 % anual.\n\n- Año 1: 1000 + 100 = **1100 $**.\n- Año 2: 1100 + 110 = **1210 $** (no 1200: el 10 % se calcula sobre 1100).\n\nCada año la ganancia es un poco mayor que la anterior, y con plazos largos la curva se acelera."
+        },
+        {
+          "id": "finu2l1e1",
+          "type": "mc",
+          "prompt": "Inviertes 1000 $ al 10 % anual con interés compuesto. ¿Cuánto tienes al cabo de 2 años?",
+          "options": ["1210 $", "1200 $", "1100 $", "2000 $"],
+          "answer": 0,
+          "explain": "Año 1: 1000 × 1,10 = 1100 $. Año 2: 1100 × 1,10 = 1210 $. Los 10 $ de diferencia con el interés simple son los intereses de los intereses."
+        },
+        {
+          "id": "finu2l1e2",
+          "type": "sim",
+          "sim": "compound",
+          "prompt": "Aportas 100 $ al mes con un interés del 5 % anual. Busca el MENOR número de años con el que llegas a 20.000 $.",
+          "hint": "Ve subiendo los años de uno en uno. Con 12 te quedas muy cerca.",
+          "explain": "Con 13 años llegas a unos 21.900 $: aportas 15.600 $ y los intereses ponen unos 6300 $. Con 12 años te quedarías en unos 19.700 $.",
+          "rate": 0.05,
+          "start": 0,
+          "target": 20000,
+          "maxYears": 13,
+          "controls": ["years"],
+          "limits": {
+            "monthly": [100, 100, 10],
+            "years": [1, 30]
+          },
+          "initial": {
+            "monthly": 100,
+            "years": 5
+          }
+        },
+        {
+          "id": "finu2l1i2",
+          "type": "info",
+          "title": "La regla del 72",
+          "body": "Para estimar en cuántos años se **duplica** tu dinero, divide **72** entre la tasa de interés anual:\n\n- Al 6 %: 72 ÷ 6 ≈ **12 años**.\n- Al 9 %: 72 ÷ 9 ≈ **8 años**.\n\nEs una aproximación que funciona bien con tasas habituales (de un 4 % a un 12 %, más o menos).\n\nLa otra lección del interés compuesto: **el tiempo es el ingrediente más potente**. Empezar antes suele pesar más que aportar mucho más tarde."
+        },
+        {
+          "id": "finu2l1e3",
+          "type": "fill",
+          "prompt": "Según la regla del 72, al 8 % anual tu dinero se duplica en unos ___ años.",
+          "options": ["9", "8", "12", "72"],
+          "answer": "9",
+          "explain": "72 ÷ 8 = 9 años. El cálculo exacto da unos 9,0 años, así que la regla funciona muy bien a esa tasa."
+        },
+        {
+          "id": "finu2l1e4",
+          "type": "tf",
+          "statement": "Con interés compuesto, el dinero crece la misma cantidad cada año.",
+          "answer": false,
+          "explain": "Crece el mismo porcentaje, pero sobre un saldo cada vez mayor: por eso la cantidad que gana cada año va aumentando. Ganar siempre la misma cantidad sería interés simple."
+        },
+        {
+          "id": "finu2l1e5",
+          "type": "sim",
+          "sim": "compound",
+          "prompt": "Quieres llegar a 50.000 $ en 25 años con un 6 % anual. Elige un aporte mensual (de 120 $ como máximo) que lo consiga.",
+          "hint": "Empieza por 40 $ y ve subiendo. No hace falta llegar al máximo.",
+          "explain": "Con unos 80 $ al mes ya llegas a más de 55.000 $: aportas 24.000 $ y los intereses ponen más de 31.000 $. A plazos largos, los intereses pueden superar a lo que aportas.",
+          "rate": 0.06,
+          "start": 0,
+          "target": 50000,
+          "maxMonthly": 120,
+          "controls": ["monthly"],
+          "limits": {
+            "monthly": [20, 200, 10],
+            "years": [25, 25]
+          },
+          "initial": {
+            "monthly": 40,
+            "years": 25
+          }
+        },
+        {
+          "id": "finu2l1e6",
+          "type": "mc",
+          "prompt": "Ana ahorra 100 $ al mes desde los 25 años; Beto, 200 $ al mes desde los 45. Los dos hasta los 65, al 6 % anual. ¿Quién termina con más?",
+          "options": [
+            "Ana, aunque los dos aportan lo mismo (48.000 $)",
+            "Beto, porque aporta el doble cada mes",
+            "Terminan igual, porque aportan lo mismo",
+            "No se puede saber"
+          ],
+          "answer": 0,
+          "explain": "Ana termina con unos 199.000 $ y Beto con unos 92.000 $. Los dos aportan 48.000 $, pero el dinero de Ana tiene 40 años para crecer y el de Beto solo 20."
+        }
+      ]
+    },
+    {
+      "id": "finu2l2",
+      "title": "Inflación, riesgo y diversificación",
+      "icon": "scale",
+      "summary": [
+        "La inflación hace que el mismo dinero compre menos con el tiempo.",
+        "Rentabilidad real ≈ rentabilidad nominal − inflación.",
+        "Diversificar reduce el riesgo de una sola inversión, pero no el de que caiga todo el mercado."
+      ],
+      "steps": [
+        {
+          "id": "finu2l2i1",
+          "type": "info",
+          "title": "La inflación encoge tu dinero",
+          "body": "La **inflación** es la subida general de los precios. Con una inflación del 3 % anual, dentro de 10 años necesitarás unos **134 $** para comprar lo que hoy cuesta 100 $.\n\n- El dinero quieto **pierde poder de compra**.\n- La **rentabilidad real** es, aproximadamente, la rentabilidad nominal **menos** la inflación.\n\nSi tu cuenta paga un 2 % y la inflación es del 3 %, en términos reales pierdes alrededor de un 1 % al año."
+        },
+        {
+          "id": "finu2l2e1",
+          "type": "mc",
+          "prompt": "Tu cuenta paga un 2 % anual y la inflación es del 5 %. Aproximadamente, ¿qué pasa con tu poder de compra?",
+          "options": ["Baja alrededor de un 3 % al año", "Sube un 2 % al año", "Sube un 7 % al año", "No cambia, porque el saldo crece"],
+          "answer": 0,
+          "explain": "Rentabilidad real ≈ 2 % − 5 % = −3 %. El número de la cuenta sube, pero cada año compra un poco menos."
+        },
+        {
+          "id": "finu2l2e2",
+          "type": "tf",
+          "statement": "Con inflación positiva, guardar billetes en un cajón durante años mantiene intacto su poder de compra.",
+          "answer": false,
+          "explain": "Los billetes conservan su número, pero los precios suben: cada año compran menos. Por eso el ahorro a largo plazo suele buscar al menos igualar a la inflación."
+        },
+        {
+          "id": "finu2l2i2",
+          "type": "info",
+          "title": "Riesgo y diversificación",
+          "body": "Más rentabilidad esperada suele venir con **más riesgo**: más altibajos y la posibilidad de perder dinero.\n\n**Diversificar** es repartir el dinero entre muchas inversiones distintas (empresas, sectores, países), por ejemplo con un fondo indexado. Así, el tropiezo de una sola no hunde todo.\n\n- Diversificar **no elimina** el riesgo de que caiga todo el mercado.\n- Las rentabilidades pasadas **no garantizan** las futuras.\n\n*Esto es contenido educativo, no asesoría financiera personalizada.*"
+        },
+        {
+          "id": "finu2l2e3",
+          "type": "mc",
+          "prompt": "¿Qué opción está más diversificada?",
+          "options": [
+            "Un fondo indexado con cientos de empresas de varios países",
+            "Acciones de la empresa donde trabajas",
+            "Tres criptomonedas parecidas",
+            "Todo en empresas tecnológicas de un mismo país"
+          ],
+          "answer": 0,
+          "explain": "Cientos de empresas de varios sectores y países reparten el riesgo. Las otras opciones concentran el dinero en algo que puede caer de golpe (y, en el caso de tu empresa, a la vez que tu sueldo)."
+        },
+        {
+          "id": "finu2l2e4",
+          "type": "classify",
+          "prompt": "¿Señal de alerta o práctica razonable?",
+          "categories": ["Señal de alerta", "Razonable"],
+          "items": [
+            {
+              "text": "Te prometen un 5 % mensual garantizado",
+              "cat": 0
+            },
+            {
+              "text": "Te presionan para decidir hoy mismo",
+              "cat": 0
+            },
+            {
+              "text": "Ganas dinero si traes a más gente",
+              "cat": 0
+            },
+            {
+              "text": "Comparar las comisiones de varios fondos",
+              "cat": 1
+            },
+            {
+              "text": "Invertir solo dinero que no necesitarás pronto",
+              "cat": 1
+            }
+          ],
+          "explain": "Rentabilidades altas «garantizadas», prisas y pagos por traer a otros son señales clásicas de fraude o de esquemas piramidales. Comparar costos e invertir a largo plazo son buenas prácticas."
+        },
+        {
+          "id": "finu2l2e5",
+          "type": "match",
+          "prompt": "Empareja cada término con su significado.",
+          "pairs": [
+            ["Inflación", "Subida general de los precios"],
+            ["Diversificar", "Repartir el dinero entre muchas inversiones"],
+            ["Rentabilidad real", "Ganancia una vez descontada la inflación"],
+            ["Riesgo", "Posibilidad de que el resultado sea peor de lo esperado"]
+          ],
+          "explain": "Inflación y riesgo son los dos enemigos del ahorro a largo plazo; la rentabilidad real y la diversificación son las herramientas para medirlos y controlarlos."
+        },
+        {
+          "id": "finu2l2e6",
+          "type": "fill",
+          "prompt": "Diversificar reduce el riesgo de una sola empresa, pero no elimina el riesgo de ___.",
+          "options": ["que caiga todo el mercado", "que quiebre una sola empresa", "haber elegido mal una acción"],
+          "answer": "que caiga todo el mercado",
+          "explain": "Si caen todas las bolsas a la vez, una cartera diversificada también baja. Lo que evita es depender de que a una sola empresa le vaya bien."
+        },
+        {
+          "id": "finu2l2e7",
+          "type": "tf",
+          "statement": "Si tienes una deuda de tarjeta al 40 % anual, suele convenir pagarla antes de invertir buscando un 7 % anual.",
+          "answer": true,
+          "explain": "Pagar esa deuda es como conseguir un 40 % seguro, sin riesgo. Ninguna inversión razonable promete algo así."
+        }
+      ]
+    }
+  ]
+}

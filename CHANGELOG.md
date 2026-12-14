@@ -2,6 +2,25 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.1.0] — 2026-12-14 · Varios cursos y recordatorios
+
+### Añadido
+
+- **Cursos**: un nivel nuevo por encima de las unidades. Selector de curso (desde el camino y en la bienvenida), progreso, prueba de nivel y logros **por curso**; XP, racha, energía, meta diaria y repaso **globales**.
+- **Dos cursos nuevos y más cortos** (2 unidades y 4 lecciones cada uno; 27 y 28 ejercicios):
+  - **Finanzas personales**: presupuesto y 50/30/20, fondo de emergencia, deudas (avalancha y bola de nieve), interés compuesto y regla del 72, inflación, riesgo y diversificación. Simulación nueva **«Interés compuesto»** (aportes, años, meta y barras de aportado frente a intereses).
+  - **Pensamiento crítico**: premisas y conclusión, validez y solidez, falacias frecuentes (con un ejercicio de detectarlas), correlación y causalidad, sesgos de selección, supervivencia y confirmación, y tasa base. Simulación nueva **«Tasa base»** (1000 personas, prevalencia y falsos positivos).
+- **Recordatorio diario** configurable (hora) con notificaciones mientras la app está abierta o en segundo plano, **Periodic Background Sync** con la app instalada en Chrome/Edge para Android, y botones para **añadirlo al calendario** (archivo .ics diario y enlace a Google Calendar).
+- Aviso **«racha en peligro»** en el camino si practicaste ayer y hoy todavía no, con las horas que quedan.
+- **Marca configurable** en `brand.config.json`: nombre, logotipo, mascota, colores del manifiesto y ruta de publicación. El manifiesto PWA se genera en el build.
+- Iconos nuevos: moneda, cartera, balanza, lupa, campana, calendario y escudo.
+- Documentación: [cómo añadir un curso](docs/CURSOS.md) y [cómo serían las notificaciones push reales](docs/PUSH.md).
+
+### Cambiado
+
+- El contenido pasa a `src/content/courses/<curso>/…` con un `catalog.json`. Los nombres de los logros de unidad viven en el contenido (`badge`).
+- **Progreso v2** con migración probada: lo guardado en v1 pasa al curso «Inteligencia Artificial» sin perder XP, racha, lecciones, repasos, logros ni nivel.
+
 ## [0.9.0] — 2026-12-13 · Premium
 
 ### Añadido

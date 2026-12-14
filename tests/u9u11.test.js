@@ -4,7 +4,7 @@ import { fairnessReport, groupMetrics } from '../src/lib/fairness.js';
 import { apiChecks, callCost, inputTokens, monthlyCost } from '../src/lib/apicost.js';
 import { simSolved } from '../src/lib/sims.js';
 import { ACHIEVEMENTS } from '../src/lib/achievements.js';
-import { units } from '../src/content/index.js';
+import { units, unitsOf } from '../src/content/index.js';
 
 describe('difusión', () => {
   it('ᾱ baja de 1 a 0 de forma monótona', () => {
@@ -91,13 +91,16 @@ describe('costo de API', () => {
 });
 
 describe('curso completo', () => {
-  it('las 11 unidades están disponibles', () => {
-    expect(units.filter((u) => u.ready)).toHaveLength(11);
+  it('las 11 unidades del curso de IA están disponibles, y 2 en cada curso corto', () => {
+    expect(unitsOf('ia').filter((u) => u.ready)).toHaveLength(11);
+    expect(unitsOf('finanzas').filter((u) => u.ready)).toHaveLength(2);
+    expect(unitsOf('pensamiento').filter((u) => u.ready)).toHaveLength(2);
   });
   it('hay logro por unidad y por terminar el curso', () => {
     const ids = ACHIEVEMENTS.map((a) => a.id);
     for (const u of units) expect(ids).toContain(`unit-${u.id}`);
-    const course = ACHIEVEMENTS.find((a) => a.id === 'course');
+    for (const c of ['ia', 'finanzas', 'pensamiento']) expect(ids).toContain(`course-${c}`);
+    const course = ACHIEVEMENTS.find((a) => a.id === 'course-ia');
     const all = Object.fromEntries(units.flatMap((u) => u.lessons.map((l) => [l.id, 1])));
     expect(course.test({ completed: all })).toBe(true);
     expect(course.test({ completed: {} })).toBe(false);

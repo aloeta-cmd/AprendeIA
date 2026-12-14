@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u4",
   "title": "Redes neuronales",
   "subtitle": "Perceptrón, capas, activaciones y retropropagación",
+  "badge": "Arquitectura neuronal",
   "lessons": [
     {
       "id": "u4l1",

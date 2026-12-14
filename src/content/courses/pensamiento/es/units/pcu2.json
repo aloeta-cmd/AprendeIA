@@ -1,0 +1,226 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "pcu2",
+  "title": "Evidencia y probabilidad",
+  "subtitle": "Correlación, sesgos y tasas base",
+  "badge": "Detective de datos",
+  "lessons": [
+    {
+      "id": "pcu2l1",
+      "title": "Correlación no es causa",
+      "icon": "trend",
+      "summary": [
+        "Que dos cosas vayan juntas no significa que una cause la otra.",
+        "Alternativas: un tercer factor (confusor), causalidad inversa o casualidad.",
+        "Las muestras pequeñas, la supervivencia y la confirmación sesgan nuestras conclusiones."
+      ],
+      "steps": [
+        {
+          "id": "pcu2l1i1",
+          "type": "info",
+          "title": "Ir juntas no es causar",
+          "body": "Dos cosas están **correlacionadas** si tienden a subir o bajar juntas. Eso **no** demuestra que una cause la otra. Antes, descarta:\n\n- **Un tercer factor (confusor)**: en verano suben las ventas de helados y los ahogamientos; el calor provoca ambas cosas.\n- **Causalidad inversa**: quizá el efecto sea en realidad la causa.\n- **Casualidad**: si comparas muchísimas variables, algunas coincidirán por azar.\n\nLa forma más fiable de probar una causa es un **experimento aleatorizado**: asignar al azar quién recibe el tratamiento y quién no."
+        },
+        {
+          "id": "pcu2l1e1",
+          "type": "mc",
+          "prompt": "En verano suben a la vez las ventas de helados y los ahogamientos. ¿Cuál es la explicación más probable?",
+          "options": [
+            "Un tercer factor: con el calor más gente se baña y compra helados",
+            "Comer helado provoca ahogamientos",
+            "Los ahogamientos hacen subir las ventas de helado",
+            "Es imposible que estén relacionados"
+          ],
+          "answer": 0,
+          "explain": "El calor es un confusor: influye en las dos variables. Si comparas días con la misma temperatura, la relación entre helados y ahogamientos desaparece."
+        },
+        {
+          "id": "pcu2l1e2",
+          "type": "match",
+          "prompt": "Empareja cada concepto con su descripción.",
+          "pairs": [
+            ["Confusor", "Tercer factor que influye en ambas variables"],
+            ["Causalidad inversa", "Lo que parecía el efecto es en realidad la causa"],
+            ["Casualidad", "Coincidencia sin relación real"],
+            ["Experimento aleatorizado", "Se decide al azar quién recibe el tratamiento"]
+          ],
+          "explain": "Son las preguntas que conviene hacerse ante cualquier titular del tipo «X está relacionado con Y»."
+        },
+        {
+          "id": "pcu2l1e3",
+          "type": "mc",
+          "prompt": "«Quienes van más al médico están más enfermos, así que ir al médico enferma.» ¿Qué error hay?",
+          "options": [
+            "Causalidad inversa: estar enfermo hace que vayas al médico",
+            "Ninguno, el razonamiento es correcto",
+            "Es un falso dilema",
+            "La muestra es demasiado grande"
+          ],
+          "answer": 0,
+          "explain": "La flecha va al revés: la enfermedad causa las visitas al médico, no al contrario."
+        },
+        {
+          "id": "pcu2l1e4",
+          "type": "tf",
+          "statement": "Repartir a los participantes al azar entre el grupo de tratamiento y el de control ayuda a que los confusores queden repartidos por igual.",
+          "answer": true,
+          "explain": "Al azar, edad, hábitos o salud previa se reparten de forma parecida en los dos grupos, incluso los factores que nadie midió. Así, una diferencia en el resultado se puede atribuir al tratamiento."
+        },
+        {
+          "id": "pcu2l1i2",
+          "type": "info",
+          "title": "Muestras pequeñas y sesgos",
+          "body": "- **Muestras pequeñas**: varían mucho por azar. Sacar tres caras en tres lanzamientos no prueba que la moneda esté trucada.\n- **Sesgo de selección**: si la muestra no representa a la población (por ejemplo, una encuesta en una web de ciclismo), la conclusión no se puede generalizar.\n- **Sesgo de supervivencia**: solo vemos los casos que llegaron hasta el final y olvidamos los que se quedaron por el camino.\n- **Sesgo de confirmación**: buscamos y recordamos lo que confirma lo que ya creíamos."
+        },
+        {
+          "id": "pcu2l1e5",
+          "type": "classify",
+          "prompt": "¿Qué sesgo es?",
+          "categories": ["Supervivencia", "Confirmación"],
+          "items": [
+            {
+              "text": "Concluir que antes se construía mejor, mirando solo los edificios antiguos que siguen en pie",
+              "cat": 0
+            },
+            {
+              "text": "Estudiar solo las empresas emergentes que triunfaron para copiar su receta",
+              "cat": 0
+            },
+            {
+              "text": "Leer solo noticias que apoyan tu opinión",
+              "cat": 1
+            },
+            {
+              "text": "Recordar los días en que el horóscopo acertó y olvidar los demás",
+              "cat": 1
+            }
+          ],
+          "explain": "En la supervivencia, los fracasos desaparecen de la vista (los edificios que se cayeron, las empresas que cerraron). En la confirmación, somos nosotros quienes filtramos la información."
+        },
+        {
+          "id": "pcu2l1e6",
+          "type": "mc",
+          "prompt": "Una encuesta en una web de ciclismo dice que el 80 % de la gente quiere más carriles bici. ¿Cuál es el problema principal?",
+          "options": [
+            "La muestra no representa a toda la población",
+            "El porcentaje es demasiado alto para ser real",
+            "Las encuestas nunca sirven",
+            "Ninguno, si respondió mucha gente"
+          ],
+          "answer": 0,
+          "explain": "Es un sesgo de selección: quien visita una web de ciclismo tiene más probabilidades de querer carriles bici. Aunque respondan miles de personas, una muestra sesgada sigue siendo sesgada."
+        },
+        {
+          "id": "pcu2l1e7",
+          "type": "fill",
+          "prompt": "Fijarse solo en los casos que llegaron hasta el final e ignorar los que se quedaron por el camino es el sesgo de ___.",
+          "options": ["supervivencia", "confirmación", "autoridad"],
+          "answer": "supervivencia",
+          "explain": "El ejemplo clásico: en la Segunda Guerra Mundial se analizaron los impactos de los aviones que volvían, pero los puntos débiles estaban donde impactaban los aviones que no volvieron."
+        }
+      ]
+    },
+    {
+      "id": "pcu2l2",
+      "title": "La tasa base",
+      "icon": "target",
+      "summary": [
+        "La tasa base es lo frecuente que es algo antes de ver ninguna prueba.",
+        "Con condiciones raras, incluso una prueba buena da muchos falsos positivos.",
+        "Razonar con frecuencias naturales (de 1000 personas…) evita el error."
+      ],
+      "steps": [
+        {
+          "id": "pcu2l2i1",
+          "type": "info",
+          "title": "¿Qué significa un positivo?",
+          "body": "Una enfermedad afecta a **1 de cada 100** personas. La prueba detecta al **90 %** de los enfermos y da positivo por error al **5 %** de los sanos.\n\nImagina **1000 personas**:\n\n- 10 están enfermas → 9 dan positivo.\n- 990 están sanas → unas 50 dan positivo por error.\n\nDe unos 59 positivos, solo 9 son reales: **alrededor del 15 %**. Olvidar lo rara que es la enfermedad (la **tasa base**) es uno de los errores de razonamiento más comunes, incluso entre profesionales."
+        },
+        {
+          "id": "pcu2l2e1",
+          "type": "mc",
+          "prompt": "Con esos datos (1 de cada 100 enfermos, la prueba detecta al 90 % y da un 5 % de falsos positivos), das positivo. ¿Qué probabilidad aproximada tienes de estar enfermo?",
+          "options": ["Alrededor del 15 %", "90 %", "95 %", "5 %"],
+          "answer": 0,
+          "explain": "9 positivos reales de unos 59 positivos en total: cerca del 15 %. El 90 % es la probabilidad de dar positivo si estás enfermo, que es otra pregunta distinta."
+        },
+        {
+          "id": "pcu2l2e2",
+          "type": "sim",
+          "sim": "baserate",
+          "prompt": "Prevalencia del 1 % y sensibilidad del 90 %. Ajusta la tasa de falsos positivos hasta que un positivo sea real más o menos la mitad de las veces (entre el 45 % y el 55 %).",
+          "hint": "Tiene que ser muy baja, para que los falsos positivos sean tan pocos como los enfermos. Prueba por debajo del 2 %.",
+          "explain": "Hace falta una tasa de falsos positivos cercana al 1 %: así, unos 10 sanos de 990 dan positivo, tantos como los 9 enfermos detectados. Con condiciones raras, incluso las pruebas muy buenas generan muchos falsos positivos.",
+          "prevalence": 0.01,
+          "sensitivity": 0.9,
+          "fpr": 0.05,
+          "control": "fpr",
+          "limits": [0.001, 0.1, 0.001],
+          "ppvMin": 0.45,
+          "ppvMax": 0.55,
+          "initial": {
+            "fpr": 0.05
+          }
+        },
+        {
+          "id": "pcu2l2e3",
+          "type": "tf",
+          "statement": "Cuanto más rara es una enfermedad, más fiable es un positivo de la misma prueba.",
+          "answer": false,
+          "explain": "Es al revés: cuanto más rara, menos enfermos hay que detectar y más peso tienen los falsos positivos entre todos los positivos."
+        },
+        {
+          "id": "pcu2l2e4",
+          "type": "sim",
+          "sim": "baserate",
+          "prompt": "Misma prueba: sensibilidad del 90 % y 5 % de falsos positivos. Pon la prevalencia MÁS BAJA con la que al menos la mitad de los positivos son reales.",
+          "hint": "Sube la prevalencia de uno en uno y mira cuándo los positivos reales superan a los falsos.",
+          "explain": "Con un 6 %, de 1000 personas 60 están enfermas (54 positivos reales) y 940 sanas (47 falsos): 54 de 101, un 53 %. Con un 5 % aún ganan los falsos (45 frente a 47,5). Por eso una misma prueba es más útil en grupos de riesgo que en cribados masivos.",
+          "prevalence": 0.01,
+          "sensitivity": 0.9,
+          "fpr": 0.05,
+          "control": "prevalence",
+          "limits": [0.01, 0.3, 0.01],
+          "ppvMin": 0.5,
+          "ppvMax": 0.56,
+          "initial": {
+            "prevalence": 0.01
+          }
+        },
+        {
+          "id": "pcu2l2e5",
+          "type": "order",
+          "prompt": "Ordena los pasos para razonar con frecuencias naturales.",
+          "items": [
+            "Imaginar un grupo concreto, por ejemplo 1000 personas",
+            "Calcular cuántas tienen la condición (la tasa base)",
+            "Calcular cuántas de ellas y cuántas de las demás dan positivo",
+            "Dividir los positivos reales entre todos los positivos"
+          ],
+          "explain": "Con números concretos en lugar de porcentajes encadenados, el resultado se vuelve casi evidente. Es la técnica que mejor funciona para evitar ignorar la tasa base."
+        },
+        {
+          "id": "pcu2l2e6",
+          "type": "mc",
+          "prompt": "Un detector de mentiras señala al 90 % de quienes mienten, pero también al 10 % de quienes dicen la verdad. En una empresa de 1000 personas, solo 10 han robado. Si se lo pasan a todos, ¿qué ocurrirá?",
+          "options": [
+            "La gran mayoría de los señalados serán inocentes",
+            "Casi todos los señalados serán culpables",
+            "Señalará exactamente a 10 personas",
+            "Nadie será señalado por error"
+          ],
+          "answer": 0,
+          "explain": "Señalará a unas 9 de las 10 personas culpables y a unas 99 de las 990 inocentes: de unas 108 señaladas, más del 90 % son inocentes."
+        },
+        {
+          "id": "pcu2l2e7",
+          "type": "fill",
+          "prompt": "Lo frecuente que es algo en la población, antes de ver ninguna prueba, se llama tasa ___.",
+          "options": ["base", "de error", "de acierto"],
+          "answer": "base",
+          "explain": "La tasa base (o probabilidad previa) es el punto de partida. Una prueba la actualiza, pero no la sustituye."
+        }
+      ]
+    }
+  ]
+}

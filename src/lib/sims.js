@@ -6,6 +6,8 @@ import { detectsEdges } from './vision.js';
 import { crossoverStep } from './diffusion.js';
 import { fairnessReport } from './fairness.js';
 import { apiChecks } from './apicost.js';
+import { compoundChecks } from './compound.js';
+import { baseRateSolved } from './baserate.js';
 
 export const step = (z) => (z >= 0 ? 1 : 0);
 
@@ -162,6 +164,10 @@ export function simSolved(ex, state) {
     }
     case 'apicost':
       return Object.values(apiChecks(ex, state)).every(Boolean);
+    case 'compound':
+      return Object.values(compoundChecks(ex, state)).every(Boolean);
+    case 'baserate':
+      return baseRateSolved(ex, state);
     case 'gradient':
       return Math.abs(state.w - ex.f.opt) <= ex.tol && state.steps <= (ex.maxSteps ?? Infinity);
     default:

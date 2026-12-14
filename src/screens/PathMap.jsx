@@ -1,9 +1,10 @@
 // Ruta de aprendizaje: unidades con nodos que se desbloquean en orden.
 import { useState } from 'preact/hooks';
-import { gradedIdsOfUnit, isLessonUnlocked, nextLessonId, units } from '../content/index.js';
+import { getCourse, gradedIdsOfUnit, isLessonUnlocked, nextLessonId, unitsOf } from '../content/index.js';
 import { masteryLevel, masteryOf } from '../lib/srs.js';
 import { regenHearts } from '../lib/scoring.js';
 import { xpToday } from '../lib/progress.js';
+import { hoursLeftToday, streakStatus } from '../lib/reminders.js';
 import { Icon } from '../components/Icon.jsx';
 import { Mascot } from '../components/Mascot.jsx';
 import { navigate } from '../router.js';
@@ -12,7 +13,10 @@ import { lang, t } from '../i18n/index.js';
 const ZIGZAG = [0, 54, 76, 54, 0, -54, -76, -54];
 
 export function PathMap({ state, now }) {
-  const current = nextLessonId(state.completed, state.placement?.unit);
+  const course = getCourse(state.currentCourse) ?? getCourse('ia');
+  const placed = state.placements[course.id]?.unit ?? null;
+  const units = unitsOf(course.id);
+  const current = nextLessonId(state.completed, placed, course.id);
   const today = xpToday(state, now);
   const goalPct = Math.min(100, Math.round((today / state.dailyGoal) * 100));
   const { hearts, nextInMs } = regenHearts(state.hearts, now);
@@ -31,7 +35,17 @@ export function PathMap({ state, now }) {
 
   return (
     <>
-      <h1 class="sr-only">{t('path.h1')}</h1>
+      <h1 class="sr-only">{t('path.h1', { course: course.title })}</h1>
+      <a class="course-switch" href="#/cursos" style={{ '--hue': course.hue }} lang={course.lang !== lang ? course.lang : undefined}>
+        <span class="course-ic" aria-hidden="true">
+          <Icon name={course.icon} />
+        </span>
+        <span class="course-name">
+          <small>{t('courses.current')}</small>
+          {course.title}
+        </span>
+        <span class="course-change">{t('courses.change')}</span>
+      </a>
       <div class="hero">
         <Mascot mood={goalPct >= 100 ? 'cheer' : 'happy'} label={t('mascot.label')} />
         <div class="card">
@@ -52,6 +66,17 @@ export function PathMap({ state, now }) {
           </div>
         </div>
       </div>
+      {current && streakStatus(state.streak, now) === 'atRisk' && (
+        <div class="at-risk" role="status">
+          <span class="at-risk-ic" aria-hidden="true">
+            <Icon name="flame" />
+          </span>
+          <div>
+            <strong>{t('reminder.atRiskTitle', { n: state.streak.count })}</strong>
+            <p>{t('reminder.atRiskBody', { n: hoursLeftToday(now) })}</p>
+          </div>
+        </div>
+      )}
       {current && (
         <button type="button" class="btn block" onClick={() => open(current)}>
           <Icon name="play" width="20" height="20" /> {started ? t('path.continue') : t('path.start')}
@@ -86,7 +111,7 @@ export function PathMap({ state, now }) {
               <ol class="path">
                 {u.lessons.map((l, i) => {
                   const done = !!state.completed[l.id];
-                  const unlocked = isLessonUnlocked(l.id, state.completed, state.placement?.unit);
+                  const unlocked = isLessonUnlocked(l.id, state.completed, placed);
                   const isCur = l.id === current;
                   const status = done ? t('path.done') : unlocked ? t('path.available') : t('path.locked');
                   return (

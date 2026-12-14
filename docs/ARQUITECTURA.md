@@ -5,10 +5,12 @@ AprendeIA separa **motor** (código) y **contenido** (datos). El contenido son a
 ```
 src/
 ├── content/                ← CONTENIDO (datos)
-│   ├── course.json         orden de las unidades, color (hue) e idiomas
-│   ├── schema/             esquemas JSON (unit.schema.json, course.schema.json)
-│   ├── es/units/uN.json    una unidad por archivo e idioma
-│   ├── en/units/uN.json    traducciones (pueden ser parciales)
+│   ├── catalog.json        cursos disponibles (en orden) e idiomas
+│   ├── courses/<curso>/
+│   │   ├── course.json     título, color, icono, prefijo de ids y orden de las unidades
+│   │   ├── es/units/*.json una unidad por archivo e idioma
+│   │   └── en/units/*.json traducciones (pueden ser parciales)
+│   ├── schema/             esquemas JSON (catalog, course, unit)
 │   ├── types.js            tipos de paso que entiende el motor
 │   └── index.js            API de contenido: índice ligero + carga diferida
 ├── i18n/                   textos de la interfaz (es.json, en.json) y t()
@@ -17,27 +19,33 @@ src/
 │   ├── scoring.js          XP, racha, energía, meta diaria
 │   ├── checker.js          corrección de respuestas
 │   ├── sims.js             cuándo está resuelta cada simulación
-│   └── …                   nn.js, fit.js, vision.js, diffusion.js, fairness.js, apicost.js, random.js
+│   ├── reminders.js        racha en peligro, hora del aviso, .ics y Google Calendar
+│   └── …                   nn.js, fit.js, vision.js, diffusion.js, fairness.js, apicost.js, compound.js, baserate.js, random.js
 ├── exercises/              un componente por tipo de ejercicio + Exercise.jsx (despachador)
 ├── sims/                   un componente por mini simulación
 ├── components/             piezas de interfaz (Nodo, figuras, iconos, estados de carga…)
 └── screens/                pantallas (mapa, lección, repaso, estadísticas, perfil)
 scripts/
-├── vite-content-plugin.js  genera el índice del temario (módulo virtual:course-index)
+├── vite-content-plugin.js  genera el índice del catálogo (módulo virtual:course-index)
+├── vite-brand-plugin.js    marca (brand.config.json) → index.html, manifiesto y virtual:brand
 └── vite-version-plugin.js  versión visible, dist/version.json y service worker
 ```
 
 ## Cómo se carga el contenido
 
-1. **En compilación**, `scripts/vite-content-plugin.js` lee `course.json` y todas las unidades y genera un **índice ligero** (`virtual:course-index`): títulos, iconos e ids de los ejercicios de cada lección, por idioma. Es lo único que va en el JS inicial, y basta para el mapa, el desbloqueo, las estadísticas y los logros.
+1. **En compilación**, `scripts/vite-content-plugin.js` lee `catalog.json`, cada `course.json` y todas las unidades y genera un **índice ligero** (`virtual:course-index`): títulos, iconos e ids de los ejercicios de cada lección, por idioma. Es lo único que va en el JS inicial, y basta para el mapa, el desbloqueo, las estadísticas y los logros.
 2. **Cada unidad es un fragmento aparte** (`import.meta.glob`), que se descarga al abrir una de sus lecciones o un repaso que la necesita (`loadUnit`, `loadStepsOf` en `src/content/index.js`). El componente `Async` muestra los estados de carga (esqueleto tras 250 ms) y de error (con reintento y aviso de sin conexión).
 3. El **service worker** precachea todos los fragmentos, así que tras la primera visita todo funciona sin conexión.
 
 Si una unidad no está traducida al idioma activo, el índice usa la del idioma por defecto (`es`) y la marca con su `lang`. La interfaz lo indica y pone el atributo `lang` correcto para los lectores de pantalla.
 
+## Cursos
+
+Ver [CURSOS.md](CURSOS.md): cómo añadir un curso, el prefijo de ids y qué es global (XP, racha, energía, repaso) y qué es de cada curso (mapa, prueba de nivel, logros).
+
 ## Cómo añadir una lección
 
-1. Abre `src/content/es/units/uN.json` y añade un objeto a `lessons`:
+1. Abre `src/content/courses/<curso>/es/units/<id>.json` y añade un objeto a `lessons`:
    ```json
    {
      "id": "u3l6",
@@ -51,7 +59,7 @@ Si una unidad no está traducida al idioma activo, el índice usa la del idioma 
    }
    ```
 2. Ejecuta `npm test`. El esquema (`unit.schema.json`) y las pruebas de contenido comprueban:
-   - ids únicos con el formato `uNlM` / `uNlM(i|e)K`;
+   - ids únicos con el formato `<prefijo>uNlM` / `<prefijo>uNlM(i|e)K`;
    - campos obligatorios por tipo y todo ejercicio con `explain`;
    - al menos 5 ejercicios corregibles por lección;
    - iconos y figuras existentes;
@@ -79,15 +87,15 @@ Todos llevan `id`, `type` y (salvo `info`) `explain`.
 
 ## Cómo añadir una unidad
 
-1. Crea `src/content/es/units/u12.json` con `{ "$schema": "../../schema/unit.schema.json", "id": "u12", "title", "subtitle", "lessons": [...] }`.
-2. Añade `{ "id": "u12", "hue": 200 }` a `units` en `src/content/course.json` (el `hue` es el tono del color de la unidad en el mapa).
-3. `npm test`. El logro «Unidad 12» y su fragmento de carga diferida se generan solos.
+1. Crea `src/content/courses/ia/es/units/u12.json` con `{ "$schema": "../../../../schema/unit.schema.json", "id": "u12", "title", "subtitle", "badge", "lessons": [...] }` (`badge` es el nombre del logro de la unidad).
+2. Añade `{ "id": "u12", "hue": 200 }` a `units` en el `course.json` del curso (el `hue` es el tono del color de la unidad en el mapa).
+3. `npm test`. El logro de la unidad y su fragmento de carga diferida se generan solos.
 
 ## Cómo añadir un idioma (o traducir una unidad)
 
 1. **Interfaz:** copia `src/i18n/es.json` a `src/i18n/<código>.json` y tradúcelo. Una prueba exige que tenga **las mismas claves** que `es.json`. Los plurales usan `{ "one": "…", "other": "…" }` y las variables `{n}`.
-2. Registra el idioma en `src/i18n/index.js` (`MESSAGES`), en `src/i18n/locale.js` (`LOCALES`, nombre visible en el selector del Perfil) y en `locales` de `course.json`.
-3. **Contenido:** crea `src/content/<código>/units/uN.json` para las unidades que traduzcas. Una prueba exige que cada traducción tenga **la misma estructura** que el original: mismos ids, tipos, respuestas y datos numéricos (solo cambian los textos). Las unidades sin traducir se muestran en el idioma por defecto.
+2. Registra el idioma en `src/i18n/index.js` (`MESSAGES`), en `src/i18n/locale.js` (`LOCALES`, nombre visible en el selector del Perfil) y en `locales` de `catalog.json`.
+3. **Contenido:** crea `src/content/courses/<curso>/<código>/units/<id>.json` para las unidades que traduzcas. Una prueba exige que cada traducción tenga **la misma estructura** que el original: mismos ids, tipos, respuestas y datos numéricos (solo cambian los textos). Las unidades sin traducir se muestran en el idioma por defecto.
 4. Las figuras con texto se traducen con claves `fig.*` en `src/i18n/` (por ahora, las de la unidad 1).
 
 ## Cómo añadir una simulación
@@ -113,3 +121,13 @@ Es el único caso que requiere código:
 - `npm run e2e`: prueba de humo en Chrome headless (la lección 1 en cada idioma, progreso guardado, sin errores de consola, carga ≤ 1,5 s, animación ≥ 45 fps, service worker activo). Necesita la app servida en `http://localhost:4391/AprendeIA/` (`npx vite preview --port 4391`).
 - `npm run lhci`: Lighthouse CI (rendimiento ≥ 90, accesibilidad ≥ 95, buenas prácticas ≥ 90, LCP ≤ 2,5 s, TBT ≤ 200 ms, CLS ≤ 0,1).
 - `.github/workflows/ci.yml` ejecuta todo lo anterior en cada pull request. `deploy.yml` publica en GitHub Pages al hacer push a `main`.
+
+## Progreso guardado y migraciones
+
+El progreso vive en `localStorage` (`aprendeia:progress:v1`) con un campo `v` (versión del esquema). `migrate()` en `src/lib/progress.js` lleva cualquier versión anterior a la actual, paso a paso, y está probada en `tests/progress.test.js` con un estado real de cada versión:
+
+- **v1 → v2 (cursos):** el progreso existente pasa a ser del curso `ia` (sus ids no cambian), `placement` pasa a `placements.ia`, el logro `course` pasa a `course-ia` y se añaden `currentCourse` y `settings.reminder`.
+
+## Recordatorios
+
+Ver [PUSH.md](PUSH.md): qué funciona sin servidor (temporizador, Periodic Background Sync, calendario, aviso «racha en peligro») y cómo serían las notificaciones push reales.

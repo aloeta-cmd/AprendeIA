@@ -1,8 +1,9 @@
 {
-  "$schema": "../../schema/unit.schema.json",
+  "$schema": "../../../../schema/unit.schema.json",
   "id": "u11",
   "title": "IA en la práctica",
   "subtitle": "Usar modelos mediante APIs",
+  "badge": "Listo para producción",
   "lessons": [
     {
       "id": "u11l1",

@@ -497,3 +497,61 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 .toast.ach-toast .badge-art { flex: none; }
 .toast.level-up { background: var(--violet-soft); }
 .toast.level-up svg { color: var(--violet); }
+
+/* Cursos */
+.screen-title { font-size: var(--fs-xl); margin: var(--space-2) 0 0; letter-spacing: -0.01em; }
+.course-switch { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-3); border-radius: var(--radius-lg); border: 2px solid var(--line); background: var(--surface); color: inherit; text-decoration: none; box-shadow: 0 3px 0 var(--line); }
+.course-switch:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.course-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: hsl(var(--hue) 85% 92%); color: hsl(var(--hue) 70% 38%); }
+.course-ic.big { width: 56px; height: 56px; border-radius: var(--radius-lg); }
+.course-ic svg { width: 24px; height: 24px; }
+.course-ic.big svg { width: 30px; height: 30px; }
+[data-theme="dark"] .course-ic { background: hsl(var(--hue) 45% 24%); color: hsl(var(--hue) 90% 80%); }
+.course-name { flex: 1; display: grid; font-weight: 800; line-height: 1.2; }
+.course-name small { font-size: var(--fs-xs); font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+.course-change { font-weight: 800; font-size: var(--fs-sm); color: var(--violet); }
+.course-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.course-card { position: relative; width: 100%; display: flex; gap: var(--space-3); align-items: flex-start; text-align: start; padding: var(--space-4); border-radius: var(--radius-lg); border: 2px solid var(--line); background: var(--surface); box-shadow: 0 4px 0 var(--line); cursor: pointer; }
+.course-card.active { border-color: hsl(var(--hue) 70% 55%); box-shadow: 0 4px 0 hsl(var(--hue) 70% 55%); }
+.course-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--line); }
+.course-body { flex: 1; display: grid; gap: 4px; }
+.course-body b { font-size: var(--fs-lg); }
+.course-meta { font-size: var(--fs-sm); font-weight: 700; color: var(--ink-soft); }
+.course-badge { position: absolute; top: var(--space-2); right: var(--space-3); font-size: var(--fs-xs); font-weight: 800; padding: 2px 8px; border-radius: var(--radius-pill); background: hsl(var(--hue) 70% 55%); color: #fff; }
+.course-of { margin: -6px 0 var(--space-2); font-size: var(--fs-sm); font-weight: 700; }
+
+/* Simulaciones de los cursos de finanzas y pensamiento crítico */
+.sim .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 4px 0 0; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-soft); }
+.sim .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+.compound-chart, .br-grid { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 6px; box-sizing: border-box; }
+.cc-in { fill: hsl(220 15% 72%); background: hsl(220 15% 72%); }
+.cc-gain { fill: hsl(168 70% 40%); background: hsl(168 70% 40%); }
+.cc-target { stroke: var(--amber, #f2a516); stroke-width: 2; stroke-dasharray: 5 4; }
+.cc-label { font-size: 10px; font-weight: 800; fill: var(--ink-soft); }
+.api-sum.three { grid-template-columns: repeat(3, 1fr); }
+.br-tp { fill: hsl(350 78% 52%); background: hsl(350 78% 52%); }
+.br-fp { fill: hsl(38 95% 55%); background: hsl(38 95% 55%); }
+.br-fn { fill: hsl(350 60% 80%); background: hsl(350 60% 80%); }
+.br-tn { fill: hsl(220 14% 86%); }
+[data-theme="dark"] .br-tn { fill: hsl(230 14% 30%); }
+[data-theme="dark"] .cc-in { fill: hsl(225 12% 45%); background: hsl(225 12% 45%); }
+
+/* Recordatorios y racha en peligro */
+.at-risk { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3); margin-bottom: var(--space-3); border-radius: var(--radius-lg); background: hsl(28 100% 94%); border: 2px solid hsl(28 95% 62%); box-shadow: 0 4px 0 hsl(28 90% 55%); animation: risk-in var(--dur-med) var(--ease-spring) both; }
+.at-risk strong { display: block; color: hsl(18 80% 32%); }
+.at-risk p { margin: 2px 0 0; font-size: var(--fs-sm); color: hsl(18 50% 30%); }
+.at-risk-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: hsl(28 95% 58%); color: #fff; animation: risk-flicker 1.6s ease-in-out infinite; }
+.at-risk-ic svg { width: 26px; height: 26px; }
+[data-theme="dark"] .at-risk { background: hsl(24 45% 18%); border-color: hsl(28 80% 50%); box-shadow: 0 4px 0 hsl(28 70% 38%); }
+[data-theme="dark"] .at-risk strong { color: hsl(32 100% 78%); }
+[data-theme="dark"] .at-risk p { color: hsl(32 50% 82%); }
+@keyframes risk-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes risk-flicker { 50% { transform: scale(1.08) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .at-risk, .at-risk-ic { animation: none; } }
+.reminder h2 { display: flex; align-items: center; gap: 8px; }
+.time-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin: var(--space-2) 0; font-weight: 700; }
+.time-row input { font: inherit; font-weight: 800; padding: 6px 10px; border-radius: var(--radius-md); border: 2px solid var(--line); background: var(--surface); color: inherit; }
+.reminder-status { font-size: var(--fs-sm); }
+.cal-buttons { gap: var(--space-2); flex-wrap: wrap; }
+.cal-buttons .btn { flex: 1; min-width: 140px; text-decoration: none; text-align: center; }
+.setting-title svg { vertical-align: -3px; }

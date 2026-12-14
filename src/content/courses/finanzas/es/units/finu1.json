@@ -1,0 +1,261 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "finu1",
+  "title": "Tu dinero en orden",
+  "subtitle": "Presupuesto, fondo de emergencia y deudas",
+  "badge": "Cuentas claras",
+  "lessons": [
+    {
+      "id": "finu1l1",
+      "title": "Presupuesto: a dónde va tu dinero",
+      "icon": "wallet",
+      "summary": [
+        "Un presupuesto compara tus ingresos netos con tus gastos y te da un plan para el mes.",
+        "Los gastos fijos se repiten con el mismo importe; los variables cambian según lo que consumes.",
+        "La regla 50/30/20 (necesidades, deseos, ahorro) es un punto de partida, no una ley."
+      ],
+      "steps": [
+        {
+          "id": "finu1l1i1",
+          "type": "info",
+          "title": "Ingresos menos gastos",
+          "body": "Un **presupuesto** es un plan para tu dinero: cuánto entra y a dónde va.\n\n- **Ingresos netos**: lo que de verdad llega a tu cuenta, ya descontados los impuestos.\n- **Gastos fijos**: se repiten cada mes con el mismo importe (alquiler, cuota de un préstamo, suscripciones).\n- **Gastos variables**: cambian según lo que consumes (comida, transporte, ocio).\n\nSi gastas más de lo que ingresas, la diferencia sale de tus ahorros o se convierte en deuda."
+        },
+        {
+          "id": "finu1l1e1",
+          "type": "mc",
+          "prompt": "Cobras 1500 $ netos al mes y gastas 1650 $. ¿Qué pasa con los 150 $ de diferencia?",
+          "options": [
+            "Salen de tus ahorros o se convierten en deuda",
+            "Desaparecen al terminar el mes",
+            "El banco los cubre sin costo",
+            "Se compensan solos el mes siguiente"
+          ],
+          "answer": 0,
+          "explain": "El dinero que falta tiene que salir de algún sitio: de lo ahorrado o de un préstamo o tarjeta, que además cobran intereses. Por eso el primer objetivo de un presupuesto es que los gastos no superen a los ingresos."
+        },
+        {
+          "id": "finu1l1e2",
+          "type": "classify",
+          "prompt": "¿Gasto fijo o variable?",
+          "categories": ["Fijo", "Variable"],
+          "items": [
+            {
+              "text": "Alquiler",
+              "cat": 0
+            },
+            {
+              "text": "Cuota mensual de un préstamo",
+              "cat": 0
+            },
+            {
+              "text": "Suscripción de música",
+              "cat": 0
+            },
+            {
+              "text": "Comidas fuera de casa",
+              "cat": 1
+            },
+            {
+              "text": "Electricidad según el consumo",
+              "cat": 1
+            },
+            {
+              "text": "Regalos",
+              "cat": 1
+            }
+          ],
+          "explain": "Los fijos tienen el mismo importe cada mes y son difíciles de recortar a corto plazo; los variables dependen de tus decisiones del día a día, y ahí suele estar el margen para ajustar."
+        },
+        {
+          "id": "finu1l1i2",
+          "type": "info",
+          "title": "La regla 50/30/20",
+          "body": "Una guía popular para repartir los ingresos netos:\n\n- **50 %** para **necesidades**: vivienda, comida básica, transporte, servicios.\n- **30 %** para **deseos**: ocio, restaurantes, caprichos.\n- **20 %** para **ahorro** y para pagar deudas más rápido.\n\nEs un punto de partida, no una ley: con ingresos bajos o vivienda cara, las necesidades pueden superar el 50 %. Lo importante es decidir el reparto a propósito."
+        },
+        {
+          "id": "finu1l1e3",
+          "type": "fill",
+          "prompt": "Con la regla 50/30/20 e ingresos netos de 2000 $, al ahorro irían ___ al mes.",
+          "options": ["400 $", "200 $", "600 $", "1000 $"],
+          "answer": "400 $",
+          "explain": "El 20 % de 2000 $ son 400 $. Las necesidades tendrían 1000 $ (50 %) y los deseos 600 $ (30 %)."
+        },
+        {
+          "id": "finu1l1e4",
+          "type": "classify",
+          "prompt": "¿Necesidad o deseo?",
+          "categories": ["Necesidad", "Deseo"],
+          "items": [
+            {
+              "text": "Alquiler o hipoteca",
+              "cat": 0
+            },
+            {
+              "text": "Compra básica del supermercado",
+              "cat": 0
+            },
+            {
+              "text": "Transporte para ir a trabajar",
+              "cat": 0
+            },
+            {
+              "text": "Cena en un restaurante",
+              "cat": 1
+            },
+            {
+              "text": "Ropa de marca nueva",
+              "cat": 1
+            },
+            {
+              "text": "Una tercera plataforma de streaming",
+              "cat": 1
+            }
+          ],
+          "explain": "Las necesidades son lo que hace falta para vivir y trabajar; los deseos mejoran tu vida, pero podrías prescindir de ellos un tiempo si hiciera falta."
+        },
+        {
+          "id": "finu1l1e5",
+          "type": "tf",
+          "statement": "Anotar todos tus gastos durante un mes suele revelar gastos pequeños y frecuentes que suman más de lo que creías.",
+          "answer": true,
+          "explain": "Son los llamados gastos hormiga: un café, una entrega a domicilio, una app. Por separado parecen poca cosa, pero al mes pueden sumar una cantidad importante."
+        },
+        {
+          "id": "finu1l1e6",
+          "type": "order",
+          "prompt": "Ordena los pasos para armar un presupuesto.",
+          "items": [
+            "Anotar tus ingresos netos del mes",
+            "Registrar y agrupar tus gastos",
+            "Comparar ingresos y gastos",
+            "Fijar límites por categoría y una meta de ahorro",
+            "Revisar cada mes y ajustar"
+          ],
+          "explain": "Primero necesitas datos reales (ingresos y gastos); con ellos decides límites y metas, y luego vas corrigiendo. Un presupuesto es un proceso, no un documento que se hace una vez."
+        },
+        {
+          "id": "finu1l1e7",
+          "type": "mc",
+          "prompt": "Tu presupuesto para comida es de 200 $ y el día 20 ya llevas 180 $. ¿Qué es lo más sensato?",
+          "options": [
+            "Ajustar: gastar menos lo que queda o mover dinero desde una categoría de deseos",
+            "Ignorarlo, el presupuesto es solo orientativo",
+            "Pagar el resto con tarjeta y olvidarte",
+            "Dejar de anotar gastos para no agobiarte"
+          ],
+          "answer": 0,
+          "explain": "El presupuesto sirve justamente para avisarte a tiempo. Mover dinero entre categorías está bien si sale de un deseo y no de tu ahorro o de una necesidad."
+        }
+      ]
+    },
+    {
+      "id": "finu1l2",
+      "title": "Fondo de emergencia y deudas",
+      "icon": "shield",
+      "summary": [
+        "El fondo de emergencia cubre imprevistos; la recomendación habitual es de 3 a 6 meses de gastos esenciales.",
+        "Debe estar disponible y ser de bajo riesgo, no invertido en bolsa.",
+        "Para pagar menos intereses, adelanta pagos de la deuda con el interés más alto (método avalancha)."
+      ],
+      "steps": [
+        {
+          "id": "finu1l2i1",
+          "type": "info",
+          "title": "Un colchón para imprevistos",
+          "body": "Un **fondo de emergencia** es dinero reservado para lo inesperado: una avería, una factura médica o perder el trabajo.\n\n- La recomendación habitual es juntar entre **3 y 6 meses de gastos esenciales**.\n- Debe estar **disponible** (una cuenta de ahorro, por ejemplo) y ser de **bajo riesgo**: no sirve de nada si cuando lo necesitas ha bajado de valor.\n- Se construye poco a poco: incluso una cantidad pequeña cada mes ayuda."
+        },
+        {
+          "id": "finu1l2e1",
+          "type": "mc",
+          "prompt": "Tus gastos esenciales son de 1000 $ al mes. Según la recomendación habitual, ¿qué fondo de emergencia te pondrías como meta?",
+          "options": ["Entre 3000 y 6000 $", "100 $", "Exactamente un sueldo", "Ninguno, si tienes tarjeta de crédito"],
+          "answer": 0,
+          "explain": "De 3 a 6 meses de gastos esenciales: entre 3000 y 6000 $. Una tarjeta de crédito no es un fondo de emergencia: cubrir imprevistos con ella suele acabar en deuda cara."
+        },
+        {
+          "id": "finu1l2e2",
+          "type": "tf",
+          "statement": "Conviene tener el fondo de emergencia en acciones de una sola empresa para que rinda más.",
+          "answer": false,
+          "explain": "El fondo tiene que estar disponible y conservar su valor justo cuando lo necesitas. Las acciones pueden caer en el peor momento, y una sola empresa concentra todo el riesgo."
+        },
+        {
+          "id": "finu1l2i2",
+          "type": "info",
+          "title": "El precio de una deuda",
+          "body": "El **interés** es lo que pagas por usar dinero prestado. No todas las deudas cuestan lo mismo:\n\n- Las **tarjetas de crédito** y los préstamos rápidos suelen tener tasas muy altas.\n- Si pagas solo el **pago mínimo**, casi todo se va en intereses y la deuda puede durar años.\n- Para comparar créditos, mira el **costo anual total** (TAE, CAT o TEA, según el país), que incluye intereses y comisiones.\n\nSi tienes varias deudas, adelantar pagos de la que tiene **el interés más alto** es lo que más intereses ahorra: el **método avalancha**."
+        },
+        {
+          "id": "finu1l2e3",
+          "type": "match",
+          "prompt": "Empareja cada término con su significado.",
+          "pairs": [
+            ["Interés", "Precio por usar dinero prestado"],
+            ["Pago mínimo", "Lo menos que puedes pagar sin penalización"],
+            ["Fondo de emergencia", "Ahorro reservado para imprevistos"],
+            ["Costo anual total", "Intereses y comisiones de un año, para comparar créditos"]
+          ],
+          "explain": "Con estos cuatro conceptos puedes leer casi cualquier oferta de crédito y saber si te conviene."
+        },
+        {
+          "id": "finu1l2e4",
+          "type": "mc",
+          "prompt": "Tienes una tarjeta al 45 % anual y un préstamo al 12 %. Pagas el mínimo de ambos y te sobran 100 $. Para pagar menos intereses en total, ¿a dónde van?",
+          "options": [
+            "A la tarjeta, la del interés más alto",
+            "Al préstamo, porque es más grande",
+            "Mitad a cada una, siempre",
+            "A ninguna: mejor no adelantar pagos"
+          ],
+          "answer": 0,
+          "explain": "Cada dólar que adelantas a la tarjeta deja de generar un 45 % anual; en el préstamo solo te ahorraría un 12 %. Es el método avalancha. El método bola de nieve (la deuda más pequeña primero) cuesta algo más en intereses, pero a algunas personas las motiva ver deudas saldadas antes."
+        },
+        {
+          "id": "finu1l2e5",
+          "type": "fill",
+          "prompt": "Pagar primero la deuda con el interés más alto se llama método ___.",
+          "options": ["avalancha", "bola de nieve", "del pago mínimo"],
+          "answer": "avalancha",
+          "explain": "Avalancha: de mayor a menor interés, lo que minimiza los intereses totales. Bola de nieve: de menor a mayor saldo, lo que da victorias rápidas."
+        },
+        {
+          "id": "finu1l2e6",
+          "type": "tf",
+          "statement": "Pagar solo el mínimo de una tarjeta con interés alto puede hacer que una deuda pequeña tarde años en saldarse.",
+          "answer": true,
+          "explain": "El pago mínimo suele cubrir poco más que los intereses del mes, así que el saldo apenas baja. Pagar algo más que el mínimo acorta mucho el plazo y el costo total."
+        },
+        {
+          "id": "finu1l2e7",
+          "type": "classify",
+          "prompt": "¿Ayuda o perjudica a tu salud financiera?",
+          "categories": ["Ayuda", "Perjudica"],
+          "items": [
+            {
+              "text": "Programar una transferencia al ahorro el día de cobro",
+              "cat": 0
+            },
+            {
+              "text": "Pagar el total de la tarjeta cada mes",
+              "cat": 0
+            },
+            {
+              "text": "Comparar el costo anual total antes de firmar un crédito",
+              "cat": 0
+            },
+            {
+              "text": "Usar la tarjeta para gastos que no podrás pagar este mes",
+              "cat": 1
+            },
+            {
+              "text": "Pedir un préstamo rápido de interés alto para pagar otra deuda",
+              "cat": 1
+            }
+          ],
+          "explain": "Ahorrar de forma automática y pagar la tarjeta completa evitan intereses. Financiar gastos corrientes o tapar una deuda con otra más cara hace que la deuda crezca."
+        }
+      ]
+    }
+  ]
+}
