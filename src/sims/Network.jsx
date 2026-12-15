@@ -63,7 +63,7 @@ export function NetworkSim({ ex, value, onChange, locked }) {
     const glow = Math.min(1, Math.abs(gr) * 6);
     return (
       <g key={key}>
-        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={w >= 0 ? 'var(--violet)' : 'var(--amber-bright)'} stroke-width={width} opacity="0.85" />
+        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={w >= 0 ? 'var(--hero)' : 'var(--accent)'} stroke-width={width} opacity="0.85" />
         {showGrad && glow > 0.02 && (
           <line
             x1={x2}
@@ -94,7 +94,7 @@ export function NetworkSim({ ex, value, onChange, locked }) {
           y={(GRID - 1 - j) * 10}
           width="10.5"
           height="10.5"
-          fill={pr >= 0.5 ? 'var(--violet)' : 'var(--amber-bright)'}
+          fill={pr >= 0.5 ? 'var(--hero)' : 'var(--accent)'}
           opacity={0.15 + Math.abs(pr - 0.5) * 1.2}
         />,
       );
@@ -184,7 +184,7 @@ export function NetworkSim({ ex, value, onChange, locked }) {
         <label class="hint" style="display:flex;gap:6px;align-items:center">
           <input
             type="checkbox"
-            style="width:24px;height:24px;accent-color:var(--violet)"
+            style="width:24px;height:24px;accent-color:var(--hero)"
             checked={showGrad}
             onChange={(e) => setShowGrad(e.currentTarget.checked)}
           />{' '}

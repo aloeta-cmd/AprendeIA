@@ -23,11 +23,12 @@ src/
 │   └── …                   nn.js, fit.js, vision.js, diffusion.js, fairness.js, apicost.js, compound.js, baserate.js, random.js
 ├── exercises/              un componente por tipo de ejercicio + Exercise.jsx (despachador)
 ├── sims/                   un componente por mini simulación
-├── components/             piezas de interfaz (Nodo, figuras, iconos, estados de carga…)
+├── components/             piezas de interfaz (mascota, cofre, figuras, iconos, estados de carga…)
 └── screens/                pantallas (mapa, lección, repaso, estadísticas, perfil)
 scripts/
 ├── vite-content-plugin.js  genera el índice del catálogo (módulo virtual:course-index)
 ├── vite-brand-plugin.js    marca (brand.config.json) → index.html, manifiesto y virtual:brand
+├── make-mascot.mjs         renders de Blender → public/mascota (WebP) e iconos
 └── vite-version-plugin.js  versión visible, dist/version.json y service worker
 ```
 
@@ -38,6 +39,14 @@ scripts/
 3. El **service worker** precachea todos los fragmentos, así que tras la primera visita todo funciona sin conexión.
 
 Si una unidad no está traducida al idioma activo, el índice usa la del idioma por defecto (`es`) y la marca con su `lang`. La interfaz lo indica y pone el atributo `lang` correcto para los lectores de pantalla.
+
+## La mascota
+
+`src/components/Mascot.jsx` pinta una pose (`<Mascot pose="piensa" size={200} />`) con `srcset` de 256, 512 y 1024 px. Qué pose toca en cada momento está en `src/lib/poses.js`. Todas comparten encuadre, así que se pueden intercambiar sin saltos.
+
+- Solo se **precarga** la pose del inicio (`saluda`, en `index.html`).
+- El service worker guarda las poses a 256 y 512 px. La de 1024 y las animaciones se guardan al usarlas; sin conexión, la de 1024 se sustituye por la de 512 y la animación por la pose fija.
+- Para actualizarlas: `npm run mascot -- <carpeta con poses/, anim/ e icono/>`.
 
 ## Cursos
 

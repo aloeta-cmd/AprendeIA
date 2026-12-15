@@ -36,8 +36,8 @@ export function KnnSim({ ex, value, onChange, locked }) {
         {ex.points.map((p) => shape(p))}
         <path
           d={`M${px(ex.query.x)} ${py(ex.query.y) - 12} l3.5 7.5 8 1 -6 5.5 1.5 8 -7-4 -7 4 1.5-8 -6-5.5 8-1z`}
-          fill={pred === 1 ? 'var(--violet)' : 'var(--ink-soft)'}
-          stroke="var(--amber-bright)"
+          fill={pred === 1 ? 'var(--hero)' : 'var(--ink-soft)'}
+          stroke="var(--accent)"
           stroke-width="2.5"
         />
       </svg>

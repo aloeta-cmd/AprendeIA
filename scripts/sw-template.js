@@ -35,13 +35,21 @@ self.addEventListener('fetch', (event) => {
     caches.match(req, { ignoreSearch: true }).then(
       (hit) =>
         hit ||
-        fetch(req).then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        }),
+        fetch(req)
+          .then((res) => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE).then((c) => c.put(req, copy));
+            }
+            return res;
+          })
+          .catch(async (err) => {
+            // Sin conexión: si falta una pose a ese tamaño, sirve la de 512 px, que siempre está guardada.
+            const pose = /mascota\/(\w+)-\d+\.webp$/.exec(new URL(req.url).pathname);
+            const alt = pose && (await caches.match(`mascota/${pose[1]}-512.webp`));
+            if (alt) return alt;
+            throw err;
+          }),
     ),
   );
 });

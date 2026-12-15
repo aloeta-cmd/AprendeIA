@@ -23,7 +23,7 @@ function XpChart({ state, now }) {
   const y = (v) => H - B - (v / max) * (H - B - 18);
   const goalY = y(state.dailyGoal);
   return (
-    <figure class="card chart" style="margin:0">
+    <figure class="card chart">
       <figcaption>
         <h2 style="margin:0 0 6px">{t('stats.xpPerDay')}</h2>
       </figcaption>
@@ -45,7 +45,7 @@ function XpChart({ state, now }) {
                 {d.xp > 0 && (
                   <path
                     d={`M${x} ${H - B} V${top + Math.min(4, h)} Q${x} ${top} ${x + Math.min(4, h)} ${top} H${x + w - Math.min(4, h)} Q${x + w} ${top} ${x + w} ${top + Math.min(4, h)} V${H - B} Z`}
-                    fill="var(--violet)"
+                    fill="var(--hero)"
                     opacity={hover === null || hover === i ? 1 : 0.55}
                   />
                 )}
@@ -99,7 +99,7 @@ function StreakCalendar({ state, now }) {
   return (
     <section class="card" aria-labelledby="h-cal">
       <h2 id="h-cal" class="row">
-        <Icon name="flame" width="22" height="22" style="color:var(--amber)" />{' '}
+        <Icon name="flame" solid width="22" height="22" style="color:var(--flame)" />{' '}
         {t('stats.streak', { n: currentStreak(state.streak, dayKey(now)), best: state.streak.best })}
       </h2>
       <div class="cal" role="group" aria-label={t('stats.calLabel')}>

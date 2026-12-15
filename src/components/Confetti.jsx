@@ -1,5 +1,5 @@
 // Lluvia de chispas para celebrar (se desactiva con prefers-reduced-motion vía CSS).
-const COLORS = ['#7c5cff', '#a993ff', '#ffb547', '#ff8fb1', '#5fd8c4'];
+const COLORS = ['#136fdb', '#8ccbff', '#c6f03e', '#ffc83d', '#0fb3a3'];
 
 export function Confetti({ count = 60 }) {
   const bits = Array.from({ length: count }, (_, i) => ({

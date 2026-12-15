@@ -15,6 +15,7 @@ const P = {
   user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',
   close: 'M6 6l12 12M18 6L6 18',
   check: 'M5 12l5 5L20 7',
+  down: 'M5 9l7 7 7-7',
   x: 'M7 7l10 10M17 7L7 17',
   lock: 'M6 11h12v10H6V11zM8 11V8a4 4 0 018 0v3',
   play: 'M8 5v14l11-7L8 5z',
@@ -46,11 +47,12 @@ const P = {
 /** Iconos disponibles (las lecciones los referencian por nombre en su JSON). */
 export const ICON_NAMES = Object.keys(P);
 
-export function Icon({ name, title, ...rest }) {
+/** `solid` rellena la figura (llama, rayo, estrella, reproducir…). */
+export function Icon({ name, title, solid, ...rest }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="none"
+      fill={solid ? 'currentColor' : 'none'}
       stroke="currentColor"
       stroke-width="2.2"
       stroke-linecap="round"

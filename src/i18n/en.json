@@ -13,7 +13,8 @@
     "skip": "Skip to content",
     "update": "New version available",
     "updateBtn": "Update",
-    "updateLater": "Later"
+    "updateLater": "Later",
+    "streakOpen": "See my streak"
   },
   "tabs": {
     "path": "Path",
@@ -29,7 +30,8 @@
     "progress": "Progress",
     "profile": "Profile",
     "lesson": "Lesson",
-    "courses": "Courses"
+    "courses": "Courses",
+    "streak": "Streak"
   },
   "loading": {
     "lesson": "Loading lesson…",
@@ -41,7 +43,7 @@
     "back": "Back to the path"
   },
   "mascot": {
-    "label": "{mascot}, the {brand} mascot"
+    "label": "The explorer penguin, {brand} mascot"
   },
   "mastery": {
     "none": "Not started",
@@ -56,7 +58,7 @@
     "noEnergy": "Out of energy. 1 recharges in {min} min, or do a review to get 1 back.",
     "goalDone": "Today's goal reached!",
     "keepGoing": "Let's keep going!",
-    "hello": "Hi! I'm {mascot}.",
+    "hello": "Hi! I'm your explorer penguin.",
     "goalLine": "Daily goal: {today} / {goal} XP",
     "intro": "5-minute lessons a day. Start with the first one.",
     "goal": "Daily goal",
@@ -69,7 +71,22 @@
     "done": "completed",
     "available": "available",
     "locked": "locked",
-    "soon": "Coming soon"
+    "soon": "Coming soon",
+    "resume": "Continue: {title}",
+    "begin": "Start: {title}",
+    "lessonOf": "Unit {n} · Lesson {i} of {total}",
+    "unitDone": "Unit {n} · Completed",
+    "past": {
+      "one": "{n} earlier unit",
+      "other": "{n} earlier units"
+    },
+    "chest": {
+      "one": "{n} lesson left to open the chest",
+      "other": "{n} lessons left to open the chest"
+    },
+    "chestOpen": "Chest open! You earned the unit badge",
+    "lostTitle": "Our streak ended",
+    "lostBody": "Everything you learned is still here. Shall we start another?"
   },
   "review": {
     "title": "Review",
@@ -84,7 +101,7 @@
     "practice": "Free practice"
   },
   "lesson": {
-    "praise": "Well done!|Exactly!|Great!|That's it!|Perfect synapse!",
+    "praise": "Well done!|Exactly!|Great!|That's it!|Big step!",
     "oops": "Almost…|Not quite|Oops, not yet",
     "empty": "Nothing here",
     "confirmExit": "Leave the lesson? You'll lose this session's progress.",
@@ -102,7 +119,8 @@
     "noEnergyTitle": "You're out of energy",
     "noEnergyBody": "Energy recharges on its own (1 every 30 minutes). You can also do a review: it uses no energy and gives you 1 back.",
     "goReview": "Go to review",
-    "energySr": "Energy: {n}"
+    "energySr": "Energy: {n}",
+    "xp": "+{n} XP"
   },
   "result": {
     "review": "Review complete!",
@@ -356,7 +374,7 @@
   },
   "onb": {
     "welcomeTitle": "Learn by playing, 5 minutes a day",
-    "welcomeLead": "I'm {mascot}, a neuron who loves to teach. Pick a topic and I'll guide you from the basics to advanced.",
+    "welcomeLead": "I'm your explorer penguin. Pick a topic and I'll guide you from the basics to advanced.",
     "point1": "Short lessons with clear explanations",
     "point2": "Mini simulations to see how things work",
     "point3": "Smart review of what you find hardest",
@@ -410,14 +428,13 @@
     },
     "notifBody": "5 minutes a day makes a difference. One lesson?",
     "atRiskTitle": {
-      "one": "Your {n}-day streak is at risk!",
-      "other": "Your {n}-day streak is at risk!"
+      "one": "Your {n}-day streak is waiting",
+      "other": "Your {n}-day streak is waiting"
     },
     "atRiskBody": {
       "one": "You have {n} hour left to do a lesson today.",
       "other": "You have {n} hours left to do a lesson today."
     },
-    "atRiskCta": "Save my streak",
     "title": "Daily reminder",
     "lead": "Pick a time and we'll nudge you if you haven't practiced that day.",
     "enable": "Remind me every day",
@@ -432,5 +449,33 @@
     "google": "Google Calendar",
     "calEventTitle": "Practice on {brand}",
     "calEventBody": "A 5-minute lesson to keep your streak."
+  },
+  "streak": {
+    "days": {
+      "one": "day streak",
+      "other": "day streak"
+    },
+    "active": {
+      "say": "We're doing it together!",
+      "cta": "See you tomorrow!"
+    },
+    "paused": {
+      "say": "Zzz… wake me up with a lesson",
+      "cta": "Practise now"
+    },
+    "lost": {
+      "say": "Our streak ended, but I'm still here",
+      "cta": "Start a new one"
+    },
+    "new": {
+      "say": "Let's start our first streak!",
+      "cta": "Do a lesson"
+    },
+    "best": {
+      "one": "Your best streak: {n} day",
+      "other": "Your best streak: {n} days"
+    },
+    "record": "Your best streak so far!",
+    "later": "Not now"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "aprendeia",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "Aprende Inteligencia Artificial con lecciones cortas, práctica diaria y mini simulaciones.",
   "scripts": {
@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "icons": "node scripts/make-icons.mjs",
+    "mascot": "node scripts/make-mascot.mjs",
     "budget": "node scripts/check-budget.mjs",
     "e2e": "node e2e/smoke.mjs",
     "lhci": "BASE=/ vite build && npx --yes @lhci/cli@0.17 autorun && vite build",

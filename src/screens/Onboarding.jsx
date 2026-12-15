@@ -1,4 +1,4 @@
-// Bienvenida de la primera vez: presentación de Nodo, meta diaria y (opcional) prueba de nivel.
+// Bienvenida de la primera vez: presentación del pingüino, meta diaria y (opcional) prueba de nivel.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { courses, loadUnits, units, unitsOf } from '../content/index.js';
 import { lang, t } from '../i18n/index.js';
@@ -55,7 +55,7 @@ export function Onboarding() {
     return (
       <div class="onb">
         <div class="onb-hero">
-          <Mascot mood="cheer" anim="wave" className="huge" />
+          <Mascot pose="saluda" anim="saludo" size={248} label={t('mascot.label')} eager />
         </div>
         <Title>{t('onb.welcomeTitle')}</Title>
         <p class="onb-lead">{t('onb.welcomeLead')}</p>
@@ -147,7 +147,7 @@ export function Onboarding() {
         <Title>{t('onb.levelTitle', { course: courses.find((c) => c.id === courseId)?.title })}</Title>
         <div class="stack">
           <button type="button" class="choice-card onb-scratch" onClick={() => finish(goal, null, courseId)}>
-            <Mascot mood="happy" className="mini" />
+            <Mascot pose="se_anima" size={76} />
             <span>
               <b>{t('onb.scratch')}</b>
               <br />
@@ -155,7 +155,7 @@ export function Onboarding() {
             </span>
           </button>
           <button type="button" class="choice-card onb-test" onClick={() => setStage('test')}>
-            <Mascot mood="think" className="mini" />
+            <Mascot pose="piensa" size={76} />
             <span>
               <b>{t('onb.test')}</b>
               <br />
@@ -192,7 +192,7 @@ export function Onboarding() {
     <div class="onb">
       {unit && <Confetti count={40} />}
       <div class="onb-hero">
-        <Mascot mood={unit ? 'cheer' : 'happy'} anim="hop" className="huge" />
+        <Mascot pose={unit ? 'celebra' : 'se_anima'} anim={unit ? 'celebracion' : undefined} size={240} />
       </div>
       <Title>{unit ? t('onb.placedTitle') : t('onb.notPlacedTitle')}</Title>
       <p class="onb-lead" lang={unit && unit.lang !== lang ? unit.lang : undefined}>

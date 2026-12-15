@@ -40,7 +40,7 @@ export function RegressionSim({ ex, value, onChange, locked }) {
             return (
               <g>
                 <rect x={sx(p.x)} y={Math.min(sy(p.y), sy(f(p.x)))} width={Math.min(side, 60)} height={side} class="fas" opacity="0.55" />
-                <line x1={sx(p.x)} y1={sy(p.y)} x2={sx(p.x)} y2={sy(f(p.x))} stroke={Math.abs(r) > 1 ? 'var(--bad)' : 'var(--amber)'} stroke-width="2" />
+                <line x1={sx(p.x)} y1={sy(p.y)} x2={sx(p.x)} y2={sy(f(p.x))} stroke={Math.abs(r) > 1 ? 'var(--bad)' : 'var(--accent-ink)'} stroke-width="2" />
               </g>
             );
           })}
@@ -82,7 +82,7 @@ export function RegressionSim({ ex, value, onChange, locked }) {
       <div class="bar goal" aria-hidden="true">
         <span>ECM</span>
         <div class="track">
-          <div class="fill" style={{ width: `${barPct}%`, background: ok ? 'var(--ok)' : 'var(--amber-bright)' }} />
+          <div class="fill" style={{ width: `${barPct}%`, background: ok ? 'var(--ok)' : 'var(--accent)' }} />
         </div>
         <output>{fmt(err)}</output>
       </div>

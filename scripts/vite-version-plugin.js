@@ -4,6 +4,7 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { POSES, poseUrl } from '../src/lib/poses.js';
 
 function git(cmd) {
   try {
@@ -36,10 +37,12 @@ export function versionPlugin() {
     generateBundle(_opts, bundle) {
       this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify(info, null, 2) + '\n' });
       const files = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
+      // Sin conexión bastan las poses a 256 y 512 px; la de 1024 y las animaciones se guardan al usarlas.
+      const mascot = POSES.flatMap((p) => [poseUrl(p, 256), poseUrl(p, 512)]);
       const cacheId = `${info.version}-${info.commit}-${Date.now().toString(36)}`;
       const sw = readFileSync(swTemplate, 'utf8')
         .replace('__CACHE_ID__', JSON.stringify(cacheId))
-        .replace('__PRECACHE__', JSON.stringify(['./', ...files, 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']));
+        .replace('__PRECACHE__', JSON.stringify(['./', ...files, 'manifest.webmanifest', 'favicon-48.png', 'icon-192.png', ...mascot]));
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: sw });
     },
   };

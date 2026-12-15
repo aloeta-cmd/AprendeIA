@@ -28,7 +28,7 @@ function Strip({ people, t, name }) {
           stroke-width={p.y ? 0 : 1.6}
         />
       ))}
-      <line x1={sx(t)} y1="2" x2={sx(t)} y2="44" stroke="var(--amber)" stroke-width="3" />
+      <line x1={sx(t)} y1="2" x2={sx(t)} y2="44" stroke="var(--accent-ink)" stroke-width="3" />
       <text x="10" y="52" font-size="9" class="m">
         puntuación 0
       </text>

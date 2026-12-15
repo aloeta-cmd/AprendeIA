@@ -2,7 +2,7 @@
 // index.html lo fija antes del primer pintado (sin destello); aquí se mantiene al día y se cambia desde Perfil.
 export const THEMES = ['auto', 'light', 'dark'];
 export const THEME_KEY = 'aprendeia:theme';
-const BAR = { light: '#f7f4ee', dark: '#110e2c' };
+const BAR = { light: '#f1f5fa', dark: '#0b1431' };
 
 export function getThemePref() {
   try {

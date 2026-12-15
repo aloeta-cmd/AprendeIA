@@ -823,10 +823,10 @@ function DiffusionFig() {
       <path d="M300 108 H20" class="sv" stroke-width="2" marker-end="url(#df-b)" />
       <defs>
         <marker id="df-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 0 L10 5 L0 10 Z" fill="var(--amber)" />
+          <path d="M0 0 L10 5 L0 10 Z" fill="var(--accent-ink)" />
         </marker>
         <marker id="df-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 0 L10 5 L0 10 Z" fill="var(--violet)" />
+          <path d="M0 0 L10 5 L0 10 Z" fill="var(--hero)" />
         </marker>
       </defs>
       <T x="160" y="14" font-size="10">

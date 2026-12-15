@@ -48,7 +48,7 @@ export function AttentionSim({ ex, value, onChange, locked }) {
             </text>
           ))}
           {ex.weights.map((r, i) =>
-            r.map((v, j) => <rect x={80 + j * 22} y={80 + i * 22} width="21" height="21" rx="3" fill="var(--violet)" opacity={0.08 + v * 1.6} />),
+            r.map((v, j) => <rect x={80 + j * 22} y={80 + i * 22} width="21" height="21" rx="3" fill="var(--hero)" opacity={0.08 + v * 1.6} />),
           )}
         </svg>
       )}

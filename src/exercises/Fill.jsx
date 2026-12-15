@@ -25,7 +25,7 @@ export function Fill({ ex, value, onChange, locked }) {
               role="radio"
               aria-checked={value === w}
               class="tile"
-              style={value === w ? 'border-color:var(--violet);background:var(--violet-soft)' : ''}
+              style={value === w ? 'border-color:var(--hero);background:var(--hero-soft)' : ''}
               disabled={locked}
               onClick={() => onChange(value === w ? null : w)}
             >

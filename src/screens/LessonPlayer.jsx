@@ -4,7 +4,7 @@ import { getLesson, getStep, isGraded, lessonOfStep, units } from '../content/in
 import { fmtPct, lang, t } from '../i18n/index.js';
 import { checkAnswer, correctAnswerText, hashString } from '../lib/checker.js';
 import { applyAnswer, finishSession } from '../lib/progress.js';
-import { loseHeart, playerLevel, regenHearts } from '../lib/scoring.js';
+import { loseHeart, playerLevel, regenHearts, XP_PER_CORRECT, XP_PER_REVIEW } from '../lib/scoring.js';
 import { play } from '../lib/sound.js';
 import { getState, setState } from '../lib/store.js';
 import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
@@ -44,6 +44,8 @@ export function LessonPlayer({ lessonId, reviewIds }) {
   const doneCount = Math.min(idx, total) + (phase === 'feedback' && last?.correct ? 1 : 0);
   const progressPct = phase === 'done' ? 100 : Math.round((Math.min(doneCount, total) / Math.max(total, 1)) * 100);
 
+  // Cada paso empieza arriba, aunque el anterior se quedara desplazado.
+  useEffect(() => window.scrollTo(0, 0), [idx]);
   useEffect(() => {
     if (phase === 'answer') headRef.current?.focus();
     if (phase === 'feedback') feedRef.current?.focus();
@@ -75,7 +77,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     return (
       <div class="lesson">
         <div class="lesson-body result">
-          <Mascot mood="think" className="big" />
+          <Mascot pose="piensa" size={200} />
           <h1>{t('lesson.empty')}</h1>
           <a class="btn" href="#/">
             {t('loading.back')}
@@ -111,7 +113,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     if (!correct && step.type !== 'sim') setQueue((q) => [...q, step.id]);
     play(correct ? 'correct' : 'wrong', getState().settings.sound);
     const list = correct ? PRAISE() : OOPS();
-    setLast({ correct, msg: list[Math.floor(Math.random() * list.length)] });
+    setLast({ correct, xp: correct && first ? (review ? XP_PER_REVIEW : XP_PER_CORRECT) : 0, msg: list[Math.floor(Math.random() * list.length)] });
     setPhase('feedback');
   };
 
@@ -155,7 +157,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     return (
       <div class="lesson">
         <div class="lesson-body result">
-          <Mascot mood="sleepy" className="big" />
+          <Mascot pose="duerme" size={220} />
           <FocusH1>{t('lesson.noEnergyTitle')}</FocusH1>
           <p class="muted">{t('lesson.noEnergyBody')}</p>
           <div class="stack">
@@ -214,10 +216,13 @@ export function LessonPlayer({ lessonId, reviewIds }) {
 
       {phase === 'feedback' && last ? (
         <div class={`feedback ${last.correct ? 'ok' : 'bad'}`}>
+          {/* Se asoma por encima de la hoja: celebra, se preocupa contigo o piensa una pista. */}
+          <Mascot pose={last.correct ? 'celebra' : step.type === 'sim' ? 'piensa' : 'se_preocupa'} size={158} className="peek" />
           <div class="fb-head">
-            <Mascot mood={last.correct ? 'cheer' : 'oops'} anim={last.correct ? 'hop' : 'shake'} className="mini" />
             <h3 tabIndex={-1} ref={feedRef} aria-describedby="fb-body">
-              <Icon name={last.correct ? 'check' : 'x'} width="26" height="26" />
+              <span class="fb-ic">
+                <Icon name={last.correct ? 'check' : 'x'} stroke-width="3.4" />
+              </span>
               {last.msg}
             </h3>
           </div>
@@ -233,6 +238,11 @@ export function LessonPlayer({ lessonId, reviewIds }) {
                 )}
                 <p>{plain(step.explain)}</p>
                 {!last.correct && <p class="muted">{t('lesson.comesBack')}</p>}
+                {last.xp > 0 && (
+                  <span class="xp-chip">
+                    <Icon name="bolt" solid /> {t('lesson.xp', { n: last.xp })}
+                  </span>
+                )}
               </>
             )}
           </div>
@@ -260,7 +270,10 @@ export function LessonPlayer({ lessonId, reviewIds }) {
 /** Título que recibe el foco al aparecer (pantallas de resultado). */
 function FocusH1({ children }) {
   const ref = useRef(null);
-  useEffect(() => ref.current?.focus(), []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    ref.current?.focus({ preventScroll: true });
+  }, []);
   return (
     <h1 tabIndex={-1} ref={ref}>
       {children}
@@ -273,7 +286,7 @@ function EnergyMini() {
   const { hearts } = regenHearts(s.hearts, Date.now());
   return (
     <span class="chip energy">
-      <Icon name="bolt" /> <span aria-hidden="true">{hearts}</span>
+      <Icon name="bolt" solid /> <span aria-hidden="true">{hearts}</span>
       <span class="sr-only">{t('lesson.energySr', { n: hearts })}</span>
     </span>
   );
@@ -283,8 +296,6 @@ function Result({ outcome, tally, lesson, review }) {
   const s = getState();
   const acc = tally.graded ? Math.round((tally.firstTryCorrect / tally.graded) * 100) : 100;
   const perfect = !review && tally.mistakes === 0;
-  const btn = useRef(null);
-  const [anim] = useState(() => ['hop', 'spin', 'wave'][Math.floor(Math.random() * 3)]);
   // Celebraciones especiales: unidad completada y subida de nivel.
   const unitAch = ACHIEVEMENTS.find((a) => a.id.startsWith('unit-') && outcome.newAchievements.includes(a.id));
   const levelNow = playerLevel(s.xp).level;
@@ -296,10 +307,10 @@ function Result({ outcome, tally, lesson, review }) {
         {unitAch ? (
           <div class="unit-done">
             <Badge ach={unitAch} got size={132} />
-            <Mascot mood="cheer" anim="hop" className="mini" />
+            <Mascot pose="celebra" size={150} />
           </div>
         ) : (
-          <Mascot mood="cheer" anim={anim} className="big" />
+          <Mascot pose="celebra" anim="celebracion" size={236} />
         )}
         <FocusH1>{unitAch ? t('result.unitDone', unitAch.vars) : review ? t('result.review') : perfect ? t('result.perfect') : t('result.done')}</FocusH1>
         {unitAch && <p class="muted unit-done-sub">{perfect ? t('result.perfect') : t('result.done')}</p>}
@@ -319,7 +330,7 @@ function Result({ outcome, tally, lesson, review }) {
         </div>
         {outcome.streakUp && s.streak.count > 1 && (
           <div class="toast streak-up">
-            <Icon name="flame" /> {t('result.streakUp', { n: s.streak.count })}
+            <Icon name="flame" solid /> {t('result.streakUp', { n: s.streak.count })}
           </div>
         )}
         {outcome.goalJustMet && (
@@ -356,7 +367,7 @@ function Result({ outcome, tally, lesson, review }) {
           </div>
         )}
         <div style="margin-top:20px">
-          <button type="button" ref={btn} class="btn block amber" onClick={() => navigate('/')}>
+          <button type="button" class="btn block" onClick={() => navigate(outcome.streakUp ? '/racha' : '/')}>
             {t('lesson.continue')}
           </button>
         </div>

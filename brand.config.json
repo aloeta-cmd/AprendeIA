@@ -2,10 +2,10 @@
   "$comment": "Marca de la app. Cambia estos valores para renombrarla: se aplican al título, el manifiesto PWA, la interfaz (variables {brand} y {mascot} de los textos) y las notificaciones. La URL de GitHub Pages depende de «basePath».",
   "name": "AprendeIA",
   "wordmark": ["Aprende", "IA"],
-  "mascot": "Nodo",
+  "mascot": "Pingüino explorador",
   "basePath": "/AprendeIA/",
-  "themeColor": "#16123a",
-  "backgroundColor": "#16123a",
+  "themeColor": "#136fdb",
+  "backgroundColor": "#136fdb",
   "tagline": {
     "es": "Aprende en 5 minutos al día",
     "en": "Learn in 5 minutes a day"

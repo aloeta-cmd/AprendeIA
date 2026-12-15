@@ -2,7 +2,7 @@
 
 Aprende Inteligencia Artificial en 5 minutos al día: lecciones cortas, práctica diaria, rachas y mini simulaciones interactivas. En español, móvil primero, instalable (PWA) y sin conexión.
 
-Mascota: **Nodo**, una neurona con dendritas y un axón que brilla.
+Mascota: el **pingüino explorador**, modelado en 3D en Blender (renders propios en `public/mascota`).
 
 En español, con la interfaz y la unidad 1 también en inglés (beta).
 
@@ -18,7 +18,7 @@ npm run build    # compilación de producción en dist/
 npm run budget   # presupuesto de tamaño de la compilación
 npm run e2e      # prueba de humo en Chrome headless (requiere `npx vite preview --port 4391`)
 npm run lhci     # Lighthouse CI con umbrales
-npm run icons    # regenera los iconos PNG de la PWA
+npm run mascot -- <carpeta>   # regenera mascota e iconos desde los renders de Blender (usa Chrome)
 ```
 
 ## Documentación

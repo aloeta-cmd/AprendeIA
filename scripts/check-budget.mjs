@@ -10,12 +10,16 @@ export const BUDGET = {
   css: 15, // KB gzip
   unitChunk: 12, // KB gzip por unidad (contenido cargado bajo demanda)
   initialTotal: 95, // KB gzip: HTML + JS inicial + CSS
-  totalDist: 400, // KB gzip: todo lo que se precachea para funcionar sin conexión
+  poseHome: 30, // KB: pose del inicio a 512 px (la que pide un móvil), lo único que se precarga
+  poseMax: 80, // KB: cualquier pose a cualquier tamaño
+  animMax: 350, // KB: cada animación (se pide solo en la bienvenida y al terminar una lección)
+  precacheImages: 400, // KB: imágenes guardadas para funcionar sin conexión
+  totalDist: 400, // KB gzip: código, textos y tipografía que se precachean
 };
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 const gz = (file) => gzipSync(readFileSync(file)).length / 1024;
-const files = walk(DIST).filter((f) => !f.endsWith('.png'));
+const files = walk(DIST).filter((f) => !/\.(png|webp)$/.test(f));
 const rel = (f) => f.slice(DIST.length);
 const html = readFileSync(join(DIST, 'index.html'), 'utf8');
 const entry = files.filter((f) => /assets\/index-.*\.js$/.test(f) && html.includes(rel(f)));
@@ -23,12 +27,23 @@ const css = files.filter((f) => f.endsWith('.css'));
 const units = files.filter((f) => /assets\/[a-z]*u\d+-.*\.js$/.test(f));
 const sum = (fs) => fs.reduce((a, f) => a + gz(f), 0);
 
+// Las imágenes ya van comprimidas: se mide su tamaño real.
+const raw = (f) => statSync(f).size / 1024;
+const img = walk(join(DIST, 'mascota'));
+const poses = img.filter((f) => /-\d+\.webp$/.test(f));
+const anims = img.filter((f) => !/-\d+\.webp$/.test(f));
+const offline = poses.filter((f) => !f.endsWith('-1024.webp'));
+
 const rows = [
   ['JS inicial', sum(entry), BUDGET.entryJs],
   ['CSS', sum(css), BUDGET.css],
   ['Unidad más pesada', Math.max(...units.map(gz)), BUDGET.unitChunk],
   ['Carga inicial (HTML+JS+CSS)', gz(join(DIST, 'index.html')) + sum(entry) + sum(css), BUDGET.initialTotal],
   ['Total precacheado', sum(files), BUDGET.totalDist],
+  ['Pose del inicio (precarga)', raw(join(DIST, 'mascota/saluda-512.webp')), BUDGET.poseHome],
+  ['Pose más pesada', Math.max(...poses.map(raw)), BUDGET.poseMax],
+  ['Animación más pesada', Math.max(...anims.map(raw)), BUDGET.animMax],
+  ['Imágenes sin conexión', offline.reduce((a, f) => a + raw(f), 0), BUDGET.precacheImages],
 ];
 let ok = true;
 for (const [name, kb, max] of rows) {

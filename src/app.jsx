@@ -1,10 +1,10 @@
-import { getLessonMeta, loadUnit, unitOfLesson } from './content/index.js';
+import { getCourse, getLessonMeta, loadUnit, unitOfLesson } from './content/index.js';
 import { currentStreak, dayKey, regenHearts } from './lib/scoring.js';
 import { dueIds } from './lib/srs.js';
 import { useNow, useStore } from './lib/store.js';
 import { useRoute } from './router.js';
 import { useEffect } from 'preact/hooks';
-import { BRAND, t } from './i18n/index.js';
+import { BRAND, lang, t } from './i18n/index.js';
 import { setState } from './lib/store.js';
 import { syncReminders } from './lib/notify.js';
 import { Icon } from './components/Icon.jsx';
@@ -17,23 +17,38 @@ import { Profile } from './screens/Profile.jsx';
 import { Stats } from './screens/Stats.jsx';
 import { Onboarding } from './screens/Onboarding.jsx';
 import { Courses } from './screens/Courses.jsx';
+import { Streak } from './screens/Streak.jsx';
 
-function TopBar({ state, now }) {
+function TopBar({ state, now, home }) {
+  const course = getCourse(state.currentCourse) ?? getCourse('ia');
   const streak = currentStreak(state.streak, dayKey(now));
   const { hearts, nextInMs } = regenHearts(state.hearts, now);
   const mins = nextInMs ? Math.ceil(nextInMs / 60000) : 0;
   return (
     <header class="topbar">
-      <a class="brand" href="#/" aria-label={t('app.homeLabel')}>
-        {BRAND.wordmark[0]}
-        <b>{BRAND.wordmark[1]}</b>
-      </a>
-      <span class={`chip streak ${streak ? '' : 'off'}`} title={t('app.streakTitle')}>
-        <Icon name="flame" /> {streak}
+      {home ? (
+        <a class="chip course-chip" href="#/cursos" style={{ '--hue': course.hue }}>
+          <span class="course-ic" aria-hidden="true">
+            <Icon name={course.icon} />
+          </span>
+          <span class="course-t" lang={course.lang !== lang ? course.lang : undefined}>
+            {course.title}
+          </span>
+          <Icon name="down" class="chev" stroke-width="3.4" />
+          <span class="sr-only"> · {t('courses.change')}</span>
+        </a>
+      ) : (
+        <a class="brand" href="#/" aria-label={t('app.homeLabel')}>
+          {BRAND.wordmark[0]}
+          <b>{BRAND.wordmark[1]}</b>
+        </a>
+      )}
+      <a class={`chip streak ${streak ? '' : 'off'}`} href="#/racha" title={t('app.streakOpen')}>
+        <Icon name="flame" solid /> {streak}
         <span class="sr-only"> {t('app.streakSr', { n: streak })}</span>
-      </span>
+      </a>
       <span class={`chip energy ${hearts ? '' : 'off'}`} title={nextInMs ? t('app.energyNext', { mins }) : t('app.energyFull')}>
-        <Icon name="bolt" /> {hearts}
+        <Icon name="bolt" solid /> {hearts}
         <span class="sr-only">
           {' '}
           {t('app.energySr')}
@@ -120,6 +135,15 @@ export function App() {
     );
   }
 
+  if (path === '/racha') {
+    return (
+      <>
+        <Streak state={state} now={now} />
+        <UpdateBanner quiet />
+      </>
+    );
+  }
+
   const due = dueIds(state.cards, now).length;
   let screen;
   if (path === '/repaso') screen = <Review />;
@@ -140,7 +164,7 @@ export function App() {
       >
         {t('app.skip')}
       </a>
-      <TopBar state={state} now={now} />
+      <TopBar state={state} now={now} home={screen.type === PathMap} />
       <main id="contenido" tabIndex={-1}>
         {screen}
       </main>

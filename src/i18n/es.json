@@ -13,7 +13,8 @@
     "skip": "Saltar al contenido",
     "update": "Nueva versión disponible",
     "updateBtn": "Actualizar",
-    "updateLater": "Más tarde"
+    "updateLater": "Más tarde",
+    "streakOpen": "Ver mi racha"
   },
   "tabs": {
     "path": "Ruta",
@@ -29,7 +30,8 @@
     "progress": "Progreso",
     "profile": "Perfil",
     "lesson": "Lección",
-    "courses": "Cursos"
+    "courses": "Cursos",
+    "streak": "Racha"
   },
   "loading": {
     "lesson": "Cargando la lección…",
@@ -41,7 +43,7 @@
     "back": "Volver a la ruta"
   },
   "mascot": {
-    "label": "{mascot}, la mascota de {brand}"
+    "label": "El pingüino explorador, mascota de {brand}"
   },
   "mastery": {
     "none": "Sin empezar",
@@ -56,7 +58,7 @@
     "noEnergy": "Sin energía. Se recarga 1 en {min} min, o haz un repaso para recuperar 1.",
     "goalDone": "¡Meta de hoy cumplida!",
     "keepGoing": "¡Sigamos!",
-    "hello": "¡Hola! Soy {mascot}.",
+    "hello": "¡Hola! Soy tu pingüino explorador.",
     "goalLine": "Meta diaria: {today} / {goal} XP",
     "intro": "Lecciones de 5 minutos al día. Empieza por la primera.",
     "goal": "Meta diaria",
@@ -69,7 +71,22 @@
     "done": "completada",
     "available": "disponible",
     "locked": "bloqueada",
-    "soon": "Próximamente"
+    "soon": "Próximamente",
+    "resume": "Continuar: {title}",
+    "begin": "Empezar: {title}",
+    "lessonOf": "Unidad {n} · Lección {i} de {total}",
+    "unitDone": "Unidad {n} · Completada",
+    "past": {
+      "one": "{n} unidad anterior",
+      "other": "{n} unidades anteriores"
+    },
+    "chest": {
+      "one": "Te falta {n} lección para abrir el cofre",
+      "other": "Te faltan {n} lecciones para abrir el cofre"
+    },
+    "chestOpen": "¡Cofre abierto! Ganaste la insignia de la unidad",
+    "lostTitle": "Se nos cortó la racha",
+    "lostBody": "Pero todo lo que aprendiste sigue aquí. ¿Empezamos otra?"
   },
   "review": {
     "title": "Repaso",
@@ -84,7 +101,7 @@
     "practice": "Práctica libre"
   },
   "lesson": {
-    "praise": "¡Bien hecho!|¡Exacto!|¡Muy bien!|¡Eso es!|¡Sinapsis perfecta!",
+    "praise": "¡Bien hecho!|¡Exacto!|¡Muy bien!|¡Eso es!|¡Gran paso!",
     "oops": "Casi…|No exactamente|Ups, todavía no",
     "empty": "No hay nada aquí",
     "confirmExit": "¿Salir de la lección? Perderás el progreso de esta sesión.",
@@ -102,7 +119,8 @@
     "noEnergyTitle": "Te quedaste sin energía",
     "noEnergyBody": "La energía se recarga sola (1 cada 30 minutos). También puedes hacer un repaso: no gasta energía y recuperas 1.",
     "goReview": "Ir al repaso",
-    "energySr": "Energía: {n}"
+    "energySr": "Energía: {n}",
+    "xp": "+{n} XP"
   },
   "result": {
     "review": "¡Repaso completado!",
@@ -356,7 +374,7 @@
   },
   "onb": {
     "welcomeTitle": "Aprende jugando, 5 minutos al día",
-    "welcomeLead": "Soy {mascot}, una neurona con ganas de enseñar. Elige un tema y te acompaño de lo básico a lo avanzado.",
+    "welcomeLead": "Soy tu pingüino explorador. Elige un tema y te acompaño de lo básico a lo avanzado.",
     "point1": "Lecciones cortas con explicaciones claras",
     "point2": "Mini simulaciones para tocar cómo funciona",
     "point3": "Repaso inteligente de lo que más te cuesta",
@@ -410,14 +428,13 @@
     },
     "notifBody": "5 minutos al día marcan la diferencia. ¿Una lección?",
     "atRiskTitle": {
-      "one": "¡Tu racha de {n} día está en peligro!",
-      "other": "¡Tu racha de {n} días está en peligro!"
+      "one": "Tu racha de {n} día te espera",
+      "other": "Tu racha de {n} días te espera"
     },
     "atRiskBody": {
       "one": "Te queda {n} hora para hacer una lección hoy.",
       "other": "Te quedan {n} horas para hacer una lección hoy."
     },
-    "atRiskCta": "Salvar la racha",
     "title": "Recordatorio diario",
     "lead": "Elige una hora y te avisamos si aún no practicaste ese día.",
     "enable": "Avisarme cada día",
@@ -432,5 +449,33 @@
     "google": "Google Calendar",
     "calEventTitle": "Practicar en {brand}",
     "calEventBody": "Una lección de 5 minutos para mantener la racha."
+  },
+  "streak": {
+    "days": {
+      "one": "día de racha",
+      "other": "días de racha"
+    },
+    "active": {
+      "say": "¡Lo estamos logrando juntos!",
+      "cta": "¡Seguimos mañana!"
+    },
+    "paused": {
+      "say": "Zzz… despiértame con una lección",
+      "cta": "Practicar ahora"
+    },
+    "lost": {
+      "say": "Se cortó la racha, pero sigo contigo",
+      "cta": "Empezar una nueva"
+    },
+    "new": {
+      "say": "¡Empecemos nuestra primera racha!",
+      "cta": "Hacer una lección"
+    },
+    "best": {
+      "one": "Tu mejor racha: {n} día",
+      "other": "Tu mejor racha: {n} días"
+    },
+    "record": "¡Es tu mejor racha hasta ahora!",
+    "later": "Ahora no"
   }
 }

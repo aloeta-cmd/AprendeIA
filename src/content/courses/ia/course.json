@@ -2,7 +2,7 @@
   "$schema": "../../schema/course.schema.json",
   "id": "ia",
   "idPrefix": "",
-  "hue": 262,
+  "hue": 212,
   "icon": "spark",
   "title": {
     "es": "Inteligencia Artificial",
@@ -15,7 +15,7 @@
   "units": [
     {
       "id": "u1",
-      "hue": 262
+      "hue": 212
     },
     {
       "id": "u2",

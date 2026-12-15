@@ -25,7 +25,7 @@ export function Async({ load, children, label }) {
   if (st.status === 'error') {
     return (
       <div class="state-screen" role="alert">
-        <Mascot mood="oops" className="big" />
+        <Mascot pose="se_preocupa" size={200} />
         <h1>{t('loading.errorTitle')}</h1>
         <p class="muted">{navigator.onLine === false ? t('loading.offline') : t('loading.errorBody')}</p>
         <div class="stack">
@@ -43,7 +43,7 @@ export function Async({ load, children, label }) {
     return (
       <div class="state-screen" aria-busy="true">
         <div class="skeleton-bar" />
-        <Mascot mood="think" anim="spin" className="big" />
+        <Mascot pose="piensa" size={200} />
         <p class="muted" role="status">
           {label}
         </p>

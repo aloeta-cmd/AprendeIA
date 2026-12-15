@@ -7,3 +7,5 @@ public/
 CLAUDE.md
 # CSS compacto a propósito (una regla por línea); se revisa a mano.
 src/styles.css
+# Maquetas y tipografías de trabajo (viven en la rama de conceptos).
+docs/conceptos/

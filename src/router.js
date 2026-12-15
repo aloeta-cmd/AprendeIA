@@ -4,7 +4,15 @@ import { BRAND, t } from './i18n/index.js';
 
 export const currentPath = () => location.hash.replace(/^#/, '') || '/';
 
-const TITLES = { '/': 'path', '/repaso': 'review', '/repaso/empezar': 'review', '/progreso': 'progress', '/perfil': 'profile', '/cursos': 'courses' };
+const TITLES = {
+  '/': 'path',
+  '/repaso': 'review',
+  '/repaso/empezar': 'review',
+  '/progreso': 'progress',
+  '/perfil': 'profile',
+  '/cursos': 'courses',
+  '/racha': 'streak',
+};
 export const titleFor = (p) => (TITLES[p] ? t(`titles.${TITLES[p]}`) : p.startsWith('/leccion/') ? t('titles.lesson') : BRAND.name);
 
 export function navigate(path) {

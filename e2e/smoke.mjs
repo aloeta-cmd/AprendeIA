@@ -207,7 +207,7 @@ for (const locale of ['es', 'en']) {
   await waitFor(`document.querySelector('.result h1')`);
   const title = await ev(`document.querySelector('.result h1').textContent`);
   if (locale === 'es') {
-    // FPS durante la celebración (confeti + animación de Nodo): fotogramas pintados en 1 s.
+    // FPS durante la celebración (confeti + animación del pingüino): fotogramas pintados en 1 s.
     const fps = await ev(
       `new Promise((ok) => { let n = 0; const t0 = performance.now(); const f = (t) => { n++; t - t0 < 1000 ? requestAnimationFrame(f) : ok(Math.round((n * 1000) / (t - t0))); }; requestAnimationFrame(f); })`,
     );
@@ -220,6 +220,12 @@ for (const locale of ['es', 'en']) {
 }
 
 await send('Page.navigate', { url: URL_BASE });
+await waitFor(`document.querySelector('.unit')`);
+// Pantalla de racha: tras practicar hoy, el pingüino abraza la llama y la imagen carga de verdad.
+await ev(`document.querySelector('.chip.streak').click()`);
+await waitFor(`document.querySelector('.streak-screen.active .mascot')?.naturalWidth > 0`);
+check(await ev(`document.querySelector('.streak-screen .mascot').currentSrc.includes('abraza_llama')`), 'racha activa: el pingüino abraza la llama');
+await ev(`document.querySelector('.streak-foot .btn').click()`);
 await waitFor(`document.querySelector('.unit')`);
 check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el service worker queda activo (modo sin conexión)');
 

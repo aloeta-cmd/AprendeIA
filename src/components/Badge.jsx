@@ -3,10 +3,10 @@
 import { Icon } from './Icon.jsx';
 
 /** Tono (hue HSL) por tipo de logro; las unidades usan el de su unidad. */
-const HUE = { spark: 262, star: 45, flame: 24, bolt: 262, flask: 170, loop: 205, target: 330, trophy: 45 };
+const HUE = { spark: 212, star: 45, flame: 24, bolt: 212, flask: 170, loop: 205, target: 330, trophy: 45 };
 
 export function Badge({ ach, got, size = 72 }) {
-  const h = ach.hue ?? HUE[ach.icon] ?? 262;
+  const h = ach.hue ?? HUE[ach.icon] ?? 212;
   const id = `bg-${ach.id}`;
   return (
     <svg class={`badge-art ${got ? 'got' : 'locked'}`} viewBox="0 0 72 80" width={size} height={(size * 80) / 72} aria-hidden="true">

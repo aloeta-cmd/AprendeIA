@@ -39,7 +39,7 @@ export function Profile({ state, now }) {
     <div class="stack">
       <h1 class="sr-only">{t('titles.profile')}</h1>
       <div class="hero">
-        <Mascot mood="happy" />
+        <Mascot pose="se_anima" size={128} />
         <div class="card">
           <strong>{t('profile.level', { n: lvl.level })}</strong>
           <div class="muted" style="font-size:0.9rem">
@@ -53,7 +53,7 @@ export function Profile({ state, now }) {
 
       <section class="card" aria-labelledby="h-streak">
         <h2 id="h-streak" class="row">
-          <Icon name="flame" width="24" height="24" style="color:var(--amber)" /> {t('profile.streak', { n: streak })}
+          <Icon name="flame" solid width="24" height="24" style="color:var(--flame)" /> {t('profile.streak', { n: streak })}
         </h2>
         <p class="muted" style="margin-top:0">
           {t('profile.best', { n: state.streak.best })}

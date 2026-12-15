@@ -3,7 +3,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { shuffledIndices } from '../lib/checker.js';
 import { t } from '../i18n/index.js';
 
-const PAIR_COLORS = ['#7c5cff', '#ffb547', '#2bb3a0', '#ff6f91', '#4c8dff', '#b46cff'];
+const PAIR_COLORS = ['#136fdb', '#b8480f', '#0b7f75', '#b4236f', '#5b45c9', '#6b5f00'];
 
 export function Match({ ex, value, onChange, locked }) {
   const n = ex.pairs.length;

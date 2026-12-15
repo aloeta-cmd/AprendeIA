@@ -2,6 +2,28 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.2.0] — 2026-12-14 · Pingüino explorador
+
+### Añadido
+
+- **Mascota nueva**: el pingüino explorador, un personaje 3D propio hecho en Blender, con 8 poses según el momento: saluda en el inicio, celebra los aciertos, se preocupa contigo si fallas, piensa las pistas, abraza la llama, duerme con la racha en pausa y se pone triste si se corta. Saludo y celebración **animados** (se descargan solo al usarse y respetan «reducir movimiento» y el ahorro de datos).
+- **Pantalla de racha** (`#/racha`), al tocar la llama o al terminar la primera lección del día, con los últimos 7 días y cuatro estados: activa, en pausa, perdida y nueva.
+- **Cofre** al final de cada unidad, que se abre al completar sus lecciones.
+- `npm run mascot -- <carpeta>`: genera desde los renders las imágenes (256, 512 y 1024 px en WebP), las animaciones y los iconos.
+- Presupuesto de tamaño para las imágenes.
+
+### Cambiado
+
+- **Rediseño completo «Escarcha»**: hielo, azul cielo, aguamarina y lima, con volumen suave en botones, nodos y tarjetas, y tema oscuro propio. Titulares en Fredoka.
+- **Inicio más simple**: el pingüino dice lo más importante en un solo globo, la unidad actual va en grande y las anteriores se pliegan.
+- **Corrección** en una hoja teñida fija abajo: «Continuar» queda siempre a la vista.
+- Cada paso de la lección empieza arriba aunque el anterior se quedara desplazado.
+- Icono de la app y favicon con el pingüino.
+
+### Eliminado
+
+- Nodo, la mascota anterior, y su icono.
+
 ## [1.1.0] — 2026-12-14 · Varios cursos y recordatorios
 
 ### Añadido
