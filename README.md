@@ -18,7 +18,7 @@ npm run build    # compilación de producción en dist/
 npm run budget   # presupuesto de tamaño de la compilación
 npm run e2e      # prueba de humo en Chrome headless (requiere `npx vite preview --port 4391`)
 npm run lhci     # Lighthouse CI con umbrales
-npm run mascot -- <carpeta>   # regenera mascota e iconos desde los renders de Blender (usa Chrome)
+npm run mascot -- <carpeta>   # regenera la mascota desde los renders de Blender (usa Chrome)
 ```
 
 ## Documentación

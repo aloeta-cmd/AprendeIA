@@ -86,3 +86,22 @@ describe('animaciones', () => {
     expect([chain.peek(), chain.next().clip, chain.next().clip]).toEqual(['piensa', 'piensa', 'idle']);
   });
 });
+
+describe('iconos de la app', () => {
+  const size = (f) => {
+    const b = readFileSync(`public/${f}`);
+    return [b.readUInt32BE(16), b.readUInt32BE(20), b[25]]; // ancho, alto y tipo de color (2 = sin alfa)
+  };
+  it('el manifiesto apunta a archivos que existen y miden lo que dice', () => {
+    const { icons } = manifestFor(loadBrand('brand.config.json'));
+    for (const i of icons) expect(size(i.src).slice(0, 2).join('x'), i.src).toBe(i.sizes);
+    expect(icons.filter((i) => i.purpose === 'maskable')).toHaveLength(1);
+  });
+  it('los de index.html también, y el de iPhone es opaco', () => {
+    const html = readFileSync('index.html', 'utf8');
+    const favicons = [...html.matchAll(/<link rel="icon" href="([^"]+)" type="image\/png" sizes="([^"]+)"/g)];
+    expect(favicons).toHaveLength(2);
+    for (const [, href, sizes] of favicons) expect(size(href).slice(0, 2).join('x')).toBe(sizes);
+    expect(size(html.match(/apple-touch-icon" href="([^"]+)"/)[1])).toEqual([180, 180, 2]);
+  });
+});

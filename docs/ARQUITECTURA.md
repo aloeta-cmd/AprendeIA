@@ -28,7 +28,7 @@ src/
 scripts/
 ├── vite-content-plugin.js  genera el índice del catálogo (módulo virtual:course-index)
 ├── vite-brand-plugin.js    marca (brand.config.json) → index.html, manifiesto y virtual:brand
-├── make-mascot.mjs         renders de Blender → public/mascota (WebP) e iconos
+├── make-mascot.mjs         renders de Blender → public/mascota (WebP)
 └── vite-version-plugin.js  versión visible, dist/version.json y service worker
 ```
 
@@ -57,7 +57,8 @@ Si una unidad no está traducida al idioma activo, el índice usa la del idioma 
 - Los clips van en una carpeta con versión (`public/mascota/clips-…`) y en su propia caché, así que una versión nueva de la app no los vuelve a descargar.
 - El CSS de `.mascot .clip` aplica a los clips el mismo recorte que llevan las poses. Si cambia el recorte de `scripts/make-mascot.mjs`, hay que cambiarlo también ahí.
 - `index.html` solo **precarga** la pose del inicio (`saluda`). El service worker guarda las poses a 256 y 512 px; sin conexión, la de 1024 se sustituye por la de 512.
-- Para actualizarlas: `npm run mascot -- <carpeta con poses/, anim/ e icono/>`. Si cambian los clips, sube la versión de `CLIPS_DIR`.
+- Para actualizarlas: `npm run mascot -- <carpeta con poses/ y anim/>`. Si cambian los clips, sube la versión de `CLIPS_DIR`.
+- El **icono de la app** está en `public/iconos` y llega ya terminado de Blender. Si cambia el dibujo, cambia también el nombre de los archivos: una app instalada solo renueva su icono si cambia la URL.
 
 ## Cursos
 

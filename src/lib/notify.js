@@ -26,7 +26,7 @@ const texts = (streak) => ({
 
 async function show(streak) {
   const { title, body } = texts(streak);
-  const opts = { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'streak', renotify: false, data: { url: './' } };
+  const opts = { body, icon: 'iconos/lector-192.png', badge: 'iconos/lector-192.png', tag: 'streak', renotify: false, data: { url: './' } };
   const reg = await navigator.serviceWorker?.getRegistration?.();
   if (reg?.showNotification) return reg.showNotification(title, opts);
   return new Notification(title, opts);

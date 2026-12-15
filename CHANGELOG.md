@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.5.1] — 2026-12-15 · Icono nuevo
+
+### Cambiado
+
+- Icono nuevo: el pingüino con gafas, leyendo. En la pantalla de inicio, en las notificaciones y en la pestaña del navegador. Pesa la mitad que el anterior.
+
 ## [1.5.0] — 2026-12-15 · Pingüino vivo
 
 ### Añadido

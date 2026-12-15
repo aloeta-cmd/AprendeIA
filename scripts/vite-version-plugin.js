@@ -44,7 +44,7 @@ export function versionPlugin() {
       const sw = readFileSync(swTemplate, 'utf8')
         .replace('__CLIPS_DIR__', JSON.stringify(CLIPS_DIR))
         .replace('__CACHE_ID__', JSON.stringify(cacheId))
-        .replace('__PRECACHE__', JSON.stringify(['./', ...files, 'manifest.webmanifest', 'favicon-48.png', 'icon-192.png', ...mascot]));
+        .replace('__PRECACHE__', JSON.stringify(['./', ...files, 'manifest.webmanifest', 'iconos/lector-32.png', 'iconos/lector-192.png', ...mascot]));
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: sw });
     },
   };

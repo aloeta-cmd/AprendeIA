@@ -77,7 +77,13 @@ async function maybeRemind() {
     .map(Number);
   const due = now.getHours() > h || (now.getHours() === h && now.getMinutes() >= m);
   if (!r.enabled || !due || r.lastDay === today || r.notifiedDay === today) return;
-  await self.registration.showNotification(r.title, { body: r.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'streak', data: { url: './' } });
+  await self.registration.showNotification(r.title, {
+    body: r.body,
+    icon: 'iconos/lector-192.png',
+    badge: 'iconos/lector-192.png',
+    tag: 'streak',
+    data: { url: './' },
+  });
   await c.put('reminder.json', new Response(JSON.stringify({ ...r, notifiedDay: today }), { headers: { 'Content-Type': 'application/json' } }));
 }
 

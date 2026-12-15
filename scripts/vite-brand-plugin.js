@@ -18,10 +18,11 @@ export function manifestFor(brand, lang = 'es') {
     background_color: brand.backgroundColor,
     theme_color: brand.themeColor,
     categories: ['education'],
+    // Si cambia el dibujo, cambia también el nombre: una app ya instalada solo renueva el icono si cambia su URL.
     icons: [
-      { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: 'iconos/lector-192.png', sizes: '192x192', type: 'image/png' },
+      { src: 'iconos/lector-512.png', sizes: '512x512', type: 'image/png' },
+      { src: 'iconos/lector-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
 }
