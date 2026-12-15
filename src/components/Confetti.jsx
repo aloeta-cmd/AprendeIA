@@ -5,7 +5,7 @@ export function Confetti({ count = 60 }) {
   const bits = Array.from({ length: count }, (_, i) => ({
     left: Math.random() * 100,
     delay: Math.random() * 0.6,
-    dur: 1.8 + Math.random() * 1.6,
+    dur: 1.4 + Math.random() * 1.2,
     color: COLORS[i % COLORS.length],
     rot: Math.random() * 360,
   }));

@@ -229,6 +229,69 @@ await ev(`document.querySelector('.streak-foot .btn').click()`);
 await waitFor(`document.querySelector('.unit')`);
 check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el service worker queda activo (modo sin conexión)');
 
+// La mascota de la corrección no tapa las opciones ni el texto, y «Continuar» siempre se ve (varios tamaños).
+{
+  const ui = JSON.parse(readFileSync(new URL('../src/i18n/en.json', import.meta.url)));
+  const u2 = JSON.parse(readFileSync(new URL('../src/content/courses/ia/es/units/u2.json', import.meta.url)));
+  const lesson = u2.lessons.find((l) => l.steps.some((s) => s.type === 'mc'));
+  const steps = lesson.steps.slice(0, lesson.steps.findIndex((s) => s.type === 'mc') + 1);
+  const mc = steps.at(-1);
+  for (const [width, height] of [
+    [390, 844],
+    [360, 640],
+    [844, 390],
+    [640, 360],
+  ]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+    for (const right of [true, false]) {
+      await ev(`location.hash = '/'`);
+      await waitFor(`document.querySelector('.unit')`);
+      await ev(`location.hash = '/leccion/${lesson.id}'`);
+      await waitFor(`document.querySelector('.lesson-foot .btn')`);
+      await ev(HELPERS);
+      for (const s of steps.slice(0, -1)) {
+        if (s.type !== 'info') await answer(s, ui);
+        await sleep(80);
+        await ev(`document.querySelector('.lesson-foot .btn').click()`);
+        if (s.type !== 'info') {
+          await waitFor(`document.querySelector('.feedback')`);
+          await ev(`document.querySelector('.feedback .btn').click()`);
+        }
+        await sleep(120);
+      }
+      await ev(`$click(${JSON.stringify(mc.options[right ? mc.answer : (mc.answer + 1) % mc.options.length])})`);
+      await sleep(80);
+      await ev(`document.querySelector('.lesson-foot .btn').click()`);
+      await waitFor(`document.querySelector('.feedback .peek')?.naturalWidth > 0`);
+      await sleep(800); // fin de la animación de entrada
+      const bad = await ev(`(() => {
+        const box = (e) => e.getBoundingClientRect();
+        const area = box(document.querySelector('.lesson-body'));
+        const m = box(document.querySelector('.feedback .peek'));
+        const hit = (r) => Math.min(r.right, m.right) - Math.max(r.left, m.left) > 1 && Math.min(r.bottom, m.bottom) - Math.max(r.top, m.top) > 1;
+        const out = [];
+        const opts = [...document.querySelectorAll('.lesson-body .option')];
+        if (!opts.length) out.push('no hay opciones');
+        opts.forEach((o, i) => {
+          const r = box(o); // solo cuenta la parte visible dentro de la zona con desplazamiento
+          const v = { left: r.left, right: r.right, top: Math.max(r.top, area.top), bottom: Math.min(r.bottom, area.bottom) };
+          if (v.bottom > v.top && hit(v)) out.push('opción ' + (i + 1));
+        });
+        if (hit(box(document.querySelector('#fb-body')))) out.push('explicación');
+        const t = document.createRange(); t.selectNodeContents(document.querySelector('.feedback h3'));
+        if (hit(t.getBoundingClientRect())) out.push('título');
+        const b = box(document.querySelector('.feedback .btn'));
+        if (b.top < 0 || b.bottom > innerHeight || m.top < 0) out.push('botón o mascota fuera de pantalla');
+        const pick = box(document.querySelector('.option.correct, .option.wrong'));
+        if (Math.min(pick.bottom, area.bottom) - Math.max(pick.top, area.top) < 30) out.push('respuesta elegida oculta');
+        if (document.documentElement.scrollWidth > innerWidth) out.push('desborde horizontal');
+        return out.join(', ');
+      })()`);
+      check(bad === '', `${width}×${height}, ${right ? 'acierto' : 'error'}: la mascota no tapa nada${bad ? ' → ' + bad : ''}`);
+    }
+  }
+}
+
 ws.close();
 cleanup();
 if (failures.length) {

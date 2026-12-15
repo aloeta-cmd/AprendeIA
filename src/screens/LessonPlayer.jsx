@@ -37,6 +37,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
   const [outcome, setOutcome] = useState(null);
   const headRef = useRef(null);
   const feedRef = useRef(null);
+  const scrollRef = useRef(0); // desplazamiento de la página al comprobar
   const primaryRef = useRef(null);
 
   const step = getStep(queue[idx]);
@@ -48,7 +49,13 @@ export function LessonPlayer({ lessonId, reviewIds }) {
   useEffect(() => window.scrollTo(0, 0), [idx]);
   useEffect(() => {
     if (phase === 'answer') headRef.current?.focus();
-    if (phase === 'feedback') feedRef.current?.focus();
+    if (phase === 'feedback') {
+      // Las opciones pasan a tener su propia zona con desplazamiento: se conserva la posición y se ve la elegida.
+      const area = document.querySelector('.with-sheet .lesson-body');
+      if (area) area.scrollTop = scrollRef.current;
+      area?.querySelector('.option.correct, .option.wrong')?.scrollIntoView({ block: 'nearest' });
+      feedRef.current?.focus({ preventScroll: true });
+    }
   }, [idx, phase]);
 
   // Atajos de teclado: números para elegir opción, Enter para comprobar/continuar.
@@ -92,6 +99,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
   };
 
   const check = () => {
+    scrollRef.current = window.scrollY;
     const correct = checkAnswer(step, response);
     const now = Date.now();
     const first = !attempted[step.id];
@@ -178,7 +186,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
   const isRetry = graded && attempted[step.id] && phase === 'answer' && step.type !== 'sim';
 
   return (
-    <div class="lesson">
+    <div class={`lesson ${phase === 'feedback' ? 'with-sheet' : ''}`}>
       <h1 class="sr-only">{review ? t('review.title') : t('lesson.h1', { title: lesson.title })}</h1>
       <div class="lesson-top">
         <button type="button" class="icon-btn" onClick={exit} aria-label={t('lesson.exit')}>
@@ -217,7 +225,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
       {phase === 'feedback' && last ? (
         <div class={`feedback ${last.correct ? 'ok' : 'bad'}`}>
           {/* Se asoma por encima de la hoja: celebra, se preocupa contigo o piensa una pista. */}
-          <Mascot pose={last.correct ? 'celebra' : step.type === 'sim' ? 'piensa' : 'se_preocupa'} size={158} className="peek" />
+          <Mascot pose={last.correct ? 'celebra' : step.type === 'sim' ? 'piensa' : 'se_preocupa'} size={132} className="peek" />
           <div class="fb-head">
             <h3 tabIndex={-1} ref={feedRef} aria-describedby="fb-body">
               <span class="fb-ic">

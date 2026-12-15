@@ -205,26 +205,30 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 @keyframes bob { 50% { transform: translateX(-50%) translateY(-4px); } }
 
 /* Lección */
-.lesson { display: flex; flex-direction: column; min-height: 100dvh; max-width: 560px; margin: 0 auto; }
+.lesson { position: relative; display: flex; flex-direction: column; min-height: 100dvh; max-width: 560px; margin: 0 auto; }
 .lesson-top { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 14px) 18px 8px 10px; }
 .icon-btn { background: none; border: 0; padding: 9px; border-radius: 12px; cursor: pointer; color: var(--ink-soft); display: grid; place-items: center; }
 .icon-btn svg { width: 26px; height: 26px; }
 .progress { flex: 1; height: 18px; }
 .lesson-body { flex: 1; padding: 14px 20px 20px; }
-.lesson-body:has(+ .feedback) { padding-bottom: 76px; }
+/* Con la corrección abierta la pantalla no se desplaza entera: las opciones lo hacen en su propia zona,
+   por encima de la hoja, y entre ambas queda la franja donde se asoma el pingüino. Nada tapa nada. */
+.lesson.with-sheet { height: 100dvh; min-height: 0; overflow: hidden; }
+.with-sheet .lesson-body { min-height: 0; overflow-y: auto; -webkit-mask: linear-gradient(#000 calc(100% - 18px), transparent); mask: linear-gradient(#000 calc(100% - 18px), transparent); }
+.with-sheet .option { scroll-margin-block: 8px 26px; }
 .lesson-body h2 { font-size: 1.45rem; }
 .prompt { margin: 12px 0 18px; line-height: 1.28; }
 .kind { display: inline-block; margin: 0; padding: 5px 12px; border-radius: 12px; background: var(--hero-soft); font-size: 0.85rem; font-weight: 800; color: var(--hero-text); }
 .lesson-foot { position: sticky; bottom: 0; z-index: 3; padding: 12px 20px calc(env(safe-area-inset-bottom) + 16px); background: linear-gradient(transparent, var(--bg) 18px); }
 
 /* Corrección: hoja teñida con el pingüino asomado */
-.feedback { position: sticky; bottom: 0; z-index: 4; border-radius: 30px 30px 0 0; padding: 22px 22px calc(env(safe-area-inset-bottom) + 14px); box-shadow: 0 -12px 30px -14px rgba(8, 24, 60, 0.3); animation: sheet-in 0.34s var(--ease-out); }
-#fb-body { max-height: 42dvh; overflow-y: auto; }
+.feedback { position: relative; flex: none; margin-top: 46px; z-index: 4; border-radius: 30px 30px 0 0; padding: 22px 22px calc(env(safe-area-inset-bottom) + 14px); box-shadow: 0 -12px 30px -14px rgba(8, 24, 60, 0.3); animation: sheet-in 0.34s var(--ease-out); }
+#fb-body { max-height: 36dvh; overflow-y: auto; }
 .feedback.ok { background: var(--ok-sheet); }
 .feedback.bad { background: var(--bad-sheet); }
-.feedback .peek { position: absolute; right: 4px; bottom: calc(100% - 76px); z-index: -1; animation: peek-in 0.5s 0.08s var(--ease-spring) backwards; }
-.feedback .fb-head { display: flex; align-items: center; min-height: 40px; padding-right: 106px; }
-.feedback h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 1.5rem; line-height: 1.1; }
+.feedback .peek { position: absolute; right: 8px; top: -44px; z-index: -1; animation: peek-in 0.5s 0.08s var(--ease-spring) backwards; }
+.feedback .fb-head { display: flex; align-items: center; min-height: 66px; padding-right: 124px; }
+.feedback h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 1.38rem; line-height: 1.1; }
 .fb-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff; }
 .feedback.bad .fb-ic { background: var(--bad); }
 [data-theme="dark"] .fb-ic { color: #06193a; }
@@ -236,6 +240,14 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 .feedback .btn { margin-top: 16px; }
 .xp-chip { display: inline-flex; align-items: center; gap: 5px; margin: 10px 0 4px; padding: 6px 12px; border-radius: 13px; background: var(--surface); font: 600 1rem/1.1 var(--display); box-shadow: 0 3px 0 color-mix(in srgb, var(--ok) 26%, transparent); }
 .xp-chip svg { width: 17px; height: 17px; color: var(--bolt); }
+@media (orientation: landscape) and (max-height: 560px) {
+  .lesson.with-sheet { max-width: 980px; display: grid; grid-template: auto minmax(0, 1fr) / 1fr 1fr; }
+  .with-sheet .lesson-top { grid-column: 1; }
+  .with-sheet .lesson-body { grid-column: 1; grid-row: 2; }
+  .with-sheet .feedback { grid-column: 2; grid-row: 1 / 3; margin-top: 46px; border-radius: 30px 0 0 0; padding-top: 12px; display: flex; flex-direction: column; min-height: 0; }
+  .with-sheet .peek { width: 110px; height: 110px; top: -42px; }
+  .with-sheet #fb-body { flex: 1; max-height: none; min-height: 0; }
+}
 @keyframes sheet-in { from { transform: translateY(46px); opacity: 0; } }
 @keyframes peek-in { from { transform: translateY(80px) scale(0.92); } }
 @keyframes rise { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -400,9 +412,11 @@ input[type='range'] { width: 100%; accent-color: var(--hero); height: 32px; }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 
 /* Confeti (chispas) */
-.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+/* Cae solo por la zona de la mascota, por detrás del contenido, y se desvanece antes del título. */
+.confetti { position: absolute; inset: 0 0 auto; height: 250px; pointer-events: none; overflow: hidden; z-index: 0; }
+.confetti ~ * { position: relative; z-index: 1; }
 .confetti i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 3px; animation: fall linear forwards; }
-@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+@keyframes fall { 55% { opacity: 1; } to { transform: translateY(240px) rotate(540deg); opacity: 0; } }
 
 .shake { animation: shake 0.35s ease; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
@@ -534,7 +548,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 .setting-title { font-size: 1rem; margin: 16px 0 8px; }
 
 /* Bienvenida y prueba de nivel */
-.onb { max-width: 560px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; gap: var(--space-4); padding: calc(env(safe-area-inset-top) + var(--space-6)) var(--space-5) calc(env(safe-area-inset-bottom) + var(--space-5)); animation: rise var(--dur-slow) var(--ease-out); }
+.onb { position: relative; max-width: 560px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; gap: var(--space-4); padding: calc(env(safe-area-inset-top) + var(--space-6)) var(--space-5) calc(env(safe-area-inset-bottom) + var(--space-5)); animation: rise var(--dur-slow) var(--ease-out); }
 .onb h1 { font-size: var(--fs-2xl); line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
 .onb h1:focus { outline: none; }
 .onb-hero { display: grid; place-items: center; margin: -12px 0 -8px; background: radial-gradient(closest-side, var(--hero-soft), transparent); }

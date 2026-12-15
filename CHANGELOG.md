@@ -16,7 +16,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 - **Rediseño completo «Escarcha»**: hielo, azul cielo, aguamarina y lima, con volumen suave en botones, nodos y tarjetas, y tema oscuro propio. Titulares en Fredoka.
 - **Inicio más simple**: el pingüino dice lo más importante en un solo globo, la unidad actual va en grande y las anteriores se pliegan.
-- **Corrección** en una hoja teñida fija abajo: «Continuar» queda siempre a la vista.
+- **Corrección** en una hoja teñida fija abajo: «Continuar» queda siempre a la vista, el pingüino se asoma sin tapar las opciones y en horizontal la hoja va al lado. Lo comprueba la prueba e2e en cuatro tamaños.
+- El confeti cae solo en la zona de la mascota y se desvanece antes del título.
 - Cada paso de la lección empieza arriba aunque el anterior se quedara desplazado.
 - Icono de la app y favicon con el pingüino.
 
