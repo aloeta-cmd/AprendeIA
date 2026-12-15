@@ -2,7 +2,7 @@
 import { buildChart } from './market.js';
 import { afterLosses, crossings, liquidationPrice } from './indicators.js';
 
-export const TRADING_SIMS = ['losses', 'leverage', 'smooth'];
+export { TRADING_SIMS } from '../content/types.js';
 
 /** Qué pasa con el valor elegido `x` y si cumple las dos condiciones del enunciado. */
 export function evaluate(ex, x) {

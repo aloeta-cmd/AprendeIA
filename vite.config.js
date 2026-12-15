@@ -8,5 +8,7 @@ export default defineConfig({
   base: process.env.BASE ?? loadBrand().basePath,
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   plugins: [versionPlugin(), contentPlugin(), brandPlugin()],
+  // Lo que se necesita para pintar el inicio, en un solo archivo: menos peticiones y mejor compresión.
+  build: { rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'inicio', tags: ['$initial'] }] } } } },
   test: { environment: 'node', include: ['tests/**/*.test.js'] },
 });

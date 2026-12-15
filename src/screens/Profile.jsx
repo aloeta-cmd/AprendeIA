@@ -14,6 +14,7 @@ import { ReminderSettings } from '../components/ReminderSettings.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Mascot } from '../components/Mascot.jsx';
 import { play } from '../lib/sound.js';
+import './profile.css';
 
 const V = __APP_VERSION__;
 

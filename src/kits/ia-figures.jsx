@@ -878,7 +878,7 @@ function ApiCallFig() {
   );
 }
 
-const FIGS = {
+export const FIGURES = {
   'ai-tasks': AiTasks,
   'narrow-general': NarrowGeneral,
   'rules-vs-ml': RulesVsMl,
@@ -909,14 +909,3 @@ const FIGS = {
   diffusion: DiffusionFig,
   'api-call': ApiCallFig,
 };
-
-export const FIGURE_NAMES = Object.keys(FIGS);
-
-export function Figure({ name }) {
-  const F = FIGS[name];
-  return F ? (
-    <div class="figure">
-      <F />
-    </div>
-  ) : null;
-}

@@ -1,6 +1,7 @@
 // Acerca de: versión, licencia del proyecto, código fuente y avisos de terceros. Textos aquí: se descarga al abrirla.
 import { ENGINE } from '../chess/engine/build.js';
 import { BRAND, lang } from '../i18n/index.js';
+import './about.css';
 
 const V = __APP_VERSION__;
 const REPO = 'https://github.com/aloeta-cmd/AprendeIA';

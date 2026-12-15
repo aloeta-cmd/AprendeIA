@@ -1,4 +1,4 @@
-// Genera el módulo virtual «virtual:course-index»: un índice ligero del catálogo (cursos → unidades →
+// Genera los módulos virtuales «virtual:course-index/<idioma>»: un índice ligero del catálogo (cursos → unidades →
 // lecciones con título e icono, e ids de los ejercicios corregibles) para cada idioma.
 // El contenido completo de cada unidad NO va aquí: se carga bajo demanda (ver src/content/index.js).
 //
@@ -10,7 +10,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { GRADED_TYPES } from '../src/content/types.js';
 
-const ID = 'virtual:course-index';
+const ID = 'virtual:course-index/';
 const RESOLVED = '\0' + ID;
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
@@ -78,9 +78,9 @@ export function buildCourseIndex(contentDir) {
 export function contentPlugin(contentDir = resolve('src/content')) {
   return {
     name: 'aprendeia-content-index',
-    resolveId: (id) => (id === ID ? RESOLVED : null),
+    resolveId: (id) => (id.startsWith(ID) ? '\0' + id : null),
     load(id) {
-      if (id !== RESOLVED) return null;
+      if (!id.startsWith(RESOLVED)) return null;
       // Que el servidor de desarrollo recargue el índice al editar el catálogo, un curso o una unidad.
       this.addWatchFile(join(contentDir, 'catalog.json'));
       const coursesDir = join(contentDir, 'courses');
@@ -91,7 +91,7 @@ export function contentPlugin(contentDir = resolve('src/content')) {
           if (existsSync(dir)) for (const f of readdirSync(dir)) this.addWatchFile(join(dir, f));
         }
       }
-      return `export default ${JSON.stringify(buildCourseIndex(contentDir))};`;
+      return `export default ${JSON.stringify(buildCourseIndex(contentDir).locales[id.slice(RESOLVED.length)])};`;
     },
   };
 }

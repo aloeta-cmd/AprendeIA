@@ -691,6 +691,141 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
   check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
 }
 
+// Sin conexión: al instalar se guarda el núcleo, y cada curso entero al abrirlo una vez.
+{
+  console.log('\n— cursos sin conexión —');
+  errors.length = 0;
+  const ui = JSON.parse(readFileSync(new URL('../src/i18n/es.json', import.meta.url)));
+  const sw = await (await fetch(new URL('sw.js', URL_BASE))).text();
+  const files = Object.fromEntries(Object.entries(JSON.parse(/const COURSES = (.*);\n/.exec(sw)[1])).map(([id, l]) => [id, l.es]));
+  const saved = async (id) =>
+    ev(
+      `(async () => { const name = (await caches.keys()).find((k) => k.startsWith('aprendeia-v')); if (!name) return 0; const c = await caches.open(name); const hits = await Promise.all(${JSON.stringify(files[id])}.map((f) => c.match(f, { ignoreVary: true }))); return hits.filter(Boolean).length; })()`,
+    );
+  const waitSaved = async (id) => {
+    for (let i = 0; i < 100 && (await saved(id)) < files[id].length; i++) await sleep(100);
+    return (await saved(id)) === files[id].length;
+  };
+  const KEY = 'aprendeia:progress:v1';
+  /** Empieza de cero: sin service worker, cachés ni progreso. `before` se ejecuta antes de volver a cargar. */
+  const fresh = async (state, before = '') => {
+    await ev(
+      `(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); ${before} })()`,
+    );
+    // Fuera de la app: al salir de ella no queda nada que vuelva a escribir el progreso.
+    await send('Page.navigate', { url: new URL('version.json', URL_BASE).href });
+    await waitFor(`location.pathname.endsWith('version.json')`);
+    await ev(
+      `localStorage.clear(); localStorage.setItem('aprendeia:locale', 'es'); localStorage.setItem('${KEY}', ${JSON.stringify(JSON.stringify({ v: 2, onboarded: true, ...state }))})`,
+    );
+    await send('Page.navigate', { url: URL_BASE });
+    await waitFor(`document.querySelector('.unit')`);
+  };
+  // La red se corta en la página y también en el service worker, que es otro proceso con su propia conexión.
+  let worker;
+  const network = async (offline) => {
+    const params = { offline, latency: 0, downloadThroughput: offline ? 0 : -1, uploadThroughput: offline ? 0 : -1 };
+    if (!worker) {
+      const t = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find((x) => x.type === 'service_worker');
+      worker = new WebSocket(t.webSocketDebuggerUrl);
+      await new Promise((r) => (worker.onopen = r));
+    }
+    await new Promise((r) => {
+      worker.onmessage = (m) => JSON.parse(m.data).id === 2 && r();
+      worker.send(JSON.stringify({ id: 1, method: 'Network.enable' }));
+      worker.send(JSON.stringify({ id: 2, method: 'Network.emulateNetworkConditions', params }));
+    });
+    await send('Network.enable');
+    if (offline) await send('Network.clearBrowserCache');
+    await send('Network.emulateNetworkConditions', params);
+  };
+  const openCourse = async (id) => {
+    const title = JSON.parse(readFileSync(new URL(`../src/content/courses/${id}/course.json`, import.meta.url))).title;
+    await ev(`location.hash = '/cursos'`);
+    await waitFor(`document.querySelector('.course-card')`);
+    await ev(`[...document.querySelectorAll('.course-card')].find((b) => b.querySelector('b').textContent === ${JSON.stringify(title.es ?? title)}).click()`);
+    await waitFor(`document.querySelector('.unit')`);
+  };
+  const courseIds = JSON.parse(readFileSync(new URL('../src/content/catalog.json', import.meta.url))).courses;
+  const unitsOf = (id) =>
+    JSON.parse(readFileSync(new URL(`../src/content/courses/${id}/course.json`, import.meta.url))).units.map((u) =>
+      JSON.parse(readFileSync(new URL(`../src/content/courses/${id}/es/units/${u.id}.json`, import.meta.url))),
+    );
+
+  await fresh({ currentCourse: 'ia' });
+  check(await waitSaved('ia'), 'el curso abierto se guarda entero');
+  const others = courseIds.filter((id) => id !== 'ia');
+  // Lo compartido entre cursos sí puede estar ya: se mira lo propio de cada uno.
+  const alone = (id) => files[id].filter((f) => !files.ia.includes(f)).length;
+  const extra = await Promise.all(others.map(async (id) => (await saved(id)) - (files[id].length - alone(id))));
+  check(
+    extra.every((n) => n === 0),
+    `los cursos sin abrir no ocupan sitio (${extra.join(', ')})`,
+  );
+
+  const last = others.at(-1);
+  for (const id of others.slice(0, -1)) {
+    await openCourse(id);
+    check(await waitSaved(id), `«${id}» se guarda al abrirlo`);
+  }
+  await network(true);
+  check(await ev(`fetch('version.json', { cache: 'no-store' }).then(() => false, () => true)`), 'la red está cortada de verdad');
+  await openCourse(last);
+  await ev(`location.hash = '/leccion/${unitsOf(last)[0].lessons[0].id}'`);
+  await waitFor(`document.querySelector('.state-screen[role=alert]')`);
+  check((await ev(`document.querySelector('.state-screen').textContent`)).includes(ui.loading.offline), 'un curso sin guardar lo explica si no hay conexión');
+  await network(false);
+  await ev(`[...document.querySelectorAll('.state-screen button')][0].click()`);
+  await waitFor(`document.querySelector('.lesson-body h2')`);
+  check(true, 'y al volver la conexión, «Reintentar» lo abre');
+  await openCourse(last);
+  check(await waitSaved(last), `«${last}» se guarda al abrirlo`);
+
+  await network(true);
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.unit')`);
+  for (const id of courseIds) {
+    await openCourse(id);
+    await ev(`location.hash = '/leccion/${unitsOf(id)[0].lessons[0].id}'`);
+    await waitFor(`document.querySelector('.lesson-body h2')`);
+    // Un ejercicio de cada tipo del curso (tablero, velas, simulaciones…), abierto desde el repaso.
+    const kinds = new Map();
+    for (const s of unitsOf(id).flatMap((u) => u.lessons.flatMap((l) => l.steps)))
+      if (s.type !== 'info') kinds.set(`${s.type} ${s.sim ?? ''} ${!!s.chart} ${!!s.board}`, s.id);
+    const bad = [];
+    for (const sid of kinds.values()) {
+      await ev(
+        `(() => { const s = JSON.parse(localStorage.getItem('${KEY}')); s.cards = { '${sid}': { box: 0, due: 1, seen: 1, wrong: 1, right: 0 } }; localStorage.setItem('${KEY}', JSON.stringify(s)); location.hash = '/repaso/empezar'; })()`,
+      );
+      await send('Page.reload');
+      await waitFor(`document.querySelector('.lesson-body .prompt, .state-screen[role=alert]')`);
+      await sleep(120);
+      if (await ev(`!!document.querySelector('.state-screen') || document.querySelectorAll('.lesson-body :is(button, input, svg)').length === 0`))
+        bad.push(sid);
+    }
+    check(!bad.length, `sin conexión funciona «${id}»: ${kinds.size} tipos de ejercicio${bad.length ? ' — fallan ' + bad.join(', ') : ''}`);
+  }
+  for (const route of ['/progreso', '/perfil', '/racha', '/acerca', '/puzzles', '/puzzles/mate1', '/jugar']) {
+    await ev(`location.hash = '${route}'`);
+    await sleep(350);
+    await waitFor(`!document.querySelector('.state-screen[aria-busy]')`);
+    if (await ev(`!!document.querySelector('.state-screen') || document.querySelector('main, .lesson, .streak-screen').textContent.length < 40`))
+      failures.push(`sin conexión falla ${route}`);
+  }
+  check(!failures.some((f) => f.startsWith('sin conexión falla')), 'sin conexión se abren todas las pantallas');
+  await network(false);
+
+  // Quien viene de la v1.6.0 lo tenía todo guardado: la actualización no le quita ningún curso.
+  await fresh({ currentCourse: 'ia' }, `await caches.open('aprendeia-v1.6.0-prueba');`);
+  const kept = [];
+  for (const id of courseIds) kept.push(await waitSaved(id));
+  check(kept.every(Boolean), 'al actualizar desde una versión anterior se conservan todos los cursos');
+  worker.close();
+  // Los avisos de red son de esperar con la conexión cortada; las excepciones, no.
+  const real = errors.filter((e) => !/Failed to fetch|ERR_INTERNET|dynamically imported module/.test(e));
+  check(real.length === 0, 'sin errores en la consola' + (real.length ? ': ' + real.join(' | ').slice(0, 300) : ''));
+}
+
 ws.close();
 cleanup();
 if (failures.length) {

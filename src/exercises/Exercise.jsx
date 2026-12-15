@@ -4,60 +4,15 @@ import { Order } from './Order.jsx';
 import { Fill } from './Fill.jsx';
 import { Match } from './Match.jsx';
 import { Classify } from './Classify.jsx';
-import { NeuronSim } from '../sims/Neuron.jsx';
-import { BoundarySim } from '../sims/Boundary.jsx';
-import { TemperatureSim } from '../sims/Temperature.jsx';
-import { RegressionSim } from '../sims/Regression.jsx';
-import { KnnSim } from '../sims/Knn.jsx';
-import { NetworkSim } from '../sims/Network.jsx';
-import { GradientSim } from '../sims/Gradient.jsx';
-import { TokenizerSim } from '../sims/Tokenizer.jsx';
-import { AttentionSim } from '../sims/Attention.jsx';
 import { t } from '../i18n/index.js';
-import { CHESS_TYPES, GRADED_TYPES, TRADING_TYPES } from '../content/types.js';
+import { CHESS_TYPES, GRADED_TYPES, TRADING_SIMS, TRADING_TYPES } from '../content/types.js';
 import { Chess } from '../chess/lazy.jsx';
 import { Trading } from '../trading/lazy.jsx';
-import { TopPSim } from '../sims/TopP.jsx';
+import { getSim } from '../kits/index.jsx';
 import { Spot } from './Spot.jsx';
-import { OverfitSim } from '../sims/Overfit.jsx';
-import { CurvesSim } from '../sims/Curves.jsx';
-import { PixelsSim } from '../sims/Pixels.jsx';
-import { ConvolutionSim } from '../sims/Convolution.jsx';
-import { DiffusionSim } from '../sims/Diffusion.jsx';
-import { FairnessSim } from '../sims/Fairness.jsx';
-import { ApiCostSim } from '../sims/ApiCost.jsx';
-import { CompoundSim } from '../sims/Compound.jsx';
-import { BaseRateSim } from '../sims/BaseRate.jsx';
 
 /** Etiqueta de cada tipo de ejercicio en el idioma activo. */
 export const KIND_LABEL = () => Object.fromEntries(GRADED_TYPES.map((k) => [k, t(`kind.${k}`)]));
-
-const SIMS = {
-  neuron: NeuronSim,
-  boundary: BoundarySim,
-  temperature: TemperatureSim,
-  regression: RegressionSim,
-  knn: KnnSim,
-  network: NetworkSim,
-  gradient: GradientSim,
-  tokenizer: TokenizerSim,
-  attention: AttentionSim,
-  topp: TopPSim,
-  overfit: OverfitSim,
-  curves: CurvesSim,
-  pixels: PixelsSim,
-  convolution: ConvolutionSim,
-  diffusion: DiffusionSim,
-  fairness: FairnessSim,
-  apicost: ApiCostSim,
-  compound: CompoundSim,
-  baserate: BaseRateSim,
-  losses: Trading,
-  leverage: Trading,
-  smooth: Trading,
-};
-/** Simulaciones registradas (deben coincidir con el esquema de contenido). */
-export const SIM_NAMES = Object.keys(SIMS);
 
 /** ¿La respuesta está completa como para poder comprobarla? */
 export function isComplete(ex, v) {
@@ -130,7 +85,7 @@ export function Exercise(props) {
     case 'spot':
       return <Spot {...props} />;
     case 'sim': {
-      const Sim = SIMS[ex.sim];
+      const Sim = TRADING_SIMS.includes(ex.sim) ? Trading : getSim(ex.sim);
       return Sim ? <Sim {...props} /> : <p>{t('ex.noSim')}</p>;
     }
     default:

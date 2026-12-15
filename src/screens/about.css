@@ -1,0 +1,15 @@
+/* Acerca de. */
+.about ul {
+  padding-left: 20px;
+  margin: 10px 0 0;
+}
+.about li {
+  margin: 8px 0;
+}
+.about li a {
+  font-weight: 700;
+  color: var(--hero-text);
+}
+.about h2 {
+  margin-top: 0;
+}

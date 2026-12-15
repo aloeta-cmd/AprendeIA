@@ -1,0 +1,39 @@
+/* Insignias de logros. */
+.badge-art {
+  display: block;
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--ink) 12%, transparent));
+}
+.badge-art .badge-ic {
+  color: #fff;
+}
+.badge-art.locked .badge-ic {
+  color: var(--ink-soft);
+}
+.badge-art.got {
+  animation: badge-in var(--dur-slow) var(--ease-spring);
+}
+.badge-art .shine {
+  animation: shine 3.6s ease-in-out infinite;
+}
+@keyframes badge-in {
+  from {
+    transform: scale(0.6) rotate(-12deg);
+    opacity: 0;
+  }
+}
+@keyframes shine {
+  0%,
+  70%,
+  100% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge-art.got,
+  .badge-art .shine {
+    animation: none;
+  }
+}

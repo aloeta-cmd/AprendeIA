@@ -1,6 +1,8 @@
 /* Service worker de AprendeIA (generado en el build). Caché versionada: cada build crea una nueva. */
 const CACHE = 'aprendeia-' + __CACHE_ID__;
+// Núcleo: la app entera menos los cursos. Cada curso (curso → idioma → archivos) se guarda la primera vez que se abre.
 const PRECACHE = __PRECACHE__;
+const COURSES = __COURSES__;
 // Los archivos llevan huella en el nombre: un «Vary: Origin» del servidor no debe impedir usarlos sin conexión.
 const MATCH = { ignoreSearch: true, ignoreVary: true };
 // Resumen del recordatorio que deja la app (src/lib/notify.js); no se borra al cambiar de versión.
@@ -11,13 +13,45 @@ const ENGINE = 'aprendeia-motor';
 const CLIPS_DIR = __CLIPS_DIR__;
 const CLIPS = 'aprendeia-' + CLIPS_DIR.split('/').pop();
 
+/** Cursos en uso: { ids, locale }. Lo escribe la app (src/lib/offline.js) y sobrevive a las actualizaciones. */
+const readCourses = async () => (await (await caches.open(META)).match('cursos.json'))?.json();
+
+/** Guarda los archivos que falten de estos cursos. Si alguno falla, los demás se quedan y se reintenta al volver a abrir la app. */
+async function storeCourses({ ids, locale }) {
+  const cache = await caches.open(CACHE);
+  const files = new Set(ids.flatMap((id) => (locale ? (COURSES[id]?.[locale] ?? []) : Object.values(COURSES[id] ?? {}).flat())));
+  await Promise.allSettled([...files].map(async (f) => (await cache.match(f, MATCH)) ?? cache.add(f)));
+}
+
+async function install() {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(PRECACHE);
+  // Al actualizar, los cursos que ya se podían usar sin conexión siguen estando. Hasta la v1.6.0 se guardaban todos.
+  const updating = (await caches.keys()).some((k) => k.startsWith('aprendeia-v') && k !== CACHE);
+  const used = (await readCourses()) ?? (updating ? { ids: Object.keys(COURSES) } : null);
+  if (used) await storeCourses(used);
+}
+
+// Los mensajes se atienden de uno en uno: dos seguidos no deben pisarse la lista.
+let turn = Promise.resolve();
+async function useCourses({ ids, locale }) {
+  const before = (await readCourses())?.ids ?? [];
+  const list = { ids: [...new Set([...before, ...ids])].filter((id) => id in COURSES), locale };
+  await (await caches.open(META)).put('cursos.json', new Response(JSON.stringify(list), { headers: { 'Content-Type': 'application/json' } }));
+  await storeCourses(list);
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
+  event.waitUntil(install());
   // No hacemos skipWaiting automático: la app muestra «Nueva versión disponible».
 });
 
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data?.type === 'COURSES') {
+    turn = turn.then(() => useCourses(event.data)).catch(() => {});
+    event.waitUntil(turn);
+  }
 });
 
 self.addEventListener('activate', (event) => {

@@ -8,6 +8,7 @@ import { STREAK_POSE, streakMoment } from '../lib/poses.js';
 import { t } from '../i18n/index.js';
 import { Icon } from '../components/Icon.jsx';
 import { Mascot } from '../components/Mascot.jsx';
+import './streak.css';
 
 export function Streak({ state, now }) {
   const moment = streakMoment(state.streak, now);

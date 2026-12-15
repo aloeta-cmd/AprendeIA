@@ -5,6 +5,7 @@ import { calendarDays, wasActive } from '../lib/progress.js';
 import { currentStreak, dayKey } from '../lib/scoring.js';
 import { Icon } from '../components/Icon.jsx';
 import { fmtPct, lang, t } from '../i18n/index.js';
+import './stats.css';
 
 const fmtDay = (ts) => new Date(ts).toLocaleDateString(lang, { weekday: 'short', day: 'numeric' });
 

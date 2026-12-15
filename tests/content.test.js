@@ -5,7 +5,7 @@ import { lessonsOf, unitFiles } from './helpers/content.js';
 import { checkAnswer } from '../src/lib/checker.js';
 import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
 import { gdStep, initNet, loss, step } from '../src/lib/nn.js';
-import { FIGURE_NAMES } from '../src/components/Figures.jsx';
+import { FIGURES } from '../src/kits/ia-figures.jsx';
 import { TRADING_SIMS } from '../src/trading/solve.js';
 import { KERNELS } from '../src/lib/vision.js';
 
@@ -240,7 +240,7 @@ describe('contenido', () => {
     }
   });
   it('todas las figuras referenciadas existen', () => {
-    for (const s of steps.filter((x) => x.figure)) expect(FIGURE_NAMES, s.id).toContain(s.figure);
+    for (const s of steps.filter((x) => x.figure)) expect(Object.keys(FIGURES), s.id).toContain(s.figure);
   });
   it('desbloqueo secuencial', () => {
     expect(isLessonUnlocked(allLessons[0].id, {})).toBe(true);

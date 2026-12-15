@@ -1,0 +1,23 @@
+/* Simulación de interés compuesto. */
+.cc-in {
+  fill: hsl(220 15% 72%);
+  background: hsl(220 15% 72%);
+}
+.cc-gain {
+  fill: hsl(168 70% 40%);
+  background: hsl(168 70% 40%);
+}
+.cc-target {
+  stroke: var(--accent-ink, #f2a516);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.cc-label {
+  font-size: 10px;
+  font-weight: 800;
+  fill: var(--ink-soft);
+}
+[data-theme='dark'] .cc-in {
+  fill: hsl(225 12% 45%);
+  background: hsl(225 12% 45%);
+}

@@ -1,0 +1,126 @@
+/* Perfil y recordatorios. */
+/* Perfil */
+.grid-ach {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.ach {
+  padding: 16px 12px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+  text-align: center;
+}
+.ach {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.ach.locked {
+  color: var(--ink-soft);
+}
+.ach.locked h3 {
+  color: var(--ink-soft);
+}
+.ach h3 {
+  font-size: 0.95rem;
+  margin: 6px 0 2px;
+}
+.ach p {
+  font-size: 0.8rem;
+  margin: 0;
+  color: var(--ink-soft);
+}
+.week {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.week div {
+  flex: 1;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.week i {
+  display: block;
+  margin: 0 auto 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.week i.on {
+  background: radial-gradient(circle at 35% 30%, #ffb27a, #ff6a3d);
+}
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+.switch input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--hero);
+}
+.setting-title {
+  font-size: 1rem;
+  margin: 16px 0 8px;
+}
+.course-of {
+  margin: -6px 0 var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+/* Recordatorios */
+.reminder h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0;
+  font-weight: 700;
+}
+.time-row input {
+  font: inherit;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+}
+.reminder-status {
+  font-size: var(--fs-sm);
+}
+.cal-buttons {
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.cal-buttons .btn {
+  flex: 1;
+  min-width: 140px;
+  text-decoration: none;
+  text-align: center;
+}
+.setting-title svg {
+  vertical-align: -3px;
+}
+.about-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  margin: 4px 0 10px;
+  font-weight: 800;
+  color: var(--hero-text);
+}

@@ -23,20 +23,33 @@ src/
 │   └── …                   nn.js, fit.js, vision.js, diffusion.js, fairness.js, apicost.js, compound.js, baserate.js, random.js
 ├── exercises/              un componente por tipo de ejercicio + Exercise.jsx (despachador)
 ├── sims/                   un componente por mini simulación
-├── components/             piezas de interfaz (mascota, cofre, figuras, iconos, estados de carga…)
+├── components/             piezas de interfaz (mascota, cofre, iconos, estados de carga…)
+├── kits/                   figuras, simulaciones y estilos de cada curso (un fragmento por curso)
+├── styles.css              estilos del inicio; lesson.css y el .css de cada pantalla o curso van con su fragmento
 └── screens/                pantallas (mapa, lección, repaso, estadísticas, perfil)
 scripts/
-├── vite-content-plugin.js  genera el índice del catálogo (módulo virtual:course-index)
+├── vite-content-plugin.js  genera el índice del catálogo (módulos virtual:course-index/<idioma>)
 ├── vite-brand-plugin.js    marca (brand.config.json) → index.html, manifiesto y virtual:brand
 ├── make-mascot.mjs         renders de Blender → public/mascota (WebP)
+├── precache.js             qué archivos son del núcleo y cuáles de cada curso
 └── vite-version-plugin.js  versión visible, dist/version.json y service worker
 ```
 
 ## Cómo se carga el contenido
 
-1. **En compilación**, `scripts/vite-content-plugin.js` lee `catalog.json`, cada `course.json` y todas las unidades y genera un **índice ligero** (`virtual:course-index`): títulos, iconos e ids de los ejercicios de cada lección, por idioma. Es lo único que va en el JS inicial, y basta para el mapa, el desbloqueo, las estadísticas y los logros.
+1. **En compilación**, `scripts/vite-content-plugin.js` lee `catalog.json`, cada `course.json` y todas las unidades y genera un **índice ligero** (`virtual:course-index/<idioma>`): títulos, iconos e ids de los ejercicios de cada lección. En el JS inicial va solo el español, que es también la reserva; los textos y el índice en inglés se descargan si ese es el idioma elegido (`src/i18n/pack.js`). Es lo único del contenido que se carga al abrir, y basta para el mapa, el desbloqueo, las estadísticas y los logros.
 2. **Cada unidad es un fragmento aparte** (`import.meta.glob`), que se descarga al abrir una de sus lecciones o un repaso que la necesita (`loadUnit`, `loadStepsOf` en `src/content/index.js`). El componente `Async` muestra los estados de carga (esqueleto tras 250 ms) y de error (con reintento y aviso de sin conexión).
-3. El **service worker** precachea todos los fragmentos, así que tras la primera visita todo funciona sin conexión.
+3. **Cada curso trae su material** (figuras, simulaciones y estilos) en `src/kits/<curso>.js`, que llega a la vez que la unidad. El tablero (`src/chess`) y las velas (`src/trading`) son también fragmentos propios, y su puerta de entrada es `lazy.jsx`.
+4. **Las pantallas que no se ven al abrir** (lección, progreso, perfil, racha, prueba de nivel…) se descargan aparte, cada una con su CSS. `lazy()` en `src/components/Async.jsx` las envuelve, y `warmUp` en `src/app.jsx` las adelanta 2,5 s después de la carga.
+
+### Sin conexión
+
+El service worker (`scripts/sw-template.js`) guarda en dos tandas, que reparte `scripts/precache.js` al compilar:
+
+- **Núcleo**, al instalar: toda la app menos los cursos.
+- **Cada curso entero**, la primera vez que se abre, en el idioma activo. `src/lib/offline.js` le dice cuáles se usan; la lista sobrevive a las actualizaciones, así que una versión nueva vuelve a guardar los mismos. Quien venía de la v1.6.0, que lo guardaba todo, conserva todos.
+
+Si se publica una versión con la app abierta, los fragmentos antiguos desaparecen del servidor. Cuando uno falla por eso, `reloadIfOutdated` recarga la app una sola vez.
 
 Si una unidad no está traducida al idioma activo, el índice usa la del idioma por defecto (`es`) y la marca con su `lang`. La interfaz lo indica y pone el atributo `lang` correcto para los lectores de pantalla.
 
@@ -126,7 +139,7 @@ Todos llevan `id`, `type` y (salvo `info`) `explain`.
 ## Cómo añadir un idioma (o traducir una unidad)
 
 1. **Interfaz:** copia `src/i18n/es.json` a `src/i18n/<código>.json` y tradúcelo. Una prueba exige que tenga **las mismas claves** que `es.json`. Los plurales usan `{ "one": "…", "other": "…" }` y las variables `{n}`.
-2. Registra el idioma en `src/i18n/index.js` (`MESSAGES`), en `src/i18n/locale.js` (`LOCALES`, nombre visible en el selector del Perfil) y en `locales` de `catalog.json`.
+2. Crea `src/i18n/<código>.js` como `en.js`, apúntalo en `LOADERS` (`src/i18n/pack.js`) y registra el idioma en `src/i18n/locale.js` (`LOCALES`, nombre visible en el selector del Perfil) y en `locales` de `catalog.json`.
 3. **Contenido:** crea `src/content/courses/<curso>/<código>/units/<id>.json` para las unidades que traduzcas. Una prueba exige que cada traducción tenga **la misma estructura** que el original: mismos ids, tipos, respuestas y datos numéricos (solo cambian los textos). Las unidades sin traducir se muestran en el idioma por defecto.
 4. Las figuras con texto se traducen con claves `fig.*` en `src/i18n/` (por ahora, las de la unidad 1).
 
@@ -136,7 +149,7 @@ Es el único caso que requiere código:
 
 1. **Lógica:** en `src/lib/sims.js`, añade un `case` a `simSolved(ex, state)` (cuándo está resuelta). Si hace falta, crea su módulo puro en `src/lib/` con pruebas.
 2. **Interfaz:** crea `src/sims/MiSim.jsx`, que recibe `{ ex, value, onChange, locked }`. Usa `Slider`, `Meter` (región viva con retardo) y `t()` para los textos.
-3. **Registro:** añádela a `SIMS` en `src/exercises/Exercise.jsx` y a la lista `sim` de `src/content/schema/unit.schema.json`. Una prueba falla si no coinciden.
+3. **Registro:** añádela a `SIMS` en el material de su curso (`src/kits/<curso>.js`; si el curso no tiene, créalo y apúntalo en `KITS`, en `src/kits/index.jsx`) y a la lista `sim` de `src/content/schema/unit.schema.json`. Una prueba falla si no coinciden.
 4. En `tests/content.test.js`, enseña a `solveSim` a resolverla, para que las pruebas garanticen que cada uso en el contenido tiene solución.
 
 ## Diseño visual
@@ -149,7 +162,7 @@ Es el único caso que requiere código:
 
 - `npm run lint` y `npm run format:check`: ESLint 10 (con `no-shadow`) y Prettier.
 - `npm test`: Vitest con la lógica (puntuación, repaso espaciado, corrector, simulaciones), el esquema, la paridad de traducciones, la carga diferida y la accesibilidad de los datos.
-- `npm run budget`: presupuesto de tamaño en gzip (JS inicial ≤ 70 KB, cada unidad ≤ 12 KB, carga inicial ≤ 95 KB, total ≤ 400 KB).
+- `npm run budget`: presupuesto de tamaño en gzip (JS inicial ≤ 50 KB, CSS inicial ≤ 10 KB, carga inicial ≤ 65 KB, cada unidad ≤ 12 KB, núcleo sin conexión ≤ 250 KB, cada curso ≤ 160 KB).
 - `npm run e2e`: prueba de humo en Chrome headless (la lección 1 en cada idioma, progreso guardado, sin errores de consola, carga ≤ 1,5 s, animación ≥ 45 fps, service worker activo). Necesita la app servida en `http://localhost:4391/AprendeIA/` (`npx vite preview --port 4391`).
 - `npm run lhci`: Lighthouse CI (rendimiento ≥ 90, accesibilidad ≥ 95, buenas prácticas ≥ 90, LCP ≤ 2,5 s, TBT ≤ 200 ms, CLS ≤ 0,1).
 - `.github/workflows/ci.yml` ejecuta todo lo anterior en cada pull request. `deploy.yml` publica en GitHub Pages al hacer push a `main`.

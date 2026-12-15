@@ -4,7 +4,6 @@ import { loadStepsOf, stepExists } from '../content/index.js';
 import { dueIds } from '../lib/srs.js';
 import { getState } from '../lib/store.js';
 import { t } from '../i18n/index.js';
-import { LessonPlayer } from './LessonPlayer.jsx';
 import { Mascot } from '../components/Mascot.jsx';
 import { Async } from '../components/Async.jsx';
 
@@ -23,8 +22,8 @@ export function Review({ start }) {
   const q = useMemo(() => reviewQueue(getState().cards, Date.now()), []);
   if (start && q.ids.length) {
     return (
-      <Async load={() => loadStepsOf(q.ids)} label={t('loading.review')}>
-        {() => <LessonPlayer reviewIds={q.ids} />}
+      <Async load={() => Promise.all([import('./LessonPlayer.jsx'), loadStepsOf(q.ids)])} label={t('loading.review')}>
+        {([m]) => <m.LessonPlayer reviewIds={q.ids} />}
       </Async>
     );
   }

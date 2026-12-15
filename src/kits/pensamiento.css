@@ -1,0 +1,19 @@
+/* Simulación de tasa base. */
+.br-tp {
+  fill: hsl(350 78% 52%);
+  background: hsl(350 78% 52%);
+}
+.br-fp {
+  fill: hsl(38 95% 55%);
+  background: hsl(38 95% 55%);
+}
+.br-fn {
+  fill: hsl(350 60% 80%);
+  background: hsl(350 60% 80%);
+}
+.br-tn {
+  fill: hsl(220 14% 86%);
+}
+[data-theme='dark'] .br-tn {
+  fill: hsl(230 14% 30%);
+}

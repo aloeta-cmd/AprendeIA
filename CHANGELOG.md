@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.6.1] — 2026-12-15 · Más ligera
+
+### Cambiado
+
+- La app pide menos de la mitad al abrirse: el JavaScript inicial pasa de 69,5 a 33,3 KB y los estilos, de 14,8 a 5,9 KB. Las lecciones, las demás pantallas y el material de cada curso se descargan aparte. Nada cambia a la vista.
+- Sin conexión: al instalar se guarda solo el núcleo (105 KB en vez de 385, sin contar imágenes) y cada curso, entero, la primera vez que se abre. Quien ya usaba la app conserva todos los cursos.
+
+### Arreglado
+
+- Si se publica una versión nueva con la app abierta y falta un archivo de la anterior, la app se recarga sola en lugar de mostrar un error.
+
 ## [1.6.0] — 2026-12-15 · Trading y gráficos
 
 ### Añadido

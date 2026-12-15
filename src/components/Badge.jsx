@@ -1,5 +1,6 @@
 // Insignia ilustrada de un logro: medallón con el color de su categoría, brillo y cinta.
 // Bloqueada: silueta apagada con candado. Puramente decorativa (el texto va aparte).
+import './badge.css';
 import { Icon } from './Icon.jsx';
 
 /** Tono (hue HSL) por tipo de logro; las unidades usan el de su unidad. */

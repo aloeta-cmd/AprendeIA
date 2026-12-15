@@ -12,8 +12,8 @@ import { buildCourseIndex } from '../scripts/vite-content-plugin.js';
 import { units } from '../src/content/index.js';
 import { courseMetas, unitFiles } from './helpers/content.js';
 import { ICON_NAMES } from '../src/components/Icon.jsx';
-import { SIM_NAMES } from '../src/exercises/Exercise.jsx';
-import { STEP_TYPES } from '../src/content/types.js';
+import { KITS } from '../src/kits/index.jsx';
+import { STEP_TYPES, TRADING_SIMS } from '../src/content/types.js';
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 const validateUnit = ajv.compile(unitSchema);
@@ -52,9 +52,11 @@ describe('esquema', () => {
       for (const s of l.steps) expect(s.id.startsWith(l.id), s.id).toBe(true);
     }
   });
-  it('el esquema conoce exactamente los tipos de paso y las simulaciones del motor', () => {
+  it('el esquema conoce exactamente los tipos de paso y las simulaciones del motor', async () => {
+    const kits = await Promise.all(Object.values(KITS).map((load) => load()));
+    const sims = [...kits.flatMap((k) => Object.keys(k.SIMS)), ...TRADING_SIMS];
     expect([...unitSchema.$defs.step.properties.type.enum].sort()).toEqual([...STEP_TYPES].sort());
-    expect([...unitSchema.$defs.sim.properties.sim.enum].sort()).toEqual([...SIM_NAMES].sort());
+    expect([...unitSchema.$defs.sim.properties.sim.enum].sort()).toEqual(sims.sort());
   });
   it('el esquema detecta errores', () => {
     const bad = {

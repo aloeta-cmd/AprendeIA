@@ -1,24 +1,16 @@
 // Puerta de entrada al ajedrez desde el resto de la app: el tablero, las reglas y sus estilos se descargan al usarse.
-import { useState } from 'preact/hooks';
-import { Async } from '../components/Async.jsx';
-import { t } from '../i18n/index.js';
+import { lazy } from '../components/Async.jsx';
 
-let mod = null;
-const load = () => import('./ChessExercise.jsx').then((m) => (mod = m));
-
-/** `part`: 'ChessExercise' (ejercicio) o 'Diagram' (tablero ilustrativo). */
-export function Chess({ part = 'ChessExercise', ...props }) {
-  // Se decide una sola vez por montaje: cambiar de rama al llegar el módulo remontaría el tablero y perdería la jugada.
-  const [ready] = useState(mod);
-  const render = (m) => {
-    const Part = m[part];
-    return <Part {...props} />;
-  };
-  return ready ? (
-    render(ready)
-  ) : (
-    <Async load={load} label={t('loading.lesson')}>
-      {render}
-    </Async>
-  );
-}
+/** `part`: 'ChessExercise' (ejercicio), 'Diagram' (tablero ilustrativo) o 'AskEngine'. */
+export const Chess = lazy(
+  () => import('./ChessExercise.jsx'),
+  (m, { part = 'ChessExercise' }) => m[part],
+);
+export const Puzzles = lazy(
+  () => import('./Puzzles.jsx'),
+  (m) => m.Puzzles,
+);
+export const Play = lazy(
+  () => import('./Play.jsx'),
+  (m) => m.Play,
+);

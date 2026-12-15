@@ -10,7 +10,7 @@ import { getState, setState } from '../lib/store.js';
 import { Chess } from '../chess/lazy.jsx';
 import { Trading } from '../trading/lazy.jsx';
 import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
-import { Figure } from '../components/Figures.jsx';
+import { Figure } from '../kits/index.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Mascot, warmClips } from '../components/Mascot.jsx';
@@ -18,6 +18,7 @@ import { Rich, plain } from '../components/Rich.jsx';
 import { Confetti } from '../components/Confetti.jsx';
 import { ACHIEVEMENTS, achTitle } from '../lib/achievements.js';
 import { navigate } from '../router.js';
+import '../lesson.css';
 
 const PRAISE = () => t('lesson.praise').split('|');
 const OOPS = () => t('lesson.oops').split('|');

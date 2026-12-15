@@ -5,22 +5,41 @@ import { useNow, useStore } from './lib/store.js';
 import { useRoute } from './router.js';
 import { useEffect } from 'preact/hooks';
 import { BRAND, lang, t } from './i18n/index.js';
-import { setState } from './lib/store.js';
+import { getState, setState } from './lib/store.js';
 import { syncReminders } from './lib/notify.js';
 import { Icon } from './components/Icon.jsx';
 import { UpdateBanner } from './components/UpdateBanner.jsx';
-import { Async } from './components/Async.jsx';
+import { Async, lazy } from './components/Async.jsx';
 import { PathMap } from './screens/PathMap.jsx';
-import { LessonPlayer } from './screens/LessonPlayer.jsx';
 import { Review } from './screens/Review.jsx';
-import { Profile } from './screens/Profile.jsx';
-import { Stats } from './screens/Stats.jsx';
 import { Onboarding } from './screens/Onboarding.jsx';
 import { Courses } from './screens/Courses.jsx';
-import { Play, Puzzles } from './chess/PuzzlesRoute.jsx';
-import { Streak } from './screens/Streak.jsx';
+import { Play, Puzzles } from './chess/lazy.jsx';
+import { keepCourses } from './lib/offline.js';
+import { whenQuiet } from './lib/quiet.js';
 
-const loadAbout = () => import('./screens/About.jsx');
+// Todo lo que no se ve al abrir la app se descarga aparte, con sus estilos.
+const loadPlayer = () => import('./screens/LessonPlayer.jsx');
+const About = lazy(
+  () => import('./screens/About.jsx'),
+  (m) => m.About,
+);
+const Profile = lazy(
+  () => import('./screens/Profile.jsx'),
+  (m) => m.Profile,
+);
+const Stats = lazy(
+  () => import('./screens/Stats.jsx'),
+  (m) => m.Stats,
+);
+const Streak = lazy(
+  () => import('./screens/Streak.jsx'),
+  (m) => m.Streak,
+);
+// Con margen: si se pide nada más cargar, compite con la primera imagen y el texto (el LCP empeora 0,6 s en un móvil lento).
+const WARM_MS = 2500;
+/** Con la app ya en pantalla se adelantan las pestañas y el reproductor, para que abrirlos siga siendo inmediato. */
+const warmUp = () => Promise.allSettled([loadPlayer(), Profile.warm(), Stats.warm(), Streak.warm()]);
 
 function TopBar({ state, now, home }) {
   const course = getCourse(state.currentCourse) ?? getCourse('ia');
@@ -92,8 +111,8 @@ function TabBar({ path, due }) {
 /** Lección: carga su unidad (fragmento aparte) y después la muestra. */
 function LessonRoute({ id }) {
   return (
-    <Async key={id} load={() => loadUnit(unitOfLesson(id))} label={t('loading.lesson')}>
-      {() => <LessonPlayer key={id} lessonId={id} />}
+    <Async key={id} load={() => Promise.all([loadPlayer(), loadUnit(unitOfLesson(id))])} label={t('loading.lesson')}>
+      {([m]) => <m.LessonPlayer key={id} lessonId={id} />}
     </Async>
   );
 }
@@ -108,6 +127,19 @@ export function App() {
   useEffect(() => {
     syncReminders(state, (d) => setState((s) => ({ ...s, settings: { ...s.settings, reminder: { ...s.settings.reminder, notifiedDay: dayKey(d) } } })));
   }, [r.enabled, r.time, r.notifiedDay, state.streak.lastDay, state.streak.count]);
+
+  useEffect(() => {
+    if (!navigator.connection?.saveData) whenQuiet(() => setTimeout(warmUp, WARM_MS));
+  }, []);
+  // Los cursos abiertos se guardan enteros en el dispositivo: después funcionan sin conexión.
+  useEffect(() => {
+    if (!state.onboarded) return undefined;
+    const keep = () => keepCourses(getState());
+    keep();
+    // Si se abrió sin red, se completa al volver.
+    addEventListener('online', keep);
+    return () => removeEventListener('online', keep);
+  }, [state.onboarded, state.currentCourse]);
 
   if (!state.onboarded) {
     return (
@@ -170,12 +202,7 @@ export function App() {
   else if (path === '/progreso') screen = <Stats state={state} now={now} />;
   else if (path === '/perfil') screen = <Profile state={state} now={now} />;
   else if (path === '/puzzles') screen = <Puzzles state={state} />;
-  else if (path === '/acerca')
-    screen = (
-      <Async load={loadAbout} label="…">
-        {(m) => <m.About />}
-      </Async>
-    );
+  else if (path === '/acerca') screen = <About />;
   else if (path === '/cursos') screen = <Courses state={state} />;
   else screen = <PathMap state={state} now={now} />;
 

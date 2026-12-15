@@ -2,12 +2,12 @@
 // t('clave.anidada', { n: 3 }) → texto con {variables} sustituidas.
 // Plurales: si existen «clave.one» y «clave.other», se elige según vars.n.
 import es from './es.json';
-import en from './en.json';
 import { getLocale } from './locale.js';
+import { pack } from './pack.js';
 import brand from 'virtual:brand';
 
-export const MESSAGES = { es, en };
-export const lang = getLocale() in MESSAGES ? getLocale() : 'es';
+export const lang = pack ? getLocale() : 'es';
+const messages = pack?.messages ?? es;
 
 const lookup = (dict, key) => key.split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), dict);
 
@@ -26,7 +26,7 @@ export function translate(dict, key, vars = {}) {
 }
 
 export const BRAND = brand;
-export const t = (key, vars) => translate(MESSAGES[lang], key, vars);
+export const t = (key, vars) => translate(messages, key, vars);
 /** Número con el formato del idioma activo. */
 export const fmtNum = (v, opts) => Number(v).toLocaleString(lang, opts);
 /** Porcentaje con el formato del idioma activo: 0.98 → «98 %» (es) o «98%» (en). */

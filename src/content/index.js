@@ -1,11 +1,13 @@
 // API del temario. El índice (unidades, lecciones, ids corregibles) está siempre disponible;
 // el contenido completo de cada unidad se carga bajo demanda, en un fragmento JS propio.
-import courseIndex from 'virtual:course-index';
+import es from 'virtual:course-index/es';
 import { GRADED_TYPES } from './types.js';
 import { getLocale } from '../i18n/locale.js';
+import { pack } from '../i18n/pack.js';
+import { loadKit } from '../kits/index.jsx';
 
-const index = courseIndex.locales[getLocale()] ? courseIndex.locales[getLocale()] : courseIndex.locales[courseIndex.defaultLocale];
-export const locale = courseIndex.locales[getLocale()] ? getLocale() : courseIndex.defaultLocale;
+const index = pack?.index ?? es;
+export const locale = pack ? getLocale() : 'es';
 
 /** Cursos del catálogo (título, lema, color, icono e ids de sus unidades). */
 export const courses = index.courses;
@@ -95,8 +97,9 @@ export function loadUnit(unitId) {
   const meta = unitById.get(unitId);
   const load = meta && loaders[`./courses/${meta.courseId}/${meta.lang}/units/${unitId}.json`];
   if (!load) return Promise.reject(new Error(`Unidad desconocida: ${unitId}`));
-  const p = load()
-    .then(indexUnit)
+  // El material del curso (figuras, simulaciones) llega a la vez: la lección se pinta ya completa.
+  const p = Promise.all([load(), loadKit(meta.courseId)])
+    .then(([unit]) => indexUnit(unit))
     .finally(() => pending.delete(unitId));
   pending.set(unitId, p);
   return p;

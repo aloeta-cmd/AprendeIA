@@ -1,4 +1,5 @@
 // «Juega contra el pingüino»: nivel y color, partida (guardada al vuelo) y resumen con los errores clave.
+import '../lesson.css';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Icon } from '../components/Icon.jsx';
 import { Mascot } from '../components/Mascot.jsx';

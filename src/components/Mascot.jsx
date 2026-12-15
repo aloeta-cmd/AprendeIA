@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { planFor } from '../lib/clips.js';
 import { poseSrcset, poseUrl } from '../lib/poses.js';
+import { whenQuiet } from '../lib/quiet.js';
 
 const still = () => !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
 // En visitas siguientes los clips ya están guardados: se puede esperar un instante y entrar directamente animado.
@@ -19,12 +20,6 @@ const primed = () => {
 let live = null; // módulo del reproductor, cuando ya se descargó
 let entered = false; // «aparece» solo suena la primera vez que se ve el inicio
 const loadLive = () => import('../lib/live.js').then((m) => (live = m));
-/** Después de la carga inicial, para no competir con ella. */
-const whenQuiet = (fn) => {
-  const go = () => (globalThis.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));
-  if (document.readyState === 'complete') go();
-  else addEventListener('load', go, { once: true });
-};
 
 /** Adelanta la descarga de reacciones que van a hacer falta enseguida (al abrir una lección). */
 export function warmClips(clips) {
