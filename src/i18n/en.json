@@ -32,7 +32,9 @@
     "lesson": "Lesson",
     "courses": "Courses",
     "streak": "Streak",
-    "puzzles": "Puzzles"
+    "puzzles": "Puzzles",
+    "play": "Play the penguin",
+    "about": "About and licences"
   },
   "loading": {
     "lesson": "Loading lesson…",
@@ -485,6 +487,10 @@
     "later": "Not now"
   },
   "practice": {
+    "jugar": {
+      "title": "Play the penguin",
+      "body": "Six levels, with analysis"
+    },
     "puzzles": {
       "title": "Puzzles by theme",
       "body": "Real games, at your level"

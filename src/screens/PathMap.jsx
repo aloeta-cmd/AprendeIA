@@ -20,6 +20,9 @@ const ROW_BEFORE_CURRENT = 142; // deja sitio a la etiqueta «Empezar»
 const xOf = (i) => ZIGZAG[i % ZIGZAG.length];
 
 /** Tramo punteado entre el centro de un nodo y el del siguiente. */
+/** Práctica suelta de un curso: rutas de `practice` en course.json. */
+const PRACTICE_ICON = { puzzles: 'target', jugar: 'knight' };
+
 function Trail({ from, to, height }) {
   return (
     <svg class="trail" width="1" height={height} aria-hidden="true">
@@ -189,16 +192,16 @@ export function PathMap({ state, now }) {
         {msg}
       </p>
 
-      {course.practice && (
-        <a class="practice-card" href={`#/${course.practice}`}>
-          <Icon name="target" />
+      {course.practice?.map((p) => (
+        <a class="practice-card" href={`#/${p}`}>
+          <Icon name={PRACTICE_ICON[p]} />
           <span>
-            <b>{t(`practice.${course.practice}.title`)}</b>
-            {t(`practice.${course.practice}.body`)}
+            <b>{t(`practice.${p}.title`)}</b>
+            {t(`practice.${p}.body`)}
           </span>
           <Icon name="play" solid />
         </a>
-      )}
+      ))}
       {past.length > 0 && (
         <details class="past">
           <summary>

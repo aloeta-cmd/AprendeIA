@@ -17,8 +17,10 @@ import { Profile } from './screens/Profile.jsx';
 import { Stats } from './screens/Stats.jsx';
 import { Onboarding } from './screens/Onboarding.jsx';
 import { Courses } from './screens/Courses.jsx';
-import { Puzzles } from './chess/PuzzlesRoute.jsx';
+import { Play, Puzzles } from './chess/PuzzlesRoute.jsx';
 import { Streak } from './screens/Streak.jsx';
+
+const loadAbout = () => import('./screens/About.jsx');
 
 function TopBar({ state, now, home }) {
   const course = getCourse(state.currentCourse) ?? getCourse('ia');
@@ -145,6 +147,14 @@ export function App() {
       </>
     );
   }
+  if (path === '/jugar') {
+    return (
+      <>
+        <Play />
+        <UpdateBanner quiet />
+      </>
+    );
+  }
   if (path === '/racha') {
     return (
       <>
@@ -160,6 +170,12 @@ export function App() {
   else if (path === '/progreso') screen = <Stats state={state} now={now} />;
   else if (path === '/perfil') screen = <Profile state={state} now={now} />;
   else if (path === '/puzzles') screen = <Puzzles state={state} />;
+  else if (path === '/acerca')
+    screen = (
+      <Async load={loadAbout} label="…">
+        {(m) => <m.About />}
+      </Async>
+    );
   else if (path === '/cursos') screen = <Courses state={state} />;
   else screen = <PathMap state={state} now={now} />;
 

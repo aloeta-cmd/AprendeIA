@@ -265,6 +265,7 @@ export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), d
                 )}
                 <p>{plain(step.explain)}</p>
                 {!last.correct && <p class="muted">{t('lesson.comesBack')}</p>}
+                {response?.tried && <Chess part="AskEngine" fen={response.before} uci={response.tried} orient={step.orient ?? step.fen.split(' ')[1]} />}
                 {last.xp > 0 && (
                   <span class="xp-chip">
                     <Icon name="bolt" solid /> {t('lesson.xp', { n: last.xp })}

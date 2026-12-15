@@ -35,3 +35,7 @@ npm run mascot -- <carpeta>   # regenera mascota e iconos desde los renders de B
 - **Lógica pura y probada** en `src/lib/`: repaso espaciado, puntuación, corrector y simulaciones.
 - **Interfaz** en Preact: `src/screens/`, `src/exercises/`, `src/sims/`, `src/components/`. Textos en `src/i18n/`.
 - **CI** en cada pull request: pruebas, compilación, presupuesto de tamaño, prueba de humo y Lighthouse.
+
+## Licencia
+
+[GPL-3.0-or-later](LICENSE). Incluye Stockfish (GPL-3.0); avisos y código fuente en [CREDITOS.md](CREDITOS.md).

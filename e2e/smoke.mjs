@@ -410,6 +410,91 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
   check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
 }
 
+// Motor real (WASM): permiso de descarga, tres jugadas contra el pingüino, análisis de una, resumen y uso sin conexión.
+{
+  console.log('\n— motor de ajedrez —');
+  errors.length = 0;
+  await send('Network.enable');
+  const tap = (sq) => ev(`document.querySelector('[data-sq="${sq}"]').click()`);
+  const press = (text, sel) =>
+    ev(
+      `(() => { const b = [...document.querySelectorAll('${sel}')].find((x) => !x.disabled && x.textContent.includes('${text}')); if (!b) throw new Error('No hay botón: ${text}'); b.click(); })()`,
+    );
+  const gotEngine = () => ev(`performance.getEntriesByType('resource').some((r) => r.name.includes('/motor/'))`);
+  await ev(`location.hash = '/jugar'`);
+  await waitFor(`document.querySelector('.eng-gate .btn')`);
+  check(
+    !(await gotEngine()) && (await ev(`document.querySelector('.eng-gate').innerText.includes('1,9 MB')`)),
+    'avisa del tamaño y no descarga el motor sin permiso',
+  );
+  await ev(`document.querySelector('.eng-gate .btn').click()`);
+  await waitFor(`document.querySelector('.play-levels')`, 20000);
+  await press('Aficionado', '.play-levels button');
+  await press('Empezar', '.lesson-foot button');
+  for (const [a, b] of ['a2a3', 'h2h3', 'a3a4'].map((m) => [m.slice(0, 2), m.slice(2)])) {
+    await waitFor(`document.querySelector('.cb.can-move')`, 20000);
+    await sleep(100);
+    await tap(a);
+    await sleep(60);
+    await tap(b);
+    await sleep(200);
+  }
+  await waitFor(`document.querySelector('.cb.can-move')`, 20000);
+  const saved = await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1')).game.moves.length`);
+  check(saved === 6, 'tres jugadas contra el motor, con sus respuestas, y la partida guardada');
+  await press('Pista', '.play-tools button');
+  await waitFor(`document.querySelector('.m-hint')`, 20000);
+  const steps = [await ev(`document.querySelectorAll('.m-hintTo').length`)];
+  await press('Más pista', '.play-tools button');
+  await sleep(80);
+  steps.push(await ev(`document.querySelectorAll('.m-hintTo').length`), await ev(`document.querySelectorAll('.cb-arrows').length`));
+  await press('Más pista', '.play-tools button');
+  await sleep(80);
+  steps.push(await ev(`document.querySelectorAll('.cb-arrows').length`));
+  check(steps.join() === '0,1,0,1', 'pistas en orden: pieza, casilla y flecha');
+  await press('¿Fue buena', 'button');
+  await waitFor(`document.querySelector('.review .grade') && document.querySelector('.review-why').innerText.length > 10`, 30000);
+  check(
+    true,
+    'analiza la última jugada: ' +
+      (await ev(`document.querySelector('.review .grade').innerText.trim() + '. ' + document.querySelector('.review-why').innerText`)),
+  );
+  await ev(`document.querySelector('.review-dlg').close()`);
+
+  // Sin red: se recarga, se retoma la partida y el motor sigue respondiendo.
+  await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.play-levels')`, 15000);
+  await press('Seguir la partida', '.play-setup button');
+  await waitFor(`document.querySelector('.cb.can-move')`);
+  await sleep(100);
+  await tap('h3');
+  await sleep(60);
+  await tap('h4');
+  await sleep(300);
+  await waitFor(`document.querySelector('.cb.can-move')`, 20000);
+  check(
+    (await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1')).game.moves.length`)) === 8,
+    'sin conexión se retoma la partida y el motor responde',
+  );
+  await press('Rendirse', '.play-tools button');
+  await sleep(80);
+  await press('Rendirse', '.play-quit button');
+  await waitFor(`document.querySelector('.grade-count')`, 60000);
+  const total = await ev(`[...document.querySelectorAll('.grade-count dd')].reduce((a, d) => a + Number(d.textContent), 0)`);
+  check(total === 4, 'el resumen clasifica las cuatro jugadas');
+  await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+
+  await ev(`location.hash = '/acerca'`);
+  await waitFor(`document.querySelector('.about')`);
+  const links = await ev(`[...document.querySelectorAll('.about a')].map((a) => a.href).join(' ')`);
+  check(
+    /aloeta-cmd\/AprendeIA/.test(links) && /stockfish\.js\/tree\/v19/.test(links) && /official-stockfish/.test(links),
+    'licencias: enlaces al código del proyecto y de Stockfish',
+  );
+  check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
+}
+
 ws.close();
 cleanup();
 if (failures.length) {

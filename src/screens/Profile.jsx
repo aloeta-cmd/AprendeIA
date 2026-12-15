@@ -179,6 +179,9 @@ export function Profile({ state, now }) {
           ))}
         </div>
         <p class="muted">{t('profile.local')}</p>
+        <a class="about-link" href="#/acerca">
+          {t('titles.about')} <Icon name="play" solid width="14" height="14" />
+        </a>
         <button type="button" class="btn ghost block" onClick={() => confirm(t('profile.resetConfirm')) && resetProgress()}>
           {t('profile.reset')}
         </button>

@@ -620,6 +620,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 .setting-title svg { vertical-align: -3px; }
 
 /* Práctica libre de un curso (enlace desde el camino) */
+.about-link { display: flex; align-items: center; min-height: 44px; gap: 8px; margin: 4px 0 10px; font-weight: 800; color: var(--hero-text); }
+.about ul { padding-left: 20px; margin: 10px 0 0; }
+.about li { margin: 8px 0; }
+.about li a { font-weight: 700; color: var(--hero-text); }
+.about h2 { margin-top: 0; }
 .practice-card { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 11px 18px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--ink-soft); text-decoration: none; }
 .practice-card svg { flex: none; width: 26px; height: 26px; color: var(--hero-text); }
 .practice-card span { flex: 1; line-height: 1.35; font-size: var(--fs-sm); }

@@ -93,6 +93,15 @@ Cualquier `info`, `mc` o `tf` puede llevar un tablero: `"board": { "fen": "…",
 
 `tests/chess.test.js` comprueba cada posición y cada respuesta con el motor de reglas. Los puzzles sueltos viven en `courses/ajedrez/puzzles/` y se regeneran con `scripts/extract-puzzles.mjs`; esa extracción no quita los que ya usan las lecciones, pero las pruebas avisan si alguno se repite.
 
+### Verificación con Stockfish
+
+Al añadir puzzles o posiciones, con [Stockfish](https://stockfishchess.org) instalado:
+
+```bash
+node scripts/verify-chess.mjs analizar cache.jsonl 4   # reanudable; solo analiza lo nuevo
+node scripts/verify-chess.mjs informe cache.jsonl      # añade --retirar para quitar los puzzles dudosos
+```
+
 ## Rigor del contenido
 
 Antes de publicar, revisa:

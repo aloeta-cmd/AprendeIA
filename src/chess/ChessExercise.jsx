@@ -8,8 +8,11 @@ import { play } from '../lib/sound.js';
 import { getState } from '../lib/store.js';
 import { Board } from './Board.jsx';
 import { Piece } from './Pieces.jsx';
+import { HINTS, hintArrows, hintMarks } from './hints.js';
 import { game, lineText, parseUci, playMove, sanEs } from './rules.js';
 import { c } from './text.js';
+
+export { AskEngine } from './engine/MoveReview.jsx';
 
 const REPLY_MS = 480;
 const moveSound = () => play('move', getState().settings.sound);
@@ -56,7 +59,7 @@ function Dests({ ex, value, onChange, locked }) {
 /** «Encuentra el mejor movimiento»: 1 a 3 jugadas; el rival responde solo. Se corrige al terminar la línea o al fallar. */
 function Line({ ex, value, locked, onSubmit }) {
   const [st, setSt] = useState({ fen: ex.fen, ply: 0, last: ex.last, wait: false });
-  const [hint, setHint] = useState(false);
+  const [hint, setHint] = useState(0);
   const [says, setSays] = useState('');
   const timer = useRef(null);
   const hinted = useRef(false);
@@ -72,11 +75,14 @@ function Line({ ex, value, locked, onSubmit }) {
     const r = playMove(ex, st.ply, st.fen, uci);
     if (!r.legal) return;
     moveSound();
-    setHint(false);
+    setHint(0);
     setSays(c('board.moved', { san: san(st.fen, uci) }));
     setSt({ ...st, fen: r.fen, last: uci, wait: true, tried: uci, before: st.fen });
     if (r.done) {
-      timer.current = setTimeout(() => onSubmit({ ok: r.ok, hinted: hinted.current, solution: lineText(ex.fen, ex.line, lang) }), 320);
+      timer.current = setTimeout(
+        () => onSubmit({ ok: r.ok, hinted: hinted.current, tried: uci, before: st.fen, solution: lineText(ex.fen, ex.line, lang) }),
+        320,
+      );
       return;
     }
     timer.current = setTimeout(() => {
@@ -95,7 +101,7 @@ function Line({ ex, value, locked, onSubmit }) {
         [st.tried.slice(0, 2), st.tried.slice(2, 4), 'bad'],
         [line[st.ply].slice(0, 2), line[st.ply].slice(2, 4), 'ok'],
       ]
-    : [];
+    : hintArrows(hint, line[st.ply]);
   return (
     <>
       <Board
@@ -105,21 +111,21 @@ function Line({ ex, value, locked, onSubmit }) {
         onMove={onMove}
         last={failed ? undefined : st.last}
         arrows={arrows}
-        marks={hint ? { [line[st.ply].slice(0, 2)]: 'hint' } : {}}
+        marks={hintMarks(hint, line[st.ply])}
       />
       <Bar fen={ex.fen}>
-        <span>{hint ? c('line.hinted') : st.ply > 0 ? c('line.yours') : c(`turn.${turnOf(ex.fen)}`)}</span>
+        <span>{hint ? c(`line.hint${hint}`) : st.ply > 0 ? c('line.yours') : c(`turn.${turnOf(ex.fen)}`)}</span>
         {!locked && (
           <button
             type="button"
             class="cb-hint"
-            disabled={hint}
+            disabled={hint >= HINTS}
             onClick={() => {
               hinted.current = true;
-              setHint(true);
+              setHint(hint + 1);
             }}
           >
-            {c('line.hint')}
+            {hint ? c('line.more') : c('line.hint')}
           </button>
         )}
       </Bar>

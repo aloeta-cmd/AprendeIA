@@ -34,8 +34,10 @@
       "$ref": "#/$defs/localized"
     },
     "practice": {
-      "enum": ["puzzles"],
-      "description": "Práctica libre del curso, enlazada desde el camino (ruta #/<practice>)"
+      "type": "array",
+      "items": { "enum": ["jugar", "puzzles"] },
+      "uniqueItems": true,
+      "description": "Práctica libre del curso, enlazada desde el camino (rutas #/<práctica>)"
     },
     "units": {
       "type": "array",

@@ -32,7 +32,9 @@
     "lesson": "Lección",
     "courses": "Cursos",
     "streak": "Racha",
-    "puzzles": "Puzzles"
+    "puzzles": "Puzzles",
+    "play": "Juega contra el pingüino",
+    "about": "Acerca de y licencias"
   },
   "loading": {
     "lesson": "Cargando la lección…",
@@ -485,6 +487,10 @@
     "later": "Ahora no"
   },
   "practice": {
+    "jugar": {
+      "title": "Juega contra el pingüino",
+      "body": "Seis niveles, con análisis"
+    },
     "puzzles": {
       "title": "Puzzles por tema",
       "body": "Partidas reales, a tu nivel"

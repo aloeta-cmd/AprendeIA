@@ -9,7 +9,7 @@
     "es": "De las reglas a la táctica, con puzzles de partidas reales",
     "en": "From the rules to tactics, with puzzles from real games"
   },
-  "practice": "puzzles",
+  "practice": ["jugar", "puzzles"],
   "units": [
     { "id": "ajeu1", "hue": 212 },
     { "id": "ajeu2", "hue": 340 },

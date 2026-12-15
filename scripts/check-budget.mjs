@@ -13,13 +13,16 @@ export const BUDGET = {
   poseHome: 30, // KB: pose del inicio a 512 px (la que pide un móvil), lo único que se precarga
   poseMax: 80, // KB: cualquier pose a cualquier tamaño
   animMax: 350, // KB: cada animación (se pide solo en la bienvenida y al terminar una lección)
+  engine: 2000, // KB: motor de ajedrez sin comprimir (se descarga solo si la persona acepta)
   precacheImages: 400, // KB: imágenes guardadas para funcionar sin conexión
   totalDist: 400, // KB gzip: código, textos y tipografía que se precachean
 };
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 const gz = (file) => gzipSync(readFileSync(file)).length / 1024;
-const files = walk(DIST).filter((f) => !/\.(png|webp)$/.test(f));
+// El motor de ajedrez se baja aparte y solo con permiso: tiene su propia línea.
+const isEngine = (f) => f.includes('/motor/');
+const files = walk(DIST).filter((f) => !/\.(png|webp)$/.test(f) && !isEngine(f));
 const rel = (f) => f.slice(DIST.length);
 const html = readFileSync(join(DIST, 'index.html'), 'utf8');
 const entry = files.filter((f) => /assets\/index-.*\.js$/.test(f) && html.includes(rel(f)));
@@ -44,6 +47,13 @@ const rows = [
   ['Pose más pesada', Math.max(...poses.map(raw)), BUDGET.poseMax],
   ['Animación más pesada', Math.max(...anims.map(raw)), BUDGET.animMax],
   ['Imágenes sin conexión', offline.reduce((a, f) => a + raw(f), 0), BUDGET.precacheImages],
+  [
+    'Motor de ajedrez (con permiso)',
+    walk(DIST)
+      .filter(isEngine)
+      .reduce((a, f) => a + raw(f), 0),
+    BUDGET.engine,
+  ],
 ];
 let ok = true;
 for (const [name, kb, max] of rows) {

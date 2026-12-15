@@ -52,6 +52,17 @@ Si una unidad no está traducida al idioma activo, el índice usa la del idioma 
 
 Ver [CURSOS.md](CURSOS.md): cómo añadir un curso, el prefijo de ids y qué es global (XP, racha, energía, repaso) y qué es de cada curso (mapa, prueba de nivel, logros).
 
+## El motor de ajedrez
+
+`public/motor/<versión>/` lleva Stockfish compilado a WebAssembly, en la variante de un solo hilo porque GitHub Pages no permite `SharedArrayBuffer`. La lógica está en `src/chess/engine/`:
+
+- `load.js` lo descarga con permiso, comprueba su huella y lo guarda en la caché `aprendeia-motor`, que el service worker no borra al actualizar la app.
+- `uci.js` habla con el worker y pone las búsquedas en cola, siempre con límite de nodos: mientras calcula, esta variante no atiende «stop».
+- `judge.js` clasifica una jugada por la probabilidad de ganar que pierde; `explain.js` la explica solo con hechos que salen de la línea del motor o de las reglas.
+- `levels.js` define los niveles del pingüino.
+
+Para cambiar de versión: copiar los archivos, actualizar `build.js` y los enlaces de `CREDITOS.md` y `public/licencias.txt`. Las pruebas unitarias usan un worker simulado; la e2e, el motor de verdad.
+
 ## Cómo añadir una lección
 
 1. Abre `src/content/courses/<curso>/es/units/<id>.json` y añade un objeto a `lessons`:

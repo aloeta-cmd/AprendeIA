@@ -24,6 +24,7 @@ export function initialState(now = Date.now()) {
     currentCourse: DEFAULT_COURSE_ID,
     placements: {}, // courseId -> { unit, at }: resultado de la prueba de nivel de cada curso
     puzzles: {}, // conjunto -> { r: nivel, seen: ids vistos, ok: resueltos }
+    game: null, // partida de ajedrez a medias: { level, color, moves }
   };
 }
 

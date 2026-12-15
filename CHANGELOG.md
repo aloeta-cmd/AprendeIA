@@ -2,6 +2,22 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.4.0] — 2026-12-15 · Entrena con el motor
+
+### Añadido
+
+- **Juega contra el pingüino** (`#/jugar`): seis niveles, color a elegir, partida guardada al vuelo, deshacer y, al terminar, resumen con tus errores clave.
+- **«¿Fue buena mi jugada?»** en ejercicios, puzzles y partidas: de excelente a error grave, con la mejor alternativa en el tablero y una explicación basada solo en el motor y las reglas.
+- **Pistas por pasos**: primero la pieza, luego la casilla y al final la flecha.
+- **Barra de evaluación** opcional en las partidas.
+- Stockfish 19 (WebAssembly, un hilo, 1,9 MB): se descarga solo con permiso, la primera vez que se usa, y después funciona sin conexión.
+- **Acerca de y licencias**, desde Perfil → Ajustes.
+- `scripts/verify-chess.mjs`: comprueba con Stockfish nativo todos los puzzles y posiciones. Resultado en `docs/verificacion-ajedrez.md`.
+
+### Cambiado
+
+- El proyecto pasa a licencia **GPL-3.0-or-later**.
+
 ## [1.3.1] — 2026-12-15
 
 ### Corregido

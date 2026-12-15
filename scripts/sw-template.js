@@ -5,6 +5,8 @@ const PRECACHE = __PRECACHE__;
 const MATCH = { ignoreSearch: true, ignoreVary: true };
 // Resumen del recordatorio que deja la app (src/lib/notify.js); no se borra al cambiar de versión.
 const META = 'aprendeia-meta';
+// Motor de ajedrez: lo guarda la app al descargarlo (src/chess/engine/load.js) y tampoco se borra al actualizar.
+const ENGINE = 'aprendeia-motor';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
@@ -19,7 +21,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('aprendeia-') && k !== CACHE && k !== META).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('aprendeia-') && ![CACHE, META, ENGINE].includes(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -39,7 +41,7 @@ self.addEventListener('fetch', (event) => {
         hit ||
         fetch(req)
           .then((res) => {
-            if (res.ok) {
+            if (res.ok && !req.url.includes('/motor/')) {
               const copy = res.clone();
               caches.open(CACHE).then((c) => c.put(req, copy));
             }

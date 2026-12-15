@@ -13,6 +13,8 @@ const TITLES = {
   '/cursos': 'courses',
   '/racha': 'streak',
   '/puzzles': 'puzzles',
+  '/jugar': 'play',
+  '/acerca': 'about',
 };
 export const titleFor = (p) => (TITLES[p] ? t(`titles.${TITLES[p]}`) : p.startsWith('/leccion/') ? t('titles.lesson') : BRAND.name);
 

@@ -146,7 +146,8 @@
 .sq.m-hi::before {
   background: rgba(255, 157, 92, 0.72);
 }
-.sq.m-hint::before {
+.sq.m-hint::before,
+.sq.m-hintTo::before {
   background: rgba(255, 157, 92, 0.72);
   animation: cb-pulse 1s ease-in-out infinite alternate;
 }
@@ -379,7 +380,8 @@
   .cb-pieces span {
     transition: none;
   }
-  .sq.m-hint::before {
+  .sq.m-hint::before,
+  .sq.m-hintTo::before {
     animation: none;
   }
 }
@@ -445,10 +447,316 @@
   font-size: 0.88rem;
 }
 
+/* Motor: permiso de descarga, barra de evaluación y análisis de una jugada */
+.eng-gate {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 20px 4px;
+  text-align: center;
+  min-height: 240px;
+}
+.eng-gate p {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+}
+.evalbar {
+  position: relative;
+  height: 24px;
+  max-width: min(100%, 56dvh, 480px);
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  background: #1b3654;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px var(--line);
+}
+.evalbar span {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transition: width 0.4s var(--ease-out);
+}
+.evalbar b {
+  position: absolute;
+  top: 0;
+  font: 600 0.88rem/24px var(--display);
+}
+.evalbar .on-w {
+  left: 10px;
+  color: #10213a;
+}
+.evalbar .on-b {
+  right: 10px;
+  color: #fff;
+}
+.grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font: 600 1rem/1.3 var(--display);
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+.grade svg {
+  width: 16px;
+  height: 16px;
+}
+.grade.g-inaccuracy {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.grade.g-mistake,
+.grade.g-blunder {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.ask-engine,
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--line);
+  color: var(--hero-text);
+  font-weight: 800;
+  cursor: pointer;
+}
+.ask-engine {
+  margin: 4px 10px 8px 0;
+}
+.ask-engine.wide {
+  width: 100%;
+  margin: 12px 0 0;
+}
+.ask-engine svg,
+.chip-btn svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.chip-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.chip-btn[aria-pressed='true'] {
+  background: var(--hero-soft);
+}
+.review-dlg {
+  width: min(100vw, 520px);
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px);
+  border: 0;
+  border-radius: 28px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.review-dlg::backdrop {
+  background: rgba(8, 24, 54, 0.6);
+}
+.review-x {
+  margin: -8px 0 4px -8px;
+}
+.review-wait {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.review-dlg .review-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 16px 0 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0b8f83;
+}
+.dot.bad {
+  background: #c8324c;
+}
+.dot.plan {
+  background: #f07a2b;
+}
+.review-key .dot + .dot,
+.review-key .dot:nth-of-type(2) {
+  margin-left: 12px;
+}
+.review-dlg .review-why {
+  margin: 12px 0 6px;
+}
+.review-dlg .review-ev {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+/* Partida contra el pingüino */
+.play-head,
+.play-pal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.play-head h1 {
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+.play-setup h2 {
+  margin: 22px 0 10px;
+  font-size: 1.15rem;
+}
+.play-levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.play-levels .option {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 12px 14px;
+  text-align: left;
+}
+.play-levels b {
+  font: 600 1.05rem/1.25 var(--display);
+}
+.play-levels .muted {
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+.play-lvl {
+  flex: 1;
+  font: 600 1.1rem/1.2 var(--display);
+}
+.play-pal {
+  margin: 0 0 12px;
+}
+.play-says {
+  position: relative;
+  margin: 0;
+  padding: 11px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}
+.play-tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.play-tools .chip-btn {
+  padding: 8px 4px;
+  gap: 5px;
+  font-size: 0.92rem;
+}
+.play-quit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.play-quit b {
+  flex: 1 1 100%;
+}
+.play-end {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+}
+.play-end h1,
+.play-end p {
+  margin: 4px 0;
+}
+.play-sum {
+  width: 100%;
+  margin-top: 16px;
+}
+.play-sum h2 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+.key-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.key-list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg);
+  text-align: left;
+  cursor: pointer;
+}
+.key-list button > span:first-child {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.key-list button > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--hero-text);
+}
+.grade-count {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 10px 6px;
+  margin: 16px 0 0;
+}
+.grade-count div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.grade-count dt {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.grade-count dd {
+  margin: 0;
+  font: 600 1.3rem/1.2 var(--display);
+}
+.play-foot {
+  display: grid;
+  gap: 8px;
+}
+
 /* Pantallas bajas: las opciones caben bajo el tablero y la explicación se desplaza dentro de su hoja. */
 @media (orientation: portrait) and (max-height: 700px) {
   .lesson:not(.with-sheet) .cb-wrap:has(~ .options, ~ .cb-mat, ~ .statement) {
     max-width: 38dvh;
+  }
+  .play .cb-wrap,
+  .play .cb-bar,
+  .play .evalbar {
+    max-width: 46dvh;
   }
   .with-sheet:has(.cb) #fb-body {
     max-height: 20dvh;

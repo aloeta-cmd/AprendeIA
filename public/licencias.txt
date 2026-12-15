@@ -1,4 +1,18 @@
-AprendeIA - licencias de terceros
+AprendeIA - licencias
+
+AprendeIA es software libre con licencia GNU GPL version 3 o posterior, sin ninguna garantia.
+Codigo fuente: https://github.com/aloeta-cmd/AprendeIA
+Texto de la licencia: https://www.gnu.org/licenses/gpl-3.0.html
+
+== Stockfish 19 / Stockfish.js 19.0.2 (GNU GPL version 3) ==
+Motor de ajedrez, distribuido sin modificar y sin ninguna garantia.
+Stockfish (c) T. Romstad, M. Costalba, J. Kiiski, G. Linscott y colaboradores.
+Stockfish.js (c) 2026 Chess.com, LLC (Nathan Rugg). Red neuronal de Chris Bao (sscg13).
+Codigo fuente exacto: https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+Proyecto original: https://github.com/official-stockfish/Stockfish
+Licencia completa: motor/19.0.2/COPYING.txt
+
+Licencias de terceros
 
 == chess.js (BSD-2-Clause) ==
 Copyright (c) 2025, Jeff Hlywa (jhlywa@gmail.com)
