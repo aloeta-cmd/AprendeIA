@@ -55,7 +55,7 @@ export function Onboarding() {
     return (
       <div class="onb">
         <div class="onb-hero">
-          <Mascot pose="saluda" anim="saludo" size={248} label={t('mascot.label')} eager />
+          <Mascot pose="saluda" play="once" times={2} enter size={248} label={t('mascot.label')} eager />
         </div>
         <Title>{t('onb.welcomeTitle')}</Title>
         <p class="onb-lead">{t('onb.welcomeLead')}</p>
@@ -192,7 +192,7 @@ export function Onboarding() {
     <div class="onb">
       {unit && <Confetti count={40} />}
       <div class="onb-hero">
-        <Mascot pose={unit ? 'celebra' : 'se_anima'} anim={unit ? 'celebracion' : undefined} size={240} />
+        <Mascot pose={unit ? 'celebra' : 'se_anima'} play="once" times={unit ? 2 : 1} size={240} />
       </div>
       <Title>{unit ? t('onb.placedTitle') : t('onb.notPlacedTitle')}</Title>
       <p class="onb-lead" lang={unit && unit.lang !== lang ? unit.lang : undefined}>

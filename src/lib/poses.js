@@ -4,7 +4,6 @@ import { currentStreak, dayKey } from './scoring.js';
 import { streakStatus } from './reminders.js';
 
 export const POSES = ['saluda', 'piensa', 'celebra', 'se_anima', 'se_preocupa', 'abraza_llama', 'duerme', 'triste'];
-export const ANIMS = ['saludo', 'celebracion'];
 export const SIZES = [256, 512, 1024];
 
 export const poseUrl = (pose, size) => `mascota/${pose}-${size}.webp`;

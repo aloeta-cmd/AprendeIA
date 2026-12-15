@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { animatedWebp, imageChunks } from '../scripts/webp-anim.mjs';
 import { loadBrand, manifestFor } from '../scripts/vite-brand-plugin.js';
-import { ANIMS, homePose, POSES, poseSrcset, poseUrl, SIZES, STREAK_POSE, streakMoment } from '../src/lib/poses.js';
+import { CLIPS, clipUrl, createChain, planFor } from '../src/lib/clips.js';
+import { homePose, POSES, poseSrcset, poseUrl, SIZES, STREAK_POSE, streakMoment } from '../src/lib/poses.js';
 
 const at = (d) => new Date(2026, 11, d, 18).getTime();
 const streak = { count: 4, best: 6, lastDay: '2026-12-14' };
@@ -33,9 +33,8 @@ describe('pose del inicio', () => {
 });
 
 describe('archivos de imagen', () => {
-  it('existen todas las poses en todos los tamaños, y las animaciones', () => {
+  it('existen todas las poses en todos los tamaños', () => {
     for (const p of POSES) for (const s of SIZES) expect(existsSync(`public/${poseUrl(p, s)}`), poseUrl(p, s)).toBe(true);
-    for (const a of ANIMS) expect(readFileSync(`public/mascota/${a}.webp`).includes('ANMF')).toBe(true);
   });
   it('la precarga de index.html coincide con la pose del inicio y es la única', () => {
     const html = readFileSync('index.html', 'utf8');
@@ -47,13 +46,43 @@ describe('archivos de imagen', () => {
   });
 });
 
-describe('montaje del WebP animado', () => {
-  const still = readFileSync('public/mascota/saluda-256.webp');
-  it('repite los datos de imagen sin recodificar y cuadra el tamaño del RIFF', () => {
-    const out = animatedWebp([still, still], 256, 256, 80);
-    expect(out.readUInt32LE(4)).toBe(out.length - 8);
-    expect(out.toString('latin1').split('ANMF')).toHaveLength(3);
-    expect(out.includes(imageChunks(still))).toBe(true);
+describe('animaciones', () => {
+  it('cada pose tiene su clip, en los dos formatos', () => {
+    for (const p of POSES) expect(CLIPS).toHaveProperty(p);
+    for (const c of Object.keys(CLIPS)) {
+      expect(readFileSync(`public/${clipUrl(c, 'webp')}`).includes('ANMF'), c).toBe(true);
+      // Cabecera EBML y pista VP9 con alfa (elemento AlphaMode = 1).
+      const webm = readFileSync(`public/${clipUrl(c, 'webm')}`);
+      expect(webm.readUInt32BE(0), c).toBe(0x1a45dfa3);
+      expect(webm.includes('V_VP9') && webm.includes(Buffer.from([0x53, 0xc0, 0x81, 0x01])), c).toBe(true);
+    }
   });
-  it('rechaza lo que no es WebP', () => expect(() => imageChunks(Buffer.from('hola, no soy una imagen'))).toThrow());
+  it('la duración declarada es la del WebP (con eso se encadenan en Safari)', () => {
+    for (const [c, ms] of Object.entries(CLIPS)) {
+      const b = readFileSync(`public/${clipUrl(c, 'webp')}`);
+      let total = 0;
+      for (let i = 12; i < b.length - 8;) {
+        const size = b.readUInt32LE(i + 4);
+        if (b.toString('latin1', i, i + 4) === 'ANMF') total += b.readUIntLE(i + 8 + 12, 3);
+        i += 8 + size + (size % 2);
+      }
+      expect(Math.abs(total - ms), `${c}: ${total} ms`).toBeLessThan(100);
+    }
+  });
+  it('los clips de una vez van en orden y después queda el bucle', () => {
+    const chain = createChain(planFor({ pose: 'saluda', play: 'once', times: 2, enter: true }));
+    const seq = Array.from({ length: 5 }, () => chain.next());
+    expect(seq.map((x) => x.clip)).toEqual(['aparece', 'saluda', 'saluda', 'idle', 'idle']);
+    expect(seq.map((x) => x.loop)).toEqual([false, false, false, true, true]);
+  });
+  it('en bucle repite la pose y en reposo solo respira', () => {
+    expect(planFor({ pose: 'duerme', play: 'loop' })).toEqual({ once: [], loop: 'duerme' });
+    expect(planFor({ pose: 'saluda', play: 'idle' })).toEqual({ once: [], loop: 'idle' });
+  });
+  it('cambiar de plan sustituye lo pendiente', () => {
+    const chain = createChain(planFor({ pose: 'saluda', play: 'idle' }));
+    chain.next();
+    chain.replace(planFor({ pose: 'piensa', play: 'once' }));
+    expect([chain.peek(), chain.next().clip, chain.next().clip]).toEqual(['piensa', 'piensa', 'idle']);
+  });
 });

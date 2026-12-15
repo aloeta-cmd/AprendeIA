@@ -2,6 +2,22 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.5.0] — 2026-12-15 · Pingüino vivo
+
+### Añadido
+
+- El pingüino **está vivo**: entra saltando y respira en el inicio, se anima o celebra al acertar, se preocupa contigo al fallar, piensa en las pistas, abraza la llama, duerme con la racha en pausa y se entristece si se corta. Después de cada reacción vuelve a reposo sin saltos.
+- WebM con transparencia donde funciona de verdad y WebP animado en Safari.
+- Se pausa fuera de pantalla y con la pestaña oculta. Con «reducir movimiento» o ahorro de datos, poses fijas y ninguna descarga.
+
+### Cambiado
+
+- Tras la carga inicial solo se adelantan dos clips (199 KB en WebM); el resto, al hacer falta. Quedan guardados para usarse sin conexión.
+
+### Corregido
+
+- En la pantalla de racha en pausa, las «Zzz» ya no tapan el texto del globo.
+
 ## [1.4.0] — 2026-12-15 · Entrena con el motor
 
 ### Añadido

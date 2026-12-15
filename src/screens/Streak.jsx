@@ -32,7 +32,7 @@ export function Streak({ state, now }) {
     <main class={`streak-screen ${moment}`} id="contenido" tabIndex={-1}>
       <div class="rays" aria-hidden="true" />
       <p class="say">{t(`streak.${moment}.say`)}</p>
-      <Mascot pose={STREAK_POSE[moment]} size={296} eager />
+      <Mascot pose={STREAK_POSE[moment]} play={moment === 'new' ? 'once' : 'loop'} size={296} eager />
       <h1 tabIndex={-1} ref={ref}>
         <span class="streak-n">{n}</span> <span class="streak-l">{t('streak.days', { n })}</span>
       </h1>

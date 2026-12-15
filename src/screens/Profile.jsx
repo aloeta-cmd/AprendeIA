@@ -39,7 +39,7 @@ export function Profile({ state, now }) {
     <div class="stack">
       <h1 class="sr-only">{t('titles.profile')}</h1>
       <div class="hero">
-        <Mascot pose="se_anima" size={128} />
+        <Mascot pose="se_anima" play="once" size={128} />
         <div class="card">
           <strong>{t('profile.level', { n: lvl.level })}</strong>
           <div class="muted" style="font-size:0.9rem">

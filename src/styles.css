@@ -379,9 +379,13 @@ input[type='range'] { width: 100%; accent-color: var(--hero); height: 32px; }
 .update .later { color: inherit; opacity: 0.8; font-size: var(--fs-sm); }
 .sim .row .btn { white-space: nowrap; flex: none; }
 
-/* Mascota */
-.mascot { flex: none; display: block; object-fit: contain; user-select: none; transform-origin: 50% 96%; animation: breathe 3.6s ease-in-out infinite; }
-.mascot.animated { animation: none; }
+/* Mascota: pose fija y, encima, el clip. El clip trae el encuadre completo del render; este recorte y este fundido
+   lateral lo hacen coincidir con las poses (recorte de scripts/make-mascot.mjs: x 0,0626 · y 0,0332 · lado 0,9372). */
+.mascot { flex: none; display: block; position: relative; width: var(--size); height: var(--size); user-select: none; }
+.mascot > img { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 96%; animation: breathe 3.6s ease-in-out infinite; }
+.mascot[data-clip] > img:first-child, .mascot.held > img:first-child { opacity: 0; }
+.mascot .clip { position: absolute; left: -6.68%; top: -3.54%; width: 106.7%; height: 106.7%; max-width: none; animation: none; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent 6.3%, #000 15.6%, #000 90.6%, transparent); mask: linear-gradient(90deg, transparent 6.3%, #000 15.6%, #000 90.6%, transparent); }
+.mascot .clip[hidden] { display: none; }
 .result .mascot, .state-screen .mascot { margin: 0 auto; }
 @keyframes breathe { 50% { transform: scale(1.012, 0.985); } }
 .streak-up svg { animation: flicker 0.8s ease-in-out 3; }
@@ -393,7 +397,7 @@ input[type='range'] { width: 100%; accent-color: var(--hero); height: 32px; }
 .streak-screen.lost { background: radial-gradient(120% 62% at 50% 27%, #eef4fb 0%, #b9cbe0 38%, #5f7c9f 74%, #3b5678 100%); }
 .streak-screen .rays { position: absolute; z-index: -1; left: 50%; top: 230px; width: 820px; height: 820px; margin: -410px 0 0 -410px; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 255, 255, 0.24) 0 9deg, transparent 9deg 22.5deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); mask: radial-gradient(circle, #000 18%, transparent 62%); animation: spin-slow 60s linear infinite; }
 .streak-screen:is(.paused, .lost) .rays { display: none; }
-.say { position: relative; margin: 0; padding: 13px 20px; border-radius: 19px; background: #fff; color: #0e2236; font: 600 1.1rem/1.25 var(--display); box-shadow: 0 4px 0 rgba(10, 70, 160, 0.28); }
+.say { position: relative; z-index: 1; margin: 0; padding: 13px 20px; border-radius: 19px; background: #fff; color: #0e2236; font: 600 1.1rem/1.25 var(--display); box-shadow: 0 4px 0 rgba(10, 70, 160, 0.28); }
 .say::after { content: ''; position: absolute; left: 50%; bottom: -9px; margin-left: -10px; border: 10px solid transparent; border-top-color: #fff; border-bottom: 0; }
 .streak-screen .mascot { margin: -22px 0 -14px; }
 .streak-screen h1 { margin: 0; display: grid; justify-items: center; }

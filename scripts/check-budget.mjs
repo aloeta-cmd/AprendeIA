@@ -12,7 +12,9 @@ export const BUDGET = {
   initialTotal: 95, // KB gzip: HTML + JS inicial + CSS
   poseHome: 30, // KB: pose del inicio a 512 px (la que pide un móvil), lo único que se precarga
   poseMax: 80, // KB: cualquier pose a cualquier tamaño
-  animMax: 350, // KB: cada animación (se pide solo en la bienvenida y al terminar una lección)
+  clipWebm: 200, // KB: cada animación en WebM (Chrome, Edge, Firefox)
+  clipWebp: 480, // KB: cada animación en WebP (Safari)
+  clipsFirst: 220, // KB: idle + aparece en WebM, lo único que se adelanta tras la carga inicial
   engine: 2000, // KB: motor de ajedrez sin comprimir (se descarga solo si la persona acepta)
   precacheImages: 400, // KB: imágenes guardadas para funcionar sin conexión
   totalDist: 400, // KB gzip: código, textos y tipografía que se precachean
@@ -22,7 +24,7 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).is
 const gz = (file) => gzipSync(readFileSync(file)).length / 1024;
 // El motor de ajedrez se baja aparte y solo con permiso: tiene su propia línea.
 const isEngine = (f) => f.includes('/motor/');
-const files = walk(DIST).filter((f) => !/\.(png|webp)$/.test(f) && !isEngine(f));
+const files = walk(DIST).filter((f) => !/\.(png|webp|webm)$/.test(f) && !isEngine(f));
 const rel = (f) => f.slice(DIST.length);
 const html = readFileSync(join(DIST, 'index.html'), 'utf8');
 const entry = files.filter((f) => /assets\/index-.*\.js$/.test(f) && html.includes(rel(f)));
@@ -34,7 +36,7 @@ const sum = (fs) => fs.reduce((a, f) => a + gz(f), 0);
 const raw = (f) => statSync(f).size / 1024;
 const img = walk(join(DIST, 'mascota'));
 const poses = img.filter((f) => /-\d+\.webp$/.test(f));
-const anims = img.filter((f) => !/-\d+\.webp$/.test(f));
+const clips = (ext) => img.filter((f) => f.includes('/clips-') && f.endsWith(ext));
 const offline = poses.filter((f) => !f.endsWith('-1024.webp'));
 
 const rows = [
@@ -45,7 +47,15 @@ const rows = [
   ['Total precacheado', sum(files), BUDGET.totalDist],
   ['Pose del inicio (precarga)', raw(join(DIST, 'mascota/saluda-512.webp')), BUDGET.poseHome],
   ['Pose más pesada', Math.max(...poses.map(raw)), BUDGET.poseMax],
-  ['Animación más pesada', Math.max(...anims.map(raw)), BUDGET.animMax],
+  ['Animación WebM más pesada', Math.max(...clips('.webm').map(raw)), BUDGET.clipWebm],
+  ['Animación WebP más pesada', Math.max(...clips('.webp').map(raw)), BUDGET.clipWebp],
+  [
+    'Animaciones tras la carga',
+    clips('.webm')
+      .filter((f) => /(idle|aparece)\.webm$/.test(f))
+      .reduce((a, f) => a + raw(f), 0),
+    BUDGET.clipsFirst,
+  ],
   ['Imágenes sin conexión', offline.reduce((a, f) => a + raw(f), 0), BUDGET.precacheImages],
   [
     'Motor de ajedrez (con permiso)',

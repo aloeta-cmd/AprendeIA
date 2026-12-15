@@ -19,10 +19,12 @@ const ROW = 106;
 const ROW_BEFORE_CURRENT = 142; // deja sitio a la etiqueta «Empezar»
 const xOf = (i) => ZIGZAG[i % ZIGZAG.length];
 
-/** Tramo punteado entre el centro de un nodo y el del siguiente. */
 /** Práctica suelta de un curso: rutas de `practice` en course.json. */
 const PRACTICE_ICON = { puzzles: 'target', jugar: 'knight' };
+/** En el inicio respira; si cumpliste la meta lo celebra una vez y si se cortó la racha sigue triste. */
+const HOME_PLAY = { saluda: 'idle', celebra: 'once', triste: 'loop' };
 
+/** Tramo punteado entre el centro de un nodo y el del siguiente. */
 function Trail({ from, to, height }) {
   return (
     <svg class="trail" width="1" height={height} aria-hidden="true">
@@ -171,7 +173,7 @@ export function PathMap({ state, now }) {
     <>
       <h1 class="sr-only">{t('path.h1', { course: course.title })}</h1>
       <div class="hero">
-        <Mascot pose={homePose({ goalMet, moment })} size={132} label={t('mascot.label')} eager />
+        <Mascot pose={homePose({ goalMet, moment })} play={HOME_PLAY[homePose({ goalMet, moment })]} enter size={132} label={t('mascot.label')} eager />
         <div class="speech">
           <strong>{title}</strong>
           <p>{body}</p>

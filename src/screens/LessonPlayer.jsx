@@ -12,7 +12,7 @@ import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
 import { Figure } from '../components/Figures.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Badge } from '../components/Badge.jsx';
-import { Mascot } from '../components/Mascot.jsx';
+import { Mascot, warmClips } from '../components/Mascot.jsx';
 import { Rich, plain } from '../components/Rich.jsx';
 import { Confetti } from '../components/Confetti.jsx';
 import { ACHIEVEMENTS, achTitle } from '../lib/achievements.js';
@@ -52,6 +52,8 @@ export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), d
 
   // Cada paso empieza arriba, aunque el anterior se quedara desplazado.
   useEffect(() => window.scrollTo(0, 0), [idx]);
+  // Las reacciones de la hoja de corrección, listas antes de la primera respuesta.
+  useEffect(() => warmClips(['se_anima', 'se_preocupa']), []);
   useEffect(() => {
     if (phase === 'answer') headRef.current?.focus();
     if (phase === 'feedback') {
@@ -174,7 +176,7 @@ export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), d
     return (
       <div class="lesson">
         <div class="lesson-body result">
-          <Mascot pose="duerme" size={220} />
+          <Mascot pose="duerme" play="loop" size={220} />
           <FocusH1>{t('lesson.noEnergyTitle')}</FocusH1>
           <p class="muted">{t('lesson.noEnergyBody')}</p>
           <div class="stack">
@@ -244,7 +246,12 @@ export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), d
       {phase === 'feedback' && last ? (
         <div class={`feedback ${last.correct ? 'ok' : 'bad'}`}>
           {/* Se asoma por encima de la hoja: celebra, se preocupa contigo o piensa una pista. */}
-          <Mascot pose={last.correct ? 'celebra' : step.type === 'sim' ? 'piensa' : 'se_preocupa'} size={132} className="peek" />
+          <Mascot
+            pose={last.correct ? (idx % 3 === 2 ? 'celebra' : 'se_anima') : step.type === 'sim' ? 'piensa' : 'se_preocupa'}
+            play="once"
+            size={132}
+            className="peek"
+          />
           <div class="fb-head">
             <h3 tabIndex={-1} ref={feedRef} aria-describedby="fb-body">
               <span class="fb-ic">
@@ -335,10 +342,10 @@ function Result({ outcome, tally, lesson, review, doneTitle, exitTo }) {
         {unitAch ? (
           <div class="unit-done">
             <Badge ach={unitAch} got size={132} />
-            <Mascot pose="celebra" size={150} />
+            <Mascot pose="celebra" play="once" times={2} size={150} />
           </div>
         ) : (
-          <Mascot pose="celebra" anim="celebracion" size={236} />
+          <Mascot pose="celebra" play="once" times={2} size={236} />
         )}
         <FocusH1>{unitAch ? t('result.unitDone', unitAch.vars) : review ? doneTitle : perfect ? t('result.perfect') : t('result.done')}</FocusH1>
         {unitAch && <p class="muted unit-done-sub">{perfect ? t('result.perfect') : t('result.done')}</p>}

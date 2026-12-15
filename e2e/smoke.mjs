@@ -224,8 +224,8 @@ await send('Page.navigate', { url: URL_BASE });
 await waitFor(`document.querySelector('.unit')`);
 // Pantalla de racha: tras practicar hoy, el pingüino abraza la llama y la imagen carga de verdad.
 await ev(`document.querySelector('.chip.streak').click()`);
-await waitFor(`document.querySelector('.streak-screen.active .mascot')?.naturalWidth > 0`);
-check(await ev(`document.querySelector('.streak-screen .mascot').currentSrc.includes('abraza_llama')`), 'racha activa: el pingüino abraza la llama');
+await waitFor(`document.querySelector('.streak-screen.active .mascot img')?.naturalWidth > 0`);
+check(await ev(`document.querySelector('.streak-screen .mascot img').currentSrc.includes('abraza_llama')`), 'racha activa: el pingüino abraza la llama');
 await ev(`document.querySelector('.streak-foot .btn').click()`);
 await waitFor(`document.querySelector('.unit')`);
 check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el service worker queda activo (modo sin conexión)');
@@ -263,7 +263,7 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
       await ev(`$click(${JSON.stringify(mc.options[right ? mc.answer : (mc.answer + 1) % mc.options.length])})`);
       await sleep(80);
       await ev(`document.querySelector('.lesson-foot .btn').click()`);
-      await waitFor(`document.querySelector('.feedback .peek')?.naturalWidth > 0`);
+      await waitFor(`document.querySelector('.feedback .peek img')?.naturalWidth > 0`);
       await sleep(800); // fin de la animación de entrada
       const bad = await ev(`(() => {
         const box = (e) => e.getBoundingClientRect();
@@ -492,6 +492,100 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
     /aloeta-cmd\/AprendeIA/.test(links) && /stockfish\.js\/tree\/v19/.test(links) && /official-stockfish/.test(links),
     'licencias: enlaces al código del proyecto y de Stockfish',
   );
+  check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
+}
+
+// Pingüino vivo: entra, reacciona, vuelve a reposo, se pausa fuera de pantalla y respeta «reducir movimiento».
+{
+  console.log('\n— pingüino animado —');
+  errors.length = 0;
+  const clip = () => ev(`document.querySelector('.mascot')?.dataset.clip ?? null`);
+  // Anota cada clip que se ve, en orden.
+  const record = `window.$clips = []; new MutationObserver((ms) => { for (const m of ms) { const c = m.target.dataset?.clip; if (c && $clips.at(-1) !== c) $clips.push(c); } }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-clip'] }); true`;
+  const motion = (value) => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value }] });
+  await motion('no-preference');
+  await ev(
+    `(() => { const k = 'aprendeia:progress:v1'; const s = JSON.parse(localStorage.getItem(k)); s.currentCourse = 'ia'; s.hearts = { hearts: 5, lastRegen: Date.now() }; s.xpByDay = {}; s.streak = { count: 0, best: 0, lastDay: null }; localStorage.setItem(k, JSON.stringify(s)); location.hash = '/'; })()`,
+  );
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.mascot[data-clip] video')`, 15000);
+  check((await ev(`localStorage.getItem('aprendeia:clips')`)).endsWith('|webm'), 'detecta que el vídeo conserva la transparencia');
+  await waitFor(`document.querySelector('.mascot').dataset.clip === 'idle'`);
+  const t0 = await ev(`document.querySelector('.mascot video').currentTime`);
+  await sleep(400);
+  check((await ev(`document.querySelector('.mascot video').currentTime`)) !== t0, 'en el inicio respira en bucle');
+  const loaded = await ev(
+    `performance.getEntriesByType('resource').filter((r) => r.name.includes('/clips-')).map((r) => r.name.split('/').pop().split('.')[0])`,
+  );
+  check(
+    loaded.every((c) => ['idle', 'aparece'].includes(c)),
+    `al inicio solo se descargan idle y aparece (${[...new Set(loaded)].join(', ')})`,
+  );
+
+  // Fuera de pantalla se pausa; al volver, sigue.
+  await ev(`scrollTo(0, document.body.scrollHeight)`);
+  await waitFor(`document.querySelector('.mascot video').paused`);
+  await ev(`scrollTo(0, 0)`);
+  await waitFor(`!document.querySelector('.mascot video').paused`);
+  check(true, 'se pausa fuera de pantalla y sigue al volver');
+
+  // Segunda visita: entra saltando y queda en reposo.
+  await waitFor(`performance.getEntriesByType('resource').some((r) => r.name.includes('aparece.webm'))`);
+  const s1 = await send('Page.addScriptToEvaluateOnNewDocument', { source: record });
+  await send('Page.reload');
+  await waitFor(`window.$clips?.join() === 'aparece,idle'`, 10000);
+  check(true, 'en la siguiente visita entra con «aparece» y pasa a idle');
+  await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: s1.result.identifier });
+
+  const doubled = `[...document.querySelectorAll('.mascot[data-clip]')].some((m) => getComputedStyle(m.querySelector('img')).opacity !== '0' || m.querySelectorAll('.clip').length !== 1)`;
+  await sleep(600); // pasado el repintado que suelta la pose fija
+  check(!(await ev(doubled)), 'nunca se ven la pose fija y la animación a la vez');
+
+  // Corrección: la reacción se ve una vez y vuelve a idle.
+  const first = JSON.parse(readFileSync(new URL('../src/content/courses/ia/es/units/u1.json', import.meta.url))).lessons[0];
+  const texts = JSON.parse(readFileSync(new URL('../src/i18n/es.json', import.meta.url)));
+  const goStep = async () => {
+    await ev(`location.hash = '/leccion/${first.id}'`);
+    await waitFor(`document.querySelector('.lesson-body')`);
+    for (const s of first.steps) {
+      if (s.type !== 'info') return s;
+      await ev(`document.querySelector('.lesson-foot .btn').click()`);
+      await sleep(150);
+    }
+  };
+  await ev(HELPERS);
+  const step = await goStep();
+  await ev(record);
+  await answer(step, texts);
+  await ev(`document.querySelector('.lesson-foot .btn').click()`);
+  await waitFor(`$clips.length >= 1`, 10000);
+  await sleep(600);
+  check(!(await ev(doubled)), 'tampoco en la hoja de corrección');
+  await waitFor(`$clips.length >= 2`, 10000);
+  const played = await ev(`$clips.join(' → ')`);
+  check(/^(se_anima|celebra) → idle$/.test(played) && (await clip()) === 'idle', `al acertar reacciona y vuelve a reposo (${played})`);
+
+  // Sin conexión: los clips ya usados salen de la caché del service worker.
+  await ev(`location.hash = '/'`);
+  await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.mascot')?.dataset.clip === 'idle'`, 10000);
+  check(true, 'sin conexión sigue animado');
+  await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+
+  // Reducir movimiento: pose fija, sin vídeo ni descargas.
+  await ev(`location.hash = '/'`);
+  await motion('reduce');
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.mascot img')`);
+  await sleep(1500);
+  check(
+    await ev(
+      `!document.querySelector('.clip, .mascot[data-clip], .mascot.held') && document.querySelector('.mascot img').complete && getComputedStyle(document.querySelector('.mascot img')).opacity === '1' && !performance.getEntriesByType('resource').some((r) => r.name.includes('/clips-'))`,
+    ),
+    'con «reducir movimiento» queda la pose fija y no se descarga nada',
+  );
+  await motion('');
   check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
 }
 

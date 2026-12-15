@@ -4,6 +4,7 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { CLIPS_DIR } from '../src/lib/clips.js';
 import { POSES, poseUrl } from '../src/lib/poses.js';
 
 function git(cmd) {
@@ -41,6 +42,7 @@ export function versionPlugin() {
       const mascot = POSES.flatMap((p) => [poseUrl(p, 256), poseUrl(p, 512)]);
       const cacheId = `${info.version}-${info.commit}-${Date.now().toString(36)}`;
       const sw = readFileSync(swTemplate, 'utf8')
+        .replace('__CLIPS_DIR__', JSON.stringify(CLIPS_DIR))
         .replace('__CACHE_ID__', JSON.stringify(cacheId))
         .replace('__PRECACHE__', JSON.stringify(['./', ...files, 'manifest.webmanifest', 'favicon-48.png', 'icon-192.png', ...mascot]));
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: sw });

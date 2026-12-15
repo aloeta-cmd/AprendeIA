@@ -34,7 +34,7 @@ function Setup({ onStart, saved }) {
       </div>
       <section class="lesson-body play-setup">
         <div class="play-head">
-          <Mascot pose="se_anima" size={112} />
+          <Mascot pose="se_anima" play="once" size={112} />
           <h1>{c('play.title')}</h1>
         </div>
         {saved?.moves.length > 0 && !saved.over && (
@@ -171,7 +171,7 @@ function Match({ match, onOver }) {
       </div>
       <section class="lesson-body">
         <div class="play-pal">
-          <Mascot pose={over ? 'saluda' : mine ? 'se_anima' : 'piensa'} size={84} />
+          <Mascot pose={over ? 'saluda' : hint.level || !mine ? 'piensa' : 'se_anima'} play={hint.level ? 'once' : 'idle'} size={84} />
           <p class="play-says" role="status">
             {says}
           </p>
@@ -263,7 +263,7 @@ function Summary({ match, onAgain }) {
   return (
     <div class="lesson play">
       <section class="lesson-body play-end">
-        <Mascot pose={POSE[over.result]} size={150} />
+        <Mascot pose={POSE[over.result]} play="once" times={over.result === 'win' ? 2 : 1} size={150} />
         <h1 tabIndex={-1} ref={head}>
           {c(`play.result.${over.result}`)}
         </h1>

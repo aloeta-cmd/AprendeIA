@@ -26,5 +26,5 @@ export default [
   },
   // Constantes que Vite inyecta en compilación.
   { files: ['src/**'], languageOptions: { globals: { __APP_VERSION__: 'readonly' } } },
-  { files: ['scripts/sw-template.js'], languageOptions: { globals: { __CACHE_ID__: 'readonly', __PRECACHE__: 'readonly' } } },
+  { files: ['scripts/sw-template.js'], languageOptions: { globals: { __CACHE_ID__: 'readonly', __PRECACHE__: 'readonly', __CLIPS_DIR__: 'readonly' } } },
 ];

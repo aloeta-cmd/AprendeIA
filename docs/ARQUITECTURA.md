@@ -42,11 +42,22 @@ Si una unidad no está traducida al idioma activo, el índice usa la del idioma 
 
 ## La mascota
 
-`src/components/Mascot.jsx` pinta una pose (`<Mascot pose="piensa" size={200} />`) con `srcset` de 256, 512 y 1024 px. Qué pose toca en cada momento está en `src/lib/poses.js`. Todas comparten encuadre, así que se pueden intercambiar sin saltos.
+`src/components/Mascot.jsx` pinta siempre una pose fija (`<Mascot pose="piensa" size={200} />`) con `srcset` de 256, 512 y 1024 px. Con `play` se anima encima:
 
-- Solo se **precarga** la pose del inicio (`saluda`, en `index.html`).
-- El service worker guarda las poses a 256 y 512 px. La de 1024 y las animaciones se guardan al usarlas; sin conexión, la de 1024 se sustituye por la de 512 y la animación por la pose fija.
-- Para actualizarlas: `npm run mascot -- <carpeta con poses/, anim/ e icono/>`.
+| Propiedad     | Qué hace                                                                   |
+| ------------- | -------------------------------------------------------------------------- |
+| `play="once"` | Reproduce el clip de la pose (`times` veces) y pasa a `idle`               |
+| `play="loop"` | Repite el clip de la pose                                                  |
+| `play="idle"` | Solo respira                                                               |
+| `enter`       | Entra antes con `aparece`, la primera vez por sesión y si ya está guardado |
+
+- **Qué suena**: `src/lib/clips.js` (duraciones, plan y cola; sin navegador, con pruebas). **Cómo**: `src/lib/live.js`, que se descarga después de la carga inicial.
+- Todos los clips empiezan y acaban en el fotograma 1 de `idle`: se cambia de clip cuando termina el actual (`idle` se puede cortar).
+- **Formato**: WebM VP9 con alfa, o WebP si el navegador pierde la transparencia. Se decide mirando un píxel de `idle`, porque Safari dice que reproduce VP9, y se recuerda en `localStorage`.
+- Los clips van en una carpeta con versión (`public/mascota/clips-…`) y en su propia caché, así que una versión nueva de la app no los vuelve a descargar.
+- El CSS de `.mascot .clip` aplica a los clips el mismo recorte que llevan las poses. Si cambia el recorte de `scripts/make-mascot.mjs`, hay que cambiarlo también ahí.
+- `index.html` solo **precarga** la pose del inicio (`saluda`). El service worker guarda las poses a 256 y 512 px; sin conexión, la de 1024 se sustituye por la de 512.
+- Para actualizarlas: `npm run mascot -- <carpeta con poses/, anim/ e icono/>`. Si cambian los clips, sube la versión de `CLIPS_DIR`.
 
 ## Cursos
 

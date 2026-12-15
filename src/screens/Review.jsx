@@ -30,7 +30,7 @@ export function Review({ start }) {
   }
   return (
     <div class="result" style="text-align:center">
-      <Mascot pose={q.ids.length ? 'piensa' : 'duerme'} size={220} />
+      <Mascot pose={q.ids.length ? 'piensa' : 'duerme'} play="loop" size={220} />
       <h1>{t('review.title')}</h1>
       {q.ids.length === 0 ? (
         <p class="muted">{t('review.empty')}</p>
