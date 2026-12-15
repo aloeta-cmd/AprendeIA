@@ -1,0 +1,615 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "trau4",
+  "title": "Patrones",
+  "subtitle": "Velas y figuras, con su tasa de fallo",
+  "badge": "Escéptico de los patrones",
+  "lessons": [
+    {
+      "id": "trau4l1",
+      "title": "Doji y martillo",
+      "icon": "star",
+      "summary": [
+        "Doji: abre y cierra casi en el mismo sitio. Indica indecisión.",
+        "Martillo: cuerpo pequeño arriba y mecha larga abajo, después de una caída.",
+        "El martillo acertó el giro un 60 % de las veces en un estudio amplio; el azar da un 50 %."
+      ],
+      "steps": [
+        {
+          "id": "trau4l1i1",
+          "type": "info",
+          "title": "Velas con nombre",
+          "body": "Algunas velas tienen nombre propio:\n\n- **Doji**: apertura y cierre **casi iguales**. Nadie ganó.\n- **Martillo**: tras una **caída**, cuerpo pequeño arriba y una **mecha inferior de al menos el doble** que el cuerpo. El precio se hundió y lo recompraron.\n\nLos nombres vienen del comercio de arroz en Japón.",
+          "chart": {
+            "title": "Doji y martillo",
+            "candles": [
+              [60, 61, 56, 56.5],
+              [56.5, 59.5, 53.5, 56.6],
+              [56.5, 57, 53, 53.5],
+              [53.2, 54.4, 49, 54.2]
+            ],
+            "tags": [
+              [1, "Doji"],
+              [3, "Martillo", "below"]
+            ]
+          }
+        },
+        {
+          "id": "trau4l1e1",
+          "type": "candle",
+          "prompt": "¿Qué vela es el doji?",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 64],
+              [12, 55],
+              [20, 60]
+            ],
+            "noise": 0.011,
+            "set": {
+              "9": [57.2, 58.9, 55.6, 57.25]
+            },
+            "seed": 12
+          },
+          "answer": [9],
+          "find": "doji",
+          "explain": "El cuerpo es casi una raya: abrió y cerró prácticamente al mismo precio."
+        },
+        {
+          "id": "trau4l1e2",
+          "type": "candle",
+          "prompt": "Encuentra el martillo.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 64],
+              [12, 55],
+              [20, 60]
+            ],
+            "noise": 0.011,
+            "set": {
+              "12": [55.6, 56.35, 52.6, 56.2]
+            },
+            "seed": 1
+          },
+          "answer": [12],
+          "find": "hammer",
+          "explain": "Viene de una caída, tiene el cuerpo arriba y una mecha inferior mucho más larga que el cuerpo."
+        },
+        {
+          "id": "trau4l1e3",
+          "type": "mc",
+          "prompt": "¿Qué vela es la última?",
+          "options": ["Un doji", "Un martillo", "Una envolvente", "Una vela sin mechas"],
+          "answer": 0,
+          "chart": {
+            "title": "ACME · 1 h",
+            "candles": [
+              [30, 31, 29.6, 30.8],
+              [30.8, 32, 30.5, 31.7],
+              [31.7, 33.2, 30.2, 31.75]
+            ]
+          },
+          "explain": "Apertura y cierre casi coinciden. Las mechas son largas a los dos lados."
+        },
+        {
+          "id": "trau4l1i2",
+          "type": "info",
+          "title": "¿Y funciona?",
+          "body": "Thomas Bulkowski midió miles de velas en acciones. Según su web:\n\n- **Martillo**: el precio se giró al alza un **60 %** de las veces. Él mismo dice que no está lejos del azar (50 %). Además, el movimiento posterior suele ser pequeño.\n- **Doji de patas largas**: **51 %**. Es decir, **azar**.\n\nSon datos de acciones y de épocas concretas, sin contar costes."
+        },
+        {
+          "id": "trau4l1e4",
+          "type": "tf",
+          "statement": "Un doji indica que el precio se va a girar.",
+          "answer": false,
+          "explain": "En el estudio de Bulkowski, el doji de patas largas salió hacia un lado u otro casi al 50 %. Describe indecisión y nada más."
+        },
+        {
+          "id": "trau4l1e5",
+          "type": "mc",
+          "prompt": "Una vela con forma de martillo aparece en mitad de un rango, sin caída previa. ¿Es un martillo?",
+          "options": ["No: hace falta una caída antes", "Sí, la forma basta", "Sí, si el volumen es bajo", "Solo en el gráfico diario"],
+          "answer": 0,
+          "explain": "El contexto forma parte de la definición. Un patrón de giro necesita algo que girar."
+        },
+        {
+          "id": "trau4l1e6",
+          "type": "fill",
+          "prompt": "En un martillo, la mecha inferior mide al menos ___ que el cuerpo.",
+          "options": ["el doble", "lo mismo", "la mitad", "diez veces más"],
+          "answer": "el doble",
+          "explain": "Es la regla más usada. Hay variantes: los patrones de velas no tienen una definición oficial."
+        }
+      ]
+    },
+    {
+      "id": "trau4l2",
+      "title": "La envolvente",
+      "icon": "layers",
+      "summary": [
+        "Envolvente alcista: el cuerpo de una vela que sube cubre entero el de la anterior, que bajaba.",
+        "La bajista es la imagen opuesta.",
+        "Acertar el giro no es lo mismo que ganar dinero."
+      ],
+      "steps": [
+        {
+          "id": "trau4l2i1",
+          "type": "info",
+          "title": "Una vela que se traga a la otra",
+          "body": "Patrón de **dos velas**:\n\n- **Envolvente alcista**: tras una caída, una vela que sube cuyo **cuerpo cubre entero** el de la vela bajista anterior.\n- **Envolvente bajista**: lo contrario, tras una subida.\n\nCuentan los **cuerpos**, no las mechas.",
+          "chart": {
+            "title": "Envolvente alcista",
+            "candles": [
+              [70, 71, 67, 67.5],
+              [67.5, 68, 64.6, 65],
+              [65, 65.6, 62.8, 63.4],
+              [63, 67, 62.5, 66.4]
+            ],
+            "tags": [[3, "Envolvente", "below"]]
+          }
+        },
+        {
+          "id": "trau4l2e1",
+          "type": "candle",
+          "prompt": "Toca la vela que envuelve a la anterior al alza.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 64],
+              [12, 55],
+              [20, 60]
+            ],
+            "noise": 0.011,
+            "set": {
+              "11": [56.9, 57.2, 55.5, 55.8],
+              "12": [55.6, 58.2, 55, 57.9]
+            },
+            "seed": 2
+          },
+          "answer": [12],
+          "find": "bullEngulfing",
+          "explain": "Abre por debajo del cierre anterior y cierra por encima de su apertura: la cubre entera."
+        },
+        {
+          "id": "trau4l2e2",
+          "type": "candle",
+          "prompt": "Ahora, la envolvente bajista.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 80],
+              [12, 90],
+              [20, 84]
+            ],
+            "noise": 0.01,
+            "set": {
+              "11": [88.6, 90, 88.3, 89.6],
+              "12": [89.9, 90.4, 87, 87.4]
+            },
+            "seed": 1
+          },
+          "answer": [12],
+          "find": "bearEngulfing",
+          "explain": "Tras la subida, el cuerpo relleno cubre por completo el de la vela anterior."
+        },
+        {
+          "id": "trau4l2i2",
+          "type": "info",
+          "title": "Acertar no es ganar",
+          "body": "Según Bulkowski, la **envolvente bajista** anticipó un giro el **79 %** de las veces: de las mejores de 103 velas estudiadas.\n\nPero por el **recorrido posterior** quedó en el puesto **91 de 103**: el precio se giraba, aunque muy poco.\n\nUn patrón puede acertar mucho y **no dejar ganancia** después de pagar los costes."
+        },
+        {
+          "id": "trau4l2e3",
+          "type": "mc",
+          "prompt": "Un patrón acierta el 79 % de las veces, pero gana 0,5 $ al acertar y pierde 3 $ al fallar. ¿Qué pasa a la larga?",
+          "options": ["Pierde dinero", "Gana dinero", "Queda en cero", "Gana si operas más veces"],
+          "answer": 0,
+          "explain": "0,79 × 0,5 − 0,21 × 3 = 0,395 − 0,63 = −0,235 $ por operación, antes de comisiones."
+        },
+        {
+          "id": "trau4l2e4",
+          "type": "tf",
+          "statement": "En una envolvente, el cuerpo de la segunda vela cubre el cuerpo de la primera.",
+          "answer": true,
+          "explain": "Se comparan los cuerpos. Las mechas pueden sobresalir."
+        },
+        {
+          "id": "trau4l2e5",
+          "type": "classify",
+          "prompt": "¿Qué patrón es?",
+          "categories": ["Doji", "Martillo", "Envolvente alcista"],
+          "items": [
+            {
+              "text": "Abre en 20 y cierra en 20,02, con mechas largas",
+              "cat": 0
+            },
+            {
+              "text": "Tras una caída: cuerpo pequeño arriba y mecha inferior muy larga",
+              "cat": 1
+            },
+            {
+              "text": "Baja de 31 a 30; la siguiente abre en 29,8 y cierra en 31,5",
+              "cat": 2
+            },
+            {
+              "text": "El cuerpo es casi una línea",
+              "cat": 0
+            }
+          ],
+          "explain": "La envolvente necesita dos velas; el doji y el martillo, una."
+        },
+        {
+          "id": "trau4l2e6",
+          "type": "mc",
+          "prompt": "¿Por qué conviene esperar a que cierre la vela?",
+          "options": ["Porque hasta el cierre puede cambiar de forma", "Porque el bróker lo exige", "Porque antes no hay volumen", "No hace falta esperar"],
+          "answer": 0,
+          "explain": "Un martillo a media vela puede acabar siendo una vela bajista normal."
+        }
+      ]
+    },
+    {
+      "id": "trau4l3",
+      "title": "Doble techo y doble suelo",
+      "icon": "split",
+      "summary": [
+        "Doble techo: dos máximos parecidos con un valle en medio. Solo se confirma al romper el valle.",
+        "Sin confirmar, los dobles techos fallaron un 60 % de las veces en el estudio de Bulkowski.",
+        "Doble suelo: la figura opuesta."
+      ],
+      "steps": [
+        {
+          "id": "trau4l3i1",
+          "type": "info",
+          "title": "Dos intentos fallidos",
+          "body": "- **Doble techo**: el precio sube dos veces hasta la misma zona y no pasa. Parece una **M**.\n- **Doble suelo**: baja dos veces hasta la misma zona y rebota. Parece una **W**.\n\nLa figura **no está completa** hasta que el precio **rompe el nivel del centro**: el valle en la M, el pico en la W. Eso es la **confirmación**.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "seed": 9,
+            "path": [
+              [0, 40],
+              [10, 52],
+              [16, 46],
+              [23, 51.8],
+              [34, 41]
+            ],
+            "noise": 0.012,
+            "levels": [
+              {
+                "p": 46,
+                "kind": "sup",
+                "label": "Confirmación"
+              }
+            ],
+            "tags": [
+              [10, "1"],
+              [23, "2"]
+            ]
+          }
+        },
+        {
+          "id": "trau4l3e1",
+          "type": "level",
+          "prompt": "¿Qué nivel tiene que romper el precio para confirmar este doble techo?",
+          "chart": {
+            "seed": 14,
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 80],
+              [9, 100],
+              [15, 91],
+              [22, 99.6],
+              [27, 94]
+            ],
+            "noise": 0.012
+          },
+          "zone": [90.1, 91.9],
+          "goal": "support",
+          "explain": "El valle entre los dos máximos, cerca de 91. Mientras no lo pierda, es solo un rango."
+        },
+        {
+          "id": "trau4l3e2",
+          "type": "mc",
+          "prompt": "¿Qué figura es esta?",
+          "options": ["Un doble suelo", "Un doble techo", "Un triángulo", "Un hombro-cabeza-hombro"],
+          "answer": 0,
+          "chart": {
+            "title": "BTC/USDT · 1 día",
+            "dec": 0,
+            "seed": 4,
+            "path": [
+              [0, 64000],
+              [9, 55000],
+              [15, 60000],
+              [22, 55200],
+              [33, 65000]
+            ],
+            "noise": 0.011
+          },
+          "explain": "Dos mínimos a la misma altura, con un pico en medio que luego se rompe al alza: una W."
+        },
+        {
+          "id": "trau4l3i2",
+          "type": "info",
+          "title": "Las cifras",
+          "body": "De los gráficos con **dos picos iguales**, según Bulkowski:\n\n- Sin esperar confirmación, el **60 %** acabó **subiendo** en vez de caer.\n- Ya confirmados, un **25 %** cayó menos de un 5 %: se cuentan como fallo.\n- Solo el **64 %** alcanzó el objetivo habitual (la altura de la figura).\n\nSon figuras «perfectas», elegidas a posteriori y sin costes. En directo cuesta más."
+        },
+        {
+          "id": "trau4l3e3",
+          "type": "tf",
+          "statement": "Cuando ves dos máximos iguales, lo más probable es que el precio caiga.",
+          "answer": false,
+          "explain": "Sin confirmación, en el estudio de Bulkowski el precio acabó subiendo el 60 % de las veces."
+        },
+        {
+          "id": "trau4l3e4",
+          "type": "order",
+          "prompt": "Ordena las partes de un doble techo confirmado.",
+          "items": ["Primer máximo", "Retroceso hasta un valle", "Segundo máximo a una altura parecida", "Ruptura del valle"],
+          "explain": "Sin el último paso, la figura no está confirmada."
+        },
+        {
+          "id": "trau4l3e5",
+          "type": "mc",
+          "prompt": "Un doble techo tiene los máximos en 50 y el valle en 44. Rompe el valle. ¿Cuál es el objetivo habitual?",
+          "options": ["38", "44", "41", "32"],
+          "answer": 0,
+          "explain": "Se resta la altura (50 − 44 = 6) al punto de ruptura: 44 − 6 = 38. Es una referencia, no una promesa."
+        }
+      ]
+    },
+    {
+      "id": "trau4l4",
+      "title": "Triángulos y hombros",
+      "icon": "filter",
+      "summary": [
+        "Triángulo: el precio se comprime entre dos líneas que se acercan.",
+        "Hombro-cabeza-hombro: tres picos, con el del centro más alto, y una línea de cuello.",
+        "Las rupturas se equivocan de dirección a menudo."
+      ],
+      "steps": [
+        {
+          "id": "trau4l4i1",
+          "type": "info",
+          "title": "Triángulos",
+          "body": "El precio oscila cada vez **menos**, entre dos líneas que se juntan:\n\n- **Ascendente**: techo plano y mínimos cada vez más altos.\n- **Descendente**: suelo plano y máximos cada vez más bajos.\n- **Simétrico**: las dos líneas se inclinan.\n\nSegún Bulkowski, el ascendente rompe **al alza un 63 %** de las veces. El resto, a la baja.",
+          "chart": {
+            "title": "ETH/USDT · 4 h",
+            "dec": 0,
+            "seed": 8,
+            "path": [
+              [0, 2200],
+              [7, 2400],
+              [12, 2260],
+              [18, 2398],
+              [22, 2310],
+              [27, 2402],
+              [30, 2355],
+              [37, 2520]
+            ],
+            "noise": 0.009,
+            "trends": [
+              [7, 2401, 30, 2401],
+              [12, 2260, 30, 2352]
+            ]
+          }
+        },
+        {
+          "id": "trau4l4e1",
+          "type": "mc",
+          "prompt": "¿Qué figura dibuja este gráfico?",
+          "options": ["Un triángulo simétrico", "Un triángulo ascendente", "Un doble techo", "Una tendencia alcista"],
+          "answer": 0,
+          "chart": {
+            "title": "EUR/USD · 4 h",
+            "dec": 4,
+            "seed": 8,
+            "path": [
+              [0, 1.08],
+              [6, 1.11],
+              [11, 1.086],
+              [17, 1.1045],
+              [22, 1.0905],
+              [27, 1.1],
+              [31, 1.094]
+            ],
+            "noise": 0.0013,
+            "trends": [
+              [6, 1.11, 31, 1.0975],
+              [11, 1.086, 31, 1.0935]
+            ]
+          },
+          "explain": "Los máximos bajan y los mínimos suben: las dos líneas se acercan."
+        },
+        {
+          "id": "trau4l4i2",
+          "type": "info",
+          "title": "Hombro-cabeza-hombro",
+          "body": "Tres picos: dos **hombros** a una altura parecida y una **cabeza** más alta en medio.\n\nLa línea que une los dos valles es la **línea de cuello**. La figura se confirma cuando el precio **cierra por debajo**.\n\nEs la más famosa. Aun así, según Bulkowski, un **19 %** falla (cae menos de un 5 %) y solo el **51 %** alcanza su objetivo.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "seed": 6,
+            "path": [
+              [0, 60],
+              [7, 70],
+              [11, 65],
+              [18, 77],
+              [25, 65.2],
+              [30, 70.5],
+              [38, 58]
+            ],
+            "noise": 0.011,
+            "levels": [
+              {
+                "p": 65,
+                "kind": "sup",
+                "label": "Línea de cuello"
+              }
+            ],
+            "tags": [
+              [7, "H"],
+              [18, "C"],
+              [30, "H"]
+            ]
+          }
+        },
+        {
+          "id": "trau4l4e2",
+          "type": "level",
+          "prompt": "Marca la línea de cuello de esta figura.",
+          "chart": {
+            "seed": 10,
+            "title": "BTC/USDT · 1 día",
+            "dec": 0,
+            "path": [
+              [0, 52000],
+              [6, 60000],
+              [10, 56000],
+              [17, 66000],
+              [24, 56200],
+              [29, 60400],
+              [32, 58000]
+            ],
+            "noise": 0.01
+          },
+          "zone": [55200, 56900],
+          "goal": "support",
+          "explain": "Une los dos valles que hay entre los hombros y la cabeza: cerca de 56.000."
+        },
+        {
+          "id": "trau4l4e3",
+          "type": "match",
+          "prompt": "Une cada figura con su forma.",
+          "pairs": [
+            ["Triángulo ascendente", "Techo plano y mínimos que suben"],
+            ["Triángulo simétrico", "Máximos que bajan y mínimos que suben"],
+            ["Hombro-cabeza-hombro", "Tres picos, el central más alto"],
+            ["Doble suelo", "Dos mínimos a la misma altura"]
+          ],
+          "explain": "Reconocerlas es fácil después de que ocurran. Mientras se forman, casi todas son ambiguas."
+        },
+        {
+          "id": "trau4l4e4",
+          "type": "mc",
+          "prompt": "¿Qué parte de los hombro-cabeza-hombro confirmados alcanzó su objetivo, según Bulkowski?",
+          "options": ["Alrededor de la mitad (51 %)", "Casi todos (95 %)", "Cuatro de cada cinco (81 %)", "Ninguno"],
+          "answer": 0,
+          "explain": "El 51 %. Y eso, en figuras elegidas con el gráfico ya terminado."
+        },
+        {
+          "id": "trau4l4e5",
+          "type": "tf",
+          "statement": "Un triángulo ascendente siempre rompe hacia arriba.",
+          "answer": false,
+          "explain": "En el estudio de Bulkowski rompió al alza el 63 % de las veces: más de una de cada tres fue a la baja."
+        }
+      ]
+    },
+    {
+      "id": "trau4l5",
+      "title": "¿Sirven los patrones?",
+      "icon": "search",
+      "summary": [
+        "Las cifras publicadas son de figuras perfectas, a posteriori y sin costes.",
+        "Un estudio académico sobre velas en acciones de EE. UU. no encontró ventaja.",
+        "Un patrón es una hipótesis: se gestiona con un stop."
+      ],
+      "steps": [
+        {
+          "id": "trau4l5i1",
+          "type": "info",
+          "title": "Lo que dice la investigación",
+          "body": "Los estudios **no se ponen de acuerdo**, y conviene saberlo:\n\n- Un trabajo académico sobre **velas japonesas** en acciones del Dow Jones **no encontró ventaja** frente al mercado.\n- Las revisiones sobre análisis técnico dan **resultados mixtos**, y avisan de que muchos estudios positivos tienen problemas de método.\n\nConclusión prudente: un patrón es, como mucho, **una pequeña inclinación de la balanza**. Nunca una certeza."
+        },
+        {
+          "id": "trau4l5e1",
+          "type": "mc",
+          "prompt": "Pruebas 100 reglas al azar con datos del pasado y una ganó mucho. ¿Qué es lo más probable?",
+          "options": ["Que fuera suerte", "Que sea una estrategia infalible", "Que las otras 99 estén mal programadas", "Que funcione en cualquier mercado"],
+          "answer": 0,
+          "explain": "Con suficientes intentos, alguna sale bien por azar. Por eso se prueba después con datos que no se usaron para elegirla."
+        },
+        {
+          "id": "trau4l5e2",
+          "type": "classify",
+          "prompt": "¿Argumento sólido o trampa?",
+          "categories": ["Sólido", "Trampa"],
+          "items": [
+            {
+              "text": "«Lo probé con datos nuevos y restando comisiones»",
+              "cat": 0
+            },
+            {
+              "text": "«Mira este gráfico donde funcionó perfecto»",
+              "cat": 1
+            },
+            {
+              "text": "«Cuento también las veces que falló»",
+              "cat": 0
+            },
+            {
+              "text": "«Si no funcionó, es que no era el patrón de verdad»",
+              "cat": 1
+            }
+          ],
+          "explain": "Enseñar solo los aciertos o redefinir los fallos hace que cualquier patrón parezca infalible."
+        },
+        {
+          "id": "trau4l5e3",
+          "type": "tf",
+          "statement": "Las tasas de acierto publicadas incluyen siempre las comisiones y el spread.",
+          "answer": false,
+          "explain": "Casi nunca. Con una ventaja pequeña, los costes bastan para volverla negativa."
+        },
+        {
+          "id": "trau4l5e4",
+          "type": "spot",
+          "prompt": "Marca las frases que no se sostienen.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "kindLabel": "Detecta el error",
+          "who": "Comentario en un foro",
+          "segments": [
+            {
+              "text": "El martillo aparece tras una caída. ",
+              "wrong": false
+            },
+            {
+              "text": "El doble techo acierta siempre si lo dibujas bien. ",
+              "wrong": true,
+              "why": "ninguna figura acierta siempre"
+            },
+            {
+              "text": "Las rupturas falsas son frecuentes. ",
+              "wrong": false
+            },
+            {
+              "text": "Como ya falló tres veces, ahora toca que acierte. ",
+              "wrong": true,
+              "why": "las operaciones no tienen memoria: es la falacia del jugador"
+            },
+            {
+              "text": "Por eso se usa un stop. ",
+              "wrong": false
+            }
+          ],
+          "explain": "Ni las figuras son infalibles ni una racha de fallos hace más probable el acierto siguiente."
+        },
+        {
+          "id": "trau4l5e5",
+          "type": "mc",
+          "prompt": "¿Qué papel razonable puede tener un patrón en tu operativa?",
+          "options": [
+            "Una hipótesis con un punto claro donde admitir que falló",
+            "Una razón para arriesgar más",
+            "Un sustituto del stop",
+            "Una predicción fiable"
+          ],
+          "answer": 0,
+          "explain": "Lo útil de una figura es que te dice dónde estarías equivocado: ahí va el stop. Es el tema de la próxima unidad."
+        }
+      ]
+    }
+  ]
+}

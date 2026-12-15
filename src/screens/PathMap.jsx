@@ -194,6 +194,12 @@ export function PathMap({ state, now }) {
         {msg}
       </p>
 
+      {course.notice && (
+        <p class="course-notice">
+          <Icon name="shield" />
+          {course.notice}
+        </p>
+      )}
       {course.practice?.map((p) => (
         <a class="practice-card" href={`#/${p}`}>
           <Icon name={PRACTICE_ICON[p]} />

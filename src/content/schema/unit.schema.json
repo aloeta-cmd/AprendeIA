@@ -78,7 +78,25 @@
           "pattern": "^[a-z]*u[0-9]+l[0-9]+[ie][0-9]+$"
         },
         "type": {
-          "enum": ["info", "mc", "tf", "order", "match", "fill", "classify", "sim", "spot", "dests", "line", "status", "material", "plan"]
+          "enum": [
+            "info",
+            "mc",
+            "tf",
+            "order",
+            "match",
+            "fill",
+            "classify",
+            "sim",
+            "spot",
+            "dests",
+            "line",
+            "status",
+            "material",
+            "plan",
+            "candle",
+            "level",
+            "calc"
+          ]
         }
       },
       "allOf": [
@@ -249,6 +267,42 @@
           "then": {
             "$ref": "#/$defs/plan"
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "candle"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/candle"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "level"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/level"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "calc"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/calc"
+          }
         }
       ]
     },
@@ -269,6 +323,9 @@
         },
         "board": {
           "$ref": "#/$defs/board"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
         }
       }
     },
@@ -299,6 +356,9 @@
         },
         "board": {
           "$ref": "#/$defs/board"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
         }
       }
     },
@@ -319,6 +379,9 @@
         },
         "board": {
           "$ref": "#/$defs/board"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
         }
       }
     },
@@ -474,7 +537,10 @@
             "fairness",
             "apicost",
             "compound",
-            "baserate"
+            "baserate",
+            "losses",
+            "leverage",
+            "smooth"
           ]
         },
         "prompt": {
@@ -774,6 +840,292 @@
               "$ref": "#/$defs/arrow"
             }
           }
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "chart": {
+      "description": "Gráfico de velas con datos sintéticos (ver src/trading/market.js): `path` + `seed`, o `candles`",
+      "type": "object",
+      "required": ["title"],
+      "oneOf": [
+        {
+          "required": ["path"]
+        },
+        {
+          "required": ["candles"]
+        }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          }
+        },
+        "candles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 5
+          }
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "noise": {
+          "type": "number"
+        },
+        "dec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "skip": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "spikes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "volume": {
+          "type": "boolean"
+        },
+        "panes": {
+          "type": "array",
+          "items": {
+            "enum": ["rsi", "macd"]
+          }
+        },
+        "ma": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": ["sma", "ema"]
+              },
+              {
+                "type": "integer",
+                "minimum": 2
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          }
+        },
+        "bb": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["p"],
+            "additionalProperties": false,
+            "properties": {
+              "p": {
+                "type": "number"
+              },
+              "kind": {
+                "enum": ["sup", "res", "entry", "stop", "target"]
+              },
+              "label": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "trends": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "$ref": "#/$defs/text"
+              },
+              {
+                "enum": ["above", "below"]
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          }
+        }
+      }
+    },
+    "candle": {
+      "description": "Tocar una vela. `find` es la definición de src/trading/patterns.js con la que las pruebas comprueban `answer` (índices desde 0)",
+      "required": ["prompt", "chart", "answer", "find", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
+        },
+        "answer": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "find": {
+          "type": "string"
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "level": {
+      "description": "Poner una línea de precio dentro de `zone`. `goal` dice cómo lo comprueban las pruebas",
+      "required": ["prompt", "chart", "zone", "goal", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
+        },
+        "zone": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "goal": {
+          "enum": ["support", "resistance", "stop", "target"]
+        },
+        "trade": {
+          "type": "object",
+          "required": ["side", "entry"],
+          "additionalProperties": false,
+          "properties": {
+            "side": {
+              "enum": ["long", "short"]
+            },
+            "entry": {
+              "type": "number"
+            },
+            "stop": {
+              "type": "number"
+            },
+            "target": {
+              "type": "number"
+            }
+          }
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "calc": {
+      "description": "Escribir un número. `formula` y `args` recalculan `answer` en las pruebas (CALC en src/trading/indicators.js)",
+      "required": ["prompt", "answer", "formula", "args", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "number"
+        },
+        "tol": {
+          "type": "number"
+        },
+        "formula": {
+          "type": "string"
+        },
+        "args": {
+          "type": "object"
         },
         "explain": {
           "$ref": "#/$defs/text"

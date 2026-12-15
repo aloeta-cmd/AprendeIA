@@ -1,0 +1,628 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "trau3",
+  "title": "Indicadores",
+  "subtitle": "Medias, RSI, MACD y Bollinger, con sus límites",
+  "badge": "Mecánico de indicadores",
+  "lessons": [
+    {
+      "id": "trau3l1",
+      "title": "Media móvil simple",
+      "icon": "trend",
+      "summary": [
+        "La SMA de n periodos es el promedio de los últimos n cierres.",
+        "Suaviza el ruido, pero siempre llega tarde.",
+        "Periodo corto: rápida y nerviosa. Periodo largo: lenta y estable."
+      ],
+      "steps": [
+        {
+          "id": "trau3l1i1",
+          "type": "info",
+          "title": "Antes de empezar: qué es un indicador",
+          "body": "Un **indicador** es una fórmula aplicada a precios (o volumen) **que ya ocurrieron**. No añade información nueva: la resume.\n\nPor eso ninguno adivina el futuro. Sirven para describir con orden lo que pasa.\n\nLa **media móvil simple** (SMA) es la más sencilla: el **promedio de los últimos n cierres**. En cada vela nueva entra un cierre y sale el más antiguo.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 60],
+              [14, 66],
+              [22, 62],
+              [40, 78],
+              [50, 72],
+              [64, 70]
+            ],
+            "noise": 0.014,
+            "skip": 20,
+            "seed": 3,
+            "ma": [["sma", 10]]
+          }
+        },
+        {
+          "id": "trau3l1e1",
+          "type": "calc",
+          "prompt": "Calcula la SMA de 5 periodos con estos cierres.",
+          "data": [["Cierres", "10 · 11 · 12 · 13 · 14"]],
+          "answer": 12,
+          "formula": "sma",
+          "args": {
+            "values": [10, 11, 12, 13, 14]
+          },
+          "explain": "(10 + 11 + 12 + 13 + 14) ÷ 5 = 60 ÷ 5 = 12."
+        },
+        {
+          "id": "trau3l1e2",
+          "type": "calc",
+          "prompt": "Llega un cierre nuevo de 20 y sale el más antiguo (10). ¿Cuánto vale ahora la SMA de 5?",
+          "data": [["Cierres", "11 · 12 · 13 · 14 · 20"]],
+          "answer": 14,
+          "formula": "sma",
+          "args": {
+            "values": [11, 12, 13, 14, 20]
+          },
+          "explain": "70 ÷ 5 = 14. El precio saltó de 14 a 20, pero la media solo pasó de 12 a 14: va con retraso."
+        },
+        {
+          "id": "trau3l1e3",
+          "type": "mc",
+          "prompt": "Pones una SMA de 10 y otra de 50 en el mismo gráfico. ¿Cuál sigue más de cerca al precio?",
+          "options": ["La de 10", "La de 50", "Las dos igual", "Depende del volumen"],
+          "answer": 0,
+          "explain": "Con menos cierres en el promedio, el último pesa más: 1/10 frente a 1/50."
+        },
+        {
+          "id": "trau3l1e4",
+          "type": "sim",
+          "sim": "smooth",
+          "prompt": "Busca un periodo que cruce el precio 4 veces como mucho, sin pasar de 15.",
+          "hint": "Con periodos cortos la media se pega al precio y lo cruza sin parar. Súbelo poco a poco.",
+          "explain": "Un periodo más largo da menos cruces, es decir, menos señales falsas. El precio es enterarse más tarde de los cambios de verdad.",
+          "chart": {
+            "title": "ACME · 1 h",
+            "path": [
+              [0, 50],
+              [16, 52],
+              [34, 64],
+              [52, 54],
+              [60, 52]
+            ],
+            "noise": 0.02,
+            "skip": 16,
+            "seed": 3
+          },
+          "initial": 2,
+          "range": [2, 30, 1],
+          "maxCrossings": 4,
+          "max": 15
+        },
+        {
+          "id": "trau3l1e5",
+          "type": "tf",
+          "statement": "Cuando el precio cruza su media hacia arriba, lo habitual es que siga subiendo.",
+          "answer": false,
+          "explain": "A veces sí y a veces no. En un rango, el precio cruza la media una y otra vez sin ir a ninguna parte."
+        },
+        {
+          "id": "trau3l1e6",
+          "type": "classify",
+          "prompt": "¿Periodo corto o largo?",
+          "categories": ["Periodo corto", "Periodo largo"],
+          "items": [
+            {
+              "text": "Reacciona enseguida",
+              "cat": 0
+            },
+            {
+              "text": "Da muchas señales falsas",
+              "cat": 0
+            },
+            {
+              "text": "Llega muy tarde",
+              "cat": 1
+            },
+            {
+              "text": "Filtra mejor el ruido",
+              "cat": 1
+            }
+          ],
+          "explain": "No hay un periodo perfecto: siempre cambias rapidez por fiabilidad."
+        }
+      ]
+    },
+    {
+      "id": "trau3l2",
+      "title": "Media exponencial",
+      "icon": "loop",
+      "summary": [
+        "La EMA da más peso a los cierres recientes.",
+        "EMA nueva = anterior + α × (precio − anterior), con α = 2 ÷ (n + 1).",
+        "Reacciona antes que una SMA del mismo periodo, pero sigue llegando tarde."
+      ],
+      "steps": [
+        {
+          "id": "trau3l2i1",
+          "type": "info",
+          "title": "Más peso a lo reciente",
+          "body": "En la SMA, el cierre de hoy pesa lo mismo que el de hace n velas. La **media exponencial** (EMA) da **más peso a lo reciente**.\n\n**EMA nueva = EMA anterior + α × (precio − EMA anterior)**\n\ncon **α = 2 ÷ (n + 1)**. Para 9 periodos, α = 2 ÷ 10 = **0,2**: en cada vela, la media recorre una quinta parte de la distancia hasta el precio.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 60],
+              [14, 66],
+              [22, 62],
+              [40, 78],
+              [50, 72],
+              [64, 70]
+            ],
+            "noise": 0.014,
+            "skip": 20,
+            "seed": 3,
+            "ma": [
+              ["sma", 20],
+              ["ema", 20]
+            ]
+          }
+        },
+        {
+          "id": "trau3l2e1",
+          "type": "calc",
+          "prompt": "La EMA de 9 está en 100 y el nuevo cierre es 110. ¿Cuánto vale la nueva EMA?",
+          "data": [
+            ["EMA anterior", "100"],
+            ["Cierre", "110"],
+            ["α", "2 ÷ (9 + 1) = 0,2"]
+          ],
+          "answer": 102,
+          "formula": "ema",
+          "args": {
+            "prev": 100,
+            "price": 110,
+            "n": 9
+          },
+          "explain": "100 + 0,2 × (110 − 100) = 100 + 2 = 102."
+        },
+        {
+          "id": "trau3l2e2",
+          "type": "calc",
+          "prompt": "¿Y si el siguiente cierre es 92?",
+          "data": [
+            ["EMA anterior", "102"],
+            ["Cierre", "92"],
+            ["α", "0,2"]
+          ],
+          "answer": 100,
+          "formula": "ema",
+          "args": {
+            "prev": 102,
+            "price": 92,
+            "n": 9
+          },
+          "explain": "102 + 0,2 × (92 − 102) = 102 − 2 = 100."
+        },
+        {
+          "id": "trau3l2e3",
+          "type": "fill",
+          "prompt": "Para una EMA de 19 periodos, α = 2 ÷ (19 + 1) = ___.",
+          "options": ["0,1", "0,2", "0,05", "19"],
+          "answer": "0,1",
+          "explain": "2 ÷ 20 = 0,1: la media recorre en cada vela una décima parte de la distancia al precio."
+        },
+        {
+          "id": "trau3l2e4",
+          "type": "mc",
+          "prompt": "El precio salta de golpe. Con el mismo periodo, ¿qué media se mueve antes?",
+          "options": ["La EMA", "La SMA", "Las dos a la vez", "Ninguna"],
+          "answer": 0,
+          "explain": "La EMA da al último cierre un peso de 2/(n + 1), casi el doble que el 1/n de la SMA."
+        },
+        {
+          "id": "trau3l2e5",
+          "type": "tf",
+          "statement": "La EMA elimina el retraso de las medias móviles.",
+          "answer": false,
+          "explain": "Lo reduce, pero sigue siendo un promedio del pasado. Ninguna media se adelanta al precio."
+        },
+        {
+          "id": "trau3l2i2",
+          "type": "info",
+          "title": "El cruce de medias",
+          "body": "Una regla famosa: comprar cuando una media **rápida** cruza por encima de una **lenta** y vender cuando cruza por debajo.\n\nEn una tendencia larga funciona bien **a toro pasado**. En un rango, encadena **entradas y salidas falsas**, y cada una paga comisión y spread.\n\nSi quieres probar una regla así, hazlo con datos históricos, **restando los costes**, y después en simulado."
+        },
+        {
+          "id": "trau3l2e6",
+          "type": "mc",
+          "prompt": "¿En qué situación da más señales falsas el cruce de medias?",
+          "options": ["En un rango lateral", "En una tendencia larga y limpia", "Cuando el volumen es alto", "En el gráfico semanal"],
+          "answer": 0,
+          "explain": "Sin tendencia, las dos medias se enredan y se cruzan sin parar."
+        }
+      ]
+    },
+    {
+      "id": "trau3l3",
+      "title": "RSI",
+      "icon": "target",
+      "summary": [
+        "El RSI va de 0 a 100 y compara la fuerza de las subidas con la de las bajadas.",
+        "Por encima de 70 se llama sobrecompra; por debajo de 30, sobreventa.",
+        "Sobrecompra no significa «va a caer»: en una tendencia fuerte puede durar mucho."
+      ],
+      "steps": [
+        {
+          "id": "trau3l3i1",
+          "type": "info",
+          "title": "Qué mide",
+          "body": "El **RSI** (índice de fuerza relativa) mira las últimas 14 velas y compara la **subida media** con la **bajada media**:\n\n- **RS** = subida media ÷ bajada media\n- **RSI = 100 − 100 ÷ (1 + RS)**\n\nEl resultado va de 0 a 100. Por costumbre, más de **70** se llama **sobrecompra** y menos de **30**, **sobreventa**.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 50],
+              [8, 51.5],
+              [16, 49.5],
+              [24, 52],
+              [30, 50.5],
+              [40, 62],
+              [52, 56]
+            ],
+            "noise": 0.011,
+            "skip": 15,
+            "panes": ["rsi"],
+            "seed": 3
+          }
+        },
+        {
+          "id": "trau3l3e1",
+          "type": "calc",
+          "prompt": "La subida media es 1,5 y la bajada media, 0,5. ¿Cuánto vale el RSI?",
+          "data": [
+            ["Subida media", "1,5"],
+            ["Bajada media", "0,5"],
+            ["RS", "1,5 ÷ 0,5 = 3"]
+          ],
+          "answer": 75,
+          "formula": "rsi",
+          "args": {
+            "up": 1.5,
+            "down": 0.5
+          },
+          "explain": "100 − 100 ÷ (1 + 3) = 100 − 25 = 75. Está en zona de sobrecompra."
+        },
+        {
+          "id": "trau3l3e2",
+          "type": "candle",
+          "prompt": "Lee el RSI: toca una vela en la que esté en sobrecompra (más de 70).",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 50],
+              [8, 51.5],
+              [16, 49.5],
+              [24, 52],
+              [30, 50.5],
+              [40, 62],
+              [52, 56]
+            ],
+            "noise": 0.011,
+            "skip": 15,
+            "panes": ["rsi"],
+            "seed": 1
+          },
+          "answer": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+          "find": "rsiHigh",
+          "explain": "La línea del panel de abajo pasa de 70 después de varias velas de subida. Vale cualquiera de esas velas."
+        },
+        {
+          "id": "trau3l3e3",
+          "type": "candle",
+          "prompt": "Ahora, una vela con el RSI en sobreventa (menos de 30).",
+          "chart": {
+            "title": "BTC/USDT · 4 h",
+            "dec": 0,
+            "path": [
+              [0, 64000],
+              [9, 65200],
+              [17, 63500],
+              [25, 65000],
+              [36, 56000],
+              [48, 60500]
+            ],
+            "noise": 0.009,
+            "skip": 15,
+            "panes": ["rsi"],
+            "seed": 1
+          },
+          "answer": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+          "find": "rsiLow",
+          "explain": "La caída lleva la línea por debajo de 30. Fíjate en que el precio siguió bajando un rato con el RSI ya en sobreventa."
+        },
+        {
+          "id": "trau3l3i2",
+          "type": "info",
+          "title": "El límite importante",
+          "body": "Sobrecompra **no significa** «ahora cae». Significa «ha subido mucho en poco tiempo».\n\nEn una tendencia fuerte, el RSI puede quedarse **semanas** por encima de 70 mientras el precio sigue subiendo. Vender solo por eso es una forma clásica de perder.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 40],
+              [10, 41],
+              [58, 70],
+              [60, 69]
+            ],
+            "noise": 0.011,
+            "skip": 15,
+            "panes": ["rsi"],
+            "seed": 2
+          }
+        },
+        {
+          "id": "trau3l3e4",
+          "type": "tf",
+          "statement": "Si el RSI pasa de 70, el precio tiene que caer pronto.",
+          "answer": false,
+          "explain": "El 70 es una costumbre, no una ley. En una subida fuerte, el RSI se mantiene alto mucho tiempo."
+        },
+        {
+          "id": "trau3l3e5",
+          "type": "mc",
+          "prompt": "La subida media y la bajada media son iguales. ¿Cuánto vale el RSI?",
+          "options": ["50", "0", "100", "70"],
+          "answer": 0,
+          "explain": "RS = 1, así que 100 − 100 ÷ 2 = 50: ni las subidas ni las bajadas dominan."
+        },
+        {
+          "id": "trau3l3e6",
+          "type": "mc",
+          "prompt": "¿Qué describe mejor un RSI de 25?",
+          "options": ["Las bajadas recientes pesaron más que las subidas", "El precio está barato", "El precio va a rebotar", "Queda un 25 % de caída"],
+          "answer": 0,
+          "explain": "El RSI habla de la fuerza del movimiento reciente, no del valor ni del futuro."
+        }
+      ]
+    },
+    {
+      "id": "trau3l4",
+      "title": "MACD",
+      "icon": "branch",
+      "summary": [
+        "MACD = EMA de 12 − EMA de 26. La señal es una EMA de 9 del propio MACD.",
+        "El histograma es la diferencia entre los dos.",
+        "Hereda el retraso de las medias y falla mucho en rangos."
+      ],
+      "steps": [
+        {
+          "id": "trau3l4i1",
+          "type": "info",
+          "title": "La distancia entre dos medias",
+          "body": "El **MACD** mide cuánto se separa una media rápida de una lenta:\n\n- **MACD** = EMA de 12 − EMA de 26\n- **Señal** = EMA de 9 del MACD\n- **Histograma** = MACD − señal\n\nMACD por encima de cero: la media rápida va por encima de la lenta. Si el histograma crece, se están separando.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 80],
+              [20, 84],
+              [36, 78],
+              [52, 70],
+              [74, 82],
+              [78, 81]
+            ],
+            "noise": 0.008,
+            "skip": 35,
+            "panes": ["macd"],
+            "seed": 4
+          }
+        },
+        {
+          "id": "trau3l4e1",
+          "type": "calc",
+          "prompt": "La EMA de 12 está en 105,4 y la de 26, en 103,9. ¿Cuánto vale el MACD?",
+          "data": [
+            ["EMA 12", "105,4"],
+            ["EMA 26", "103,9"]
+          ],
+          "answer": 1.5,
+          "tol": 0.001,
+          "formula": "macd",
+          "args": {
+            "fast": 105.4,
+            "slow": 103.9
+          },
+          "explain": "105,4 − 103,9 = 1,5. Positivo: la media rápida va por encima."
+        },
+        {
+          "id": "trau3l4e2",
+          "type": "calc",
+          "prompt": "El MACD es 1,5 y su línea de señal, 1,1. ¿Cuánto vale el histograma?",
+          "data": [
+            ["MACD", "1,5"],
+            ["Señal", "1,1"]
+          ],
+          "answer": 0.4,
+          "tol": 0.001,
+          "formula": "macd",
+          "args": {
+            "fast": 1.5,
+            "slow": 1.1
+          },
+          "explain": "1,5 − 1,1 = 0,4. Barra por encima de cero."
+        },
+        {
+          "id": "trau3l4e3",
+          "type": "candle",
+          "prompt": "Toca la vela en la que el MACD cruza su señal hacia arriba (el histograma pasa de negativo a positivo).",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 80],
+              [20, 84],
+              [36, 78],
+              [52, 70],
+              [74, 82],
+              [78, 81]
+            ],
+            "noise": 0.008,
+            "skip": 35,
+            "panes": ["macd"],
+            "seed": 1
+          },
+          "answer": [21],
+          "find": "macdCrossUp",
+          "explain": "Es la primera barra por encima de cero. Compárala con el mínimo del precio: la señal llegó varias velas después."
+        },
+        {
+          "id": "trau3l4e4",
+          "type": "match",
+          "prompt": "Une cada pieza del MACD con su cálculo.",
+          "pairs": [
+            ["Línea MACD", "EMA de 12 menos EMA de 26"],
+            ["Señal", "EMA de 9 de la línea MACD"],
+            ["Histograma", "MACD menos señal"]
+          ],
+          "explain": "Todo sale de medias del precio: no hay información nueva."
+        },
+        {
+          "id": "trau3l4e5",
+          "type": "tf",
+          "statement": "Como el MACD usa dos medias, detecta los giros antes de que ocurran.",
+          "answer": false,
+          "explain": "Está hecho de medias, y las medias llegan tarde. Restarlas no les quita el retraso."
+        },
+        {
+          "id": "trau3l4e6",
+          "type": "mc",
+          "prompt": "El MACD se queda pegado a cero y cruza su señal cada pocas velas. ¿Qué suele estar pasando?",
+          "options": ["El precio está en rango", "Empieza una gran tendencia", "El indicador está roto", "El volumen es muy alto"],
+          "answer": 0,
+          "explain": "Sin dirección, las dos medias van casi juntas y los cruces no significan nada."
+        },
+        {
+          "id": "trau3l4e7",
+          "type": "tf",
+          "statement": "Un MACD de 1,5 en una acción de 100 $ y en otra de 10 $ indica la misma fuerza.",
+          "answer": false,
+          "explain": "El MACD se mide en las unidades del precio. 1,5 $ es un 1,5 % de 100 $, pero un 15 % de 10 $: no se comparan directamente."
+        }
+      ]
+    },
+    {
+      "id": "trau3l5",
+      "title": "Bandas de Bollinger",
+      "icon": "layers",
+      "summary": [
+        "Banda central: SMA de 20. Las otras dos, a 2 desviaciones típicas.",
+        "Se ensanchan con la volatilidad y se estrechan con la calma.",
+        "Tocar una banda no es señal de compra ni de venta."
+      ],
+      "steps": [
+        {
+          "id": "trau3l5i1",
+          "type": "info",
+          "title": "Un pasillo que respira",
+          "body": "Las **bandas de Bollinger** rodean al precio:\n\n- **Central**: media simple de 20 periodos.\n- **Superior**: central + 2 desviaciones típicas.\n- **Inferior**: central − 2 desviaciones típicas.\n\nLa **desviación típica** mide cuánto se alejan los cierres de su media. Si el precio se agita, las bandas **se abren**; si se calma, **se cierran**.",
+          "chart": {
+            "title": "EUR/USD · 1 h",
+            "dec": 4,
+            "path": [
+              [0, 1.09],
+              [12, 1.094],
+              [20, 1.0915],
+              [34, 1.0935],
+              [40, 1.093],
+              [48, 1.105],
+              [56, 1.101]
+            ],
+            "noise": 0.0011,
+            "skip": 20,
+            "bb": [20, 2],
+            "seed": 3
+          }
+        },
+        {
+          "id": "trau3l5e1",
+          "type": "calc",
+          "prompt": "La media está en 50 y la desviación típica es 1,5. ¿Dónde está la banda superior (2 desviaciones)?",
+          "data": [
+            ["Media de 20", "50"],
+            ["Desviación típica", "1,5"]
+          ],
+          "answer": 53,
+          "formula": "bollinger",
+          "args": {
+            "mid": 50,
+            "sd": 1.5,
+            "k": 2
+          },
+          "explain": "50 + 2 × 1,5 = 53."
+        },
+        {
+          "id": "trau3l5e2",
+          "type": "calc",
+          "prompt": "¿Y la banda inferior?",
+          "data": [
+            ["Media de 20", "50"],
+            ["Desviación típica", "1,5"]
+          ],
+          "answer": 47,
+          "formula": "bollinger",
+          "args": {
+            "mid": 50,
+            "sd": 1.5,
+            "k": -2
+          },
+          "explain": "50 − 2 × 1,5 = 47."
+        },
+        {
+          "id": "trau3l5e3",
+          "type": "candle",
+          "prompt": "Toca una vela que cerró por encima de la banda superior.",
+          "chart": {
+            "title": "EUR/USD · 1 h",
+            "dec": 4,
+            "path": [
+              [0, 1.09],
+              [12, 1.094],
+              [20, 1.0915],
+              [34, 1.0935],
+              [40, 1.093],
+              [48, 1.105],
+              [56, 1.101]
+            ],
+            "noise": 0.0011,
+            "skip": 20,
+            "bb": [20, 2],
+            "seed": 1
+          },
+          "answer": [22, 23, 24, 25, 26, 27, 28],
+          "find": "bandAbove",
+          "explain": "El cuerpo termina fuera del pasillo. Fíjate en que el precio pudo seguir subiendo después: salirse de la banda no obliga a volver."
+        },
+        {
+          "id": "trau3l5e4",
+          "type": "mc",
+          "prompt": "Las bandas se estrechan mucho. ¿Qué indica?",
+          "options": ["Poca volatilidad reciente", "Que el precio va a subir", "Que el precio va a bajar", "Que hay mucho volumen"],
+          "answer": 0,
+          "explain": "La calma suele acabar en movimiento, pero las bandas no dicen hacia qué lado ni cuándo."
+        },
+        {
+          "id": "trau3l5e5",
+          "type": "tf",
+          "statement": "Si el precio toca la banda superior, conviene vender.",
+          "answer": false,
+          "explain": "En una tendencia fuerte, el precio puede «caminar» pegado a la banda durante muchas velas."
+        },
+        {
+          "id": "trau3l5e6",
+          "type": "order",
+          "prompt": "Ordena los pasos para calcular la banda superior.",
+          "items": ["Tomar los últimos 20 cierres", "Calcular su media", "Calcular su desviación típica", "Sumar 2 desviaciones a la media"],
+          "explain": "La inferior es igual, pero restando."
+        },
+        {
+          "id": "trau3l5e7",
+          "type": "mc",
+          "prompt": "Pones RSI, MACD y tres medias, y todos dicen lo mismo. ¿Tienes cinco pruebas independientes?",
+          "options": ["No: todos salen del mismo precio", "Sí, cinco confirmaciones", "Sí, si son de distinto color", "Solo si el volumen es alto"],
+          "answer": 0,
+          "explain": "Son cinco resúmenes de los mismos datos. Coincidir es lo normal y no multiplica la certeza."
+        }
+      ]
+    }
+  ]
+}

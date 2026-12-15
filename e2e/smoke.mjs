@@ -4,10 +4,12 @@
 //   node e2e/smoke.mjs [url]
 // Variables: CHROME (ruta del navegador), SMOKE_URL. Sale con código ≠ 0 si algo falla.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { placementTiers, tierQuestions } from '../src/lib/placement.js';
+import { buildChart } from '../src/trading/market.js';
+import { solved, TRADING_SIMS } from '../src/trading/solve.js';
 
 const URL_BASE = process.argv[2] || process.env.SMOKE_URL || 'http://localhost:4391/AprendeIA/';
 const PORT = 9300 + Math.floor(Math.random() * 600);
@@ -109,10 +111,20 @@ await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, devi
 const HELPERS = `
   window.$label = (b) => [...b.childNodes].filter((n) => !(n.classList && n.classList.contains('key'))).map((n) => n.textContent).join('').trim().replace(/\\s+/g, ' ');
   window.$click = (text, sel = '.lesson-body button') => {
-    const b = [...document.querySelectorAll(sel)].filter((x) => !x.disabled).find((x) => $label(x).replace(/^\\d /, '') === text);
+    const b = [...document.querySelectorAll(sel)].filter((x) => !x.disabled).find((x) => [$label(x), $label(x).replace(/^\\d /, '')].includes(text));
     if (!b) throw new Error('No hay botón: ' + text); b.click();
   };
   true`;
+
+/** Toque real (con coordenadas) sobre una vela del gráfico. */
+async function tapChart(s, i) {
+  const n = buildChart(s.chart).candles.length;
+  const [x, y] = await ev(
+    `(() => { const svg = document.querySelector('.tc svg'); svg.scrollIntoView({ block: 'center' }); const r = svg.getBoundingClientRect(); return [r.left + (r.width * 310 * ${(i + 0.5) / n}) / 360, r.top + r.width * 0.3]; })()`,
+  );
+  for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  await sleep(60);
+}
 
 async function answer(s, ui) {
   const q = JSON.stringify;
@@ -134,7 +146,28 @@ async function answer(s, ui) {
       await ev(`$click(${q(b)}, '.match .col:nth-child(2) button')`);
       await sleep(80);
     }
-  else throw new Error('Tipo no soportado en la prueba de humo: ' + s.type);
+  else if (s.type === 'spot') for (const x of s.segments.filter((y) => y.wrong)) await ev(`$click(${q(x.text.trim())}, '.lesson-body button')`);
+  else if (s.type === 'calc')
+    await ev(
+      `(() => { const i = document.querySelector('.tc-input input'); i.value = ${q(String(s.answer).replace('.', ','))}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`,
+    );
+  else if (s.type === 'candle') await tapChart(s, s.answer[Math.floor(s.answer.length / 2)]);
+  else if (s.type === 'level') {
+    // Un toque cualquiera y, desde ahí, los botones − y + hasta entrar en la zona.
+    await tapChart(s, 3);
+    const price = `Number(document.querySelector('.tc-ctl strong').textContent.replace(/[^\\d,]/g, '').replace(',', '.'))`;
+    for (let i = 0; i < 80; i++) {
+      const p = await ev(price);
+      if (p >= s.zone[0] && p <= s.zone[1]) break;
+      await ev(`document.querySelectorAll('.tc-ctl > button')[${p < s.zone[0] ? 1 : 0}].click()`);
+      await sleep(15);
+    }
+  } else if (s.type === 'sim' && TRADING_SIMS.includes(s.sim)) {
+    const [lo, hi, inc] = s.range;
+    let x = lo;
+    while (x < hi && !solved(s, x)) x += inc;
+    await ev(`(() => { const i = document.querySelector('input[type=range]'); i.value = ${x}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  } else throw new Error('Tipo no soportado en la prueba de humo: ' + s.type);
 }
 
 for (const locale of ['es', 'en']) {
@@ -492,6 +525,75 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
     /aloeta-cmd\/AprendeIA/.test(links) && /stockfish\.js\/tree\/v19/.test(links) && /official-stockfish/.test(links),
     'licencias: enlaces al código del proyecto y de Stockfish',
   );
+  check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
+}
+
+// Trading: lecciones enteras con gráficos. TRADING=todo recorre las 30; CAPTURAS=<carpeta> guarda cada paso.
+{
+  console.log('\n— trading —');
+  errors.length = 0;
+  const ui = JSON.parse(readFileSync(new URL('../src/i18n/es.json', import.meta.url)));
+  const unitOf = (n) => JSON.parse(readFileSync(new URL(`../src/content/courses/trading/es/units/trau${n}.json`, import.meta.url)));
+  const lessons = [1, 2, 3, 4, 5, 6].flatMap((n) => unitOf(n).lessons);
+  const some = ['trau2l3', 'trau3l3', 'trau5l2', 'trau5l4'];
+  const early = await ev(`performance.getEntriesByType('resource').some((r) => /TradingExercise|trau/.test(r.name))`);
+  check(!early, 'los gráficos no se descargan hasta abrir el curso');
+  const setup = (extra = '') =>
+    ev(
+      `(() => { const k = 'aprendeia:progress:v1'; const s = JSON.parse(localStorage.getItem(k)); s.currentCourse = 'trading'; s.placements.trading = { unit: 'trau6' }; s.hearts = { hearts: 5, lastRegen: Date.now() }; ${extra} localStorage.setItem(k, JSON.stringify(s)); location.hash = '/'; })()`,
+    );
+  await setup(`for (const l of ${JSON.stringify(lessons.map((l) => l.id))}) s.completed[l] = { bestAccuracy: 1, times: 1 };`);
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.course-notice')`);
+  check((await ev(`document.querySelector('.course-notice').textContent`)).includes('No es asesoría financiera'), 'el mapa del curso muestra siempre el aviso');
+  // Arrastrar la línea con el dedo (o el ratón) también cambia el precio.
+  await ev(`location.hash = '/leccion/trau2l3'`);
+  await waitFor(`document.querySelector('.lesson-foot .btn')`);
+  await ev(`document.querySelector('.lesson-foot .btn').click()`);
+  await waitFor(`document.querySelector('.tc-ctl')`);
+  await tapChart(lessons.find((l) => l.id === 'trau2l3').steps[1], 3);
+  const lineText = `document.querySelector('.tc-ctl strong').textContent`;
+  const before = await ev(lineText);
+  const [hx, hy] = await ev(
+    `(() => { const r = document.querySelector('.tc-handle circle').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`,
+  );
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: hx, y: hy, button: 'left', clickCount: 1 });
+  for (let i = 1; i <= 4; i++) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hx, y: hy + i * 12, button: 'left', buttons: 1 });
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: hx, y: hy + 48, button: 'left', clickCount: 1 });
+  await sleep(80);
+  const after = await ev(lineText);
+  check(before !== after, `la línea se puede arrastrar (${before} → ${after})`);
+  await ev(`location.hash = '/'`);
+  await waitFor(`document.querySelector('.course-notice')`);
+
+  for (const l of lessons.filter((x) => process.env.TRADING === 'todo' || some.includes(x.id))) {
+    await ev(`location.hash = '/leccion/${l.id}'`);
+    await waitFor(`document.querySelector('.lesson-body h2')`);
+    await ev(HELPERS);
+    const bad = [];
+    for (const s of l.steps) {
+      if (s.chart || s.type === 'calc' || TRADING_SIMS.includes(s.sim)) await waitFor(`document.querySelector('.tc-wrap')`);
+      const snap = async (name) => {
+        if (!process.env.CAPTURAS) return;
+        await sleep(250);
+        const r = await send('Page.captureScreenshot', { format: 'png' });
+        writeFileSync(`${process.env.CAPTURAS}/${name}.png`, Buffer.from(r.result.data, 'base64'));
+      };
+      if (await ev(`document.documentElement.scrollWidth > innerWidth + 1`)) bad.push(`${s.id}: se sale de la pantalla`);
+      if (s.type === 'info') await snap(s.id);
+      else {
+        await answer(s, ui);
+        await snap(s.id);
+        await ev(`document.querySelector('.lesson-foot .btn').click()`);
+        await waitFor(`document.querySelector('.feedback')`);
+        if (!(await ev(`document.querySelector('.feedback').classList.contains('ok')`))) bad.push(`${s.id}: la respuesta correcta no se acepta`);
+      }
+      await ev(`document.querySelector('.feedback .btn, .lesson-foot .btn').click()`);
+      await sleep(60);
+    }
+    await waitFor(`document.querySelector('.result')`);
+    check(!bad.length, `lección «${l.title}» completa${bad.length ? ': ' + bad.join(' · ') : ''}`);
+  }
   check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
 }
 

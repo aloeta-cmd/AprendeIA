@@ -1,0 +1,640 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "trau5",
+  "title": "Gestión del riesgo",
+  "subtitle": "Lo que de verdad decide si sobrevives",
+  "badge": "Guardián del capital",
+  "lessons": [
+    {
+      "id": "trau5l1",
+      "title": "Cuánto arriesgar",
+      "icon": "shield",
+      "summary": [
+        "No es asesoría financiera; la mayoría de los traders minoristas pierde dinero.",
+        "Arriesgar un 1–2 % por operación permite sobrevivir a una mala racha.",
+        "Cuanto más pierdes, más cuesta recuperarse: −50 % necesita +100 %."
+      ],
+      "steps": [
+        {
+          "id": "trau5l1i1",
+          "type": "info",
+          "title": "Lee esto antes de seguir",
+          "body": "**No es asesoría financiera.** La mayoría de los traders minoristas pierde dinero. **Practica en simulado.**\n\nEsta es la unidad más importante del curso. Nada de lo que viene te hará ganar: sirve para que **un error no te saque del juego**.\n\nY una gestión del riesgo perfecta **no convierte en rentable** una estrategia que pierde. Solo hace que pierda más despacio."
+        },
+        {
+          "id": "trau5l1i2",
+          "type": "info",
+          "title": "La regla del 1–2 %",
+          "body": "**Riesgo por operación**: lo que pierdes si salta tu stop. No es lo mismo que el dinero que pones.\n\nUna costumbre extendida es no arriesgar más del **1–2 % de la cuenta** en cada operación. Con 10.000 $, eso son **100–200 $**.\n\n¿Por qué tan poco? Porque las malas rachas llegan **seguro**. Si aciertas la mitad de las veces, en 100 operaciones hay un **81 %** de probabilidades de encadenar al menos 5 pérdidas seguidas."
+        },
+        {
+          "id": "trau5l1e1",
+          "type": "calc",
+          "prompt": "Tu cuenta es de 8000 $ y arriesgas el 1 % por operación. ¿Cuánto puedes perder como máximo en una?",
+          "data": [
+            ["Cuenta", "8000 $"],
+            ["Riesgo", "1 %"]
+          ],
+          "unit": "$",
+          "answer": 80,
+          "formula": "riskMoney",
+          "args": {
+            "account": 8000,
+            "risk": 0.01
+          },
+          "explain": "8000 × 0,01 = 80 $. Es lo que pierdes si salta el stop, no lo que inviertes."
+        },
+        {
+          "id": "trau5l1e2",
+          "type": "sim",
+          "sim": "losses",
+          "prompt": "Busca el riesgo con el que 10 pérdidas seguidas no te quitan más del 20 % de la cuenta, sin bajar del 2 %.",
+          "hint": "Con un 10 % por operación pierdes casi dos tercios. Ve bajando.",
+          "explain": "Con un 2 %, tras 10 pérdidas seguidas te queda el 81,7 %. Con un 10 %, solo el 34,9 %: necesitarías ganar un 187 % para volver al punto de partida.",
+          "streak": 10,
+          "maxDrawdown": 0.2,
+          "min": 2,
+          "initial": 10,
+          "range": [0.5, 20, 0.5]
+        },
+        {
+          "id": "trau5l1i3",
+          "type": "info",
+          "title": "La trampa de la recuperación",
+          "body": "Las pérdidas y las ganancias **no son simétricas**:\n\n- Pierdes un **10 %** → necesitas ganar un **11 %**.\n- Pierdes un **20 %** → un **25 %**.\n- Pierdes un **50 %** → un **100 %**.\n- Pierdes un **80 %** → un **400 %**.\n\nPor eso lo primero es **no tener una pérdida grande**."
+        },
+        {
+          "id": "trau5l1e3",
+          "type": "calc",
+          "prompt": "Tu cuenta cae un 20 %. ¿Qué porcentaje tienes que ganar para volver al punto de partida?",
+          "data": [
+            ["Cuenta inicial", "100 $"],
+            ["Tras la caída", "80 $"]
+          ],
+          "unit": "%",
+          "answer": 25,
+          "formula": "recover",
+          "args": {
+            "drawdown": 0.2
+          },
+          "explain": "De 80 $ a 100 $ hay 20 $: 20 ÷ 80 = 25 %."
+        },
+        {
+          "id": "trau5l1e4",
+          "type": "tf",
+          "statement": "Si pierdes un 50 % y después ganas un 50 %, quedas como al principio.",
+          "answer": false,
+          "explain": "100 $ → 50 $ → 75 $. Todavía te falta un 25 % de lo que tenías."
+        },
+        {
+          "id": "trau5l1e5",
+          "type": "mc",
+          "prompt": "¿Qué significa «arriesgar el 1 %» con una cuenta de 10.000 $?",
+          "options": ["Que si salta el stop pierdes 100 $", "Que solo compras por valor de 100 $", "Que ganarás 100 $", "Que usas apalancamiento de 1×"],
+          "answer": 0,
+          "explain": "Puedes tener una posición de 3000 $ y arriesgar solo 100 $, según dónde pongas el stop."
+        }
+      ]
+    },
+    {
+      "id": "trau5l2",
+      "title": "Tamaño de posición",
+      "icon": "scale",
+      "summary": [
+        "Unidades = dinero que arriesgas ÷ distancia al stop.",
+        "Primero el stop, después el tamaño. Nunca al revés.",
+        "Stop más lejano, posición más pequeña: el riesgo no cambia."
+      ],
+      "steps": [
+        {
+          "id": "trau5l2i1",
+          "type": "info",
+          "title": "La cuenta que más importa",
+          "body": "**Unidades = (cuenta × riesgo) ÷ |entrada − stop|**\n\nEjemplo: cuenta de 10.000 $, riesgo del 1 %, entrada en 50 $ y stop en 48 $.\n\n- Arriesgas: 10.000 × 1 % = **100 $**\n- Por acción: 50 − 48 = **2 $**\n- Tamaño: 100 ÷ 2 = **50 acciones** (2500 $)\n\nSi salta el stop, pierdes unos 100 $, más comisiones y un posible deslizamiento."
+        },
+        {
+          "id": "trau5l2e1",
+          "type": "calc",
+          "prompt": "Calcula cuántas acciones comprar.",
+          "data": [
+            ["Cuenta", "5000 $"],
+            ["Riesgo", "1 %"],
+            ["Entrada", "25 $"],
+            ["Stop", "24 $"]
+          ],
+          "unit": "acciones",
+          "answer": 50,
+          "formula": "size",
+          "args": {
+            "account": 5000,
+            "risk": 0.01,
+            "entry": 25,
+            "stop": 24
+          },
+          "explain": "Arriesgas 50 $ y cada acción puede perder 1 $: 50 ÷ 1 = 50 acciones."
+        },
+        {
+          "id": "trau5l2e2",
+          "type": "calc",
+          "prompt": "Misma cuenta y mismo riesgo, pero el stop está más lejos. ¿Cuántas acciones?",
+          "data": [
+            ["Cuenta", "5000 $"],
+            ["Riesgo", "1 %"],
+            ["Entrada", "25 $"],
+            ["Stop", "22,50 $"]
+          ],
+          "unit": "acciones",
+          "answer": 20,
+          "formula": "size",
+          "args": {
+            "account": 5000,
+            "risk": 0.01,
+            "entry": 25,
+            "stop": 22.5
+          },
+          "explain": "50 $ ÷ 2,50 $ = 20 acciones. Stop más lejano, posición más pequeña; el riesgo sigue siendo 50 $."
+        },
+        {
+          "id": "trau5l2e3",
+          "type": "calc",
+          "prompt": "Ahora con bitcoin. ¿Cuántos BTC?",
+          "data": [
+            ["Cuenta", "4000 USDT"],
+            ["Riesgo", "2 %"],
+            ["Entrada", "60.000"],
+            ["Stop", "58.000"]
+          ],
+          "unit": "BTC",
+          "answer": 0.04,
+          "tol": 0.0001,
+          "formula": "size",
+          "args": {
+            "account": 4000,
+            "risk": 0.02,
+            "entry": 60000,
+            "stop": 58000
+          },
+          "explain": "Arriesgas 80 USDT y la distancia es de 2000: 80 ÷ 2000 = 0,04 BTC."
+        },
+        {
+          "id": "trau5l2e4",
+          "type": "order",
+          "prompt": "Ordena los pasos para decidir una operación.",
+          "items": [
+            "Elegir dónde está el stop",
+            "Medir la distancia de la entrada al stop",
+            "Calcular el dinero que arriesgas",
+            "Dividir para obtener el tamaño"
+          ],
+          "explain": "El gráfico decide el stop y el stop decide el tamaño."
+        },
+        {
+          "id": "trau5l2e5",
+          "type": "mc",
+          "prompt": "Quieres comprar 100 acciones, pero con tu stop arriesgarías el 5 % de la cuenta. ¿Qué haces?",
+          "options": ["Comprar menos acciones", "Acercar el stop hasta que cuadre", "Quitar el stop", "Comprar igual: es una buena oportunidad"],
+          "answer": 0,
+          "explain": "Acercar el stop solo para que cuadre lo deja donde cualquier vaivén lo toca. Lo que se ajusta es el tamaño."
+        },
+        {
+          "id": "trau5l2e6",
+          "type": "tf",
+          "statement": "Dos operaciones con el mismo riesgo del 1 % pueden tener tamaños muy distintos.",
+          "answer": true,
+          "explain": "Depende de la distancia al stop: con uno cercano caben más unidades que con uno lejano."
+        },
+        {
+          "id": "trau5l2e7",
+          "type": "calc",
+          "prompt": "Un corto: ¿cuántas acciones vendes?",
+          "data": [
+            ["Cuenta", "12.000 $"],
+            ["Riesgo", "1 %"],
+            ["Entrada (venta)", "40 $"],
+            ["Stop", "43 $"]
+          ],
+          "unit": "acciones",
+          "answer": 40,
+          "formula": "size",
+          "args": {
+            "account": 12000,
+            "risk": 0.01,
+            "entry": 40,
+            "stop": 43
+          },
+          "explain": "Arriesgas 120 $; la distancia es 3 $: 120 ÷ 3 = 40 acciones. En corto, el stop va por encima."
+        }
+      ]
+    },
+    {
+      "id": "trau5l3",
+      "title": "Stop y ratio",
+      "icon": "target",
+      "summary": [
+        "El stop va donde tu idea deja de tener sentido, no donde duele menos.",
+        "Ratio beneficio/riesgo = distancia al objetivo ÷ distancia al stop.",
+        "Con un ratio de 2 necesitas acertar más de 1 de cada 3 veces, sin contar costes."
+      ],
+      "steps": [
+        {
+          "id": "trau5l3i1",
+          "type": "info",
+          "title": "Dónde va el stop",
+          "body": "Pregúntate: **¿qué precio demostraría que me equivoqué?** Ahí va el stop.\n\n- En **largo**, por debajo del último mínimo o del soporte, con un poco de margen.\n- En **corto**, por encima del último máximo o de la resistencia.\n\nSi lo pones justo en el soporte, un vaivén normal te saca. Si lo pones lejísimos, la posición tendrá que ser diminuta.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "seed": 7,
+            "path": [
+              [0, 58],
+              [8, 50],
+              [15, 57],
+              [22, 50.3],
+              [27, 53]
+            ],
+            "noise": 0.012,
+            "levels": [
+              {
+                "p": 53,
+                "kind": "entry",
+                "label": "Entrada"
+              },
+              {
+                "p": 48.8,
+                "kind": "stop",
+                "label": "Stop"
+              }
+            ]
+          }
+        },
+        {
+          "id": "trau5l3e1",
+          "type": "level",
+          "prompt": "Compras en 103 tras el rebote en el soporte. ¿Dónde pondrías el stop?",
+          "chart": {
+            "seed": 7,
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 112],
+              [8, 100],
+              [15, 110],
+              [22, 100.4],
+              [26, 103]
+            ],
+            "noise": 0.011
+          },
+          "zone": [97.4, 99.7],
+          "goal": "stop",
+          "trade": {
+            "side": "long",
+            "entry": 103,
+            "target": 110
+          },
+          "explain": "Por debajo de los dos mínimos (100), con algo de margen. Si el precio llega ahí, el soporte cedió y la idea ya no vale."
+        },
+        {
+          "id": "trau5l3e2",
+          "type": "level",
+          "prompt": "Ahora vendes en corto en 1,0960, bajo la resistencia. ¿Dónde va el stop?",
+          "chart": {
+            "seed": 7,
+            "title": "EUR/USD · 4 h",
+            "dec": 4,
+            "path": [
+              [0, 1.084],
+              [7, 1.1],
+              [14, 1.087],
+              [21, 1.0995],
+              [25, 1.096]
+            ],
+            "noise": 0.0012
+          },
+          "zone": [1.1004, 1.1032],
+          "goal": "stop",
+          "trade": {
+            "side": "short",
+            "entry": 1.096,
+            "target": 1.087
+          },
+          "explain": "En corto va por encima: más allá de los máximos de 1,10. Si los supera, la resistencia no aguantó."
+        },
+        {
+          "id": "trau5l3i2",
+          "type": "info",
+          "title": "El ratio beneficio/riesgo",
+          "body": "**Ratio = distancia al objetivo ÷ distancia al stop**\n\nEntrada en 50, stop en 48, objetivo en 54: arriesgas 2 para ganar 4. Ratio **2** (o 2:1).\n\nEl ratio te dice **cuánto tienes que acertar** para no perder, sin contar costes:\n\n- Ratio 1 → más del **50 %**\n- Ratio 2 → más del **33 %**\n- Ratio 3 → más del **25 %**\n\nUn objetivo más lejano también se alcanza **menos veces**: el ratio no es gratis."
+        },
+        {
+          "id": "trau5l3e3",
+          "type": "calc",
+          "prompt": "¿Qué ratio beneficio/riesgo tiene esta operación?",
+          "data": [
+            ["Entrada", "80 $"],
+            ["Stop", "76 $"],
+            ["Objetivo", "90 $"]
+          ],
+          "answer": 2.5,
+          "formula": "rr",
+          "args": {
+            "entry": 80,
+            "stop": 76,
+            "target": 90
+          },
+          "explain": "Objetivo: 10 $. Riesgo: 4 $. 10 ÷ 4 = 2,5."
+        },
+        {
+          "id": "trau5l3e4",
+          "type": "level",
+          "prompt": "Entrada en 61, stop en 58. Marca un objetivo con ratio 2.",
+          "chart": {
+            "seed": 7,
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 68],
+              [7, 60],
+              [13, 66],
+              [20, 59],
+              [24, 61]
+            ],
+            "noise": 0.011
+          },
+          "zone": [66.6, 67.4],
+          "goal": "target",
+          "trade": {
+            "side": "long",
+            "entry": 61,
+            "stop": 58
+          },
+          "explain": "Arriesgas 3 $ por acción; el doble son 6 $: 61 + 6 = 67."
+        },
+        {
+          "id": "trau5l3e5",
+          "type": "calc",
+          "prompt": "Con un ratio de 4, ¿qué porcentaje de aciertos necesitas para quedar en cero, sin costes?",
+          "data": [
+            ["Ratio", "4"],
+            ["Fórmula", "1 ÷ (1 + ratio)"]
+          ],
+          "unit": "%",
+          "answer": 20,
+          "formula": "breakeven",
+          "args": {
+            "rr": 4
+          },
+          "explain": "1 ÷ 5 = 20 %. Con uno de cada cinco aciertos empatas. Los costes obligan a algo más."
+        },
+        {
+          "id": "trau5l3e6",
+          "type": "tf",
+          "statement": "Si el precio se acerca a tu stop, conviene alejarlo para darle más margen.",
+          "answer": false,
+          "explain": "Alejar el stop convierte una pérdida pequeña y planeada en una grande. El sitio se decidió antes, con la cabeza fría."
+        }
+      ]
+    },
+    {
+      "id": "trau5l4",
+      "title": "Apalancamiento",
+      "icon": "bolt",
+      "summary": [
+        "Apalancarse es operar con más dinero del que pones: multiplica ganancias y pérdidas.",
+        "Con 10×, una caída cercana al 10 % te liquida.",
+        "El apalancamiento no cambia cuánto debes arriesgar: el tamaño lo decide el stop."
+      ],
+      "steps": [
+        {
+          "id": "trau5l4i1",
+          "type": "info",
+          "title": "Más dinero del que tienes",
+          "body": "Con **apalancamiento** pones una parte (el **margen**) y el resto te lo presta la plataforma.\n\nCon 100 $ y **10×** controlas 1000 $:\n\n- Sube un 5 % → ganas 50 $ (el 50 % de tu margen).\n- Baja un 5 % → pierdes 50 $.\n- Baja cerca de un **10 %** → tu margen se acaba y la plataforma cierra la posición. Es la **liquidación**.\n\nLa caída que te liquida es, más o menos, **100 ÷ apalancamiento**. En la práctica ocurre **un poco antes**."
+        },
+        {
+          "id": "trau5l4e1",
+          "type": "calc",
+          "prompt": "Operas con 20×. ¿Qué caída aproximada te liquida?",
+          "data": [
+            ["Apalancamiento", "20×"],
+            ["Fórmula", "100 ÷ apalancamiento"]
+          ],
+          "unit": "%",
+          "answer": 5,
+          "formula": "liquidation",
+          "args": {
+            "leverage": 20
+          },
+          "explain": "100 ÷ 20 = 5 %. Hay mercados que se mueven un 5 % en un día cualquiera."
+        },
+        {
+          "id": "trau5l4e2",
+          "type": "sim",
+          "sim": "leverage",
+          "prompt": "Compras en 60.000 y el precio cae antes de subir. Encuentra un apalancamiento de 6× o más que sobreviva a la caída.",
+          "hint": "Con 25× te liquida un 4 % de caída. Baja hasta que la línea roja quede por debajo de la mecha más larga.",
+          "explain": "La caída fue de algo más de un 11 %, así que por encima de 8× te liquidaba. El precio acabó subiendo, pero quien iba más apalancado ya no estaba dentro.",
+          "chart": {
+            "title": "BTC/USDT · 4 h",
+            "dec": 0,
+            "seed": 5,
+            "path": [
+              [0, 58000],
+              [6, 60000],
+              [16, 53300],
+              [30, 65000]
+            ],
+            "noise": 0.012
+          },
+          "entry": 60000,
+          "from": 7,
+          "min": 6,
+          "initial": 25,
+          "range": [1, 50, 1]
+        },
+        {
+          "id": "trau5l4e3",
+          "type": "tf",
+          "statement": "Con más apalancamiento, si aciertas la dirección final, ganas seguro.",
+          "answer": false,
+          "explain": "Puedes acertar el destino y quedar liquidado por el camino, como en la simulación."
+        },
+        {
+          "id": "trau5l4e4",
+          "type": "sim",
+          "sim": "leverage",
+          "prompt": "Ahora la caída es más dura. Encuentra el apalancamiento más alto que sobrevive.",
+          "hint": "Prueba valores muy bajos: 2×, 3×, 4×…",
+          "explain": "El precio cayó cerca de un 23 %, así que solo aguantaban 4× o menos. En criptomonedas, caídas así ocurren de vez en cuando.",
+          "chart": {
+            "title": "ETH/USDT · 1 día",
+            "dec": 0,
+            "seed": 6,
+            "path": [
+              [0, 2350],
+              [5, 2500],
+              [15, 1925],
+              [28, 2450]
+            ],
+            "noise": 0.016
+          },
+          "entry": 2500,
+          "from": 6,
+          "min": 4,
+          "initial": 15,
+          "range": [1, 25, 1]
+        },
+        {
+          "id": "trau5l4e5",
+          "type": "mc",
+          "prompt": "Quieres arriesgar 50 $ en una operación. Usas 10× en vez de 2×, con la misma posición y el mismo stop. ¿Cuánto pierdes si salta el stop?",
+          "options": ["Lo mismo: unos 50 $", "Cinco veces más", "Cinco veces menos", "Nada"],
+          "answer": 0,
+          "explain": "Si la posición y el stop son iguales, la pérdida también. Lo que cambia es el margen que bloqueas y lo cerca que queda la liquidación. El peligro es usar el apalancamiento para hacer la posición más grande."
+        },
+        {
+          "id": "trau5l4e6",
+          "type": "mc",
+          "prompt": "¿Dónde tiene que estar tu stop respecto al precio de liquidación, en un largo?",
+          "options": ["Por encima, con margen de sobra", "Justo en el mismo precio", "Por debajo", "Da igual: la liquidación ya es un stop"],
+          "answer": 0,
+          "explain": "Si la liquidación llega antes, pierdes todo el margen y, a menudo, una comisión extra. El stop tiene que actuar primero."
+        },
+        {
+          "id": "trau5l4e7",
+          "type": "fill",
+          "prompt": "En la Unión Europea, los reguladores limitaron el apalancamiento de los CFD para minoristas a un máximo de ___ en los pares de divisas principales.",
+          "options": ["30:1", "500:1", "100:1", "2:1"],
+          "answer": "30:1",
+          "explain": "ESMA fijó en 2018 límites entre 30:1 y 2:1 según lo volátil que sea el producto. Antes se ofrecían hasta 500:1."
+        }
+      ]
+    },
+    {
+      "id": "trau5l5",
+      "title": "Tu cabeza también opera",
+      "icon": "user",
+      "summary": [
+        "FOMO: entrar tarde por miedo a quedarte fuera.",
+        "Revancha: operar más grande para recuperar lo perdido.",
+        "La defensa es decidir las reglas antes, por escrito."
+      ],
+      "steps": [
+        {
+          "id": "trau5l5i1",
+          "type": "info",
+          "title": "Dos trampas clásicas",
+          "body": "- **FOMO** (miedo a quedarse fuera): el precio ya subió mucho, todo el mundo habla de ello y entras **sin plan**, a menudo cerca del máximo.\n- **Revancha**: pierdes, te enfadas y abres otra operación **más grande** para recuperarlo ya.\n\nEn las dos, la decisión la toma la emoción. Nadie es inmune: por eso las reglas se escriben **antes**."
+        },
+        {
+          "id": "trau5l5e1",
+          "type": "classify",
+          "prompt": "¿Qué está pasando?",
+          "categories": ["FOMO", "Revancha", "Seguir el plan"],
+          "items": [
+            {
+              "text": "«Lleva un 40 % en dos días, ¡me lo pierdo!»",
+              "cat": 0
+            },
+            {
+              "text": "«He perdido 100 $; ahora entro con el triple»",
+              "cat": 1
+            },
+            {
+              "text": "«No cumple mis condiciones: hoy no opero»",
+              "cat": 2
+            },
+            {
+              "text": "«Todo el grupo está comprando, entro ya»",
+              "cat": 0
+            }
+          ],
+          "explain": "No operar también es una decisión, y muchas veces la buena."
+        },
+        {
+          "id": "trau5l5e2",
+          "type": "mc",
+          "prompt": "Llevas tres pérdidas seguidas, todas dentro del plan. ¿Qué es lo más sensato?",
+          "options": [
+            "Parar, revisar el diario y mantener el mismo riesgo",
+            "Doblar el tamaño para recuperarte",
+            "Quitar los stops",
+            "Cambiar de estrategia cada vez"
+          ],
+          "answer": 0,
+          "explain": "Tres pérdidas seguidas son normales. Subir el riesgo en plena mala racha es lo que vacía cuentas."
+        },
+        {
+          "id": "trau5l5e3",
+          "type": "tf",
+          "statement": "Después de cinco pérdidas seguidas es más probable que la siguiente gane.",
+          "answer": false,
+          "explain": "Es la falacia del jugador. Si las operaciones son independientes, la probabilidad no cambia."
+        },
+        {
+          "id": "trau5l5e4",
+          "type": "sim",
+          "sim": "losses",
+          "prompt": "Para dormir tranquilo: que 20 pérdidas seguidas no te quiten más del 20 %, arriesgando al menos un 1 %.",
+          "hint": "Con un 2 % te quedas en el 66,8 %. Hay que bajar más.",
+          "explain": "Con un 1 %, tras 20 pérdidas seguidas te queda el 81,8 %. Un riesgo pequeño quita drama a cada operación y ayuda a cumplir el plan.",
+          "streak": 20,
+          "maxDrawdown": 0.2,
+          "min": 1,
+          "initial": 5,
+          "range": [0.5, 10, 0.5]
+        },
+        {
+          "id": "trau5l5e5",
+          "type": "spot",
+          "prompt": "Marca las frases que delatan un problema.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "kindLabel": "Detecta el problema",
+          "who": "Diario de operaciones",
+          "segments": [
+            {
+              "text": "Hoy arriesgo el 1 %, como siempre. ",
+              "wrong": false
+            },
+            {
+              "text": "He movido el stop porque seguro que rebota. ",
+              "wrong": true,
+              "why": "alejar el stop agranda la pérdida"
+            },
+            {
+              "text": "Cierro en el objetivo que puse. ",
+              "wrong": false
+            },
+            {
+              "text": "Meto más para bajar el precio medio, y sin stop. ",
+              "wrong": true,
+              "why": "añadir a una pérdida sin límite puede vaciar la cuenta"
+            },
+            {
+              "text": "Apunto la operación en el diario. ",
+              "wrong": false
+            }
+          ],
+          "explain": "Mover el stop y promediar a la baja sin límite son dos formas rápidas de convertir una pérdida pequeña en una enorme."
+        },
+        {
+          "id": "trau5l5e6",
+          "type": "match",
+          "prompt": "Une cada impulso con su antídoto.",
+          "pairs": [
+            ["FOMO", "Entrar solo si se cumplen tus condiciones escritas"],
+            ["Revancha", "Parar tras un número fijo de pérdidas"],
+            ["Mover el stop", "Dejarlo puesto al abrir y no tocarlo"],
+            ["Exceso de confianza", "Mismo riesgo también tras ganar"]
+          ],
+          "explain": "Son reglas que se deciden con el mercado cerrado."
+        },
+        {
+          "id": "trau5l5e7",
+          "type": "mc",
+          "prompt": "Se te hace difícil parar, o usas dinero que necesitas. ¿Qué haces?",
+          "options": ["Parar y pedir ayuda", "Esperar a recuperar lo perdido", "Cambiar de plataforma", "Operar con menos frecuencia, pero más grande"],
+          "answer": 0,
+          "explain": "Operar puede volverse adictivo, igual que el juego. Hablar con alguien de confianza o con un servicio de ayuda es lo más importante."
+        }
+      ]
+    }
+  ]
+}

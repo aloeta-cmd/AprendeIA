@@ -8,6 +8,7 @@ import { loseHeart, playerLevel, regenHearts, XP_PER_CORRECT, XP_PER_REVIEW } fr
 import { play } from '../lib/sound.js';
 import { getState, setState } from '../lib/store.js';
 import { Chess } from '../chess/lazy.jsx';
+import { Trading } from '../trading/lazy.jsx';
 import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
 import { Figure } from '../components/Figures.jsx';
 import { Icon } from '../components/Icon.jsx';
@@ -60,7 +61,7 @@ export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), d
       // Las opciones pasan a tener su propia zona con desplazamiento: se conserva la posición y se ve la elegida.
       const area = document.querySelector('.with-sheet .lesson-body');
       if (area) area.scrollTop = scrollRef.current;
-      area?.querySelector('.cb-wrap, .option.correct, .option.wrong')?.scrollIntoView({ block: 'nearest' });
+      area?.querySelector('.cb-wrap, .tc-wrap, .option.correct, .option.wrong')?.scrollIntoView({ block: 'nearest' });
       feedRef.current?.focus({ preventScroll: true });
     }
   }, [idx, phase]);
@@ -218,6 +219,7 @@ export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), d
             </h2>
             {step.figure && <Figure name={step.figure} />}
             {step.board && <Chess part="Diagram" {...step.board} />}
+            {step.chart && <Trading part="Figure" chart={step.chart} />}
             <Rich text={step.body} />
           </div>
         ) : (

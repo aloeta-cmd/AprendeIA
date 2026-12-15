@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.6.0] — 2026-12-15 · Trading y gráficos
+
+### Añadido
+
+- Curso **Trading y gráficos**: 6 unidades, 30 lecciones y 178 ejercicios. Fundamentos, lectura de gráficos, indicadores, patrones, gestión del riesgo y uso de TradingView, siempre en simulado.
+- Gráficos de velas propios, sin librerías y con datos simulados: tocar una vela, marcar un soporte o un stop, leer el RSI, el MACD y las bandas de Bollinger.
+- Ejercicios de cálculo (tamaño de posición, ratio, medias…) y tres laboratorios: rachas de pérdidas, apalancamiento y suavizado de una media.
+- Aviso permanente en el curso: no es asesoría financiera, la mayoría de los traders minoristas pierde dinero y conviene practicar en simulado.
+
 ## [1.5.1] — 2026-12-15 · Icono nuevo
 
 ### Cambiado

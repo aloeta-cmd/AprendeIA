@@ -168,6 +168,11 @@ export function simSolved(ex, state) {
       return Object.values(compoundChecks(ex, state)).every(Boolean);
     case 'baserate':
       return baseRateSolved(ex, state);
+    // Las simulaciones de trading se evalúan al mover el control (src/trading/solve.js).
+    case 'losses':
+    case 'leverage':
+    case 'smooth':
+      return state.ok === true;
     case 'gradient':
       return Math.abs(state.w - ex.f.opt) <= ex.tol && state.steps <= (ex.maxSteps ?? Infinity);
     default:

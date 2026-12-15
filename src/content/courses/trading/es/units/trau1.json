@@ -1,0 +1,506 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "trau1",
+  "title": "Fundamentos",
+  "subtitle": "Mercados, pares, órdenes y costes",
+  "badge": "Pies en la tierra",
+  "lessons": [
+    {
+      "id": "trau1l1",
+      "title": "Antes de empezar",
+      "icon": "shield",
+      "summary": [
+        "Este curso es educativo: no es asesoría financiera.",
+        "La mayoría de los traders minoristas pierde dinero.",
+        "Practica en simulado y nunca uses dinero que necesites."
+      ],
+      "steps": [
+        {
+          "id": "trau1l1i1",
+          "type": "info",
+          "title": "Lee esto primero",
+          "body": "**No es asesoría financiera.** Este curso explica cómo funcionan los mercados y los gráficos. No te dice qué comprar ni cuándo.\n\n- **La mayoría de los traders minoristas pierde dinero.** Según el regulador europeo (ESMA, 2018), entre el 74 % y el 89 % de las cuentas minoristas de CFD perdía dinero.\n- **Practica en simulado.** Todo lo del curso se puede hacer sin arriesgar un céntimo.\n- Nadie puede garantizarte ganancias. Si alguien lo hace, desconfía."
+        },
+        {
+          "id": "trau1l1e1",
+          "type": "mc",
+          "prompt": "Un regulador europeo revisó las cuentas minoristas de CFD (un producto con apalancamiento). ¿Cuántas perdían dinero?",
+          "options": ["Entre el 74 % y el 89 %", "Más o menos la mitad", "Entre el 10 % y el 20 %", "Casi ninguna"],
+          "answer": 0,
+          "explain": "Es el dato que publicó ESMA en 2018. Por eso en la Unión Europea los brókeres de CFD tienen que mostrar qué porcentaje de sus clientes pierde."
+        },
+        {
+          "id": "trau1l1i2",
+          "type": "info",
+          "title": "Trading e inversión no son lo mismo",
+          "body": "- **Invertir**: comprar algo para mantenerlo años, porque crees en su valor a largo plazo.\n- **Hacer trading**: comprar y vender en minutos, días o semanas para aprovechar movimientos del precio.\n\nCuanto más corto es el plazo, más operaciones haces, más pagas en costes y más pesa el azar.\n\nUn estudio siguió a quienes empezaron a operar a diario con futuros en Brasil entre 2013 y 2015. De los que aguantaron más de 300 días, **el 97 % perdió dinero**."
+        },
+        {
+          "id": "trau1l1e2",
+          "type": "classify",
+          "prompt": "¿Trading o inversión?",
+          "categories": ["Trading", "Inversión"],
+          "items": [
+            {
+              "text": "Comprar por la mañana y vender por la tarde",
+              "cat": 0
+            },
+            {
+              "text": "Aportar cada mes a un fondo para la jubilación",
+              "cat": 1
+            },
+            {
+              "text": "Abrir y cerrar cinco posiciones en un día",
+              "cat": 0
+            },
+            {
+              "text": "Mantener acciones durante quince años",
+              "cat": 1
+            }
+          ],
+          "explain": "La diferencia principal es el plazo y el motivo: aprovechar un movimiento corto del precio o participar del valor a largo plazo."
+        },
+        {
+          "id": "trau1l1e3",
+          "type": "tf",
+          "statement": "Si aguantas muchos días operando a diario, lo normal es acabar ganando.",
+          "answer": false,
+          "explain": "En el estudio de Brasil, entre quienes persistieron más de 300 días, perdió el 97 %. La experiencia por sí sola no basta."
+        },
+        {
+          "id": "trau1l1e4",
+          "type": "spot",
+          "prompt": "Un anuncio promete lo siguiente. Marca las señales de alarma.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "kindLabel": "Detecta las señales de alarma",
+          "who": "Anuncio",
+          "segments": [
+            {
+              "text": "Curso de trading para principiantes. ",
+              "wrong": false
+            },
+            {
+              "text": "Ganancias garantizadas del 10 % al mes. ",
+              "wrong": true,
+              "why": "nadie puede garantizar ganancias"
+            },
+            {
+              "text": "Incluye ejercicios en simulado. ",
+              "wrong": false
+            },
+            {
+              "text": "Nuestra estrategia nunca falla. ",
+              "wrong": true,
+              "why": "toda estrategia tiene pérdidas"
+            },
+            {
+              "text": "Deposita hoy: quedan 2 plazas. ",
+              "wrong": true,
+              "why": "la prisa es una táctica de presión"
+            }
+          ],
+          "explain": "Ganancias garantizadas, estrategias infalibles y prisa por depositar son las tres señales clásicas de estafa."
+        },
+        {
+          "id": "trau1l1e5",
+          "type": "mc",
+          "prompt": "¿Con qué dinero es razonable empezar a practicar?",
+          "options": ["Con dinero simulado", "Con los ahorros de emergencia", "Con un préstamo pequeño", "Con el dinero del alquiler, si es por poco tiempo"],
+          "answer": 0,
+          "explain": "En simulado aprendes lo mismo del gráfico y de las órdenes sin perder nada. El dinero que necesitas para vivir, o que debes, nunca se arriesga."
+        }
+      ]
+    },
+    {
+      "id": "trau1l2",
+      "title": "Mercados y pares",
+      "icon": "scale",
+      "summary": [
+        "En un mercado, el precio sale del acuerdo entre quien compra y quien vende.",
+        "En un par A/B, el precio dice cuántos B cuesta un A.",
+        "Las acciones cotizan en una moneda; divisas y criptomonedas, en pares."
+      ],
+      "steps": [
+        {
+          "id": "trau1l2i1",
+          "type": "info",
+          "title": "Qué es un mercado",
+          "body": "Un **mercado** es un lugar donde se cruzan compradores y vendedores. El **precio** es el de la última operación en la que dos partes se pusieron de acuerdo.\n\n- Si quien compra tiene más prisa, el precio **sube**.\n- Si la tiene quien vende, **baja**.\n\nPor cada compra hay una venta: no existen «más compradores que vendedores» en una operación, sino más **urgencia** de un lado."
+        },
+        {
+          "id": "trau1l2e1",
+          "type": "tf",
+          "statement": "Cuando el precio sube es porque ese día se compraron más unidades de las que se vendieron.",
+          "answer": false,
+          "explain": "Cada unidad comprada es una unidad vendida por alguien. Sube porque quienes compran aceptan pagar cada vez más."
+        },
+        {
+          "id": "trau1l2i2",
+          "type": "info",
+          "title": "Cómo se lee un par",
+          "body": "En **BTC/USDT = 60.000**:\n\n- **BTC** es la moneda **base**: lo que compras o vendes.\n- **USDT** es la moneda **cotizada**: con lo que pagas.\n- El número dice cuántos USDT cuesta **1 BTC**.\n\nIgual con divisas: **EUR/USD = 1,10** significa que 1 euro cuesta 1,10 dólares.\n\nLas **acciones** no forman par: cotizan directamente en una moneda."
+        },
+        {
+          "id": "trau1l2e2",
+          "type": "mc",
+          "prompt": "EUR/USD pasa de 1,10 a 1,15. ¿Qué ocurrió?",
+          "options": ["El euro se fortaleció frente al dólar", "El dólar se fortaleció frente al euro", "Las dos monedas subieron", "Nada: solo cambió el par"],
+          "answer": 0,
+          "explain": "Ahora hacen falta más dólares (1,15 en vez de 1,10) para comprar un euro: el euro vale más en dólares."
+        },
+        {
+          "id": "trau1l2e3",
+          "type": "fill",
+          "prompt": "En el par ETH/USDT, la moneda base es ___.",
+          "options": ["ETH", "USDT", "USD", "BTC"],
+          "answer": "ETH",
+          "explain": "La base va primero. Es lo que compras o vendes; la segunda es con lo que pagas."
+        },
+        {
+          "id": "trau1l2e4",
+          "type": "match",
+          "prompt": "Une cada instrumento con lo que representa.",
+          "pairs": [
+            ["Una acción", "Una parte de una empresa"],
+            ["EUR/USD", "Euros a cambio de dólares"],
+            ["BTC/USDT", "Una criptomoneda a cambio de otra ligada al dólar"],
+            ["Un índice", "Un grupo de acciones medido junto"]
+          ],
+          "explain": "USDT es una criptomoneda que intenta valer siempre un dólar. Un índice no se compra directamente: se compran fondos u otros productos que lo siguen."
+        },
+        {
+          "id": "trau1l2e5",
+          "type": "calc",
+          "prompt": "Compras 0,5 BTC con BTC/USDT a 60.000 y lo vendes a 61.000. ¿Cuánto ganas, sin contar comisiones?",
+          "data": [
+            ["Cantidad", "0,5 BTC"],
+            ["Compra", "60.000 USDT"],
+            ["Venta", "61.000 USDT"]
+          ],
+          "unit": "USDT",
+          "answer": 500,
+          "formula": "pnl",
+          "args": {
+            "entry": 60000,
+            "exit": 61000,
+            "units": 0.5
+          },
+          "explain": "El precio subió 1000 USDT por cada BTC, y tenías medio: 1000 × 0,5 = 500 USDT."
+        },
+        {
+          "id": "trau1l2e6",
+          "type": "tf",
+          "statement": "En GBP/USD = 1,30, una libra cuesta 1,30 dólares.",
+          "answer": true,
+          "explain": "La base es la libra (GBP) y se paga en dólares (USD)."
+        }
+      ]
+    },
+    {
+      "id": "trau1l3",
+      "title": "Bid, ask y spread",
+      "icon": "split",
+      "summary": [
+        "Compras al ask (más alto) y vendes al bid (más bajo).",
+        "El spread es la diferencia: un coste que pagas en cada operación.",
+        "Con poca liquidez, el spread se ensancha."
+      ],
+      "steps": [
+        {
+          "id": "trau1l3i1",
+          "type": "info",
+          "title": "Siempre hay dos precios",
+          "body": "- **Bid**: lo máximo que alguien ofrece pagar ahora. Es el precio al que **tú vendes**.\n- **Ask**: lo mínimo que alguien acepta por vender. Es el precio al que **tú compras**.\n\nEl ask siempre es más alto que el bid. La diferencia es el **spread**.\n\nEjemplo: bid 99,95 y ask 100,05. Si compras y vendes en el acto, pierdes 0,10 por unidad aunque el precio no se mueva."
+        },
+        {
+          "id": "trau1l3e1",
+          "type": "calc",
+          "prompt": "El bid está en 24,98 y el ask en 25,02. ¿De cuánto es el spread?",
+          "data": [
+            ["Bid", "24,98 $"],
+            ["Ask", "25,02 $"]
+          ],
+          "unit": "$",
+          "answer": 0.04,
+          "formula": "spread",
+          "args": {
+            "bid": 24.98,
+            "ask": 25.02
+          },
+          "explain": "25,02 − 24,98 = 0,04 $ por unidad."
+        },
+        {
+          "id": "trau1l3e2",
+          "type": "mc",
+          "prompt": "Quieres comprar ya mismo. ¿Qué precio pagas?",
+          "options": ["El ask", "El bid", "El punto medio entre los dos", "El último precio, siempre"],
+          "answer": 0,
+          "explain": "Para comprar al instante aceptas lo que pide quien vende: el ask. El último precio que ves en el gráfico puede ser distinto."
+        },
+        {
+          "id": "trau1l3i2",
+          "type": "info",
+          "title": "Liquidez",
+          "body": "Un mercado es **líquido** cuando hay mucha gente comprando y vendiendo a precios muy cercanos. Ahí el spread es pequeño y tu orden apenas mueve el precio.\n\nEn un mercado con **poca liquidez** (una criptomoneda desconocida, una acción minúscula, una madrugada de festivo) el spread crece, y salir puede costarte mucho más de lo que esperabas."
+        },
+        {
+          "id": "trau1l3e3",
+          "type": "classify",
+          "prompt": "¿Dónde esperarías el spread más ancho?",
+          "categories": ["Spread pequeño", "Spread ancho"],
+          "items": [
+            {
+              "text": "EUR/USD a media mañana",
+              "cat": 0
+            },
+            {
+              "text": "Una criptomoneda recién creada",
+              "cat": 1
+            },
+            {
+              "text": "Una acción de las más negociadas",
+              "cat": 0
+            },
+            {
+              "text": "Una acción que casi nadie negocia",
+              "cat": 1
+            }
+          ],
+          "explain": "Cuanta más gente compra y vende, más cerca quedan el bid y el ask."
+        },
+        {
+          "id": "trau1l3e4",
+          "type": "tf",
+          "statement": "Si compras y vendes en el mismo instante, sin que el precio se mueva, quedas en cero.",
+          "answer": false,
+          "explain": "Compras al ask y vendes al bid, que es más bajo: pierdes el spread, y además las comisiones."
+        },
+        {
+          "id": "trau1l3e5",
+          "type": "fill",
+          "prompt": "Cuando vendes al instante, recibes el precio ___.",
+          "options": ["bid", "ask", "medio", "de apertura"],
+          "answer": "bid",
+          "explain": "Es lo máximo que alguien ofrece pagar en ese momento."
+        },
+        {
+          "id": "trau1l3e6",
+          "type": "mc",
+          "prompt": "Haces 20 operaciones al día en vez de 1. ¿Qué pasa con el spread?",
+          "options": [
+            "Lo pagas 20 veces: el coste se acumula",
+            "Se reparte entre las 20",
+            "Desaparece a partir de cierto número",
+            "Solo lo pagas en las que pierdes"
+          ],
+          "answer": 0,
+          "explain": "Cada ida y vuelta paga su spread, ganes o pierdas. Operar mucho sale caro."
+        }
+      ]
+    },
+    {
+      "id": "trau1l4",
+      "title": "Tipos de orden",
+      "icon": "layers",
+      "summary": [
+        "Mercado: se ejecuta ya, pero no eliges el precio.",
+        "Límite: eliges el precio, pero puede no ejecutarse.",
+        "Stop: se activa al tocar un precio y sale a mercado, quizá con deslizamiento."
+      ],
+      "steps": [
+        {
+          "id": "trau1l4i1",
+          "type": "info",
+          "title": "Tres órdenes básicas",
+          "body": "- **De mercado**: compra o vende **ahora** al mejor precio disponible. Seguridad de entrar, no de precio.\n- **Límite**: compra a un precio **igual o mejor** que el que pones. Seguridad de precio, no de entrar.\n- **Stop**: duerme hasta que el precio toca un nivel. Entonces se convierte en una orden de mercado. Se usa sobre todo para **cortar pérdidas**."
+        },
+        {
+          "id": "trau1l4e1",
+          "type": "match",
+          "prompt": "Une cada orden con lo que garantiza.",
+          "pairs": [
+            ["Mercado", "Entrar ya, sin elegir precio"],
+            ["Límite", "El precio, pero quizá no entrar"],
+            ["Stop", "Activarse al tocar un nivel"]
+          ],
+          "explain": "Ninguna orden lo da todo: o aseguras la ejecución o aseguras el precio."
+        },
+        {
+          "id": "trau1l4e2",
+          "type": "mc",
+          "prompt": "Una acción cotiza a 50 $. Quieres comprarla solo si baja a 47 $. ¿Qué orden pones?",
+          "options": ["Una orden límite de compra a 47 $", "Una orden de mercado", "Una orden stop de compra a 47 $", "Una orden límite de compra a 53 $"],
+          "answer": 0,
+          "explain": "La límite de compra se pone por debajo del precio actual y espera. La de mercado compraría ahora, a 50 $."
+        },
+        {
+          "id": "trau1l4i2",
+          "type": "info",
+          "title": "El deslizamiento",
+          "body": "Pones un stop de venta en 95 $. Sale una mala noticia y el precio **salta** de 97 $ a 91 $ sin pasar por 95 $.\n\nTu stop se activa y vende al mejor precio que haya: unos 91 $, no 95 $. Esa diferencia se llama **deslizamiento** (*slippage*).\n\nEl stop limita la pérdida casi siempre, pero **no garantiza el precio**."
+        },
+        {
+          "id": "trau1l4e3",
+          "type": "tf",
+          "statement": "Un stop en 95 $ garantiza que vendes exactamente a 95 $.",
+          "answer": false,
+          "explain": "Al activarse sale a mercado. Si el precio salta, vendes más abajo."
+        },
+        {
+          "id": "trau1l4e4",
+          "type": "order",
+          "prompt": "Tienes una acción comprada a 100 $ con un stop en 95 $. Ordena lo que ocurre si cae.",
+          "items": ["El precio baja hasta 95 $", "La orden stop se activa", "Se envía una orden de venta a mercado", "Se vende al mejor precio disponible"],
+          "explain": "Hasta tocar 95 $ no pasa nada. Después, el stop se comporta como una orden de mercado."
+        },
+        {
+          "id": "trau1l4e5",
+          "type": "classify",
+          "prompt": "¿Qué orden encaja mejor?",
+          "categories": ["Mercado", "Límite", "Stop"],
+          "items": [
+            {
+              "text": "«Quiero salir ahora mismo, al precio que sea»",
+              "cat": 0
+            },
+            {
+              "text": "«Compro solo si me lo dejan a 20 $»",
+              "cat": 1
+            },
+            {
+              "text": "«Si cae hasta 18 $, sácame»",
+              "cat": 2
+            },
+            {
+              "text": "«Vendo si llega a mi objetivo de 30 $»",
+              "cat": 1
+            }
+          ],
+          "explain": "Vender más caro que ahora también es una orden límite: pides un precio mejor que el actual."
+        },
+        {
+          "id": "trau1l4e6",
+          "type": "mc",
+          "prompt": "¿Cuándo es más peligrosa una orden de mercado?",
+          "options": [
+            "Con poca liquidez o tras una noticia",
+            "Cuando el spread es pequeño",
+            "En un mercado muy negociado",
+            "Nunca: siempre da el precio que ves"
+          ],
+          "answer": 0,
+          "explain": "Si hay pocas órdenes al otro lado, la tuya va consumiendo precios cada vez peores."
+        }
+      ]
+    },
+    {
+      "id": "trau1l5",
+      "title": "Largo, corto y comisiones",
+      "icon": "trend",
+      "summary": [
+        "En largo ganas si sube; en corto, si baja.",
+        "En corto, la pérdida no tiene tope teórico.",
+        "Las comisiones se pagan al entrar y al salir, ganes o pierdas."
+      ],
+      "steps": [
+        {
+          "id": "trau1l5i1",
+          "type": "info",
+          "title": "Largo y corto",
+          "body": "- **Largo** (*long*): compras primero y vendes después. Ganas si el precio **sube**.\n- **Corto** (*short*): vendes primero algo **prestado** y lo recompras después. Ganas si el precio **baja**.\n\nNo son simétricos. En largo, lo peor es que el precio llegue a cero: pierdes lo que pusiste. En corto, el precio puede subir sin límite, así que **la pérdida teórica no tiene tope**."
+        },
+        {
+          "id": "trau1l5e1",
+          "type": "calc",
+          "prompt": "Abres un corto de 10 acciones a 80 $ y lo cierras a 74 $. ¿Cuánto ganas, sin comisiones?",
+          "data": [
+            ["Vendes", "10 acciones a 80 $"],
+            ["Recompras", "a 74 $"]
+          ],
+          "unit": "$",
+          "answer": 60,
+          "formula": "pnl",
+          "args": {
+            "side": "short",
+            "entry": 80,
+            "exit": 74,
+            "units": 10
+          },
+          "explain": "Vendiste a 80 y recompraste a 74: 6 $ por acción × 10 = 60 $."
+        },
+        {
+          "id": "trau1l5e2",
+          "type": "tf",
+          "statement": "En un corto puedes perder más de lo que vale la posición al abrirla.",
+          "answer": true,
+          "explain": "Si vendes en corto a 80 $ y sube a 200 $, pierdes 120 $ por acción: más que los 80 $ iniciales."
+        },
+        {
+          "id": "trau1l5i2",
+          "type": "info",
+          "title": "Las comisiones cuentan",
+          "body": "Muchas plataformas cobran un porcentaje de lo que mueves, **al entrar y al salir**.\n\nCon una comisión del 0,1 %, una operación de 5000 $ paga unos 5 $ al entrar y otros 5 $ al salir: **10 $** en total.\n\nSi haces 100 operaciones así, son **1000 $** en comisiones, hayas acertado o no. Sin contar el spread."
+        },
+        {
+          "id": "trau1l5e3",
+          "type": "calc",
+          "prompt": "Mueves 2000 $ con una comisión del 0,1 % por lado. ¿Cuánto pagas entre entrar y salir? (Supón que sales al mismo precio.)",
+          "data": [
+            ["Importe", "2000 $"],
+            ["Comisión", "0,1 % al entrar y 0,1 % al salir"]
+          ],
+          "unit": "$",
+          "answer": 4,
+          "formula": "fees",
+          "args": {
+            "amount": 2000,
+            "rate": 0.001
+          },
+          "explain": "2000 × 0,001 = 2 $ al entrar y 2 $ al salir: 4 $."
+        },
+        {
+          "id": "trau1l5e4",
+          "type": "mc",
+          "prompt": "Crees que un precio va a bajar y abres un corto. El precio sube un 10 %. ¿Qué pasa?",
+          "options": ["Pierdes cerca de un 10 % de la posición", "Ganas un 10 %", "Nada hasta que cierres", "Pierdes solo la comisión"],
+          "answer": 0,
+          "explain": "Tendrías que recomprar más caro de lo que vendiste. La pérdida existe aunque aún no hayas cerrado."
+        },
+        {
+          "id": "trau1l5e5",
+          "type": "classify",
+          "prompt": "¿Quién gana en cada caso?",
+          "categories": ["Gana el largo", "Gana el corto"],
+          "items": [
+            {
+              "text": "Pasa de 40 a 46",
+              "cat": 0
+            },
+            {
+              "text": "Pasa de 120 a 111",
+              "cat": 1
+            },
+            {
+              "text": "Pasa de 1,10 a 1,08",
+              "cat": 1
+            },
+            {
+              "text": "Pasa de 60.000 a 63.500",
+              "cat": 0
+            }
+          ],
+          "explain": "El largo gana con las subidas y el corto con las bajadas."
+        },
+        {
+          "id": "trau1l5e6",
+          "type": "mc",
+          "prompt": "Una estrategia gana 3 $ de media por operación antes de costes. Cada operación cuesta 4 $ entre comisiones y spread. ¿Qué resultado da?",
+          "options": ["Pierde 1 $ de media por operación", "Gana 3 $ de media", "Gana 7 $ de media", "Queda en cero"],
+          "answer": 0,
+          "explain": "3 − 4 = −1 $. Muchas estrategias que parecen funcionar dejan de hacerlo al restar los costes."
+        }
+      ]
+    }
+  ]
+}

@@ -13,13 +13,14 @@ El análisis y las partidas usan **Stockfish 19** en su adaptación a WebAssembl
 
 ## Todo lo demás
 
-| Qué                                                       | Origen                                                                      | Licencia                                     |
-| --------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------- |
-| Reglas del ajedrez (jugadas legales, jaque, mate, tablas) | [chess.js](https://github.com/jhlywa/chess.js) 1.4, © Jeff Hlywa            | BSD-2-Clause                                 |
-| Puzzles de ajedrez                                        | [Base abierta de puzzles de Lichess](https://database.lichess.org/#puzzles) | CC0 1.0 (dominio público)                    |
-| Tipografía Fredoka                                        | The Fredoka Project Authors                                                 | SIL OFL 1.1 ([texto](src/fonts/LICENCIA.md)) |
-| Interfaz                                                  | [Preact](https://preactjs.com)                                              | MIT                                          |
-| Piezas y tablero de ajedrez, iconos, mascota              | Dibujados para este proyecto                                                | Propios                                      |
+| Qué                                                       | Origen                                                                                                | Licencia                                     |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Reglas del ajedrez (jugadas legales, jaque, mate, tablas) | [chess.js](https://github.com/jhlywa/chess.js) 1.4, © Jeff Hlywa                                      | BSD-2-Clause                                 |
+| Puzzles de ajedrez                                        | [Base abierta de puzzles de Lichess](https://database.lichess.org/#puzzles)                           | CC0 1.0 (dominio público)                    |
+| Tipografía Fredoka                                        | The Fredoka Project Authors                                                                           | SIL OFL 1.1 ([texto](src/fonts/LICENCIA.md)) |
+| Interfaz                                                  | [Preact](https://preactjs.com)                                                                        | MIT                                          |
+| Gráficos de velas y sus datos simulados                   | Dibujados y generados para este proyecto ([fuentes de las cifras del curso](docs/fuentes-trading.md)) | Propios                                      |
+| Piezas y tablero de ajedrez, iconos, mascota              | Dibujados para este proyecto                                                                          | Propios                                      |
 
 El texto de la licencia de chess.js se publica con la app en `licencias.txt` (fuente: `public/licencias.txt`).
 

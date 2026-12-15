@@ -629,6 +629,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 .about li { margin: 8px 0; }
 .about li a { font-weight: 700; color: var(--hero-text); }
 .about h2 { margin-top: 0; }
+.course-notice { display: flex; gap: 10px; align-items: center; margin: 0 0 16px; padding: 11px 14px; border-radius: 16px; background: var(--accent-soft); color: var(--accent-ink); font-size: 0.88rem; font-weight: 600; line-height: 1.35; }
+.course-notice svg { flex: none; width: 22px; }
 .practice-card { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 11px 18px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--ink-soft); text-decoration: none; }
 .practice-card svg { flex: none; width: 26px; height: 26px; color: var(--hero-text); }
 .practice-card span { flex: 1; line-height: 1.35; font-size: var(--fs-sm); }

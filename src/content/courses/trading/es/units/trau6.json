@@ -1,0 +1,519 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "trau6",
+  "title": "Usar TradingView",
+  "subtitle": "Del gráfico al plan, siempre en simulado",
+  "badge": "Piloto de simulador",
+  "lessons": [
+    {
+      "id": "trau6l1",
+      "title": "La pantalla del gráfico",
+      "icon": "grid",
+      "summary": [
+        "TradingView es una web de gráficos. Este curso no tiene relación con ella.",
+        "Arriba: símbolo, temporalidad, tipo de gráfico e indicadores. A la izquierda: dibujo.",
+        "El mismo activo puede tener precios algo distintos según la bolsa."
+      ],
+      "steps": [
+        {
+          "id": "trau6l1i1",
+          "type": "info",
+          "title": "Qué es y qué no es",
+          "body": "**TradingView** es una web y una app para ver gráficos, muy usada y con una versión gratuita. Este curso **no está afiliado** a ella: la usamos como ejemplo, y lo que aprendas sirve en otras plataformas.\n\nCómo se organiza la pantalla del gráfico en un ordenador:\n\n- **Arriba**: símbolo, temporalidad, tipo de gráfico, indicadores y alertas.\n- **A la izquierda**: herramientas de dibujo.\n- **A la derecha**: lista de seguimiento y detalles.\n- **Abajo**: panel de trading, donde está el simulador.\n\nLos menús cambian con el tiempo: quédate con la idea."
+        },
+        {
+          "id": "trau6l1e1",
+          "type": "match",
+          "prompt": "Une cada zona con lo que encuentras.",
+          "pairs": [
+            ["Barra superior", "Símbolo, temporalidad e indicadores"],
+            ["Barra izquierda", "Herramientas de dibujo"],
+            ["Lateral derecho", "Lista de seguimiento"],
+            ["Parte inferior", "Panel de trading y simulador"]
+          ],
+          "explain": "En el móvil, las mismas funciones están repartidas en menús."
+        },
+        {
+          "id": "trau6l1i2",
+          "type": "info",
+          "title": "Elegir bien el símbolo",
+          "body": "El símbolo dice **qué** ves y **dónde** cotiza. «BTCUSDT» aparece muchas veces: una por cada plataforma donde se negocia.\n\nLos precios son casi iguales, pero **no idénticos**. Si practicas o operas en una, mira el gráfico de **esa misma**.\n\nAlgunos datos de bolsa llegan **con retraso** si no pagas por tiempo real: la plataforma lo indica junto al símbolo."
+        },
+        {
+          "id": "trau6l1e2",
+          "type": "mc",
+          "prompt": "Buscas «BTCUSDT» y salen varios resultados. ¿Cuál eliges?",
+          "options": [
+            "El de la plataforma donde vas a practicar u operar",
+            "El primero, son idénticos",
+            "El que tenga el precio más bajo",
+            "Cualquiera que no sea criptomoneda"
+          ],
+          "answer": 0,
+          "explain": "Cada bolsa tiene su propio libro de órdenes. Una mecha puede existir en una y no en otra."
+        },
+        {
+          "id": "trau6l1e3",
+          "type": "mc",
+          "prompt": "Quieres pasar de velas de 1 día a velas de 4 horas. ¿Qué cambias?",
+          "options": ["La temporalidad", "El símbolo", "El tipo de gráfico", "La zona horaria"],
+          "answer": 0,
+          "explain": "Está en la barra superior, junto al símbolo."
+        },
+        {
+          "id": "trau6l1e4",
+          "type": "tf",
+          "statement": "Todos los precios de la versión gratuita son siempre en tiempo real.",
+          "answer": false,
+          "explain": "Depende del mercado. Muchas bolsas de acciones entregan los datos con varios minutos de retraso si no tienes una suscripción."
+        },
+        {
+          "id": "trau6l1e5",
+          "type": "classify",
+          "prompt": "¿Dónde lo buscarías en el ordenador?",
+          "categories": ["Arriba", "Izquierda", "Abajo"],
+          "items": [
+            {
+              "text": "Cambiar la temporalidad",
+              "cat": 0
+            },
+            {
+              "text": "Dibujar una línea de tendencia",
+              "cat": 1
+            },
+            {
+              "text": "Conectar el simulador",
+              "cat": 2
+            },
+            {
+              "text": "Añadir un indicador",
+              "cat": 0
+            }
+          ],
+          "explain": "Arriba se elige qué ver, a la izquierda se dibuja y abajo se opera en simulado."
+        }
+      ]
+    },
+    {
+      "id": "trau6l2",
+      "title": "Indicadores y dibujo",
+      "icon": "ruler",
+      "summary": [
+        "Los indicadores se buscan por nombre y sus periodos se cambian en los ajustes.",
+        "Atajos de teclado: Alt+T, línea de tendencia; Alt+H, línea horizontal.",
+        "Un gráfico limpio se lee mejor que uno lleno."
+      ],
+      "steps": [
+        {
+          "id": "trau6l2i1",
+          "type": "info",
+          "title": "Añadir un indicador",
+          "body": "1. Abre **Indicadores** en la barra superior (o pulsa la tecla **/**).\n2. Escribe el nombre: «RSI», «MACD», «Bollinger»…\n3. Se añade al gráfico. Al pasar por su nombre aparecen los **ajustes**, donde cambias el periodo.\n\nHay miles de indicadores publicados por la comunidad. Que uno sea popular **no significa que funcione**. Desconfía de los que se venden con promesas de ganancias."
+        },
+        {
+          "id": "trau6l2e1",
+          "type": "order",
+          "prompt": "Ordena los pasos para poner una media de 50 periodos.",
+          "items": ["Abrir Indicadores", "Buscar «media móvil»", "Añadirla al gráfico", "Cambiar el periodo a 50 en los ajustes"],
+          "explain": "Suele añadirse con otro periodo por defecto, y por eso hay que pasar por los ajustes."
+        },
+        {
+          "id": "trau6l2i2",
+          "type": "info",
+          "title": "Dibujar",
+          "body": "Las dos herramientas que más usarás:\n\n- **Línea horizontal** (Alt+H): soportes y resistencias.\n- **Línea de tendencia** (Alt+T): une dos puntos.\n\nEn Mac, la tecla es **Opción (⌥)** en lugar de Alt.\n\nTambién hay una herramienta de **posición larga o corta**: marcas entrada, stop y objetivo, y te enseña el **ratio beneficio/riesgo** sin hacer cuentas."
+        },
+        {
+          "id": "trau6l2e2",
+          "type": "match",
+          "prompt": "Une cada atajo con su función.",
+          "pairs": [
+            ["Alt+H", "Línea horizontal"],
+            ["Alt+T", "Línea de tendencia"],
+            ["Alt+A", "Crear una alerta"],
+            ["/", "Buscar indicadores"]
+          ],
+          "explain": "En Mac, Opción (⌥) sustituye a Alt. No hace falta memorizarlos: todo está también en los menús."
+        },
+        {
+          "id": "trau6l2e3",
+          "type": "level",
+          "prompt": "Practica lo que harías con Alt+H: pon la línea en el soporte.",
+          "chart": {
+            "seed": 7,
+            "title": "ETH/USDT · 1 día",
+            "dec": 0,
+            "path": [
+              [0, 2600],
+              [8, 2350],
+              [14, 2560],
+              [21, 2360],
+              [27, 2500]
+            ],
+            "noise": 0.012
+          },
+          "zone": [2325, 2382],
+          "goal": "support",
+          "explain": "Los dos mínimos están cerca de 2350."
+        },
+        {
+          "id": "trau6l2e4",
+          "type": "mc",
+          "prompt": "Tu gráfico tiene nueve indicadores y siempre hay alguno que dice «compra». ¿Qué haces?",
+          "options": [
+            "Quitar casi todos y quedarte con los que entiendas",
+            "Añadir un décimo para desempatar",
+            "Comprar cuando lo diga la mayoría",
+            "Cambiar los colores"
+          ],
+          "answer": 0,
+          "explain": "Con tantos, siempre encuentras uno que te da la razón. Eso es buscar excusas, no analizar."
+        },
+        {
+          "id": "trau6l2e5",
+          "type": "tf",
+          "statement": "Un indicador de la comunidad con muchos «me gusta» está comprobado.",
+          "answer": false,
+          "explain": "Los votos miden popularidad. Además, algunos repintan: cambian sus señales pasadas y parecen mejores de lo que fueron."
+        },
+        {
+          "id": "trau6l2e6",
+          "type": "mc",
+          "prompt": "¿Qué te enseña la herramienta de posición larga?",
+          "options": [
+            "El ratio entre lo que arriesgas y lo que buscas ganar",
+            "Si la operación va a ganar",
+            "El mejor momento para entrar",
+            "La opinión de otros usuarios"
+          ],
+          "answer": 0,
+          "explain": "Hace la cuenta por ti, pero el stop y el objetivo los pones tú."
+        }
+      ]
+    },
+    {
+      "id": "trau6l3",
+      "title": "Alertas y listas",
+      "icon": "bell",
+      "summary": [
+        "Una alerta te avisa cuando el precio llega a un nivel: no hace falta mirar la pantalla.",
+        "Una lista de seguimiento corta es mejor que una enorme.",
+        "Una alerta no es una orden: no compra ni vende."
+      ],
+      "steps": [
+        {
+          "id": "trau6l3i1",
+          "type": "info",
+          "title": "Que vigile la máquina",
+          "body": "Una **alerta** te avisa cuando se cumple una condición: «ACME cruza 50 $», «el RSI baja de 30»…\n\nVentajas:\n\n- No pasas el día **mirando el gráfico**.\n- Decides el nivel **antes**, con calma.\n- Te ahorra operar por aburrimiento.\n\nPara crear una: botón de alerta en la barra superior o **Alt+A**. El plan gratuito limita cuántas puedes tener activas."
+        },
+        {
+          "id": "trau6l3e1",
+          "type": "tf",
+          "statement": "Si pones una alerta en 50 $, se compra automáticamente al llegar.",
+          "answer": false,
+          "explain": "La alerta solo avisa. Para comprar a un precio necesitas una orden límite o stop."
+        },
+        {
+          "id": "trau6l3e2",
+          "type": "level",
+          "prompt": "El precio está en mitad del rango. Pon la alerta en la resistencia.",
+          "chart": {
+            "seed": 7,
+            "title": "ACME · 4 h",
+            "path": [
+              [0, 71],
+              [7, 78],
+              [13, 71.5],
+              [20, 77.8],
+              [26, 74]
+            ],
+            "noise": 0.011
+          },
+          "zone": [77.2, 78.8],
+          "goal": "resistance",
+          "explain": "Cerca de 78. Mientras el precio siga en medio del rango no hay nada que decidir."
+        },
+        {
+          "id": "trau6l3e3",
+          "type": "mc",
+          "prompt": "¿Qué alerta es más útil?",
+          "options": [
+            "«Avísame si cierra por debajo del soporte de 42 $»",
+            "«Avísame cada minuto»",
+            "«Avísame si el precio se mueve»",
+            "«Avísame cuando vaya a subir»"
+          ],
+          "answer": 0,
+          "explain": "Es concreta y está ligada a una decisión. La última no existe: nadie puede avisarte del futuro."
+        },
+        {
+          "id": "trau6l3i2",
+          "type": "info",
+          "title": "Listas de seguimiento",
+          "body": "Una **lista de seguimiento** (*watchlist*) guarda los símbolos que miras.\n\nEmpieza con **pocos**: tres o cinco. Conocer bien el comportamiento de unos pocos mercados enseña más que saltar entre cincuenta.\n\nUna lista enorme también alimenta el **FOMO**: siempre habrá algo subiendo sin ti."
+        },
+        {
+          "id": "trau6l3e4",
+          "type": "mc",
+          "prompt": "¿Cuántos mercados conviene seguir al principio?",
+          "options": ["Unos pocos", "Todos los que se pueda", "Solo los que más subieron hoy", "Al menos cincuenta"],
+          "answer": 0,
+          "explain": "Seguir solo los que más subieron es FOMO con forma de lista."
+        },
+        {
+          "id": "trau6l3e5",
+          "type": "classify",
+          "prompt": "¿Alerta u orden?",
+          "categories": ["Alerta", "Orden"],
+          "items": [
+            {
+              "text": "Te manda un aviso al móvil",
+              "cat": 0
+            },
+            {
+              "text": "Vende si cae a 95 $",
+              "cat": 1
+            },
+            {
+              "text": "Compra si baja a 20 $",
+              "cat": 1
+            },
+            {
+              "text": "Te dice que el RSI cruzó 70",
+              "cat": 0
+            }
+          ],
+          "explain": "La alerta informa; la orden actúa."
+        }
+      ]
+    },
+    {
+      "id": "trau6l4",
+      "title": "Practicar en simulado",
+      "icon": "flask",
+      "summary": [
+        "El paper trading usa dinero ficticio con precios reales.",
+        "Configúralo con una cantidad realista.",
+        "En simulado no hay deslizamiento ni miedo: los resultados reales suelen ser peores."
+      ],
+      "steps": [
+        {
+          "id": "trau6l4i1",
+          "type": "info",
+          "title": "Paper trading",
+          "body": "TradingView incluye un simulador, **Paper Trading**:\n\n1. Abre el **panel de trading**, en la parte inferior.\n2. Elige **Paper Trading** y conéctalo.\n3. Opera con dinero **ficticio** sobre precios reales.\n\nPor defecto empieza con **100.000 $** ficticios. Al **reiniciar** la cuenta puedes elegir otra cantidad: pon una **parecida a la que tendrías de verdad**."
+        },
+        {
+          "id": "trau6l4e1",
+          "type": "mc",
+          "prompt": "¿Por qué conviene poner en el simulador una cantidad realista?",
+          "options": ["Para practicar con los tamaños que usarías de verdad", "Porque con 100.000 $ no funciona", "Para ganar más", "Porque lo exige la ley"],
+          "answer": 0,
+          "explain": "Con 100.000 $ ficticios te acostumbras a posiciones que no podrías tener, y a pérdidas que no te importan."
+        },
+        {
+          "id": "trau6l4e2",
+          "type": "calc",
+          "prompt": "Simulador con 2000 $ y un riesgo del 1 %. Entrada en 40 $ y stop en 39 $. ¿Cuántas acciones?",
+          "data": [
+            ["Cuenta", "2000 $"],
+            ["Riesgo", "1 %"],
+            ["Entrada", "40 $"],
+            ["Stop", "39 $"]
+          ],
+          "unit": "acciones",
+          "answer": 20,
+          "formula": "size",
+          "args": {
+            "account": 2000,
+            "risk": 0.01,
+            "entry": 40,
+            "stop": 39
+          },
+          "explain": "20 $ de riesgo ÷ 1 $ de distancia = 20 acciones."
+        },
+        {
+          "id": "trau6l4i2",
+          "type": "info",
+          "title": "Lo que el simulador no enseña",
+          "body": "En simulado:\n\n- Tus órdenes se ejecutan **casi siempre** al precio que ves. En real hay **deslizamiento**.\n- Las **comisiones** pueden no estar incluidas.\n- No sientes **miedo ni euforia**.\n\nSi en simulado pierdes, en real perderías más. Si ganas, **aún no significa** que vayas a ganar en real."
+        },
+        {
+          "id": "trau6l4e3",
+          "type": "tf",
+          "statement": "Si ganas dinero un mes en simulado, ya estás listo para ganar en real.",
+          "answer": false,
+          "explain": "Un mes son pocas operaciones: puede ser suerte. Y faltan los costes, el deslizamiento y las emociones."
+        },
+        {
+          "id": "trau6l4e4",
+          "type": "classify",
+          "prompt": "¿Pasa en simulado o solo con dinero real?",
+          "categories": ["También en simulado", "Sobre todo en real"],
+          "items": [
+            {
+              "text": "Aprender a poner un stop",
+              "cat": 0
+            },
+            {
+              "text": "Deslizamiento en una noticia",
+              "cat": 1
+            },
+            {
+              "text": "Calcular el tamaño de posición",
+              "cat": 0
+            },
+            {
+              "text": "Miedo a perder",
+              "cat": 1
+            }
+          ],
+          "explain": "El simulador enseña la mecánica, que es mucho. Las emociones y parte de los costes llegan después."
+        },
+        {
+          "id": "trau6l4e5",
+          "type": "order",
+          "prompt": "Ordena una práctica sensata en simulado.",
+          "items": [
+            "Escribir las reglas",
+            "Configurar una cuenta realista",
+            "Hacer muchas operaciones con las mismas reglas",
+            "Revisar los resultados con los costes restados"
+          ],
+          "explain": "Si cambias de reglas cada dos días, nunca sabrás cuál funcionaba."
+        }
+      ]
+    },
+    {
+      "id": "trau6l5",
+      "title": "Tu plan y tu diario",
+      "icon": "text",
+      "summary": [
+        "Un plan dice cuándo entras, cuánto arriesgas y cuándo sales.",
+        "El diario guarda también los errores y las emociones.",
+        "Esperanza = aciertos × ganancia media − fallos × pérdida media."
+      ],
+      "steps": [
+        {
+          "id": "trau6l5i1",
+          "type": "info",
+          "title": "El plan cabe en una hoja",
+          "body": "Antes de cada operación, aunque sea simulada, contesta por escrito:\n\n- **Qué** mercado y qué temporalidad.\n- **Por qué** entras: qué condición se cumplió.\n- **Dónde** están la entrada, el stop y el objetivo.\n- **Cuánto** arriesgas y qué tamaño sale.\n- **Cuándo no operas**: noticias, cansancio, tres pérdidas seguidas…\n\nSi no puedes contestar alguna, **no hay operación**."
+        },
+        {
+          "id": "trau6l5e1",
+          "type": "spot",
+          "prompt": "Este plan tiene dos fallos. Márcalos.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "kindLabel": "Detecta los fallos",
+          "who": "Plan de trading",
+          "segments": [
+            {
+              "text": "Mercado: ACME, gráfico de 4 horas. ",
+              "wrong": false
+            },
+            {
+              "text": "Entrada: 50 $, tras rebotar en el soporte. ",
+              "wrong": false
+            },
+            {
+              "text": "Stop: ya veré, según vaya. ",
+              "wrong": true,
+              "why": "el stop se decide antes de entrar"
+            },
+            {
+              "text": "Objetivo: 56 $. ",
+              "wrong": false
+            },
+            {
+              "text": "Riesgo: la mitad de la cuenta. ",
+              "wrong": true,
+              "why": "una sola operación podría hundirte; lo habitual es un 1–2 %"
+            }
+          ],
+          "explain": "Sin stop no se puede calcular el tamaño, y con medio capital en riesgo bastan dos errores."
+        },
+        {
+          "id": "trau6l5i2",
+          "type": "info",
+          "title": "El diario y la esperanza",
+          "body": "En el **diario** apuntas cada operación: gráfico, motivo, resultado y **cómo te sentías**. Con 50 o 100 anotadas puedes medir tu **esperanza**:\n\n**(% aciertos × ganancia media) − (% fallos × pérdida media)**\n\nSi aciertas un 40 %, ganas 2 cuando aciertas y pierdes 1 cuando fallas: 0,4 × 2 − 0,6 × 1 = **+0,2** por cada 1 arriesgado, antes de costes.\n\nSi sale **negativa**, no operes con dinero real. Es el resultado más frecuente, y descubrirlo en simulado **te ahorra dinero**."
+        },
+        {
+          "id": "trau6l5e2",
+          "type": "calc",
+          "prompt": "Aciertas el 35 % y ganas 2 por cada 1 que arriesgas. ¿Cuál es tu esperanza por cada 1 arriesgado?",
+          "data": [
+            ["Aciertos", "35 %"],
+            ["Ganancia media", "2"],
+            ["Pérdida media", "1"]
+          ],
+          "answer": 0.05,
+          "tol": 0.001,
+          "formula": "expectancy",
+          "args": {
+            "win": 0.35,
+            "rr": 2
+          },
+          "explain": "0,35 × 2 − 0,65 × 1 = 0,70 − 0,65 = 0,05. Los costes se la pueden comer entera."
+        },
+        {
+          "id": "trau6l5e3",
+          "type": "level",
+          "prompt": "Repaso: compras en 2080 tras el rebote. Pon el stop.",
+          "chart": {
+            "seed": 7,
+            "title": "ETH/USDT · 4 h",
+            "dec": 0,
+            "path": [
+              [0, 2220],
+              [7, 2000],
+              [14, 2190],
+              [21, 2010],
+              [25, 2080]
+            ],
+            "noise": 0.012
+          },
+          "zone": [1944, 1992],
+          "goal": "stop",
+          "trade": {
+            "side": "long",
+            "entry": 2080,
+            "target": 2250
+          },
+          "explain": "Por debajo de los mínimos de 2000, con margen. Si llega ahí, la idea del rebote ya no vale."
+        },
+        {
+          "id": "trau6l5e4",
+          "type": "mc",
+          "prompt": "¿Qué apunte del diario te ayudará más dentro de un mes?",
+          "options": ["«Entré sin que se cumpliera mi condición; tenía prisa»", "«Hoy mal»", "«El mercado está loco»", "«Gané 12 $»"],
+          "answer": 0,
+          "explain": "Explica la causa y se puede corregir. El resultado suelto no enseña nada."
+        },
+        {
+          "id": "trau6l5e5",
+          "type": "tf",
+          "statement": "Una operación que ganó dinero pudo ser una mala decisión.",
+          "answer": true,
+          "explain": "Si entraste sin stop y salió bien, tuviste suerte. El diario sirve para separar las buenas decisiones de los buenos resultados."
+        },
+        {
+          "id": "trau6l5e6",
+          "type": "mc",
+          "prompt": "Terminas el curso. ¿Cuál es el siguiente paso más sensato?",
+          "options": [
+            "Seguir en simulado con un plan y un diario",
+            "Abrir una cuenta con apalancamiento alto",
+            "Pedir un préstamo para empezar con más",
+            "Copiar las operaciones de un grupo de internet"
+          ],
+          "answer": 0,
+          "explain": "Y decidir que el trading no es para ti también es un buen final: la mayoría pierde dinero, y ahora sabes por qué."
+        }
+      ]
+    }
+  ]
+}

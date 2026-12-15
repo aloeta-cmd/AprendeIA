@@ -256,7 +256,10 @@
     "line": "Find the move",
     "status": "Check, mate or stalemate?",
     "material": "Count the material",
-    "plan": "Choose the plan"
+    "plan": "Choose the plan",
+    "candle": "Find the candle",
+    "level": "Mark the price",
+    "calc": "Work it out"
   },
   "ex": {
     "options": "Options",

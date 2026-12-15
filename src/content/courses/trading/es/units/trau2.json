@@ -1,0 +1,678 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "trau2",
+  "title": "Leer gráficos",
+  "subtitle": "Velas, volumen, niveles y tendencias",
+  "badge": "Ojo de halcón",
+  "lessons": [
+    {
+      "id": "trau2l1",
+      "title": "La vela japonesa",
+      "icon": "chart",
+      "summary": [
+        "Una vela resume un periodo con cuatro precios: apertura, máximo, mínimo y cierre.",
+        "El cuerpo va de la apertura al cierre; las mechas llegan al máximo y al mínimo.",
+        "En este curso, hueca = sube; rellena = baja."
+      ],
+      "steps": [
+        {
+          "id": "trau2l1i1",
+          "type": "info",
+          "title": "Cuatro precios en un dibujo",
+          "body": "Cada **vela** resume lo que hizo el precio en un periodo (una hora, un día…):\n\n- **Apertura**: el primer precio.\n- **Cierre**: el último.\n- **Máximo** y **mínimo**: los extremos.\n\nEl **cuerpo** va de la apertura al cierre. Las **mechas** llegan al máximo y al mínimo.\n\nAquí las velas que suben son **huecas** y las que bajan, **rellenas**. En otras plataformas suelen distinguirse solo por el color.",
+          "chart": {
+            "title": "Dos velas",
+            "candles": [
+              [100, 112, 97, 109],
+              [109, 111, 99, 102]
+            ],
+            "tags": [
+              [0, "Sube"],
+              [1, "Baja"]
+            ]
+          }
+        },
+        {
+          "id": "trau2l1e1",
+          "type": "candle",
+          "prompt": "Toca la vela que cerró por debajo de su apertura.",
+          "chart": {
+            "title": "Tres velas",
+            "candles": [
+              [50, 54, 49, 53],
+              [53, 55, 50.5, 51],
+              [51, 56, 50, 55]
+            ]
+          },
+          "answer": [1],
+          "find": "biggestDrop",
+          "explain": "Es la rellena: abrió en 53 y cerró en 51. Las otras dos cerraron más arriba de donde abrieron."
+        },
+        {
+          "id": "trau2l1e2",
+          "type": "mc",
+          "prompt": "Una vela abrió en 20, llegó a 24, bajó a 18 y cerró en 23. ¿Dónde está su cuerpo?",
+          "options": ["Entre 20 y 23", "Entre 18 y 24", "Entre 20 y 24", "Entre 18 y 23"],
+          "answer": 0,
+          "explain": "El cuerpo va de la apertura (20) al cierre (23). 24 y 18 son las puntas de las mechas."
+        },
+        {
+          "id": "trau2l1e3",
+          "type": "tf",
+          "statement": "Esta vela terminó más abajo de donde empezó.",
+          "answer": true,
+          "chart": {
+            "title": "Una vela",
+            "candles": [[80, 83, 70, 73]]
+          },
+          "explain": "Está rellena: abrió en la parte alta del cuerpo y cerró en la baja."
+        },
+        {
+          "id": "trau2l1i2",
+          "type": "info",
+          "title": "Qué cuentan las mechas",
+          "body": "Una **mecha larga** dice que el precio llegó hasta ahí, pero **no se quedó**.\n\n- Mecha larga **abajo**: bajó mucho y lo volvieron a comprar.\n- Mecha larga **arriba**: subió mucho y lo volvieron a vender.\n\nEs una descripción de lo que ya pasó, **no una predicción**.",
+          "chart": {
+            "title": "Mechas largas",
+            "candles": [
+              [100, 102, 88, 101],
+              [101, 113, 99, 100]
+            ],
+            "tags": [
+              [0, "Abajo", "below"],
+              [1, "Arriba"]
+            ]
+          }
+        },
+        {
+          "id": "trau2l1e4",
+          "type": "match",
+          "prompt": "Une cada parte con lo que indica.",
+          "pairs": [
+            ["Parte alta del cuerpo hueco", "Cierre"],
+            ["Parte baja del cuerpo hueco", "Apertura"],
+            ["Punta de la mecha superior", "Máximo"],
+            ["Punta de la mecha inferior", "Mínimo"]
+          ],
+          "explain": "En una vela que sube, abre abajo y cierra arriba. En una que baja, el cuerpo se lee al revés."
+        },
+        {
+          "id": "trau2l1e5",
+          "type": "candle",
+          "prompt": "¿Qué vela marcó el precio más alto de todo el gráfico?",
+          "chart": {
+            "title": "ACME · 1 h",
+            "path": [
+              [0, 30],
+              [6, 34],
+              [9, 32.5],
+              [15, 37],
+              [20, 34]
+            ],
+            "noise": 0.013,
+            "seed": 1
+          },
+          "answer": [15],
+          "find": "highest",
+          "explain": "Se mira la punta de la mecha superior, no el cuerpo."
+        },
+        {
+          "id": "trau2l1e6",
+          "type": "mc",
+          "prompt": "Una vela tiene el cuerpo muy pequeño y mechas largas a los dos lados. ¿Qué describe?",
+          "options": ["Mucho movimiento, pero cerró casi donde abrió", "Un periodo sin ninguna operación", "Una subida fuerte", "Que el precio va a subir"],
+          "answer": 0,
+          "chart": {
+            "title": "Una vela",
+            "candles": [[60, 68, 52, 60.6]]
+          },
+          "explain": "El precio viajó arriba y abajo y acabó cerca del punto de partida. No dice qué pasará después."
+        }
+      ]
+    },
+    {
+      "id": "trau2l2",
+      "title": "Temporalidad y volumen",
+      "icon": "clock",
+      "summary": [
+        "La temporalidad es lo que dura cada vela: el mismo mercado se ve distinto en 5 minutos y en 1 día.",
+        "El volumen mide cuánto se negoció en cada vela.",
+        "Las temporalidades cortas tienen más ruido."
+      ],
+      "steps": [
+        {
+          "id": "trau2l2i1",
+          "type": "info",
+          "title": "Cuánto dura una vela",
+          "body": "La **temporalidad** es el tiempo que resume cada vela: 1 minuto, 1 hora, 1 día…\n\nCuatro velas de 1 hora caben en una de 4 horas: se toma la **apertura de la primera**, el **cierre de la última** y el máximo y el mínimo de todas.\n\nEl mismo mercado puede **subir en el gráfico diario** y **bajar en el de 15 minutos**. Los dos son ciertos: miran plazos distintos."
+        },
+        {
+          "id": "trau2l2e1",
+          "type": "mc",
+          "prompt": "Cuatro velas de 1 h: abren en 10, 12, 11 y 13, y cierran en 12, 11, 13 y 15. ¿Qué apertura y cierre tiene la vela de 4 h?",
+          "options": ["Abre en 10 y cierra en 15", "Abre en 13 y cierra en 15", "Abre en 10 y cierra en 12", "Abre en 11,5 y cierra en 12,75"],
+          "answer": 0,
+          "explain": "Apertura de la primera (10) y cierre de la última (15). Los precios no se promedian."
+        },
+        {
+          "id": "trau2l2e2",
+          "type": "tf",
+          "statement": "Si el gráfico diario sube, el de 5 minutos tiene que estar subiendo también.",
+          "answer": false,
+          "explain": "Dentro de una subida de semanas hay muchas bajadas de minutos u horas."
+        },
+        {
+          "id": "trau2l2i2",
+          "type": "info",
+          "title": "El volumen",
+          "body": "Las barras de abajo son el **volumen**: cuánto se negoció en cada vela.\n\n- Movimiento con **mucho** volumen: participó mucha gente.\n- Movimiento con **poco** volumen: lo movieron pocas órdenes, y se deshace con más facilidad.\n\nEl volumen da contexto. No dice hacia dónde irá el precio.\n\nEn divisas no hay una bolsa central: el volumen que ves es solo el de tu proveedor de datos.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "seed": 5,
+            "path": [
+              [0, 40],
+              [10, 42],
+              [14, 47],
+              [24, 45.5]
+            ],
+            "noise": 0.012,
+            "volume": true,
+            "spikes": {
+              "12": 2.6,
+              "13": 2.2
+            }
+          }
+        },
+        {
+          "id": "trau2l2e3",
+          "type": "candle",
+          "prompt": "Toca la vela con más volumen.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 70],
+              [8, 73],
+              [16, 66],
+              [24, 69]
+            ],
+            "noise": 0.012,
+            "volume": true,
+            "spikes": {
+              "13": 2.8
+            },
+            "seed": 1
+          },
+          "answer": [13],
+          "find": "maxVolume",
+          "explain": "Se mira la barra más alta de abajo. Coincide con una caída: ese día negoció mucha gente."
+        },
+        {
+          "id": "trau2l2e4",
+          "type": "order",
+          "prompt": "Ordena las temporalidades de la que tiene más ruido a la que tiene menos.",
+          "items": ["1 minuto", "15 minutos", "4 horas", "1 semana"],
+          "explain": "Cuanto más corta, más pesan las órdenes sueltas y el azar."
+        },
+        {
+          "id": "trau2l2e5",
+          "type": "classify",
+          "prompt": "¿Qué temporalidad encaja con cada plazo?",
+          "categories": ["Minutos", "Días o semanas"],
+          "items": [
+            {
+              "text": "Abrir y cerrar en la misma mañana",
+              "cat": 0
+            },
+            {
+              "text": "Mantener la posición un mes",
+              "cat": 1
+            },
+            {
+              "text": "Mirar el gráfico una vez por semana",
+              "cat": 1
+            },
+            {
+              "text": "Operaciones de media hora",
+              "cat": 0
+            }
+          ],
+          "explain": "La temporalidad se elige según cuánto piensas mantener la posición, no al revés."
+        },
+        {
+          "id": "trau2l2e6",
+          "type": "mc",
+          "prompt": "El precio sube con fuerza, pero el volumen es muy bajo. ¿Qué lectura es más prudente?",
+          "options": ["Participó poca gente: es una señal débil", "Va a subir seguro", "Va a bajar seguro", "El gráfico está mal"],
+          "answer": 0,
+          "explain": "El volumen bajo resta confianza al movimiento. No asegura que se dé la vuelta."
+        }
+      ]
+    },
+    {
+      "id": "trau2l3",
+      "title": "Soportes y resistencias",
+      "icon": "ruler",
+      "summary": [
+        "Soporte: zona donde las caídas se frenaron varias veces. Resistencia: lo mismo con las subidas.",
+        "Son zonas, no líneas exactas.",
+        "Se rompen: un nivel nunca está garantizado."
+      ],
+      "steps": [
+        {
+          "id": "trau2l3i1",
+          "type": "info",
+          "title": "Zonas donde el precio se gira",
+          "body": "- **Soporte**: zona donde el precio **dejó de caer** varias veces.\n- **Resistencia**: zona donde **dejó de subir** varias veces.\n\n¿Por qué ahí? Mucha gente recuerda esos precios y pone órdenes cerca.\n\nPiensa en **zonas**, no en líneas exactas. Y ten presente que **todos los niveles acaban rompiéndose** tarde o temprano.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 112],
+              [8, 100],
+              [15, 111],
+              [23, 100.3],
+              [30, 110.4],
+              [36, 103]
+            ],
+            "noise": 0.013,
+            "seed": 7,
+            "levels": [
+              {
+                "p": 100,
+                "kind": "sup",
+                "label": "Soporte"
+              },
+              {
+                "p": 111,
+                "kind": "res",
+                "label": "Resistencia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "trau2l3e1",
+          "type": "level",
+          "prompt": "Toca el soporte: la zona donde la caída se frenó dos veces.",
+          "chart": {
+            "seed": 7,
+            "title": "BTC/USDT · 1 día",
+            "dec": 0,
+            "path": [
+              [0, 63500],
+              [7, 58000],
+              [14, 63000],
+              [22, 58150],
+              [29, 62300],
+              [34, 60200]
+            ],
+            "noise": 0.012
+          },
+          "zone": [57500, 58700],
+          "goal": "support",
+          "explain": "Los dos mínimos están cerca de 58.000. Como es una zona, vale quedarse un poco por encima o por debajo."
+        },
+        {
+          "id": "trau2l3e2",
+          "type": "level",
+          "prompt": "Ahora, la resistencia: la zona donde la subida se frenó tres veces.",
+          "chart": {
+            "seed": 7,
+            "title": "EUR/USD · 4 h",
+            "dec": 4,
+            "path": [
+              [0, 1.086],
+              [7, 1.1],
+              [14, 1.088],
+              [21, 1.0996],
+              [27, 1.0905],
+              [33, 1.0998],
+              [38, 1.093]
+            ],
+            "noise": 0.0016
+          },
+          "zone": [1.0985, 1.1012],
+          "goal": "resistance",
+          "explain": "Los tres máximos quedan pegados a 1,10. Los números redondos suelen atraer órdenes."
+        },
+        {
+          "id": "trau2l3e3",
+          "type": "tf",
+          "statement": "Cuantas más veces toca el precio un soporte, más imposible es que se rompa.",
+          "answer": false,
+          "explain": "Ningún soporte es irrompible. De hecho, cada toque consume órdenes de compra que estaban esperando ahí."
+        },
+        {
+          "id": "trau2l3i2",
+          "type": "info",
+          "title": "Cuando se rompe",
+          "body": "A veces, un soporte roto pasa a actuar como **resistencia**: quien compró ahí y quedó en pérdidas aprovecha para salir cuando el precio vuelve.\n\nTambién hay **rupturas falsas**: el precio cruza el nivel, parece que se va y vuelve a entrar. Son muy frecuentes.",
+          "chart": {
+            "title": "ACME · 4 h",
+            "seed": 11,
+            "path": [
+              [0, 88],
+              [6, 80],
+              [12, 86],
+              [18, 80.2],
+              [23, 85],
+              [29, 74],
+              [34, 79.8],
+              [40, 71]
+            ],
+            "noise": 0.012,
+            "levels": [
+              {
+                "p": 80,
+                "kind": "res",
+                "label": "Antes soporte, ahora resistencia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "trau2l3e4",
+          "type": "mc",
+          "prompt": "¿Qué es una ruptura falsa?",
+          "options": ["El precio cruza un nivel y enseguida vuelve", "Un error de la plataforma", "Una ruptura con mucho volumen", "Una línea mal dibujada"],
+          "answer": 0,
+          "explain": "Parece que el nivel cede, pero el movimiento no continúa. Por eso la gestión del riesgo importa más que acertar con la línea."
+        },
+        {
+          "id": "trau2l3e5",
+          "type": "level",
+          "prompt": "El precio subió, frenó y volvió a caer hasta el mismo suelo. Marca el soporte.",
+          "chart": {
+            "seed": 7,
+            "title": "ACME · 1 h",
+            "path": [
+              [0, 24.5],
+              [6, 22],
+              [12, 25.8],
+              [19, 22.1],
+              [25, 24.6],
+              [31, 22.05],
+              [36, 23.4]
+            ],
+            "noise": 0.014
+          },
+          "zone": [21.75, 22.4],
+          "goal": "support",
+          "explain": "Tres mínimos alrededor de 22."
+        },
+        {
+          "id": "trau2l3e6",
+          "type": "mc",
+          "prompt": "Dos personas dibujan el soporte del mismo gráfico con 0,5 % de diferencia. ¿Quién tiene razón?",
+          "options": ["Las dos pueden tenerla: es una zona", "Solo quien usó las mechas", "Solo quien usó los cierres", "Ninguna: los soportes no existen"],
+          "answer": 0,
+          "explain": "No hay un método oficial. Importa más la zona general que el céntimo exacto."
+        }
+      ]
+    },
+    {
+      "id": "trau2l4",
+      "title": "Tendencias",
+      "icon": "trend",
+      "summary": [
+        "Alcista: máximos y mínimos cada vez más altos. Bajista: cada vez más bajos.",
+        "Una línea de tendencia alcista une mínimos; una bajista une máximos.",
+        "Si no hay ni una cosa ni la otra, es un rango."
+      ],
+      "steps": [
+        {
+          "id": "trau2l4i1",
+          "type": "info",
+          "title": "Escalones",
+          "body": "- **Tendencia alcista**: cada máximo y cada mínimo quedan **más altos** que los anteriores.\n- **Tendencia bajista**: cada vez **más bajos**.\n- **Rango** o lateral: el precio va y viene entre un soporte y una resistencia.\n\nLa **línea de tendencia** alcista se dibuja uniendo los **mínimos**; la bajista, uniendo los **máximos**.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 50],
+              [8, 58],
+              [13, 54],
+              [21, 64],
+              [26, 59.5],
+              [34, 70],
+              [38, 66.5]
+            ],
+            "noise": 0.013,
+            "seed": 7,
+            "trends": [[13, 54, 38, 65.4]],
+            "tags": [
+              [13, "1", "below"],
+              [26, "2", "below"]
+            ]
+          }
+        },
+        {
+          "id": "trau2l4e1",
+          "type": "mc",
+          "prompt": "¿Qué muestra este gráfico?",
+          "options": ["Una tendencia bajista", "Una tendencia alcista", "Un rango lateral", "No se puede saber sin indicadores"],
+          "answer": 0,
+          "chart": {
+            "title": "BTC/USDT · 4 h",
+            "dec": 0,
+            "path": [
+              [0, 66000],
+              [7, 61500],
+              [12, 64000],
+              [20, 58500],
+              [25, 61200],
+              [33, 55500],
+              [37, 57800]
+            ],
+            "noise": 0.011,
+            "seed": 7
+          },
+          "explain": "Cada máximo y cada mínimo es más bajo que el anterior."
+        },
+        {
+          "id": "trau2l4e2",
+          "type": "mc",
+          "prompt": "¿Y este?",
+          "options": ["Un rango lateral", "Una tendencia alcista", "Una tendencia bajista", "Una ruptura"],
+          "answer": 0,
+          "chart": {
+            "title": "EUR/USD · 4 h",
+            "dec": 4,
+            "path": [
+              [0, 1.086],
+              [7, 1.1],
+              [14, 1.088],
+              [21, 1.0996],
+              [27, 1.0905],
+              [33, 1.0998],
+              [38, 1.093]
+            ],
+            "noise": 0.0016,
+            "seed": 12
+          },
+          "explain": "Los máximos y los mínimos se repiten a alturas parecidas: no avanza en ninguna dirección."
+        },
+        {
+          "id": "trau2l4e3",
+          "type": "fill",
+          "prompt": "Una línea de tendencia alcista se dibuja uniendo los ___.",
+          "options": ["mínimos", "máximos", "cierres", "volúmenes"],
+          "answer": "mínimos",
+          "explain": "La línea queda por debajo del precio, como un suelo inclinado."
+        },
+        {
+          "id": "trau2l4i2",
+          "type": "info",
+          "title": "Con cuidado",
+          "body": "Con **dos puntos** siempre se puede dibujar una línea. Un **tercer toque** la hace más creíble.\n\nY hay una trampa: es muy fácil ver tendencias **donde solo hay azar**. Si lanzas una moneda cien veces y dibujas el resultado, también aparecen «tendencias».\n\nUna línea rota no obliga a nada: avisa de que el ritmo cambió."
+        },
+        {
+          "id": "trau2l4e4",
+          "type": "tf",
+          "statement": "En un gráfico generado al azar pueden aparecer tendencias y soportes que parecen reales.",
+          "answer": true,
+          "explain": "El cerebro busca patrones aunque no los haya. Los gráficos de este curso son simulados y los reconoces igual."
+        },
+        {
+          "id": "trau2l4e5",
+          "type": "candle",
+          "prompt": "Toca la vela del mínimo más bajo de esta tendencia bajista.",
+          "chart": {
+            "title": "BTC/USDT · 4 h",
+            "dec": 0,
+            "path": [
+              [0, 66000],
+              [6, 62000],
+              [10, 64000],
+              [18, 57000],
+              [23, 59500]
+            ],
+            "noise": 0.011,
+            "seed": 1
+          },
+          "answer": [18],
+          "find": "lowest",
+          "explain": "Es la mecha que llega más abajo. Desde ahí el precio rebotó, pero el último máximo sigue siendo más bajo que el anterior."
+        },
+        {
+          "id": "trau2l4e6",
+          "type": "classify",
+          "prompt": "¿Qué describe cada frase?",
+          "categories": ["Alcista", "Bajista", "Rango"],
+          "items": [
+            {
+              "text": "Máximos: 10, 12, 14. Mínimos: 8, 9, 11",
+              "cat": 0
+            },
+            {
+              "text": "Máximos: 30, 28, 25. Mínimos: 26, 23, 20",
+              "cat": 1
+            },
+            {
+              "text": "Máximos: 50, 50, 51. Mínimos: 45, 46, 45",
+              "cat": 2
+            },
+            {
+              "text": "Máximos: 5, 7, 8. Mínimos: 4, 5, 6",
+              "cat": 0
+            }
+          ],
+          "explain": "Se comparan máximos con máximos y mínimos con mínimos."
+        }
+      ]
+    },
+    {
+      "id": "trau2l5",
+      "title": "Desafío: lee el gráfico",
+      "icon": "trophy",
+      "summary": ["Primero la tendencia, luego los niveles y al final el volumen.", "Describe lo que ves antes de opinar sobre lo que vendrá."],
+      "steps": [
+        {
+          "id": "trau2l5e1",
+          "type": "order",
+          "prompt": "Un orden sensato para mirar un gráfico por primera vez:",
+          "items": [
+            "Comprobar qué mercado es y la temporalidad",
+            "Ver si hay tendencia o rango",
+            "Marcar soportes y resistencias",
+            "Decidir si hay algo que hacer"
+          ],
+          "explain": "De lo general a lo concreto. Muchas veces la respuesta al último punto es «nada»."
+        },
+        {
+          "id": "trau2l5e2",
+          "type": "level",
+          "prompt": "Marca la resistencia de este rango.",
+          "chart": {
+            "seed": 7,
+            "title": "ETH/USDT · 4 h",
+            "dec": 0,
+            "path": [
+              [0, 2420],
+              [6, 2300],
+              [13, 2500],
+              [20, 2310],
+              [28, 2495],
+              [34, 2380]
+            ],
+            "noise": 0.011
+          },
+          "zone": [2478, 2522],
+          "goal": "resistance",
+          "explain": "Los dos máximos están cerca de 2500."
+        },
+        {
+          "id": "trau2l5e3",
+          "type": "mc",
+          "prompt": "¿Qué puedes afirmar mirando solo este gráfico?",
+          "options": [
+            "Que hasta ahora hizo máximos y mínimos más altos",
+            "Que mañana subirá",
+            "Que es buen momento para comprar",
+            "Que la empresa gana dinero"
+          ],
+          "answer": 0,
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 50],
+              [8, 58],
+              [13, 54],
+              [21, 64],
+              [26, 59.5],
+              [34, 70],
+              [38, 66.5]
+            ],
+            "noise": 0.013,
+            "seed": 21
+          },
+          "explain": "El gráfico describe el pasado. Lo demás son suposiciones o datos que no están ahí."
+        },
+        {
+          "id": "trau2l5e4",
+          "type": "candle",
+          "prompt": "Toca la vela con la mayor caída entre apertura y cierre.",
+          "chart": {
+            "title": "ACME · 1 día",
+            "path": [
+              [0, 90],
+              [9, 95],
+              [12, 86],
+              [20, 89]
+            ],
+            "noise": 0.01,
+            "seed": 1
+          },
+          "answer": [11],
+          "find": "biggestDrop",
+          "explain": "Es la rellena con el cuerpo más largo. Las mechas no cuentan."
+        },
+        {
+          "id": "trau2l5e5",
+          "type": "tf",
+          "statement": "En una vela hueca, el cierre está por encima de la apertura.",
+          "answer": true,
+          "explain": "Hueca = sube: abrió abajo y cerró arriba."
+        },
+        {
+          "id": "trau2l5e6",
+          "type": "mc",
+          "prompt": "El precio rompe la resistencia y al día siguiente vuelve a estar por debajo. ¿Cómo se llama?",
+          "options": ["Ruptura falsa", "Deslizamiento", "Spread", "Vela doji"],
+          "answer": 0,
+          "explain": "Es una de las razones por las que nunca se opera sin un stop."
+        },
+        {
+          "id": "trau2l5e7",
+          "type": "match",
+          "prompt": "Une cada término con su definición.",
+          "pairs": [
+            ["Soporte", "Zona donde se frenan las caídas"],
+            ["Resistencia", "Zona donde se frenan las subidas"],
+            ["Volumen", "Cuánto se negoció"],
+            ["Temporalidad", "Cuánto dura cada vela"]
+          ],
+          "explain": "Con estos cuatro términos ya puedes describir casi cualquier gráfico."
+        }
+      ]
+    }
+  ]
+}

@@ -59,6 +59,12 @@ export function checkAnswer(ex, response) {
       const diff = { w: 1, b: -1, '=': 0 }[response.side] * response.by;
       return diff === ex.answer || (diff === 0 && ex.answer === 0);
     }
+    case 'candle':
+      return ex.answer.includes(response.i);
+    case 'level':
+      return response.p >= ex.zone[0] && response.p <= ex.zone[1];
+    case 'calc':
+      return response.values.some((v) => Math.abs(v - ex.answer) <= (ex.tol ?? 0) + 1e-9);
     default:
       return false;
   }

@@ -42,6 +42,7 @@ export function buildCourseIndex(contentDir) {
         title: pick(c.title, locale, def),
         tagline: pick(c.tagline, locale, def),
         practice: c.practice,
+        notice: c.notice && pick(c.notice, locale, def),
         // Idioma real del título del curso (para el atributo lang).
         lang: typeof c.title === 'object' && c.title[locale] ? locale : def,
         units: c.units.map((u) => u.id),

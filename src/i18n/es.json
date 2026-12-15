@@ -256,7 +256,10 @@
     "line": "Encuentra la jugada",
     "status": "¿Jaque, mate o ahogado?",
     "material": "Cuenta el material",
-    "plan": "Elige el plan"
+    "plan": "Elige el plan",
+    "candle": "Encuentra la vela",
+    "level": "Marca el precio",
+    "calc": "Calcula"
   },
   "ex": {
     "options": "Opciones",

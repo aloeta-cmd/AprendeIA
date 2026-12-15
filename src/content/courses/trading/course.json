@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/course.schema.json",
+  "id": "trading",
+  "idPrefix": "tra",
+  "hue": 190,
+  "icon": "candles",
+  "title": { "es": "Trading y gráficos", "en": "Trading and charts" },
+  "tagline": {
+    "es": "Velas, indicadores, riesgo y TradingView, siempre en simulado",
+    "en": "Candles, indicators, risk and TradingView, always in simulation"
+  },
+  "notice": {
+    "es": "No es asesoría financiera. La mayoría de los traders minoristas pierde dinero. Practica en simulado.",
+    "en": "Not financial advice. Most retail traders lose money. Practise in simulation."
+  },
+  "units": [
+    { "id": "trau1", "hue": 190 },
+    { "id": "trau2", "hue": 212 },
+    { "id": "trau3", "hue": 262 },
+    { "id": "trau4", "hue": 32 },
+    { "id": "trau5", "hue": 340 },
+    { "id": "trau6", "hue": 168 }
+  ]
+}

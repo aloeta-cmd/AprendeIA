@@ -6,6 +6,7 @@ import { checkAnswer } from '../src/lib/checker.js';
 import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
 import { gdStep, initNet, loss, step } from '../src/lib/nn.js';
 import { FIGURE_NAMES } from '../src/components/Figures.jsx';
+import { TRADING_SIMS } from '../src/trading/solve.js';
 import { KERNELS } from '../src/lib/vision.js';
 
 // Lecciones completas de todos los idiomas (las traducciones se validan igual que el original).
@@ -202,7 +203,14 @@ describe('contenido', () => {
           ),
         ).toBe(true);
         break;
+      // Los gráficos y las cuentas de trading se comprueban en tests/trading.test.js
+      case 'candle':
+      case 'level':
+      case 'calc':
+        expect(s.prompt).toBeTruthy();
+        break;
       case 'sim': {
+        if (TRADING_SIMS.includes(s.sim)) break;
         if (s.sim === 'attention') {
           for (const r of s.weights) expect(r.reduce((a, b) => a + b)).toBeCloseTo(1, 2);
           expect(s.weights).toHaveLength(s.tokens.length);

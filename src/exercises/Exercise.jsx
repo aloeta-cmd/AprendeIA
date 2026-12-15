@@ -14,8 +14,9 @@ import { GradientSim } from '../sims/Gradient.jsx';
 import { TokenizerSim } from '../sims/Tokenizer.jsx';
 import { AttentionSim } from '../sims/Attention.jsx';
 import { t } from '../i18n/index.js';
-import { CHESS_TYPES, GRADED_TYPES } from '../content/types.js';
+import { CHESS_TYPES, GRADED_TYPES, TRADING_TYPES } from '../content/types.js';
 import { Chess } from '../chess/lazy.jsx';
+import { Trading } from '../trading/lazy.jsx';
 import { TopPSim } from '../sims/TopP.jsx';
 import { Spot } from './Spot.jsx';
 import { OverfitSim } from '../sims/Overfit.jsx';
@@ -51,6 +52,9 @@ const SIMS = {
   apicost: ApiCostSim,
   compound: CompoundSim,
   baserate: BaseRateSim,
+  losses: Trading,
+  leverage: Trading,
+  smooth: Trading,
 };
 /** Simulaciones registradas (deben coincidir con el esquema de contenido). */
 export const SIM_NAMES = Object.keys(SIMS);
@@ -79,9 +83,13 @@ export function isComplete(ex, v) {
     case 'dests':
       return !!v?.squares.length;
     case 'status':
+    case 'candle':
+    case 'level':
       return !!v;
     case 'material':
       return !!v && (v.side === '=' || v.by > 0);
+    case 'calc':
+      return !!v?.values.length;
     default:
       return false;
   }
@@ -90,6 +98,14 @@ export function isComplete(ex, v) {
 export function Exercise(props) {
   const { ex } = props;
   if (CHESS_TYPES.includes(ex.type)) return <Chess {...props} />;
+  if (TRADING_TYPES.includes(ex.type)) return <Trading {...props} />;
+  if (ex.chart && ex.type !== 'sim')
+    return (
+      <>
+        <Trading part="Figure" chart={ex.chart} />
+        <Exercise {...props} ex={{ ...ex, chart: undefined }} />
+      </>
+    );
   // Preguntas normales con un tablero que mirar.
   if (ex.board)
     return (

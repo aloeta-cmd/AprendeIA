@@ -33,6 +33,10 @@
     "tagline": {
       "$ref": "#/$defs/localized"
     },
+    "notice": {
+      "$ref": "#/$defs/localized",
+      "description": "Aviso importante que se ve siempre en el camino del curso"
+    },
     "practice": {
       "type": "array",
       "items": { "enum": ["jugar", "puzzles"] },

@@ -102,6 +102,19 @@ node scripts/verify-chess.mjs analizar cache.jsonl 4   # reanudable; solo analiz
 node scripts/verify-chess.mjs informe cache.jsonl      # añade --retirar para quitar los puzzles dudosos
 ```
 
+## Cursos con gráficos de velas
+
+`info`, `mc`, `tf` y `calc` pueden llevar un gráfico en `chart`. Los datos son siempre sintéticos: `path` (puntos por los que pasa el precio) y `seed` dan siempre las mismas velas, y en cada giro la mecha toca el precio exacto. También admite `candles` a mano, medias (`ma`), Bollinger (`bb`), paneles de RSI y MACD (`panes`), volumen, niveles, líneas de tendencia y etiquetas. Ver `src/trading/market.js`.
+
+- **`candle`** — tocar una vela. `find` es una definición de `src/trading/patterns.js`; las pruebas exigen que `answer` sea exactamente lo que encuentra.
+- **`level`** — poner una línea de precio dentro de `zone`. Con `trade` muestra el riesgo y el ratio.
+- **`calc`** — escribir un número. `formula` y `args` lo recalculan en las pruebas (`CALC` en `src/trading/indicators.js`).
+- Simulaciones **`losses`**, **`leverage`** y **`smooth`**.
+
+Un curso puede llevar `notice` en su `course.json`: un aviso que se ve siempre en su camino. Las fuentes de las cifras del curso de trading están en [fuentes-trading.md](fuentes-trading.md).
+
+`TRADING=todo node e2e/smoke.mjs` juega las 30 lecciones; con `CAPTURAS=<carpeta>` guarda una imagen de cada paso.
+
 ## Rigor del contenido
 
 Antes de publicar, revisa:
