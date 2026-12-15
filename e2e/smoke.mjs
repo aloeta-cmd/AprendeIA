@@ -382,9 +382,11 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
   check(true, 'lección de táctica completa');
 
   // Serie de puzzles: se falla el primero a propósito y debe quedar en el repaso.
+  // Se recarga antes: el tablero llega por la red en ese mismo ejercicio, como en una primera visita.
   await ev(`location.hash = '/puzzles'`);
   await waitFor(`document.querySelectorAll('.pz-card').length >= 10`);
   await ev(`location.hash = '/puzzles/mate1'`);
+  await send('Page.reload');
   await waitFor(`document.querySelector('.cb.can-move')`);
   const hearts = await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1')).hearts.hearts`);
   const wrong = await ev(`(async () => {

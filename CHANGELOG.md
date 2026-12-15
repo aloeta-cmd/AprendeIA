@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.3.1] — 2026-12-15
+
+### Corregido
+
+- Ajedrez: si el primer ejercicio abierto era «Encuentra la jugada», el tablero se reiniciaba al corregir y, si la jugada era mala, la pantalla quedaba bloqueada.
+
 ## [1.3.0] — 2026-12-15 · Curso de ajedrez
 
 ### Añadido
