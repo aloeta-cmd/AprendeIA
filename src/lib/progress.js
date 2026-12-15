@@ -1,6 +1,6 @@
 // Estado del progreso y sus transiciones (puras). La persistencia vive en store.js.
 import { DAY_MS, recordAnswer } from './srs.js';
-import { bumpStreak, dayKey, gainHeart, loseHeart, MAX_HEARTS, regenHearts, sessionXp } from './scoring.js';
+import { bumpStreak, dayKey, daysBetween, gainHeart, loseHeart, MAX_HEARTS, regenHearts, sessionXp } from './scoring.js';
 import { newlyUnlocked } from './achievements.js';
 
 // v1: un solo curso. v2: varios cursos (curso activo, nivel por curso, logro de curso por curso), recordatorios.
@@ -66,6 +66,24 @@ export function migrate(raw, now = Date.now()) {
 }
 
 export const xpToday = (s, now) => s.xpByDay[dayKey(now)] ?? 0;
+
+/**
+ * `n` días seguidos que acaban `ahead` días después de hoy, a mediodía local.
+ * Cuenta días de calendario: restar 24 h repite o salta un día cuando cambia la hora.
+ */
+export function calendarDays(now, n, ahead = 0) {
+  const d = new Date(now);
+  return Array.from({ length: n }, (_, i) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + ahead - (n - 1 - i), 12).getTime());
+}
+
+/** ¿Se practicó ese día? Un repaso sin aciertos da 0 XP pero cuenta para la racha, así que también se mira la racha. */
+export function wasActive(s, key) {
+  if ((s.xpByDay[key] ?? 0) > 0) return true;
+  const { lastDay, count } = s.streak;
+  if (!lastDay) return false;
+  const ago = daysBetween(key, lastDay);
+  return ago >= 0 && ago < count;
+}
 
 /**
  * Registra una respuesta corregida (primer intento) en el repaso espaciado y las estadísticas.

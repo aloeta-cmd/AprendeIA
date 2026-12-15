@@ -1,6 +1,7 @@
 // Perfil: nivel, racha, meta diaria, dominio por unidad, logros, ajustes (sonido, idioma) y versión.
 import { getCourse, gradedIdsOfUnit, unitsOf } from '../content/index.js';
 import { achievementsFor, achDesc, achTitle } from '../lib/achievements.js';
+import { calendarDays, wasActive } from '../lib/progress.js';
 import { currentStreak, DAILY_GOALS, dayKey, playerLevel } from '../lib/scoring.js';
 import { masteryLevel, masteryOf } from '../lib/srs.js';
 import { resetProgress, setState } from '../lib/store.js';
@@ -20,10 +21,7 @@ export function Profile({ state, now }) {
   const lvl = playerLevel(state.xp);
   const streak = currentStreak(state.streak, dayKey(now));
   const dow = t('profile.dow').split('|');
-  const week = Array.from({ length: 7 }, (_, i) => {
-    const ts = now - (6 - i) * 86400000;
-    return { label: dow[new Date(ts).getDay()], on: (state.xpByDay[dayKey(ts)] ?? 0) > 0 };
-  });
+  const week = calendarDays(now, 7).map((ts) => ({ label: dow[new Date(ts).getDay()], on: wasActive(state, dayKey(ts)) }));
   const [theme, setTheme] = useState(getThemePref);
   const changeTheme = (th) => {
     setThemePref(th);

@@ -1,18 +1,15 @@
 // Estadísticas: XP de los últimos 14 días, calendario de racha y totales.
 import { useState } from 'preact/hooks';
 import { allLessons } from '../content/index.js';
+import { calendarDays, wasActive } from '../lib/progress.js';
 import { currentStreak, dayKey } from '../lib/scoring.js';
 import { Icon } from '../components/Icon.jsx';
 import { fmtPct, lang, t } from '../i18n/index.js';
 
-const DAY = 86400000;
 const fmtDay = (ts) => new Date(ts).toLocaleDateString(lang, { weekday: 'short', day: 'numeric' });
 
 function XpChart({ state, now }) {
-  const days = Array.from({ length: 14 }, (_, i) => {
-    const ts = now - (13 - i) * DAY;
-    return { t: ts, xp: state.xpByDay[dayKey(ts)] ?? 0 };
-  });
+  const days = calendarDays(now, 14).map((ts) => ({ t: ts, xp: state.xpByDay[dayKey(ts)] ?? 0 }));
   const [hover, setHover] = useState(null);
   const max = Math.max(state.dailyGoal, ...days.map((d) => d.xp));
   const W = 320,
@@ -90,12 +87,11 @@ function StreakCalendar({ state, now }) {
   // 5 semanas que terminan en la semana actual (lunes a domingo).
   const today = new Date(now);
   const mondayOffset = (today.getDay() + 6) % 7;
-  const start = now - (mondayOffset + 28) * DAY;
-  const cells = Array.from({ length: 35 }, (_, i) => {
-    const ts = start + i * DAY;
-    return { t: ts, xp: ts > now ? null : (state.xpByDay[dayKey(ts)] ?? 0) };
+  const cells = calendarDays(now, 35, 6 - mondayOffset).map((ts) => {
+    const key = dayKey(ts);
+    return { t: ts, xp: key > dayKey(now) ? null : (state.xpByDay[key] ?? 0), active: wasActive(state, key) };
   });
-  const level = (xp) => (xp === null ? 'future' : xp === 0 ? 'l0' : xp < state.dailyGoal ? 'l1' : xp < state.dailyGoal * 2 ? 'l2' : 'l3');
+  const level = ({ xp, active }) => (xp === null ? 'future' : !active ? 'l0' : xp < state.dailyGoal ? 'l1' : xp < state.dailyGoal * 2 ? 'l2' : 'l3');
   return (
     <section class="card" aria-labelledby="h-cal">
       <h2 id="h-cal" class="row">
@@ -112,7 +108,7 @@ function StreakCalendar({ state, now }) {
           ))}
         {cells.map((c) => (
           <span
-            class={`cal-c ${level(c.xp)} ${dayKey(c.t) === dayKey(now) ? 'today' : ''}`}
+            class={`cal-c ${level(c)} ${dayKey(c.t) === dayKey(now) ? 'today' : ''}`}
             role="img"
             title={c.xp === null ? '' : `${fmtDay(c.t)}: ${c.xp} XP`}
             aria-label={c.xp === null ? t('stats.future') : `${fmtDay(c.t)}: ${c.xp} XP`}

@@ -3,12 +3,11 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { nextLessonId } from '../content/index.js';
 import { currentStreak, dayKey, regenHearts } from '../lib/scoring.js';
+import { calendarDays, wasActive } from '../lib/progress.js';
 import { STREAK_POSE, streakMoment } from '../lib/poses.js';
 import { t } from '../i18n/index.js';
 import { Icon } from '../components/Icon.jsx';
 import { Mascot } from '../components/Mascot.jsx';
-
-const DAY = 86400000;
 
 export function Streak({ state, now }) {
   const moment = streakMoment(state.streak, now);
@@ -23,10 +22,7 @@ export function Streak({ state, now }) {
 
   // Últimos 7 días, con hoy al final: la racha se ve seguida también a principios de semana.
   const dow = t('profile.dow').split('|');
-  const week = Array.from({ length: 7 }, (_, i) => {
-    const ts = now - (6 - i) * DAY;
-    return { label: dow[new Date(ts).getDay()], on: (state.xpByDay[dayKey(ts)] ?? 0) > 0, today: i === 6 };
-  });
+  const week = calendarDays(now, 7).map((ts, i) => ({ label: dow[new Date(ts).getDay()], on: wasActive(state, dayKey(ts)), today: i === 6 }));
 
   return (
     <main class={`streak-screen ${moment}`} id="contenido" tabIndex={-1}>

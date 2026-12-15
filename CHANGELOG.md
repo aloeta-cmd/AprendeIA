@@ -17,6 +17,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 ### Corregido
 
 - En la pantalla de racha en pausa, las «Zzz» ya no tapan el texto del globo.
+- La semana y el calendario marcan también los días en que solo hubo un repaso sin aciertos: contaban para la racha pero salían vacíos.
+- Esos días y la gráfica de XP ya no repiten ni saltan un día cuando cambia la hora.
 
 ## [1.4.0] — 2026-12-15 · Entrena con el motor
 

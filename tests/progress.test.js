@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyAnswer, finishSession, initialState, migrate } from '../src/lib/progress.js';
-import { MAX_HEARTS } from '../src/lib/scoring.js';
+import { calendarDays, wasActive, applyAnswer, finishSession, initialState, migrate } from '../src/lib/progress.js';
+import { dayKey, MAX_HEARTS } from '../src/lib/scoring.js';
 
 const now = new Date(2026, 5, 10, 12).getTime();
 
@@ -31,6 +31,41 @@ describe('progreso', () => {
   it('migrate completa estados antiguos o corruptos', () => {
     expect(migrate(null).xp).toBe(0);
     expect(migrate({ xp: 50, stats: { reviews: 2 } }).stats).toMatchObject({ reviews: 2, simsSolved: 0 });
+  });
+});
+
+describe('días con práctica', () => {
+  const keys = (ts, n, ahead) => calendarDays(ts, n, ahead).map(dayKey);
+  const on = (s, ts) => calendarDays(ts, 7).map((d) => wasActive(s, dayKey(d)));
+  const at = (day) => new Date(2026, 5, day, 12).getTime();
+
+  it('seis días seguidos marcan seis días, también si un repaso no dio XP', () => {
+    let s = initialState(at(5));
+    for (let d = 5; d <= 10; d++) {
+      const r = d === 7 ? { review: true, firstTryCorrect: 0, graded: 2, mistakes: 2 } : { firstTryCorrect: 3, graded: 3, mistakes: 0 };
+      s = finishSession(s, r, at(d)).state;
+    }
+    expect(s.xpByDay['2026-06-07']).toBe(0);
+    expect(s.streak.count).toBe(6);
+    expect(on(s, at(10))).toEqual([false, true, true, true, true, true, true]);
+    // En pausa, hoy queda sin marcar; con la racha cortada se siguen viendo los días que sí se practicó.
+    expect(on(s, at(11))).toEqual([true, true, true, true, true, true, false]);
+    expect(on(s, at(13))).toEqual([true, true, true, true, false, false, false]);
+  });
+  it('los días son de calendario aunque cambie la hora', () => {
+    const tz = process.env.TZ;
+    process.env.TZ = 'Europe/Madrid';
+    try {
+      // 25 de octubre de 2026: día de 25 h. 29 de marzo: de 23 h.
+      expect(keys(new Date(2026, 9, 25, 23, 30).getTime(), 3)).toEqual(['2026-10-23', '2026-10-24', '2026-10-25']);
+      expect(keys(new Date(2026, 2, 30, 0, 30).getTime(), 3)).toEqual(['2026-03-28', '2026-03-29', '2026-03-30']);
+    } finally {
+      if (tz === undefined) delete process.env.TZ;
+      else process.env.TZ = tz;
+    }
+  });
+  it('puede acabar después de hoy (calendario por semanas)', () => {
+    expect(keys(at(10), 4, 2)).toEqual(['2026-06-09', '2026-06-10', '2026-06-11', '2026-06-12']);
   });
 });
 
