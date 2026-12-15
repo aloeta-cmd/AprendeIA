@@ -1,0 +1,427 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "ajeu1",
+  "title": "Piezas y reglas",
+  "subtitle": "Cómo se mueve todo y cuándo termina",
+  "badge": "Primeros pasos",
+  "lessons": [
+    {
+      "id": "ajeu1l1",
+      "title": "El tablero y las piezas largas",
+      "icon": "rook",
+      "summary": [
+        "La casilla de la esquina derecha de cada jugador es clara, y cada dama empieza en su color.",
+        "La torre va en línea recta; el alfil, en diagonal; la dama, de las dos formas.",
+        "Ninguna de las tres salta: se detienen ante otra pieza y pueden capturar a la primera rival que encuentren."
+      ],
+      "steps": [
+        {
+          "id": "ajeu1l1i1",
+          "type": "info",
+          "title": "El campo de juego",
+          "body": "Cada casilla tiene nombre: una **letra** para la columna (a–h) y un **número** para la fila (1–8).\n\nAl colocar el tablero, la esquina derecha de cada jugador es **clara**. La dama empieza en la casilla de su color: la blanca en clara, la negra en oscura.",
+          "board": {
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "marks": ["d1", "d8"]
+          }
+        },
+        {
+          "id": "ajeu1l1e1",
+          "type": "mc",
+          "prompt": "¿En qué casilla empieza la dama blanca?",
+          "options": ["d1", "e1", "d8", "c1"],
+          "answer": 0,
+          "explain": "La dama blanca empieza en d1, una casilla clara. El rey va a su lado, en e1."
+        },
+        {
+          "id": "ajeu1l1i2",
+          "type": "info",
+          "title": "La torre",
+          "body": "La torre se mueve en **línea recta**, en horizontal o vertical, todas las casillas que quiera.\n\nNo puede saltar. Si encuentra una pieza propia, se detiene antes; si encuentra una rival, puede **capturarla** y se queda en su lugar.",
+          "board": {
+            "fen": "8/3p4/8/8/1P1R4/8/3N4/8 w - - 0 1",
+            "arrows": [
+              ["d4", "d7"],
+              ["d4", "c4"],
+              ["d4", "h4"],
+              ["d4", "d3"]
+            ]
+          }
+        },
+        {
+          "id": "ajeu1l1e2",
+          "type": "dests",
+          "prompt": "Marca todas las casillas a las que puede ir la torre.",
+          "fen": "8/8/3p4/8/2PR1P2/8/3P4/8 w - - 0 1",
+          "piece": "d4",
+          "answer": ["d3", "d5", "d6", "e4"],
+          "explain": "Sube hasta d6, donde puede capturar el peón. A los lados y abajo la frenan sus propios peones: solo llega a e4 y d3."
+        },
+        {
+          "id": "ajeu1l1i3",
+          "type": "info",
+          "title": "El alfil y la dama",
+          "body": "El **alfil** se mueve en diagonal, así que nunca cambia de color de casilla. Por eso cada jugador tiene uno de casillas claras y otro de oscuras.\n\nLa **dama** combina torre y alfil: es la pieza más fuerte.",
+          "board": {
+            "fen": "8/8/8/8/3B4/8/8/8 w - - 0 1",
+            "arrows": [
+              ["d4", "h8"],
+              ["d4", "a7"],
+              ["d4", "a1"],
+              ["d4", "g1"]
+            ]
+          }
+        },
+        {
+          "id": "ajeu1l1e3",
+          "type": "dests",
+          "prompt": "¿A dónde puede ir el alfil?",
+          "fen": "8/6p1/3P4/4B3/8/2P3P1/8/8 w - - 0 1",
+          "piece": "e5",
+          "answer": ["d4", "f4", "f6", "g7"],
+          "explain": "Arriba a la derecha llega a f6 y captura en g7. Las otras diagonales las cortan sus peones: solo le quedan d4 y f4."
+        },
+        {
+          "id": "ajeu1l1e4",
+          "type": "tf",
+          "statement": "Un alfil que empieza en casilla clara puede llegar a una casilla oscura si juega suficientes veces.",
+          "answer": false,
+          "explain": "En diagonal siempre se pasa de una casilla a otra del mismo color. Un alfil vive toda la partida en un solo color."
+        },
+        {
+          "id": "ajeu1l1e5",
+          "type": "dests",
+          "prompt": "Marca todos los destinos de la dama.",
+          "fen": "8/8/8/2P1p3/2PQ4/2PPP3/8/8 w - - 0 1",
+          "piece": "d4",
+          "answer": ["d5", "d6", "d7", "d8", "e4", "e5", "f4", "g4", "h4"],
+          "explain": "Cuatro casillas hacia arriba (d5 a d8), cuatro hacia la derecha (e4 a h4) y la captura en e5. Sus propios peones tapan el resto."
+        }
+      ]
+    },
+    {
+      "id": "ajeu1l2",
+      "title": "Caballo, rey y peón",
+      "icon": "knight",
+      "summary": [
+        "El caballo se mueve en «L» y es el único que salta por encima de otras piezas.",
+        "El rey avanza de una en una y nunca puede quedar en una casilla atacada.",
+        "El peón avanza recto, pero captura en diagonal."
+      ],
+      "steps": [
+        {
+          "id": "ajeu1l2i1",
+          "type": "info",
+          "title": "El caballo salta",
+          "body": "Se mueve en forma de **L**: dos casillas en una dirección y una hacia el lado.\n\nEs la única pieza que **salta**: no importa lo que haya en medio, solo si la casilla de llegada está libre o tiene una pieza rival.",
+          "board": {
+            "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+            "marks": ["b3", "b5", "c2", "c6", "e2", "e6", "f3", "f5"]
+          }
+        },
+        {
+          "id": "ajeu1l2e1",
+          "type": "dests",
+          "prompt": "¿A dónde puede saltar este caballo?",
+          "fen": "8/8/2p5/3pp3/3N4/5P2/4P3/8 w - - 0 1",
+          "piece": "d4",
+          "answer": ["b3", "b5", "c2", "c6", "e6", "f5"],
+          "explain": "De sus ocho saltos, e2 y f3 están ocupados por peones propios. Los peones de d5 y e5 no le estorban: los salta. En c6 puede capturar."
+        },
+        {
+          "id": "ajeu1l2e2",
+          "type": "tf",
+          "statement": "El caballo puede saltar por encima de una pieza rival sin capturarla.",
+          "answer": true,
+          "explain": "Solo captura lo que haya en la casilla donde cae. Lo que salta por el camino se queda igual."
+        },
+        {
+          "id": "ajeu1l2i2",
+          "type": "info",
+          "title": "El rey",
+          "body": "Se mueve **una casilla** en cualquier dirección. Es la pieza más importante: si lo atrapan, pierdes.\n\nPor eso tiene un límite especial: **no puede ir a una casilla atacada** por el rival.",
+          "board": {
+            "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+            "marks": ["c3", "c4", "c5", "d3", "d5", "e3", "e4", "e5"]
+          }
+        },
+        {
+          "id": "ajeu1l2e3",
+          "type": "dests",
+          "prompt": "La torre negra vigila la columna d. ¿A dónde puede ir el rey blanco?",
+          "fen": "3r3k/8/8/8/8/8/8/4K3 w - - 0 1",
+          "piece": "e1",
+          "answer": ["e2", "f1", "f2"],
+          "explain": "En d1 y d2 la torre lo capturaría, así que no son legales. Le quedan e2, f1 y f2."
+        },
+        {
+          "id": "ajeu1l2i3",
+          "type": "info",
+          "title": "El peón",
+          "body": "Avanza **recto**, una casilla; desde su posición inicial puede avanzar **dos**. Nunca retrocede.\n\nPero **captura en diagonal**, una casilla hacia delante. Si tiene algo justo enfrente, se queda bloqueado.",
+          "board": {
+            "fen": "8/8/8/8/8/3p1p2/4P3/8 w - - 0 1",
+            "arrows": [
+              ["e2", "e4"],
+              ["e2", "d3", "ok"],
+              ["e2", "f3", "ok"]
+            ]
+          }
+        },
+        {
+          "id": "ajeu1l2e4",
+          "type": "dests",
+          "prompt": "Marca todo lo que puede hacer el peón de e4.",
+          "fen": "8/8/8/3pp3/4P3/8/8/8 w - - 0 1",
+          "piece": "e4",
+          "answer": ["d5"],
+          "explain": "El peón negro de e5 le corta el paso, pero puede capturar en diagonal en d5."
+        },
+        {
+          "id": "ajeu1l2e5",
+          "type": "dests",
+          "prompt": "Es la primera jugada de este peón. ¿A dónde puede ir?",
+          "fen": "8/8/8/8/8/5p2/4P3/8 w - - 0 1",
+          "piece": "e2",
+          "answer": ["e3", "e4", "f3"],
+          "explain": "Puede avanzar una casilla (e3), dos por ser su primera jugada (e4) o capturar en f3."
+        }
+      ]
+    },
+    {
+      "id": "ajeu1l3",
+      "title": "Cuánto vale cada pieza",
+      "icon": "scale",
+      "summary": [
+        "Peón 1, caballo 3, alfil 3, torre 5 y dama 9. El rey no tiene precio.",
+        "Contar el material te dice quién va ganando a simple vista.",
+        "Antes de un cambio, compara lo que das con lo que recibes."
+      ],
+      "steps": [
+        {
+          "id": "ajeu1l3i1",
+          "type": "info",
+          "title": "Una tabla para decidir",
+          "body": "Estos valores son una guía para saber si un cambio te conviene:\n\n- Peón: **1**\n- Caballo: **3**\n- Alfil: **3**\n- Torre: **5**\n- Dama: **9**\n\nEl rey no se cuenta: si lo pierdes, se acaba la partida."
+        },
+        {
+          "id": "ajeu1l3e1",
+          "type": "material",
+          "prompt": "¿Quién tiene más material, y por cuánto?",
+          "fen": "r4rk1/ppp2ppp/8/8/8/8/PPP2PPP/R2Q1RK1 w - - 0 1",
+          "answer": 9,
+          "explain": "Todo es igual en los dos bandos salvo la dama blanca, que vale 9."
+        },
+        {
+          "id": "ajeu1l3e2",
+          "type": "mc",
+          "prompt": "Tu rival te ofrece cambiar tu torre por su caballo. ¿Qué pasa si aceptas?",
+          "options": ["Pierdes 2 puntos", "Ganas 2 puntos", "Quedas igual", "Pierdes 5 puntos"],
+          "answer": 0,
+          "explain": "Das 5 y recibes 3: pierdes 2 puntos. A esta diferencia entre torre y pieza menor se le llama «la calidad»."
+        },
+        {
+          "id": "ajeu1l3e3",
+          "type": "material",
+          "prompt": "¿Quién tiene más material, y por cuánto?",
+          "fen": "6k1/pp3ppp/8/3b4/8/8/PPP2PPP/4R1K1 w - - 0 1",
+          "answer": 3,
+          "explain": "Blancas: torre y 6 peones, 11 puntos. Negras: alfil y 5 peones, 8 puntos. Ventaja blanca de 3."
+        },
+        {
+          "id": "ajeu1l3e4",
+          "type": "material",
+          "prompt": "¿Quién tiene más material, y por cuánto?",
+          "fen": "2r3k1/5ppp/8/8/8/4BN2/5PPP/6K1 w - - 0 1",
+          "answer": 1,
+          "explain": "Alfil y caballo suman 6; la torre vale 5. Los peones están igualados. Las blancas tienen 1 punto más."
+        },
+        {
+          "id": "ajeu1l3e5",
+          "type": "line",
+          "prompt": "Puedes capturar dos piezas. Elige la que más vale.",
+          "fen": "6k1/5ppp/8/3q4/8/4N3/5PPP/3n2K1 w - - 0 1",
+          "line": "e3d5",
+          "goal": "gain",
+          "explain": "La dama vale 9 y el caballo 3. Cuando hay varias capturas posibles, compara primero su valor y comprueba si alguna está defendida."
+        },
+        {
+          "id": "ajeu1l3e6",
+          "type": "tf",
+          "statement": "Los valores son una guía: a veces conviene entregar material, por ejemplo para dar jaque mate.",
+          "answer": true,
+          "explain": "Entregar material a propósito se llama **sacrificio**. Si al final das mate o recuperas más, ha valido la pena."
+        }
+      ]
+    },
+    {
+      "id": "ajeu1l4",
+      "title": "Jaque, mate y tablas",
+      "icon": "king",
+      "summary": [
+        "Ante un jaque hay tres defensas: mover el rey, tapar o capturar.",
+        "Si ninguna sirve, es jaque mate.",
+        "Si no estás en jaque pero no tienes jugadas legales, es ahogado: tablas."
+      ],
+      "steps": [
+        {
+          "id": "ajeu1l4i1",
+          "type": "info",
+          "title": "Jaque",
+          "body": "Tu rey está en **jaque** cuando lo atacan. Tienes que resolverlo en esa misma jugada, de una de estas tres formas:\n\n- **Mover** el rey a una casilla segura.\n- **Tapar** la línea con otra pieza.\n- **Capturar** a la pieza que da jaque.",
+          "board": {
+            "fen": "4r1k1/8/8/8/8/8/8/2B1K3 w - - 0 1",
+            "arrows": [["e8", "e1", "bad"]]
+          }
+        },
+        {
+          "id": "ajeu1l4e1",
+          "type": "dests",
+          "prompt": "Tu rey está en jaque. ¿A dónde puede ir el alfil para taparlo?",
+          "fen": "4r1k1/8/8/8/8/8/8/2B1K3 w - - 0 1",
+          "piece": "c1",
+          "answer": ["e3"],
+          "explain": "Solo e3 corta la línea entre la torre y el rey. Cualquier otra jugada del alfil dejaría al rey en jaque, y eso no es legal."
+        },
+        {
+          "id": "ajeu1l4i2",
+          "type": "info",
+          "title": "Mate y ahogado",
+          "body": "**Jaque mate**: el rey está en jaque y no hay ninguna defensa. Termina la partida.\n\n**Ahogado**: el rey **no** está en jaque, pero quien tiene el turno no puede hacer ninguna jugada legal. Es **tablas**, aunque el otro tenga mucha ventaja."
+        },
+        {
+          "id": "ajeu1l4e2",
+          "type": "status",
+          "prompt": "Juegan las negras. ¿Qué está pasando?",
+          "fen": "R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1",
+          "answer": "mate",
+          "explain": "La torre ataca toda la última fila y los peones propios encierran al rey. Nadie puede tapar ni capturar: es mate."
+        },
+        {
+          "id": "ajeu1l4e3",
+          "type": "status",
+          "prompt": "Juegan las negras. ¿Qué está pasando?",
+          "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+          "answer": "stalemate",
+          "explain": "El rey negro no está en jaque, pero g8, g7 y h7 están controladas y no tiene otra pieza que mover. Es ahogado: tablas."
+        },
+        {
+          "id": "ajeu1l4e4",
+          "type": "status",
+          "prompt": "Juegan las negras. ¿Qué está pasando?",
+          "fen": "4k3/8/8/8/8/8/4R3/4K3 b - - 0 1",
+          "answer": "check",
+          "explain": "La torre da jaque por la columna e, pero el rey puede apartarse a d7, d8, f7 o f8."
+        },
+        {
+          "id": "ajeu1l4e5",
+          "type": "status",
+          "prompt": "Juegan las negras. ¿Qué está pasando?",
+          "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4",
+          "answer": "mate",
+          "explain": "La dama da jaque desde f7 y el alfil de c4 la defiende, así que el rey no puede capturarla. Tampoco tiene casillas libres: mate."
+        },
+        {
+          "id": "ajeu1l4e6",
+          "type": "mc",
+          "prompt": "¿Cuál de estas situaciones no es tablas?",
+          "options": [
+            "El rey está en jaque y no tiene defensa",
+            "Los dos jugadores se quedan solo con el rey",
+            "La misma posición se repite tres veces y un jugador lo reclama",
+            "Los jugadores acuerdan empatar"
+          ],
+          "answer": 0,
+          "explain": "Un jaque sin defensa es mate: alguien gana. También son tablas el ahogado y, si un jugador lo reclama, 50 jugadas seguidas de cada bando sin capturas ni movimientos de peón."
+        }
+      ]
+    },
+    {
+      "id": "ajeu1l5",
+      "title": "Jugadas especiales",
+      "icon": "shield",
+      "summary": [
+        "El enroque pone al rey a salvo y activa la torre, en una sola jugada.",
+        "La captura al paso solo vale justo después de que el rival avance dos casillas.",
+        "Un peón que llega al final se convierte en otra pieza: casi siempre, dama."
+      ],
+      "steps": [
+        {
+          "id": "ajeu1l5i1",
+          "type": "info",
+          "title": "El enroque",
+          "body": "El rey avanza **dos casillas** hacia una torre y esta salta a su otro lado. Para enrocar:\n\n- Ni el rey ni esa torre se han movido.\n- No hay piezas entre ellos.\n- El rey no está en jaque, ni **pasa** ni **termina** en una casilla atacada.",
+          "board": {
+            "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+            "arrows": [
+              ["e1", "g1"],
+              ["e1", "c1"]
+            ]
+          }
+        },
+        {
+          "id": "ajeu1l5e1",
+          "type": "line",
+          "prompt": "Pon tu rey a salvo: haz el enroque corto.",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "line": "e1g1",
+          "goal": "idea",
+          "explain": "Mueves el rey dos casillas, de e1 a g1, y la torre pasa sola a f1. El rey queda protegido por sus peones."
+        },
+        {
+          "id": "ajeu1l5e2",
+          "type": "dests",
+          "prompt": "La torre negra controla la columna f. ¿A dónde puede ir el rey, contando el enroque?",
+          "fen": "5rk1/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+          "piece": "e1",
+          "answer": ["c1", "d1", "d2", "e2"],
+          "explain": "El enroque corto no vale porque el rey pasaría por f1, que está atacada. El largo sí: termina en c1 y no cruza ninguna casilla atacada."
+        },
+        {
+          "id": "ajeu1l5i2",
+          "type": "info",
+          "title": "Captura al paso",
+          "body": "Si un peón rival avanza **dos casillas** y queda al lado del tuyo, puedes capturarlo como si hubiera avanzado solo una.\n\nPero solo **en la jugada siguiente**: si esperas, pierdes el derecho.",
+          "board": {
+            "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+            "arrows": [["e5", "d6", "ok"]],
+            "last": "d7d5"
+          }
+        },
+        {
+          "id": "ajeu1l5e3",
+          "type": "line",
+          "prompt": "El peón negro acaba de avanzar dos casillas. Captúralo al paso.",
+          "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+          "last": "d7d5",
+          "line": "e5d6",
+          "goal": "idea",
+          "explain": "Tu peón va a d6, la casilla que el rival se saltó, y el peón de d5 sale del tablero."
+        },
+        {
+          "id": "ajeu1l5i3",
+          "type": "info",
+          "title": "Coronación",
+          "body": "Cuando un peón llega a la última fila se convierte en **dama, torre, alfil o caballo**, a tu elección. Casi siempre conviene la dama.\n\nNo importa cuántas tengas: puedes tener dos damas o más."
+        },
+        {
+          "id": "ajeu1l5e4",
+          "type": "line",
+          "prompt": "Corona y da jaque mate.",
+          "fen": "7k/P7/6K1/8/8/8/8/8 w - - 0 1",
+          "line": "a7a8q",
+          "goal": "mate",
+          "explain": "La pieza nueva da jaque por la última fila y tu rey controla g7 y h7. Aquí sirven la dama y la torre."
+        },
+        {
+          "id": "ajeu1l5e5",
+          "type": "mc",
+          "prompt": "¿En qué caso no puedes enrocar?",
+          "options": ["Tu rey está en jaque", "La torre con la que enrocas está atacada", "Tu rival ya se enrocó", "Ya moviste la otra torre"],
+          "answer": 0,
+          "explain": "No se puede enrocar para escapar de un jaque. En cambio, que la torre esté atacada no lo impide: la regla solo mira las casillas del rey."
+        }
+      ]
+    }
+  ]
+}

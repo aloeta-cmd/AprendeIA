@@ -216,6 +216,17 @@ describe('contenido', () => {
         if (s.sim === 'temperature') expect(s.logits.length).toBe(s.tokens.length);
         break;
       }
+      // Ejercicios con tablero: posiciones y soluciones se comprueban en tests/chess.test.js
+      case 'plan':
+        expect(checkAnswer(s, s.answer)).toBe(true);
+        expect(s.answer).toBeLessThan(s.options.length);
+        break;
+      case 'dests':
+      case 'line':
+      case 'status':
+      case 'material':
+        expect(s.prompt && s.fen).toBeTruthy();
+        break;
       default:
         throw new Error(`tipo desconocido: ${s.type}`);
     }

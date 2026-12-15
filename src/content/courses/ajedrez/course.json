@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/course.schema.json",
+  "id": "ajedrez",
+  "idPrefix": "aje",
+  "hue": 212,
+  "icon": "knight",
+  "title": { "es": "Ajedrez", "en": "Chess" },
+  "tagline": {
+    "es": "De las reglas a la táctica, con puzzles de partidas reales",
+    "en": "From the rules to tactics, with puzzles from real games"
+  },
+  "practice": "puzzles",
+  "units": [
+    { "id": "ajeu1", "hue": 212 },
+    { "id": "ajeu2", "hue": 340 },
+    { "id": "ajeu3", "hue": 20 },
+    { "id": "ajeu4", "hue": 178 },
+    { "id": "ajeu5", "hue": 262 },
+    { "id": "ajeu6", "hue": 42 }
+  ]
+}

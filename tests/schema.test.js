@@ -9,6 +9,7 @@ import catalogSchema from '../src/content/schema/catalog.schema.json';
 import es from '../src/i18n/es.json';
 import en from '../src/i18n/en.json';
 import { buildCourseIndex } from '../scripts/vite-content-plugin.js';
+import { units } from '../src/content/index.js';
 import { courseMetas, unitFiles } from './helpers/content.js';
 import { ICON_NAMES } from '../src/components/Icon.jsx';
 import { SIM_NAMES } from '../src/exercises/Exercise.jsx';
@@ -117,6 +118,9 @@ describe('índice del temario (carga diferida)', () => {
   });
   it('lista los ejercicios corregibles de cada lección', () => {
     const u1 = unitFiles.find((f) => f.locale === 'es' && f.unit.id === 'u1').unit;
-    expect(index.locales.es.units[0].lessons[0].graded).toEqual(u1.lessons[0].steps.filter((s) => s.type !== 'info').map((s) => s.id));
+    const ids = u1.lessons[0].steps.filter((s) => s.type !== 'info').map((s) => s.id);
+    // El índice guarda el número cuando los ids van seguidos; la API los devuelve completos.
+    expect(index.locales.es.units[0].lessons[0].graded).toBe(ids.length);
+    expect(units[0].lessons[0].graded).toEqual(ids);
   });
 });

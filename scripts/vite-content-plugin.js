@@ -14,6 +14,12 @@ const ID = 'virtual:course-index';
 const RESOLVED = '\0' + ID;
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
+/** Ids corregibles de una lección. Si van seguidos («<lección>e1…en», lo normal) basta con el número: pesa mucho menos. */
+function packIds(lesson) {
+  const ids = lesson.steps.filter((s) => GRADED_TYPES.includes(s.type)).map((s) => s.id);
+  return ids.every((id, i) => id === `${lesson.id}e${i + 1}`) ? ids.length : ids;
+}
+
 /** Texto localizado: { es, en } → el del idioma pedido, o el del idioma por defecto. */
 const pick = (obj, locale, fallback) => (typeof obj === 'string' ? obj : (obj?.[locale] ?? obj?.[fallback] ?? ''));
 
@@ -35,6 +41,7 @@ export function buildCourseIndex(contentDir) {
         icon: c.icon,
         title: pick(c.title, locale, def),
         tagline: pick(c.tagline, locale, def),
+        practice: c.practice,
         // Idioma real del título del curso (para el atributo lang).
         lang: typeof c.title === 'object' && c.title[locale] ? locale : def,
         units: c.units.map((u) => u.id),
@@ -57,7 +64,7 @@ export function buildCourseIndex(contentDir) {
               id: l.id,
               title: l.title,
               icon: l.icon,
-              graded: l.steps.filter((s) => GRADED_TYPES.includes(s.type)).map((s) => s.id),
+              graded: packIds(l),
             })),
           };
         }),

@@ -1,6 +1,8 @@
 /* Service worker de AprendeIA (generado en el build). Caché versionada: cada build crea una nueva. */
 const CACHE = 'aprendeia-' + __CACHE_ID__;
 const PRECACHE = __PRECACHE__;
+// Los archivos llevan huella en el nombre: un «Vary: Origin» del servidor no debe impedir usarlos sin conexión.
+const MATCH = { ignoreSearch: true, ignoreVary: true };
 // Resumen del recordatorio que deja la app (src/lib/notify.js); no se borra al cambiar de versión.
 const META = 'aprendeia-meta';
 
@@ -28,11 +30,11 @@ self.addEventListener('fetch', (event) => {
   // version.json siempre de la red, para detectar versiones nuevas.
   if (req.url.endsWith('/version.json')) return;
   if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).catch(() => caches.match('./', { ignoreSearch: true })));
+    event.respondWith(fetch(req).catch(() => caches.match('./', MATCH)));
     return;
   }
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(
+    caches.match(req, MATCH).then(
       (hit) =>
         hit ||
         fetch(req)
@@ -46,7 +48,7 @@ self.addEventListener('fetch', (event) => {
           .catch(async (err) => {
             // Sin conexión: si falta una pose a ese tamaño, sirve la de 512 px, que siempre está guardada.
             const pose = /mascota\/(\w+)-\d+\.webp$/.exec(new URL(req.url).pathname);
-            const alt = pose && (await caches.match(`mascota/${pose[1]}-512.webp`));
+            const alt = pose && (await caches.match(`mascota/${pose[1]}-512.webp`, MATCH));
             if (alt) return alt;
             throw err;
           }),

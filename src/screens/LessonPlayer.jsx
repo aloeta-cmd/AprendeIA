@@ -7,6 +7,7 @@ import { applyAnswer, finishSession } from '../lib/progress.js';
 import { loseHeart, playerLevel, regenHearts, XP_PER_CORRECT, XP_PER_REVIEW } from '../lib/scoring.js';
 import { play } from '../lib/sound.js';
 import { getState, setState } from '../lib/store.js';
+import { Chess } from '../chess/lazy.jsx';
 import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
 import { Figure } from '../components/Figures.jsx';
 import { Icon } from '../components/Icon.jsx';
@@ -22,7 +23,11 @@ const OOPS = () => t('lesson.oops').split('|');
 /** Idioma del contenido de un paso (puede diferir del de la interfaz si falta la traducción). */
 const stepLang = (id) => units.find((u) => u.id === lessonOfStep(id)?.unitId)?.lang ?? lang;
 
-export function LessonPlayer({ lessonId, reviewIds }) {
+/**
+ * Lección (`lessonId`) o serie suelta sin coste de energía (`reviewIds`: repaso o puzzles).
+ * Las series pueden poner su título, a dónde se vuelve y un aviso por cada primer intento (`onGraded`).
+ */
+export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), doneTitle = t('result.review'), exitTo = '/', onGraded }) {
   const review = !lessonId;
   const lesson = lessonId ? getLesson(lessonId) : null;
   const initialQueue = useMemo(() => (review ? reviewIds : lesson ? lesson.steps.map((s) => s.id) : []), [lessonId, reviewIds]);
@@ -53,7 +58,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
       // Las opciones pasan a tener su propia zona con desplazamiento: se conserva la posición y se ve la elegida.
       const area = document.querySelector('.with-sheet .lesson-body');
       if (area) area.scrollTop = scrollRef.current;
-      area?.querySelector('.option.correct, .option.wrong')?.scrollIntoView({ block: 'nearest' });
+      area?.querySelector('.cb-wrap, .option.correct, .option.wrong')?.scrollIntoView({ block: 'nearest' });
       feedRef.current?.focus({ preventScroll: true });
     }
   }, [idx, phase]);
@@ -95,12 +100,15 @@ export function LessonPlayer({ lessonId, reviewIds }) {
   }
 
   const exit = () => {
-    if (idx === 0 || phase === 'done' || confirm(t('lesson.confirmExit'))) navigate('/');
+    if (idx === 0 || phase === 'done' || confirm(t('lesson.confirmExit'))) navigate(exitTo);
   };
 
-  const check = () => {
+  // `given`: las jugadas de ajedrez se corrigen solas al terminar, sin pasar por «Comprobar».
+  const check = (given = response) => {
     scrollRef.current = window.scrollY;
-    const correct = checkAnswer(step, response);
+    setResponse(given);
+    const correct = checkAnswer(step, given);
+    const hinted = !!given?.hinted;
     const now = Date.now();
     const first = !attempted[step.id];
     setAttempted((a) => ({ ...a, [step.id]: true }));
@@ -112,7 +120,8 @@ export function LessonPlayer({ lessonId, reviewIds }) {
         mistakes: ta.mistakes + (correct ? 0 : 1),
         simsSolved: ta.simsSolved + (correct && step.type === 'sim' ? 1 : 0),
       }));
-      setState((s) => applyAnswer(s, step.id, correct, now, { review }));
+      setState((s) => applyAnswer(s, step.id, correct, now, { review, hinted }));
+      onGraded?.(step, { correct, hinted });
     } else {
       if (correct && step.type === 'sim') setTally((ta) => ({ ...ta, simsSolved: ta.simsSolved + 1 }));
       if (!correct && !review && step.type !== 'sim') setState((s) => ({ ...s, hearts: loseHeart(s.hearts, now) }));
@@ -159,7 +168,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
     setPhase('done');
   };
 
-  if (phase === 'done' && outcome) return <Result outcome={outcome} tally={tally} lesson={lesson} review={review} />;
+  if (phase === 'done' && outcome) return <Result outcome={outcome} tally={tally} lesson={lesson} review={review} doneTitle={doneTitle} exitTo={exitTo} />;
 
   if (phase === 'noenergy') {
     return (
@@ -187,7 +196,7 @@ export function LessonPlayer({ lessonId, reviewIds }) {
 
   return (
     <div class={`lesson ${phase === 'feedback' ? 'with-sheet' : ''}`}>
-      <h1 class="sr-only">{review ? t('review.title') : t('lesson.h1', { title: lesson.title })}</h1>
+      <h1 class="sr-only">{review ? title : t('lesson.h1', { title: lesson.title })}</h1>
       <div class="lesson-top">
         <button type="button" class="icon-btn" onClick={exit} aria-label={t('lesson.exit')}>
           <Icon name="close" />
@@ -201,11 +210,12 @@ export function LessonPlayer({ lessonId, reviewIds }) {
       <section class="lesson-body" aria-labelledby="step-title" lang={stepLang(step.id) !== lang ? stepLang(step.id) : undefined}>
         {step.type === 'info' ? (
           <div class="info">
-            <p class="kind">{review ? t('review.title') : lesson.title}</p>
+            <p class="kind">{review ? title : lesson.title}</p>
             <h2 id="step-title" tabIndex={-1} ref={headRef}>
               {step.title}
             </h2>
             {step.figure && <Figure name={step.figure} />}
+            {step.board && <Chess part="Diagram" {...step.board} />}
             <Rich text={step.body} />
           </div>
         ) : (
@@ -217,7 +227,16 @@ export function LessonPlayer({ lessonId, reviewIds }) {
             <h2 id="step-title" class="prompt" tabIndex={-1} ref={headRef}>
               {step.type === 'tf' ? t('lesson.tfPrompt') : step.type === 'fill' ? t('lesson.fillPrompt') : step.prompt}
             </h2>
-            <Exercise ex={step} value={response} onChange={setResponse} locked={phase !== 'answer'} seed={seed} result={last?.correct} />
+            <Exercise
+              key={idx}
+              onSubmit={check}
+              ex={step}
+              value={response}
+              onChange={setResponse}
+              locked={phase !== 'answer'}
+              seed={seed}
+              result={last?.correct}
+            />
           </div>
         )}
       </section>
@@ -239,9 +258,9 @@ export function LessonPlayer({ lessonId, reviewIds }) {
               <p>{step.hint}</p>
             ) : (
               <>
-                {!last.correct && correctAnswerText(step) && (
+                {!last.correct && correctAnswerText(step, response) && (
                   <p>
-                    {t('lesson.correctAnswer')} <span class="answer">{correctAnswerText(step)}</span>
+                    {t('lesson.correctAnswer')} <span class="answer">{correctAnswerText(step, response)}</span>
                   </p>
                 )}
                 <p>{plain(step.explain)}</p>
@@ -258,14 +277,14 @@ export function LessonPlayer({ lessonId, reviewIds }) {
             {!last.correct && step.type === 'sim' ? t('lesson.keepTrying') : t('lesson.continue')}
           </button>
         </div>
-      ) : (
+      ) : step.type === 'line' ? null : (
         <div class="lesson-foot">
           {step.type === 'info' ? (
             <button type="button" ref={primaryRef} class="btn block" onClick={next}>
               {t('lesson.continue')}
             </button>
           ) : (
-            <button type="button" ref={primaryRef} class="btn block" disabled={!isComplete(step, response)} onClick={check}>
+            <button type="button" ref={primaryRef} class="btn block" disabled={!isComplete(step, response)} onClick={() => check()}>
               {t('lesson.check')}
             </button>
           )}
@@ -300,7 +319,7 @@ function EnergyMini() {
   );
 }
 
-function Result({ outcome, tally, lesson, review }) {
+function Result({ outcome, tally, lesson, review, doneTitle, exitTo }) {
   const s = getState();
   const acc = tally.graded ? Math.round((tally.firstTryCorrect / tally.graded) * 100) : 100;
   const perfect = !review && tally.mistakes === 0;
@@ -320,7 +339,7 @@ function Result({ outcome, tally, lesson, review }) {
         ) : (
           <Mascot pose="celebra" anim="celebracion" size={236} />
         )}
-        <FocusH1>{unitAch ? t('result.unitDone', unitAch.vars) : review ? t('result.review') : perfect ? t('result.perfect') : t('result.done')}</FocusH1>
+        <FocusH1>{unitAch ? t('result.unitDone', unitAch.vars) : review ? doneTitle : perfect ? t('result.perfect') : t('result.done')}</FocusH1>
         {unitAch && <p class="muted unit-done-sub">{perfect ? t('result.perfect') : t('result.done')}</p>}
         <div class="stats">
           <div class="stat">
@@ -375,7 +394,7 @@ function Result({ outcome, tally, lesson, review }) {
           </div>
         )}
         <div style="margin-top:20px">
-          <button type="button" class="btn block" onClick={() => navigate(outcome.streakUp ? '/racha' : '/')}>
+          <button type="button" class="btn block" onClick={() => navigate(outcome.streakUp ? '/racha' : exitTo)}>
             {t('lesson.continue')}
           </button>
         </div>

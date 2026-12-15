@@ -1,0 +1,457 @@
+/* Tablero de hielo: solo se descarga con el curso de ajedrez. */
+.cb-wrap {
+  --cb-lt: #e9f2fb;
+  --cb-dk: #8db4dc;
+  --cb-edge: #4f7fb3;
+  --cb-ink-lt: #2f5c8c;
+  --cb-ink-dk: #0e2c4d;
+  --cb-last: rgba(255, 201, 92, 0.55);
+  --cb-sel: rgba(19, 111, 219, 0.5);
+  --cb-dot: rgba(11, 60, 120, 0.42);
+  position: relative;
+  width: 100%;
+  max-width: min(100%, 56dvh, 480px);
+  margin: 0 auto 10px;
+}
+[data-theme='dark'] .cb-wrap {
+  --cb-lt: #c3d8ef;
+  --cb-dk: #5f89ba;
+  --cb-edge: #060d22;
+  --cb-ink-lt: #23496f;
+  --cb-ink-dk: #061a33;
+}
+.cb-defs {
+  position: absolute;
+}
+.cb {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  border-radius: 16px;
+  box-shadow:
+    0 6px 0 var(--cb-edge),
+    0 20px 30px -18px rgba(14, 34, 54, 0.5);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cb-row {
+  display: contents;
+}
+.sq {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--cb-lt);
+  cursor: default;
+}
+.sq.dk {
+  background: var(--cb-dk);
+}
+.cb-row:first-child .sq:first-child {
+  border-top-left-radius: 16px;
+}
+.cb-row:first-child .sq:last-child {
+  border-top-right-radius: 16px;
+}
+.cb-row:nth-child(8) .sq:first-child {
+  border-bottom-left-radius: 16px;
+}
+.cb-row:nth-child(8) .sq:last-child {
+  border-bottom-right-radius: 16px;
+}
+.sq.mine {
+  cursor: grab;
+  touch-action: none;
+}
+.dragging .sq {
+  cursor: grabbing;
+}
+.sq:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: -4px;
+  border-radius: 6px;
+  z-index: 1;
+}
+.sq span {
+  position: absolute;
+  font: 700 clamp(9px, 2.6vw, 12px) / 1 var(--font);
+  color: var(--cb-ink-lt);
+  pointer-events: none;
+}
+.sq.dk span {
+  color: var(--cb-ink-dk);
+}
+.sq .rk {
+  top: 4px;
+  left: 4px;
+}
+.sq .fl {
+  right: 4px;
+  bottom: 3px;
+}
+.sq::before,
+.sq::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sq.last::before {
+  background: var(--cb-last);
+}
+.sq.sel::before {
+  background: var(--cb-sel);
+}
+.sq.check::before {
+  background: radial-gradient(circle, rgba(226, 40, 70, 0.95) 12%, rgba(226, 40, 70, 0.55) 46%, transparent 74%);
+}
+.sq.dest::after {
+  inset: 35%;
+  border-radius: 50%;
+  background: var(--cb-dot);
+}
+.sq.cap::after {
+  inset: 5%;
+  border-radius: 50%;
+  border: 4px solid var(--cb-dot);
+}
+.sq.picked::after,
+.sq.m-ok::after,
+.sq.m-bad::after,
+.sq.m-miss::after {
+  inset: 14%;
+  border-radius: 32%;
+  background: var(--hero);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
+  opacity: 0.85;
+}
+.sq.m-ok::after {
+  background: #0b7f75;
+}
+.sq.m-bad::after {
+  background: #b92d44;
+  border-radius: 50%;
+  inset: 22%;
+}
+.sq.m-miss::after {
+  background: none;
+  box-shadow: none;
+  border: 4px dashed #0b7f75;
+}
+.sq.m-hi::before {
+  background: rgba(255, 157, 92, 0.72);
+}
+.sq.m-hint::before {
+  background: rgba(255, 157, 92, 0.72);
+  animation: cb-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes cb-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+.cb-pieces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cb-pieces span {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  transition: transform 0.24s var(--ease-out);
+}
+.cb-pieces svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 2%;
+  filter: drop-shadow(0 2px 1px rgba(10, 30, 60, 0.35));
+}
+.cb-pieces .held {
+  transition: none;
+  z-index: 2;
+}
+.cb-pieces .held svg {
+  scale: 1.35;
+  filter: drop-shadow(0 9px 6px rgba(10, 30, 60, 0.4));
+}
+.cb-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ar {
+  opacity: 0.88;
+  color: #f07a2b;
+}
+.ar-ok {
+  color: #0b8f83;
+}
+.ar-bad {
+  color: #c8324c;
+}
+.ar line {
+  stroke: currentColor;
+  stroke-width: 0.17;
+  stroke-linecap: round;
+}
+.ar polygon {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.06;
+  stroke-linejoin: round;
+}
+.cb-promo {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(8, 24, 54, 0.62);
+  animation: cb-fade 0.16s;
+}
+.cb-promo button {
+  width: 23%;
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 0;
+  border-radius: 20px;
+  background: #dceafa;
+  box-shadow: 0 5px 0 #7fa6cf;
+  cursor: pointer;
+}
+.cb-promo button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #7fa6cf;
+}
+@keyframes cb-fade {
+  from {
+    opacity: 0;
+  }
+}
+.cb-flip {
+  position: absolute;
+  right: 0;
+  bottom: -58px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  box-shadow: 0 3px 0 var(--line);
+  cursor: pointer;
+}
+.cb-flip svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fila bajo el tablero: de quién es el turno, pista… (el botón de girar queda a su derecha) */
+.cb-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  max-width: min(100%, 56dvh, 480px);
+  margin: 0 auto 14px;
+  padding: 8px 50px 0 0;
+  font-weight: 700;
+}
+.cb-turn {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  border: 2.5px solid #1b3654;
+  background: linear-gradient(135deg, #fff 50%, #c8daec);
+}
+.cb-turn.b {
+  background: linear-gradient(135deg, #55779f, #10213a);
+}
+.cb-hint {
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--line);
+  font-weight: 800;
+  color: var(--hero-text);
+  cursor: pointer;
+}
+.cb-opts {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.cb-opts .option {
+  padding: 12px;
+  min-height: 56px;
+}
+.cb-mat {
+  display: grid;
+  gap: 14px;
+}
+.cb-mat .options {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.cb-mat .option {
+  justify-content: center;
+  padding: 12px 6px;
+  min-height: 54px;
+  text-align: center;
+}
+.cb-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.cb-step[inert] {
+  opacity: 0.4;
+}
+.cb-step button {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+  font: 600 1.5rem/1 var(--display);
+  cursor: pointer;
+}
+.cb-step output {
+  min-width: 84px;
+  text-align: center;
+  font: 600 1.6rem/1.1 var(--display);
+}
+.cb-step output small {
+  display: block;
+  font: 700 0.8rem/1.3 var(--font);
+  color: var(--ink-soft);
+}
+.cb-values {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.cb-values span {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.cb-values svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Con la hoja de corrección abierta, el tablero se ajusta al alto libre para verse siempre entero. */
+.with-sheet .lesson-body:has(.cb) {
+  container-type: size;
+}
+.with-sheet .cb-wrap {
+  max-width: clamp(150px, calc(100cqh - 30px), 100%);
+  scroll-margin-block: 4px 26px;
+}
+.with-sheet .cb-flip,
+.with-sheet .cb-bar {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-pieces span {
+    transition: none;
+  }
+  .sq.m-hint::before {
+    animation: none;
+  }
+}
+
+/* Pantalla de puzzles */
+.pz-rating {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pz-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.pz-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.pz-card:active {
+  transform: translateY(3px);
+}
+.pz-card .pz-ic {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  padding: 5px;
+  border-radius: 18px;
+  background: linear-gradient(#cfe4fa, #9dc3ea);
+}
+.pz-card .pz-t {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.pz-card b {
+  font: 600 1.12rem/1.25 var(--display);
+}
+.pz-card .lvl {
+  flex: none;
+  font: 600 1.15rem/1.1 var(--display);
+  color: var(--hero-text);
+  text-align: right;
+}
+.pz-card .lvl small {
+  display: block;
+  font: 700 0.75rem/1.2 var(--font);
+  color: var(--ink-soft);
+}
+.pz-src {
+  font-size: 0.88rem;
+}
+
+/* Pantallas bajas: las opciones caben bajo el tablero y la explicación se desplaza dentro de su hoja. */
+@media (orientation: portrait) and (max-height: 700px) {
+  .lesson:not(.with-sheet) .cb-wrap:has(~ .options, ~ .cb-mat, ~ .statement) {
+    max-width: 38dvh;
+  }
+  .with-sheet:has(.cb) #fb-body {
+    max-height: 20dvh;
+    overflow-y: auto;
+  }
+}

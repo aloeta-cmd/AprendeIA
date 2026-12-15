@@ -45,13 +45,27 @@ export function checkAnswer(ex, response) {
       const wrong = ex.segments.map((s, i) => (s.wrong ? i : -1)).filter((i) => i >= 0);
       return Array.isArray(response) && response.length === wrong.length && wrong.every((i) => response.includes(i));
     }
+    case 'plan':
+      return response === ex.answer;
+    case 'dests':
+      // response.squares: casillas marcadas, en cualquier orden
+      return response.squares?.length === ex.answer.length && ex.answer.every((s) => response.squares.includes(s));
+    case 'line':
+      // Cada jugada ya se validó con las reglas al hacerla (src/chess/rules.js → playMove)
+      return response.ok === true;
+    case 'status':
+      return response.pick === ex.answer;
+    case 'material': {
+      const diff = { w: 1, b: -1, '=': 0 }[response.side] * response.by;
+      return diff === ex.answer || (diff === 0 && ex.answer === 0);
+    }
     default:
       return false;
   }
 }
 
-/** Respuesta correcta en texto, para mostrarla en la retroalimentación. */
-export function correctAnswerText(ex) {
+/** Respuesta correcta en texto, para mostrarla en la retroalimentación. Los ejercicios con tablero la traen en la respuesta. */
+export function correctAnswerText(ex, response) {
   switch (ex.type) {
     case 'mc':
       return ex.options[ex.answer];
@@ -78,8 +92,10 @@ export function correctAnswerText(ex) {
               .join(', ')}`,
         )
         .join(' · ');
+    case 'plan':
+      return ex.options[ex.answer];
     default:
-      return '';
+      return response?.solution ?? '';
   }
 }
 

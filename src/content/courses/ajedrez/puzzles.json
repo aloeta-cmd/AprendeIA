@@ -1,0 +1,200 @@
+{
+  "source": "Lichess puzzle database",
+  "url": "https://database.lichess.org/#puzzles",
+  "license": "CC0-1.0",
+  "sets": [
+    {
+      "id": "mate1",
+      "unit": "ajeu2",
+      "piece": "q",
+      "title": {
+        "es": "Mate en 1",
+        "en": "Mate in 1"
+      },
+      "goal": {
+        "es": "Da mate en una jugada.",
+        "en": "Mate in one move."
+      }
+    },
+    {
+      "id": "mate2",
+      "unit": "ajeu2",
+      "piece": "k",
+      "title": {
+        "es": "Mate en 2",
+        "en": "Mate in 2"
+      },
+      "goal": {
+        "es": "Fuerza el mate en dos jugadas.",
+        "en": "Force mate in two moves."
+      }
+    },
+    {
+      "id": "pasillo",
+      "unit": "ajeu2",
+      "piece": "r",
+      "title": {
+        "es": "Mate del pasillo",
+        "en": "Back-rank mate"
+      },
+      "goal": {
+        "es": "Aprovecha la última fila para dar mate.",
+        "en": "Use the back rank to give mate."
+      }
+    },
+    {
+      "id": "colgada",
+      "unit": "ajeu3",
+      "piece": "p",
+      "title": {
+        "es": "Piezas sin defensa",
+        "en": "Hanging pieces"
+      },
+      "goal": {
+        "es": "Hay material mal defendido. Encuentra cómo ganarlo.",
+        "en": "Some material is badly defended. Find how to win it."
+      },
+      "tip": {
+        "es": "Antes de mover, cuenta quién ataca y quién defiende cada pieza: lo que está mal defendido se puede ganar.",
+        "en": "Before moving, count who attacks and who defends each piece: whatever is badly defended can be won."
+      }
+    },
+    {
+      "id": "horquilla",
+      "unit": "ajeu3",
+      "piece": "n",
+      "title": {
+        "es": "Horquillas",
+        "en": "Forks"
+      },
+      "goal": {
+        "es": "Ataca dos cosas a la vez y gana material.",
+        "en": "Attack two things at once and win material."
+      }
+    },
+    {
+      "id": "clavada",
+      "unit": "ajeu3",
+      "piece": "b",
+      "title": {
+        "es": "Clavadas",
+        "en": "Pins"
+      },
+      "goal": {
+        "es": "Aprovecha una clavada para ganar material.",
+        "en": "Use a pin to win material."
+      }
+    },
+    {
+      "id": "pincho",
+      "unit": "ajeu3",
+      "piece": "r",
+      "title": {
+        "es": "Pinchos",
+        "en": "Skewers"
+      },
+      "goal": {
+        "es": "Ataca la pieza de delante para ganar la de detrás.",
+        "en": "Attack the piece in front to win the one behind."
+      }
+    },
+    {
+      "id": "descubierto",
+      "unit": "ajeu3",
+      "piece": "b",
+      "title": {
+        "es": "Ataques al descubierto",
+        "en": "Discovered attacks"
+      },
+      "goal": {
+        "es": "Mueve una pieza y deja que ataque la que estaba detrás.",
+        "en": "Move one piece and let the one behind attack."
+      }
+    },
+    {
+      "id": "desviacion",
+      "unit": "ajeu3",
+      "piece": "q",
+      "title": {
+        "es": "Desviación y atracción",
+        "en": "Deflection and attraction"
+      },
+      "goal": {
+        "es": "Aparta al defensor, o atrae una pieza a una mala casilla.",
+        "en": "Drag the defender away, or lure a piece to a bad square."
+      },
+      "tip": {
+        "es": "Una pieza rival tenía un trabajo importante (defender algo o estar en buena casilla). Al obligarla a moverse, deja de hacerlo.",
+        "en": "An enemy piece had an important job (guarding something or standing on a good square). Force it to move and the job is left undone."
+      }
+    },
+    {
+      "id": "apertura",
+      "unit": "ajeu4",
+      "piece": "n",
+      "title": {
+        "es": "Táctica en la apertura",
+        "en": "Opening tactics"
+      },
+      "goal": {
+        "es": "La partida acaba de empezar y alguien se descuidó. Aprovéchalo.",
+        "en": "The game has just begun and someone slipped. Punish it."
+      },
+      "tip": {
+        "es": "En la apertura, las piezas sin desarrollar y el rey en el centro crean blancos fáciles. Mira siempre jaques, capturas y amenazas.",
+        "en": "In the opening, undeveloped pieces and a king in the centre make easy targets. Always look at checks, captures and threats."
+      }
+    },
+    {
+      "id": "atrapada",
+      "unit": "ajeu5",
+      "piece": "q",
+      "title": {
+        "es": "Piezas atrapadas",
+        "en": "Trapped pieces"
+      },
+      "goal": {
+        "es": "Una pieza rival se quedó sin salida. Atrápala.",
+        "en": "An enemy piece has run out of squares. Trap it."
+      },
+      "tip": {
+        "es": "Una pieza con pocas casillas de salida es un blanco: si las controlas todas, cae.",
+        "en": "A piece with few escape squares is a target: control them all and it falls."
+      }
+    },
+    {
+      "id": "peones",
+      "unit": "ajeu6",
+      "piece": "p",
+      "title": {
+        "es": "Finales de peones",
+        "en": "Pawn endings"
+      },
+      "goal": {
+        "es": "Encuentra la única jugada buena del final.",
+        "en": "Find the only good move in this ending."
+      },
+      "tip": {
+        "es": "En los finales de peones cada jugada cuenta. Calcula la carrera o la posición de los reyes hasta el final antes de mover.",
+        "en": "In pawn endings every move counts. Calculate the race or the king positions to the end before moving."
+      }
+    },
+    {
+      "id": "torres",
+      "unit": "ajeu6",
+      "piece": "r",
+      "title": {
+        "es": "Finales de torres",
+        "en": "Rook endings"
+      },
+      "goal": {
+        "es": "Encuentra la única jugada buena del final.",
+        "en": "Find the only good move in this ending."
+      },
+      "tip": {
+        "es": "En los finales de torres manda la actividad: jaques desde lejos, peones pasados y peones rivales sin defensa.",
+        "en": "In rook endings activity rules: checks from afar, passed pawns and undefended enemy pawns."
+      }
+    }
+  ]
+}

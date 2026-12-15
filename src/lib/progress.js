@@ -1,5 +1,5 @@
 // Estado del progreso y sus transiciones (puras). La persistencia vive en store.js.
-import { recordAnswer } from './srs.js';
+import { DAY_MS, recordAnswer } from './srs.js';
 import { bumpStreak, dayKey, gainHeart, loseHeart, MAX_HEARTS, regenHearts, sessionXp } from './scoring.js';
 import { newlyUnlocked } from './achievements.js';
 
@@ -23,6 +23,7 @@ export function initialState(now = Date.now()) {
     onboarded: false, // ¿ya vio la bienvenida?
     currentCourse: DEFAULT_COURSE_ID,
     placements: {}, // courseId -> { unit, at }: resultado de la prueba de nivel de cada curso
+    puzzles: {}, // conjunto -> { r: nivel, seen: ids vistos, ok: resueltos }
   };
 }
 
@@ -59,6 +60,7 @@ export function migrate(raw, now = Date.now()) {
     stats: { ...base.stats, ...s.stats },
     settings: { ...base.settings, ...s.settings, reminder: { ...base.settings.reminder, ...s.settings?.reminder } },
     placements: { ...s.placements },
+    puzzles: { ...s.puzzles },
   };
 }
 
@@ -66,10 +68,14 @@ export const xpToday = (s, now) => s.xpByDay[dayKey(now)] ?? 0;
 
 /**
  * Registra una respuesta corregida (primer intento) en el repaso espaciado y las estadísticas.
- * En los repasos (`review`) fallar no gasta energía.
+ * En los repasos (`review`) fallar no gasta energía. Con pista (`hinted`) cuenta como acierto, pero vuelve mañana.
+ * Los puzzles sueltos solo entran en el repaso si se fallan o necesitan pista.
  */
-export function applyAnswer(s, stepId, correct, now, { review = false } = {}) {
-  const cards = { ...s.cards, [stepId]: recordAnswer(s.cards[stepId], correct, now) };
+export function applyAnswer(s, stepId, correct, now, { review = false, hinted = false } = {}) {
+  let card = recordAnswer(s.cards[stepId], correct, now);
+  if (correct && hinted) card = { ...card, box: 1, due: now + DAY_MS };
+  const skip = stepId.startsWith('pz-') && correct && !hinted && !s.cards[stepId];
+  const cards = skip ? s.cards : { ...s.cards, [stepId]: card };
   const hearts = correct || review ? s.hearts : loseHeart(s.hearts, now);
   const stats = { ...s.stats, answered: s.stats.answered + 1, firstTryCorrect: s.stats.firstTryCorrect + (correct ? 1 : 0) };
   return { ...s, cards, hearts, stats };

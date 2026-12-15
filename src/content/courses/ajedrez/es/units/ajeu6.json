@@ -1,0 +1,495 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "ajeu6",
+  "title": "Finales esenciales",
+  "subtitle": "Convertir la ventaja y salvar lo difícil",
+  "badge": "Técnica de final",
+  "lessons": [
+    {
+      "id": "ajeu6l1",
+      "title": "El rey sale a jugar",
+      "icon": "king",
+      "summary": [
+        "En el final, el rey es una pieza de ataque: llévalo al centro.",
+        "La regla del cuadrado dice si el rey alcanza a un peón pasado.",
+        "Cuenta de quién es el turno: una jugada lo cambia todo."
+      ],
+      "steps": [
+        {
+          "id": "ajeu6l1i1",
+          "type": "info",
+          "title": "Ya no hay peligro",
+          "body": "Con pocas piezas, es muy difícil dar mate al rey en el centro. Así que deja de esconderse: **actívalo**. Desde el centro llega a todas partes, ataca peones y acompaña a los suyos.",
+          "board": {
+            "fen": "8/pp3kpp/8/8/8/8/PP3PPP/6K1 w - - 0 1",
+            "arrows": [
+              ["g1", "f1"],
+              ["f1", "e2"],
+              ["e2", "d3"]
+            ]
+          }
+        },
+        {
+          "id": "ajeu6l1e1",
+          "type": "plan",
+          "prompt": "Final de peones. ¿Qué plan es mejor?",
+          "fen": "8/pp3kpp/8/8/8/8/PP3PPP/6K1 w - - 0 1",
+          "options": ["Llevar el rey al centro", "Dejar el rey en g1, protegido", "Llevar el rey a la esquina, h1"],
+          "answer": 0,
+          "arrows": [
+            [
+              ["g1", "f1"],
+              ["f1", "e2"],
+              ["e2", "d3"]
+            ],
+            [],
+            [["g1", "h1"]]
+          ],
+          "explain": "Sin damas ni torres casi no hay peligro de mate. El rey activo es el que gana los finales de peones."
+        },
+        {
+          "id": "ajeu6l1i2",
+          "type": "info",
+          "title": "La regla del cuadrado",
+          "body": "Un peón corre solo. ¿Llega el rey rival? Dibuja un **cuadrado** desde el peón hasta la fila de coronación.\n\nSi el rey, en su turno, puede **entrar** en el cuadrado, alcanza al peón. Si no, el peón corona.",
+          "board": {
+            "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1",
+            "marks": ["a4", "b4", "c4", "d4", "e4", "e5", "e6", "e7", "e8"]
+          }
+        },
+        {
+          "id": "ajeu6l1e2",
+          "type": "tf",
+          "statement": "Juegan las negras. Su rey alcanza al peón.",
+          "board": {
+            "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1"
+          },
+          "answer": true,
+          "explain": "El cuadrado va de a4 a e8. El rey entra en él con Re5 o Re4 y llega a tiempo."
+        },
+        {
+          "id": "ajeu6l1e3",
+          "type": "tf",
+          "statement": "La misma posición, pero juegan las blancas. El rey negro alcanza al peón.",
+          "board": {
+            "fen": "8/8/8/8/P4k2/8/8/7K w - - 0 1"
+          },
+          "answer": false,
+          "explain": "El peón avanza a a5 y el cuadrado se encoge: ahora va de a5 a d8. El rey negro no puede entrar y el peón corona."
+        },
+        {
+          "id": "ajeu6l1e4",
+          "type": "line",
+          "prompt": "Juegas con negras. Entra en el cuadrado.",
+          "fen": "8/8/8/8/P4k2/8/8/7K b - - 0 1",
+          "accept": ["f4e4"],
+          "line": "f4e5",
+          "goal": "kpk",
+          "explain": "Desde e5 (o e4) el rey ya está dentro del cuadrado y alcanza al peón antes de que corone."
+        },
+        {
+          "id": "ajeu6l1e5",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "K7/5k2/1p5p/5p1P/1P1P4/P1P5/8/8 b - - 1 48",
+          "last": "a7a8",
+          "line": "f5f4 a8b7 f4f3",
+          "rating": 646,
+          "set": "peones",
+          "source": "0JjQM",
+          "explain": "En los finales de peones cada jugada cuenta. Calcula la carrera o la posición de los reyes hasta el final antes de mover."
+        },
+        {
+          "id": "ajeu6l1e6",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/8/2k4p/p3p1p1/Pp2P1P1/1P1K3P/8/8 w - - 2 41",
+          "last": "c5c6",
+          "line": "d3c4 c6b6 c4d5",
+          "rating": 731,
+          "set": "peones",
+          "source": "13dY9",
+          "explain": "En los finales de peones cada jugada cuenta. Calcula la carrera o la posición de los reyes hasta el final antes de mover."
+        }
+      ]
+    },
+    {
+      "id": "ajeu6l2",
+      "title": "La oposición",
+      "icon": "scale",
+      "summary": [
+        "Hay oposición cuando los reyes están frente a frente con una casilla en medio.",
+        "La tiene quien NO debe mover: el otro está obligado a ceder.",
+        "Sirve para avanzar con tu rey o para cerrar el paso al rival."
+      ],
+      "steps": [
+        {
+          "id": "ajeu6l2i1",
+          "type": "info",
+          "title": "Frente a frente",
+          "body": "Los reyes no pueden tocarse. Cuando quedan enfrentados con **una casilla en medio**, el que tiene que mover debe apartarse.\n\nPor eso conviene dejar al rival en esa posición **con el turno**: eso es «tener la oposición».",
+          "board": {
+            "fen": "8/8/4k3/8/4K3/8/8/8 b - - 0 1",
+            "marks": ["d5", "e5", "f5"]
+          }
+        },
+        {
+          "id": "ajeu6l2e1",
+          "type": "mc",
+          "prompt": "Los reyes están en e4 (blanco) y e6 (negro). ¿Quién tiene la oposición si juegan las negras?",
+          "board": {
+            "fen": "8/8/4k3/8/4K3/8/8/8 b - - 0 1"
+          },
+          "options": ["Las blancas", "Las negras", "Nadie"],
+          "answer": 0,
+          "explain": "La tiene quien no debe mover. Las negras tienen que apartarse y el rey blanco avanza."
+        },
+        {
+          "id": "ajeu6l2e2",
+          "type": "line",
+          "prompt": "Toma la oposición. Es la única jugada que gana.",
+          "fen": "8/3k4/8/8/2K5/4P3/8/8 w - - 0 1",
+          "line": "c4d5",
+          "goal": "kpk",
+          "explain": "Con Rd5 los reyes quedan frente a frente, con una casilla en medio, y mueven las negras: tendrán que ceder el paso. Con cualquier otra jugada, empatan."
+        },
+        {
+          "id": "ajeu6l2e3",
+          "type": "line",
+          "prompt": "Otra vez: solo una jugada gana.",
+          "fen": "8/3k4/8/5K2/4P3/8/8/8 w - - 0 1",
+          "line": "f5f6",
+          "goal": "kpk",
+          "explain": "El rey avanza por delante del peón y controla las casillas de paso. Si avanzas el peón, el rey negro se pone delante y es tablas."
+        },
+        {
+          "id": "ajeu6l2e4",
+          "type": "line",
+          "prompt": "Ahora defiendes con negras. Busca la única jugada que empata.",
+          "fen": "8/4k3/4P3/4K3/8/8/8/8 b - - 0 1",
+          "line": "e7e8",
+          "goal": "kpk",
+          "explain": "Al retroceder en línea recta, cuando el rey blanco avance podrás ponerte enfrente y tomar la oposición."
+        },
+        {
+          "id": "ajeu6l2e5",
+          "type": "tf",
+          "statement": "En rey y peón contra rey, da igual de quién sea el turno.",
+          "answer": false,
+          "explain": "La misma posición puede ser victoria o tablas según quién mueva. Por eso la oposición es tan importante."
+        },
+        {
+          "id": "ajeu6l2e6",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/4k3/7p/3K2pP/6P1/8/8/8 w - - 6 51",
+          "last": "f6e7",
+          "line": "d5e5 e7f7 e5f5",
+          "rating": 800,
+          "set": "peones",
+          "source": "28MqR",
+          "explain": "En los finales de peones cada jugada cuenta. Calcula la carrera o la posición de los reyes hasta el final antes de mover."
+        },
+        {
+          "id": "ajeu6l2e7",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/8/1p1P1k2/1p5K/pP6/P7/8/8 b - - 1 42",
+          "last": "h6h5",
+          "line": "f6e6 d6d7 e6d7",
+          "rating": 870,
+          "set": "peones",
+          "source": "01HXY",
+          "explain": "En los finales de peones cada jugada cuenta. Calcula la carrera o la posición de los reyes hasta el final antes de mover."
+        }
+      ]
+    },
+    {
+      "id": "ajeu6l3",
+      "title": "Rey y peón contra rey",
+      "icon": "pawn",
+      "summary": [
+        "El rey va delante del peón, no detrás.",
+        "Si tu rey llega a la sexta fila delante de su peón, ganas sin importar el turno, salvo con peones de torre.",
+        "Con un peón de torre, el defensor empata si ocupa la esquina."
+      ],
+      "steps": [
+        {
+          "id": "ajeu6l3i1",
+          "type": "info",
+          "title": "Primero el rey",
+          "body": "El error típico es empujar el peón con el rey detrás. Lo correcto es **llevar el rey por delante** y avanzar el peón solo cuando hace falta.\n\nSi tu rey alcanza la **sexta fila** delante de su peón (que no sea de torre), la victoria está asegurada.",
+          "board": {
+            "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+            "marks": ["d6", "e6", "f6"]
+          }
+        },
+        {
+          "id": "ajeu6l3e1",
+          "type": "tf",
+          "statement": "Rey blanco en e6, peón en e5, rey negro en e8. Las blancas ganan aunque les toque mover.",
+          "board": {
+            "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1"
+          },
+          "answer": true,
+          "explain": "Con el rey en la sexta y delante del peón, se gana con cualquier turno."
+        },
+        {
+          "id": "ajeu6l3e2",
+          "type": "line",
+          "prompt": "Lleva el rey por delante del peón.",
+          "fen": "3k4/8/2K5/8/4P3/8/8/8 w - - 0 1",
+          "line": "c6d6",
+          "goal": "kpk",
+          "explain": "El rey se coloca en d6, enfrente del rival, y abre camino al peón. Es la única jugada que gana."
+        },
+        {
+          "id": "ajeu6l3e3",
+          "type": "plan",
+          "prompt": "¿Cuál de estas jugadas gana?",
+          "fen": "8/5k2/8/8/3KP3/8/8/8 w - - 0 1",
+          "options": ["Rd5: el rey va delante", "e5: el peón primero", "Rd3: esperar"],
+          "answer": 0,
+          "arrows": [[["d4", "d5"]], [["e4", "e5"]], [["d4", "d3"]]],
+          "explain": "Con Rd5 el rey conquista las casillas clave. Si avanza el peón, el rey negro lo frena y es tablas."
+        },
+        {
+          "id": "ajeu6l3e4",
+          "type": "tf",
+          "statement": "Las blancas ganan esta posición.",
+          "board": {
+            "fen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1"
+          },
+          "answer": false,
+          "explain": "Con un peón de torre, el rey negro en la esquina no puede ser expulsado: si lo aprietas, queda ahogado. Tablas."
+        },
+        {
+          "id": "ajeu6l3e5",
+          "type": "status",
+          "prompt": "Juegan las negras. ¿Qué está pasando?",
+          "fen": "4k3/4P3/4K3/8/8/8/8/8 b - - 0 1",
+          "answer": "stalemate",
+          "explain": "El rey negro no está en jaque, pero d8, f8, d7 y f7 están controladas. Ahogado: el peón avanzó una jugada demasiado pronto."
+        },
+        {
+          "id": "ajeu6l3e6",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/8/4p3/1p1pP1p1/k2P1p2/Pp1K1PpP/1P4P1/8 b - - 4 44",
+          "last": "c3d3",
+          "line": "b5b4 a3b4 a4b4",
+          "rating": 924,
+          "set": "peones",
+          "source": "0AfZp",
+          "explain": "En los finales de peones cada jugada cuenta. Calcula la carrera o la posición de los reyes hasta el final antes de mover."
+        },
+        {
+          "id": "ajeu6l3e7",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/6K1/8/3k1p2/5P2/8/8/8 w - - 3 78",
+          "last": "e6d5",
+          "line": "g7f6 d5e4 f6g5",
+          "rating": 997,
+          "set": "peones",
+          "source": "0NFRA",
+          "explain": "En los finales de peones cada jugada cuenta. Calcula la carrera o la posición de los reyes hasta el final antes de mover."
+        }
+      ]
+    },
+    {
+      "id": "ajeu6l4",
+      "title": "Torre y peón: ganar",
+      "icon": "rook",
+      "summary": [
+        "Con tu peón en séptima y tu rey delante, la victoria se llama posición de Lucena.",
+        "El método es construir un puente: la torre sube a la cuarta fila para tapar los jaques.",
+        "Las torres van detrás de los peones pasados."
+      ],
+      "steps": [
+        {
+          "id": "ajeu6l4i1",
+          "type": "info",
+          "title": "Construir un puente",
+          "body": "Es el final más importante de torres. Tu peón está a un paso de coronar, pero tu rey está delante y, si sale, la torre rival le da jaques sin parar.\n\nLa solución es el **puente**: sube la torre a la **cuarta fila**. Cuando el rey salga, la torre podrá tapar los jaques.",
+          "board": {
+            "fen": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
+            "arrows": [["f1", "f4", "ok"]],
+            "marks": ["d7"]
+          }
+        },
+        {
+          "id": "ajeu6l4e1",
+          "type": "plan",
+          "prompt": "¿Cómo preparas el puente?",
+          "fen": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
+          "options": ["Tf4: la torre a la cuarta fila", "Tc1: ofrecer el cambio de torres", "Tf2: ofrecer el cambio en la segunda fila"],
+          "answer": 0,
+          "arrows": [[["f1", "f4"]], [["f1", "c1"]], [["f1", "f2"]]],
+          "explain": "Desde la cuarta fila, la torre podrá tapar los jaques. Las otras dos dejan escapar la victoria: entregan la torre y el rival empata."
+        },
+        {
+          "id": "ajeu6l4e2",
+          "type": "plan",
+          "prompt": "El rey salió y llegan los jaques. ¿Cómo terminas el puente?",
+          "fen": "8/3P2k1/8/3K4/5R2/8/3r4/8 w - - 0 1",
+          "options": ["Td4: tapar con la torre", "Rc5: seguir corriendo", "Re5: volver hacia el peón negro"],
+          "answer": 0,
+          "arrows": [[["f4", "d4"]], [["d5", "c5"]], [["d5", "e5"]]],
+          "explain": "La torre tapa el jaque defendida por el rey, y el peón corona. Con Rc5 o Re5, la torre negra captura el peón y es tablas."
+        },
+        {
+          "id": "ajeu6l4e3",
+          "type": "mc",
+          "prompt": "¿Dónde suele estar mejor tu torre cuando tienes un peón pasado?",
+          "options": ["Detrás del peón", "Delante del peón", "Lejos, en una esquina"],
+          "answer": 0,
+          "explain": "Detrás, cada avance del peón le da más espacio. Delante, le estorba el camino. También vale para frenar un peón rival: ponte detrás."
+        },
+        {
+          "id": "ajeu6l4e4",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/4k3/8/p5rp/R3K3/4P3/P7/8 b - - 1 38",
+          "last": "d3e4",
+          "line": "g5g4 e4f3 g4a4",
+          "rating": 658,
+          "set": "torres",
+          "source": "085AY",
+          "explain": "En los finales de torres manda la actividad: jaques desde lejos, peones pasados y peones rivales sin defensa. Al final de la línea has ganado 5 puntos de material."
+        },
+        {
+          "id": "ajeu6l4e5",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/p7/1p4k1/3P2p1/PP1R1rK1/8/8/8 w - - 1 46",
+          "last": "f7f4",
+          "line": "d4f4 g5f4 g4f4",
+          "rating": 780,
+          "set": "torres",
+          "source": "0tnEQ",
+          "explain": "En los finales de torres manda la actividad: jaques desde lejos, peones pasados y peones rivales sin defensa."
+        },
+        {
+          "id": "ajeu6l4e6",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/8/4pk2/r4p2/3R1K2/4P1P1/5P2/8 b - - 20 57",
+          "last": "f3f4",
+          "line": "e6e5 f4f3 e5d4",
+          "rating": 875,
+          "set": "torres",
+          "source": "0YuCY",
+          "explain": "En los finales de torres manda la actividad: jaques desde lejos, peones pasados y peones rivales sin defensa. Al final de la línea has ganado 5 puntos de material."
+        },
+        {
+          "id": "ajeu6l4e7",
+          "type": "tf",
+          "statement": "En los finales de torres suele convenir una torre activa, aunque cueste un peón.",
+          "answer": true,
+          "explain": "Una torre pasiva que solo defiende suele perder. Es una buena guía general, aunque siempre hay que calcular."
+        }
+      ]
+    },
+    {
+      "id": "ajeu6l5",
+      "title": "Torre y peón: defender",
+      "icon": "shield",
+      "summary": [
+        "En la posición de Philidor, la torre defensora vigila la tercera fila desde su lado.",
+        "Cuando el peón avanza, la torre se va lejos y da jaques por detrás.",
+        "Con peón de menos, los finales de torres se salvan a menudo."
+      ],
+      "steps": [
+        {
+          "id": "ajeu6l5i1",
+          "type": "info",
+          "title": "La tercera fila",
+          "body": "Tienes un peón menos, pero tu rey está delante de él. Coloca la torre en la **tercera fila contando desde tu lado** (la sexta del tablero si juegas con negras): el rey rival no puede avanzar.\n\nEs la posición de **Philidor**: tablas con un plan muy simple.",
+          "board": {
+            "fen": "4k3/R7/6r1/3KP3/8/8/8/8 w - - 0 1",
+            "marks": ["a6", "b6", "c6", "d6", "e6", "f6"],
+            "orient": "b"
+          }
+        },
+        {
+          "id": "ajeu6l5e1",
+          "type": "plan",
+          "prompt": "Juegas con negras. ¿Qué plan empata de la forma más sencilla?",
+          "fen": "4k3/R7/8/3KP3/8/8/8/6r1 b - - 0 1",
+          "orient": "b",
+          "options": ["Tg6: cerrar la sexta fila", "Td1: dar jaque ya", "Tg8: defender desde atrás"],
+          "answer": 0,
+          "arrows": [[["g1", "g6"]], [["g1", "d1"]], [["g1", "g8"]]],
+          "explain": "Con Tg6 el rey blanco no puede pasar. Las otras dos pierden, según las tablas de finales."
+        },
+        {
+          "id": "ajeu6l5e2",
+          "type": "line",
+          "prompt": "El peón avanzó y amenaza con entrar el rey. ¿Qué haces con la torre?",
+          "fen": "4k3/R7/4P1r1/3K4/8/8/8/8 b - - 0 1",
+          "accept": ["g6g2", "g6g3", "g6g4"],
+          "line": "g6g1",
+          "goal": "table",
+          "explain": "Con el peón en e6, el rey blanco ya no puede esconderse ahí. Aleja la torre y prepara los jaques por detrás. Sirven todas las casillas lejanas de la columna: g1, g2, g3 y g4."
+        },
+        {
+          "id": "ajeu6l5e3",
+          "type": "order",
+          "prompt": "Ordena el método de Philidor.",
+          "items": [
+            "Colocar el rey delante del peón",
+            "Poner la torre en la tercera fila desde tu lado",
+            "Esperar a que el peón avance",
+            "Llevar la torre al fondo y dar jaques por detrás"
+          ],
+          "explain": "La torre cambia de trabajo justo cuando el peón avanza: antes corta el paso; después, molesta desde lejos."
+        },
+        {
+          "id": "ajeu6l5e4",
+          "type": "mc",
+          "prompt": "¿Por qué esperas a que el peón avance antes de bajar la torre?",
+          "options": ["Porque entonces el rey rival ya no puede refugiarse delante de su peón", "Porque antes es ilegal", "Porque así ganas el peón siempre"],
+          "answer": 0,
+          "explain": "Mientras el peón no avanza, el rey puede usar esa casilla como refugio de los jaques. Cuando el peón la ocupa, se queda sin escondite."
+        },
+        {
+          "id": "ajeu6l5e5",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "6R1/8/4p3/6pp/3Pk3/6PK/3r3P/8 b - - 3 54",
+          "last": "f8g8",
+          "line": "g5g4 h3h4 d2h2",
+          "rating": 953,
+          "set": "torres",
+          "source": "0E6bs",
+          "explain": "En los finales de torres manda la actividad: jaques desde lejos, peones pasados y peones rivales sin defensa."
+        },
+        {
+          "id": "ajeu6l5e6",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/7k/R6p/3p4/5r2/2P1p2P/P5P1/6K1 b - - 0 40",
+          "last": "b6a6",
+          "line": "e3e2 a6e6 f4f1",
+          "rating": 1041,
+          "set": "torres",
+          "source": "008tL",
+          "explain": "En los finales de torres manda la actividad: jaques desde lejos, peones pasados y peones rivales sin defensa."
+        },
+        {
+          "id": "ajeu6l5e7",
+          "type": "line",
+          "prompt": "Encuentra la única jugada buena del final.",
+          "fen": "8/7p/6k1/1P3Rp1/2r3P1/8/5PKP/8 b - - 0 36",
+          "last": "b4b5",
+          "line": "c4g4 g2f3 g6f5",
+          "rating": 1116,
+          "set": "torres",
+          "source": "09doW",
+          "explain": "En los finales de torres manda la actividad: jaques desde lejos, peones pasados y peones rivales sin defensa. Al final de la línea has ganado 6 puntos de material."
+        }
+      ]
+    }
+  ]
+}

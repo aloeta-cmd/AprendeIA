@@ -618,3 +618,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 .cal-buttons { gap: var(--space-2); flex-wrap: wrap; }
 .cal-buttons .btn { flex: 1; min-width: 140px; text-decoration: none; text-align: center; }
 .setting-title svg { vertical-align: -3px; }
+
+/* Práctica libre de un curso (enlace desde el camino) */
+.practice-card { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 11px 18px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--ink-soft); text-decoration: none; }
+.practice-card svg { flex: none; width: 26px; height: 26px; color: var(--hero-text); }
+.practice-card span { flex: 1; line-height: 1.35; font-size: var(--fs-sm); }
+.practice-card b { display: block; font: 600 1.05rem/1.25 var(--display); color: var(--ink); }

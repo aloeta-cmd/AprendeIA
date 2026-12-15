@@ -31,7 +31,8 @@
     "profile": "Perfil",
     "lesson": "Lección",
     "courses": "Cursos",
-    "streak": "Racha"
+    "streak": "Racha",
+    "puzzles": "Puzzles"
   },
   "loading": {
     "lesson": "Cargando la lección…",
@@ -248,7 +249,12 @@
     "fill": "Completa",
     "classify": "Clasifica",
     "sim": "Laboratorio",
-    "spot": "Detecta la alucinación"
+    "spot": "Detecta la alucinación",
+    "dests": "Mueve la pieza",
+    "line": "Encuentra la jugada",
+    "status": "¿Jaque, mate o ahogado?",
+    "material": "Cuenta el material",
+    "plan": "Elige el plan"
   },
   "ex": {
     "options": "Opciones",
@@ -477,5 +483,11 @@
     },
     "record": "¡Es tu mejor racha hasta ahora!",
     "later": "Ahora no"
+  },
+  "practice": {
+    "puzzles": {
+      "title": "Puzzles por tema",
+      "body": "Partidas reales, a tu nivel"
+    }
   }
 }

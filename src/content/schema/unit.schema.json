@@ -78,7 +78,7 @@
           "pattern": "^[a-z]*u[0-9]+l[0-9]+[ie][0-9]+$"
         },
         "type": {
-          "enum": ["info", "mc", "tf", "order", "match", "fill", "classify", "sim", "spot"]
+          "enum": ["info", "mc", "tf", "order", "match", "fill", "classify", "sim", "spot", "dests", "line", "status", "material", "plan"]
         }
       },
       "allOf": [
@@ -189,6 +189,66 @@
           "then": {
             "$ref": "#/$defs/spot"
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dests"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/dests"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "line"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "status"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/status"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "material"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/material"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "plan"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/plan"
+          }
         }
       ]
     },
@@ -206,6 +266,9 @@
         },
         "figure": {
           "type": "string"
+        },
+        "board": {
+          "$ref": "#/$defs/board"
         }
       }
     },
@@ -233,6 +296,9 @@
         },
         "explain": {
           "$ref": "#/$defs/text"
+        },
+        "board": {
+          "$ref": "#/$defs/board"
         }
       }
     },
@@ -250,6 +316,9 @@
         },
         "explain": {
           "$ref": "#/$defs/text"
+        },
+        "board": {
+          "$ref": "#/$defs/board"
         }
       }
     },
@@ -470,6 +539,239 @@
             },
             "then": {
               "required": ["why"]
+            }
+          }
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "fen": {
+      "type": "string",
+      "pattern": "^[1-8pnbrqkPNBRQK/]+ [wb] (-|[KQkq]+) (-|[a-h][36]) \\d+ \\d+$"
+    },
+    "square": {
+      "type": "string",
+      "pattern": "^[a-h][1-8]$"
+    },
+    "uci": {
+      "type": "string",
+      "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$"
+    },
+    "arrow": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/square"
+        },
+        {
+          "$ref": "#/$defs/square"
+        },
+        {
+          "enum": ["plan", "ok", "bad"]
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 3,
+      "items": false
+    },
+    "board": {
+      "description": "Tablero ilustrativo",
+      "type": "object",
+      "required": ["fen"],
+      "additionalProperties": false,
+      "properties": {
+        "fen": {
+          "$ref": "#/$defs/fen"
+        },
+        "orient": {
+          "enum": ["w", "b"]
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/square"
+          }
+        },
+        "arrows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/arrow"
+          }
+        },
+        "last": {
+          "$ref": "#/$defs/uci"
+        }
+      }
+    },
+    "dests": {
+      "description": "Marcar todas las casillas a las que puede ir `piece`",
+      "required": ["prompt", "fen", "piece", "answer", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "fen": {
+          "$ref": "#/$defs/fen"
+        },
+        "orient": {
+          "enum": ["w", "b"]
+        },
+        "piece": {
+          "$ref": "#/$defs/square"
+        },
+        "answer": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/square"
+          }
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "line": {
+      "description": "Encontrar la mejor jugada (1 a 3 del alumno, UCI, con las respuestas del rival intercaladas)",
+      "required": ["prompt", "fen", "line", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "fen": {
+          "$ref": "#/$defs/fen"
+        },
+        "orient": {
+          "enum": ["w", "b"]
+        },
+        "line": {
+          "type": "string",
+          "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?( [a-h][1-8][a-h][1-8][qrbn]? [a-h][1-8][a-h][1-8][qrbn]?){0,2}$"
+        },
+        "last": {
+          "$ref": "#/$defs/uci"
+        },
+        "accept": {
+          "description": "Otras últimas jugadas igual de buenas (los mates se aceptan siempre)",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uci"
+          }
+        },
+        "goal": {
+          "description": "Cómo se comprueba en las pruebas",
+          "enum": ["mate", "gain", "kpk", "table", "idea"]
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "set": {
+          "type": "string"
+        },
+        "source": {
+          "description": "Id del puzzle en lichess.org/training/<id>",
+          "type": "string"
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "status": {
+      "description": "¿Jaque, mate o ahogado?",
+      "required": ["prompt", "fen", "answer", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "fen": {
+          "$ref": "#/$defs/fen"
+        },
+        "orient": {
+          "enum": ["w", "b"]
+        },
+        "answer": {
+          "enum": ["check", "mate", "stalemate", "none"]
+        },
+        "last": {
+          "$ref": "#/$defs/uci"
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "material": {
+      "description": "Contar el material: `answer` = puntos de las blancas menos los de las negras",
+      "required": ["prompt", "fen", "answer", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "fen": {
+          "$ref": "#/$defs/fen"
+        },
+        "orient": {
+          "enum": ["w", "b"]
+        },
+        "answer": {
+          "type": "integer"
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "plan": {
+      "description": "Elegir el plan; `arrows[i]` son las flechas de la opción i",
+      "required": ["prompt", "fen", "options", "answer", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "fen": {
+          "$ref": "#/$defs/fen"
+        },
+        "orient": {
+          "enum": ["w", "b"]
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "answer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "arrows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/arrow"
             }
           }
         },

@@ -31,7 +31,8 @@
     "profile": "Profile",
     "lesson": "Lesson",
     "courses": "Courses",
-    "streak": "Streak"
+    "streak": "Streak",
+    "puzzles": "Puzzles"
   },
   "loading": {
     "lesson": "Loading lesson…",
@@ -248,7 +249,12 @@
     "fill": "Fill in",
     "classify": "Sort",
     "sim": "Lab",
-    "spot": "Spot the hallucination"
+    "spot": "Spot the hallucination",
+    "dests": "Move the piece",
+    "line": "Find the move",
+    "status": "Check, mate or stalemate?",
+    "material": "Count the material",
+    "plan": "Choose the plan"
   },
   "ex": {
     "options": "Options",
@@ -477,5 +483,11 @@
     },
     "record": "Your best streak so far!",
     "later": "Not now"
+  },
+  "practice": {
+    "puzzles": {
+      "title": "Puzzles by theme",
+      "body": "Real games, at your level"
+    }
   }
 }

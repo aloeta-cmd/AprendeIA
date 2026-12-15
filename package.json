@@ -1,7 +1,7 @@
 {
   "name": "aprendeia",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
   "description": "Aprende Inteligencia Artificial con lecciones cortas, práctica diaria y mini simulaciones.",
   "scripts": {
@@ -19,6 +19,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "chess.js": "^1.4.0",
     "preact": "^11.3.0"
   },
   "devDependencies": {

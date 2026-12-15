@@ -2,5 +2,5 @@
   "$schema": "./schema/catalog.schema.json",
   "defaultLocale": "es",
   "locales": ["es", "en"],
-  "courses": ["ia", "finanzas", "pensamiento"]
+  "courses": ["ia", "finanzas", "pensamiento", "ajedrez"]
 }

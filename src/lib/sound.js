@@ -64,6 +64,11 @@ export const SOUNDS = {
     [N.C5, N.D5, N.E5, N.G5, N.A5].forEach((f, i) => bell(f, i * 0.09, 0.35, 0.045));
     [N.C5, N.E5, N.G5, N.C6].forEach((f) => bell(f, 0.5, 1.2, 0.035));
   },
+  // Pieza que se posa en el tablero: golpe corto y grave con un toque de madera.
+  move: () => {
+    tone(196, 0, 0.09, { type: 'triangle', gain: 0.09 });
+    tone(N.G5, 0, 0.03, { gain: 0.02 });
+  },
   tap: () => tone(N.D5, 0, 0.06, { gain: 0.03 }),
 };
 

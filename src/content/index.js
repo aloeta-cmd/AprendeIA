@@ -13,7 +13,11 @@ export const DEFAULT_COURSE = courses[0].id;
 export const getCourse = (id) => courses.find((c) => c.id === id);
 
 /** Todas las unidades de todos los cursos (cada una con `courseId`), solo con metadatos de lecciones. */
-export const units = index.units;
+export const units = index.units.map((u) => ({
+  ...u,
+  // El índice guarda solo cuántos ejercicios hay cuando sus ids van seguidos (ver scripts/vite-content-plugin.js).
+  lessons: u.lessons.map((l) => ({ ...l, graded: Array.isArray(l.graded) ? l.graded : Array.from({ length: l.graded }, (_, i) => `${l.id}e${i + 1}`) })),
+}));
 export const allLessons = units.flatMap((u) => u.lessons.map((l) => ({ ...l, unitId: u.id, courseId: u.courseId })));
 
 const lessonById = new Map(allLessons.map((l) => [l.id, l]));
@@ -26,9 +30,11 @@ export const getLessonMeta = (id) => lessonById.get(id);
 export const unitOfLesson = (id) => lessonById.get(id)?.unitId;
 export const courseOfUnit = (id) => unitById.get(id)?.courseId;
 export const courseOfLesson = (id) => lessonById.get(id)?.courseId;
+/** Puzzles sueltos («pz-<conjunto>-<id>»): no pertenecen a ninguna lección y se cargan con src/chess. */
+export const isPuzzle = (id) => id.startsWith('pz-');
 export const isGraded = (s) => GRADED_TYPES.includes(s.type);
 /** ¿Este id de ejercicio existe en el catálogo actual? (sin cargar la unidad) */
-export const stepExists = (id) => lessonOfStepId.has(id);
+export const stepExists = (id) => lessonOfStepId.has(id) || isPuzzle(id);
 
 export function gradedIdsOfUnit(unitId) {
   return (unitById.get(unitId)?.lessons ?? []).flatMap((l) => l.graded);
@@ -100,7 +106,17 @@ export const loadUnits = (ids) => Promise.all([...new Set(ids)].map(loadUnit));
 export const unitOfStep = (stepId) => lessonOfStepId.get(stepId)?.unitId;
 
 /** Carga las unidades que contienen estos ejercicios. */
-export const loadStepsOf = (stepIds) => loadUnits(stepIds.map(unitOfStep).filter(Boolean));
+export async function loadStepsOf(stepIds) {
+  const puzzles = stepIds.filter(isPuzzle);
+  await Promise.all([
+    loadUnits(stepIds.map(unitOfStep).filter(Boolean)),
+    puzzles.length && import('../chess/puzzles.js').then((m) => m.stepsById(puzzles)).then(registerSteps),
+  ]);
+}
+/** Añade pasos que no están en ninguna unidad (puzzles). */
+export function registerSteps(steps) {
+  for (const step of steps) stepIndex.set(step.id, { step });
+}
 
 /** Lección completa (solo si su unidad ya está cargada). */
 export function getLesson(id) {

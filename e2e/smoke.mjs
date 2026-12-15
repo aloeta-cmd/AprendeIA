@@ -94,6 +94,7 @@ async function waitFor(expr, ms = 8000) {
     if (await ev(`!!(${expr})`)) return;
     await sleep(100);
   }
+  console.log('Pantalla:', await ev(`location.href + ' | ' + document.body.innerText.slice(0, 500)`), errors);
   throw new Error('Tiempo agotado esperando: ' + expr);
 }
 function check(cond, msg) {
@@ -290,6 +291,121 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
       check(bad === '', `${width}×${height}, ${right ? 'acierto' : 'error'}: la mascota no tapa nada${bad ? ' → ' + bad : ''}`);
     }
   }
+}
+
+// Curso de ajedrez: tocar-tocar, arrastrar y teclado sobre el tablero de verdad; repaso del puzzle fallado.
+{
+  console.log('\n— ajedrez —');
+  errors.length = 0;
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  const early = await ev(`performance.getEntriesByType('resource').some((r) => /ChessExercise|puzzles-|ajeu/.test(r.name))`);
+  check(!early, 'el tablero no se descarga hasta que hace falta');
+  const unit = JSON.parse(readFileSync(new URL('../src/content/courses/ajedrez/es/units/ajeu3.json', import.meta.url)));
+  const steps = unit.lessons[1].steps;
+  const prev = unit.lessons[0].id;
+  await ev(
+    `(() => { const k = 'aprendeia:progress:v1'; const s = JSON.parse(localStorage.getItem(k)); s.currentCourse = 'ajedrez'; s.cards = {}; s.hearts = { hearts: 5, lastRegen: Date.now() }; s.completed['${prev}'] = { bestAccuracy: 1, times: 1 }; localStorage.setItem(k, JSON.stringify(s)); localStorage.setItem('aprendeia:locale', 'es'); location.hash = '/leccion/${unit.lessons[1].id}'; })()`,
+  );
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.cb')`);
+  check((await ev(`document.querySelectorAll('.cb [role=gridcell]').length`)) === 64, 'la explicación muestra un tablero de 64 casillas');
+  const center = (sq) =>
+    ev(`(() => { const r = document.querySelector('[data-sq="${sq}"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  const touch = (type, p) => send('Input.dispatchTouchEvent', { type, touchPoints: p ? [{ x: p[0], y: p[1] }] : [] });
+  const tap = async (sq) => {
+    await touch('touchStart', await center(sq));
+    await touch('touchEnd');
+    await sleep(60);
+  };
+  const drag = async (a, b) => {
+    const [p, q] = [await center(a), await center(b)];
+    await touch('touchStart', p);
+    for (let i = 1; i <= 6; i++) {
+      await touch('touchMove', [p[0] + ((q[0] - p[0]) * i) / 6, p[1] + ((q[1] - p[1]) * i) / 6]);
+      await sleep(16);
+    }
+    await touch('touchEnd');
+    await sleep(60);
+  };
+  const press = async (sq) => {
+    // Teclado: foco con flechas desde la casilla activa y Enter para elegir.
+    await ev(`document.querySelector('.cb [tabindex="0"]').focus()`);
+    for (let i = 0; i < 16; i++) {
+      const cur = await ev(`document.activeElement.dataset.sq`);
+      if (cur === sq) break;
+      const dir = await ev(
+        `(() => { const r = (s) => document.querySelector('[data-sq="' + s + '"]').getBoundingClientRect(); const [a, b] = [r('${cur}'), r('${sq}')]; return b.x - a.x > 5 ? 'ArrowRight' : a.x - b.x > 5 ? 'ArrowLeft' : b.y > a.y ? 'ArrowDown' : 'ArrowUp'; })()`,
+      );
+      for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: dir, code: dir });
+    }
+    for (const type of ['keyDown', 'keyUp'])
+      await send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, ...(type === 'keyDown' && { text: '\r' }) });
+    await sleep(60);
+  };
+  const solve = async (line, how) => {
+    const l = line.split(' ');
+    for (let i = 0; i < l.length; i += 2) {
+      const [a, b] = [l[i].slice(0, 2), l[i].slice(2, 4)];
+      if (how === 'drag') await drag(a, b);
+      else for (const s of [a, b]) await (how === 'tap' ? tap(s) : press(s));
+      if (l[i][4]) await ev(`document.querySelector('.cb-promo button').click()`);
+      await sleep(900);
+    }
+  };
+  await ev(HELPERS);
+  const ui = JSON.parse(readFileSync(new URL('../src/i18n/es.json', import.meta.url)));
+  const hows = ['tap', 'drag', 'keys'];
+  let n = 0;
+  for (const s of steps) {
+    await sleep(150);
+    if (s.type === 'info' || s.type === 'tf') {
+      if (s.type === 'tf') await answer(s, ui);
+      await ev(`document.querySelector('.lesson-foot .btn').click()`);
+    } else {
+      await waitFor(`document.querySelector('.cb.can-move')`);
+      await solve(s.line, hows[n % 3]);
+      await waitFor(`document.querySelector('.feedback')`);
+      check(
+        await ev(`!!document.querySelector('.feedback.ok')`),
+        `${s.id} resuelto (${{ tap: 'tocar-tocar', drag: 'arrastrar', keys: 'teclado' }[hows[n % 3]]})`,
+      );
+      const cut = await ev(
+        `(() => { const a = document.querySelector('.lesson-body').getBoundingClientRect(); const b = document.querySelector('.cb').getBoundingClientRect(); return b.top < a.top - 1 || b.bottom > a.bottom + 1; })()`,
+      );
+      if (cut) failures.push(`${s.id}: el tablero queda cortado al corregir`);
+      n++;
+    }
+    if (s.type !== 'info') await ev(`document.querySelector('.feedback .btn').click()`);
+  }
+  await waitFor(`document.querySelector('.result h1')`);
+  check(true, 'lección de táctica completa');
+
+  // Serie de puzzles: se falla el primero a propósito y debe quedar en el repaso.
+  await ev(`location.hash = '/puzzles'`);
+  await waitFor(`document.querySelectorAll('.pz-card').length >= 10`);
+  await ev(`location.hash = '/puzzles/mate1'`);
+  await waitFor(`document.querySelector('.cb.can-move')`);
+  const hearts = await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1')).hearts.hearts`);
+  const wrong = await ev(`(async () => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    for (const sq of [...document.querySelectorAll('.sq.mine')].map((b) => b.dataset.sq)) {
+      document.querySelector('[data-sq="' + sq + '"]').click(); await wait(40);
+      const to = document.querySelector('.sq.dest');
+      if (to) { to.click(); await wait(700); return !!document.querySelector('.feedback.bad'); }
+    }
+  })()`);
+  const saved = await ev(`JSON.parse(localStorage.getItem('aprendeia:progress:v1'))`);
+  const ids = Object.keys(saved.cards).filter((k) => k.startsWith('pz-mate1-'));
+  check(wrong && ids.length === 1, 'un puzzle fallado entra en el repaso');
+  check(saved.hearts.hearts === hearts && saved.puzzles.mate1.r < 800, 'los puzzles no gastan energía y ajustan tu nivel');
+  await ev(
+    `(() => { const k = 'aprendeia:progress:v1'; const s = JSON.parse(localStorage.getItem(k)); s.cards = { '${ids[0]}': s.cards['${ids[0]}'] }; localStorage.setItem(k, JSON.stringify(s)); location.hash = '/repaso/empezar'; })()`,
+  );
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.cb.can-move')`);
+  check(true, 'el repaso vuelve a mostrar ese puzzle');
+  check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
 }
 
 ws.close();

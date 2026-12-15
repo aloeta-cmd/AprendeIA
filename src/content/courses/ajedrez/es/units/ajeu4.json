@@ -1,0 +1,368 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "ajeu4",
+  "title": "Principios de apertura",
+  "subtitle": "Empezar bien sin memorizar nombres",
+  "badge": "Buen comienzo",
+  "lessons": [
+    {
+      "id": "ajeu4l1",
+      "title": "El centro",
+      "icon": "grid",
+      "summary": [
+        "El centro son e4, d4, e5 y d5: desde ahí las piezas llegan a todas partes.",
+        "Un peón en el centro abre camino a tus piezas.",
+        "Al recapturar con un peón, por regla general hazlo hacia el centro."
+      ],
+      "steps": [
+        {
+          "id": "ajeu4l1i1",
+          "type": "info",
+          "title": "Las cuatro casillas",
+          "body": "Quien domina **e4, d4, e5 y d5** mueve sus piezas con más libertad y estorba a las rivales.\n\nPor eso los primeros avances más habituales son los de los peones de **rey** y de **dama**, dos casillas.",
+          "board": {
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+            "marks": ["d4", "d5", "e5"],
+            "arrows": [
+              ["e4", "d5"],
+              ["e4", "f5"]
+            ]
+          }
+        },
+        {
+          "id": "ajeu4l1e1",
+          "type": "plan",
+          "prompt": "Primera jugada de la partida. ¿Qué plan es mejor?",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "options": [
+            "Peón de rey dos casillas: ocupa el centro y abre paso al alfil y a la dama",
+            "Peón de torre dos casillas: para sacar pronto la torre",
+            "Caballo a la banda (h3)"
+          ],
+          "answer": 0,
+          "arrows": [[["e2", "e4"]], [["h2", "h4"]], [["g1", "h3"]]],
+          "explain": "El peón en e4 controla el centro y libera dos piezas. Las otras dos jugadas no hacen casi nada por el centro."
+        },
+        {
+          "id": "ajeu4l1e2",
+          "type": "dests",
+          "prompt": "Un caballo en la esquina. ¿Cuántas salidas tiene? Márcalas.",
+          "fen": "8/8/8/8/8/8/8/N7 w - - 0 1",
+          "piece": "a1",
+          "answer": ["b3", "c2"],
+          "explain": "Solo dos. En el centro tendría ocho: cuatro veces más."
+        },
+        {
+          "id": "ajeu4l1e3",
+          "type": "mc",
+          "prompt": "¿Por qué los caballos suelen salir a f3 y c3, y no a h3 y a3?",
+          "options": [
+            "Porque desde ahí controlan casillas centrales",
+            "Porque h3 y a3 son ilegales",
+            "Porque así defienden a las torres",
+            "Porque desde h3 no pueden volver"
+          ],
+          "answer": 0,
+          "explain": "Desde f3 el caballo controla d4 y e5; desde c3, d5 y e4. En la banda, la mitad de sus saltos quedan fuera del tablero."
+        },
+        {
+          "id": "ajeu4l1e4",
+          "type": "plan",
+          "prompt": "El caballo negro capturó en b3. ¿Con qué peón recapturas?",
+          "fen": "r1bqkb1r/pppp1ppp/5n2/4p3/4P3/1nNP1N2/PPP2PPP/R1BQK2R w KQkq - 0 7",
+          "options": ["Con el de a2: hacia el centro, y abre la columna a la torre", "Con el de c2: alejándose del centro"],
+          "answer": 0,
+          "arrows": [[["a2", "b3"]], [["c2", "b3"]]],
+          "explain": "Por regla general se captura hacia el centro. Además, la torre de a1 gana una columna abierta sin moverse."
+        },
+        {
+          "id": "ajeu4l1e5",
+          "type": "tf",
+          "statement": "Controlar el centro solo se puede hacer con peones.",
+          "answer": false,
+          "explain": "Las piezas también lo controlan: un caballo en f3 vigila d4 y e5, y un alfil en c4 apunta a d5."
+        }
+      ]
+    },
+    {
+      "id": "ajeu4l2",
+      "title": "Desarrollar las piezas",
+      "icon": "play",
+      "summary": [
+        "Desarrollar es sacar las piezas de su casilla inicial a otra útil.",
+        "Una jugada, una pieza nueva: no muevas dos veces la misma sin motivo.",
+        "Gana tiempos: desarrolla atacando algo."
+      ],
+      "steps": [
+        {
+          "id": "ajeu4l2i1",
+          "type": "info",
+          "title": "Una carrera",
+          "body": "En la apertura, los dos bandos corren por tener antes sus piezas en juego:\n\n- Saca **caballos y alfiles** primero.\n- Intenta que cada jugada active **una pieza nueva**.\n- La **dama**, con calma: si sale pronto, la atacan mientras el rival se desarrolla.",
+          "board": {
+            "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+            "marks": ["c4", "f3", "c5", "c6"]
+          }
+        },
+        {
+          "id": "ajeu4l2e1",
+          "type": "plan",
+          "prompt": "¿Cómo sigues desarrollando?",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "options": ["Sacar el alfil a c4: pieza nueva y camino libre para enrocar", "Mover otra vez el caballo, a g5", "Avanzar el peón de torre a h4"],
+          "answer": 0,
+          "arrows": [[["f1", "c4"]], [["f3", "g5"]], [["h2", "h4"]]],
+          "explain": "El alfil sale a una diagonal activa y deja listo el enroque. En g5, el caballo quedaría atacado por la dama negra de d8 y sin defensa."
+        },
+        {
+          "id": "ajeu4l2e2",
+          "type": "mc",
+          "prompt": "¿Quién va mejor en el desarrollo?",
+          "board": {
+            "fen": "rnbqkbnr/1p3ppp/p2pp3/2p5/2B1P3/2N2N2/PPPP1PPP/R1BQ1RK1 b kq - 1 5"
+          },
+          "options": ["Las blancas: dos caballos y un alfil fuera, y ya enrocaron", "Las negras: han movido más peones", "Van igual"],
+          "answer": 0,
+          "explain": "Los peones abren camino, pero no son desarrollo. Las negras todavía tienen todas sus piezas en casa."
+        },
+        {
+          "id": "ajeu4l2e3",
+          "type": "line",
+          "prompt": "La dama negra salió pronto. Desarrolla una pieza atacándola.",
+          "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+          "line": "b1c3",
+          "goal": "idea",
+          "explain": "Sacas una pieza y la dama tiene que volver a moverse: has ganado un tiempo."
+        },
+        {
+          "id": "ajeu4l2e4",
+          "type": "classify",
+          "prompt": "¿Ayuda al desarrollo o pierde tiempo?",
+          "categories": ["Ayuda", "Pierde tiempo"],
+          "items": [
+            {
+              "text": "Sacar un caballo hacia el centro",
+              "cat": 0
+            },
+            {
+              "text": "Mover la misma pieza tres veces sin motivo",
+              "cat": 1
+            },
+            {
+              "text": "Enrocar pronto",
+              "cat": 0
+            },
+            {
+              "text": "Avanzar los peones de las bandas",
+              "cat": 1
+            },
+            {
+              "text": "Sacar un alfil a una diagonal abierta",
+              "cat": 0
+            }
+          ],
+          "explain": "La pregunta útil es: ¿esta jugada pone en juego una pieza nueva o asegura al rey?"
+        },
+        {
+          "id": "ajeu4l2e5",
+          "type": "line",
+          "prompt": "La partida acaba de empezar y alguien se descuidó. Aprovéchalo.",
+          "fen": "r1b1k2r/ppp2ppp/2n5/2b1q3/4B3/6P1/PPPPQ2P/R1B1K1NR w KQkq - 1 10",
+          "last": "f8c5",
+          "line": "e4c6 b7c6 e2e5",
+          "rating": 759,
+          "set": "apertura",
+          "source": "0h81z",
+          "explain": "En la apertura, las piezas sin desarrollar y el rey en el centro crean blancos fáciles. Mira siempre jaques, capturas y amenazas. Al final de la línea has ganado 9 puntos de material."
+        },
+        {
+          "id": "ajeu4l2e6",
+          "type": "line",
+          "prompt": "La partida acaba de empezar y alguien se descuidó. Aprovéchalo.",
+          "fen": "r1b1k2r/ppp1qppp/3p1n2/4n3/2BQ4/5N2/PP3PPP/RNB1R1K1 b kq - 0 10",
+          "last": "d1d4",
+          "line": "e5f3 g2f3 e7e1",
+          "rating": 862,
+          "set": "apertura",
+          "source": "02z11",
+          "explain": "En la apertura, las piezas sin desarrollar y el rey en el centro crean blancos fáciles. Mira siempre jaques, capturas y amenazas. Al final de la línea has ganado 5 puntos de material."
+        }
+      ]
+    },
+    {
+      "id": "ajeu4l3",
+      "title": "El rey, a salvo",
+      "icon": "shield",
+      "summary": [
+        "Enroca pronto: suele bastar con unas pocas jugadas de preparación.",
+        "Un rey en el centro sufre en cuanto se abren las columnas d y e.",
+        "No muevas los peones de delante del rey sin una razón."
+      ],
+      "steps": [
+        {
+          "id": "ajeu4l3i1",
+          "type": "info",
+          "title": "¿Por qué enrocar?",
+          "body": "El centro es donde antes se abren las líneas. Un rey que se queda en e1 o e8 está en medio de la tormenta.\n\nEl enroque lo aleja del peligro y, de paso, **pone en juego una torre**. Después, cuida los peones que lo protegen.",
+          "board": {
+            "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 1 6",
+            "marks": ["f2", "g2", "h2", "f7", "g7", "h7"]
+          }
+        },
+        {
+          "id": "ajeu4l3e1",
+          "type": "line",
+          "prompt": "Juegas con negras. Asegura tu rey.",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b kq - 0 5",
+          "line": "e8g8",
+          "goal": "idea",
+          "explain": "Enroque corto: el rey va a g8 y la torre a f8. Todas tus piezas menores de ese lado ya habían salido."
+        },
+        {
+          "id": "ajeu4l3e2",
+          "type": "mc",
+          "prompt": "Tu rival tiene el rey en el centro y tú ya enrocaste. ¿Qué te conviene?",
+          "options": [
+            "Abrir columnas en el centro",
+            "Cerrar el centro con peones",
+            "Cambiar todas las piezas cuanto antes",
+            "Avanzar los peones que protegen a tu rey"
+          ],
+          "answer": 0,
+          "explain": "Con líneas abiertas, tus piezas llegan a su rey. Es el momento de actuar, antes de que enroque."
+        },
+        {
+          "id": "ajeu4l3e3",
+          "type": "dests",
+          "prompt": "¿Qué casillas tiene el rey blanco, contando el enroque?",
+          "fen": "r3k3/8/8/8/1b6/8/3P1P2/4K2R w K - 0 1",
+          "piece": "e1",
+          "answer": ["d1", "e2", "f1", "g1"],
+          "explain": "El peón de d2 tapa al alfil de b4, así que el rey no está en jaque y puede enrocar corto. También puede ir a d1, e2 o f1."
+        },
+        {
+          "id": "ajeu4l3e4",
+          "type": "plan",
+          "prompt": "Ya enrocaste. ¿Cuál de estos planes debilita más a tu rey?",
+          "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 1 6",
+          "options": ["Avanzar g4 y h4 sin nada preparado", "Sacar el alfil de dama a g5", "Jugar h3 para evitar una clavada"],
+          "answer": 0,
+          "arrows": [
+            [
+              ["g2", "g4"],
+              ["h2", "h4"]
+            ],
+            [["c1", "g5"]],
+            [["h2", "h3"]]
+          ],
+          "explain": "Los peones no vuelven atrás: las casillas que dejan quedan débiles. h3 es un avance pequeño y con motivo; Ag5 ni siquiera mueve un peón."
+        },
+        {
+          "id": "ajeu4l3e5",
+          "type": "line",
+          "prompt": "La partida acaba de empezar y alguien se descuidó. Aprovéchalo.",
+          "fen": "r2qkb1r/pp1n1pp1/4pn1p/1BppNb2/3P1B2/4PN2/PPP2PPP/R2QK2R b KQkq - 3 8",
+          "last": "d2f3",
+          "line": "d8a5 c2c3 a5b5",
+          "rating": 919,
+          "set": "apertura",
+          "source": "1IY84",
+          "explain": "En la apertura, las piezas sin desarrollar y el rey en el centro crean blancos fáciles. Mira siempre jaques, capturas y amenazas. Al final de la línea has ganado 3 puntos de material."
+        },
+        {
+          "id": "ajeu4l3e6",
+          "type": "line",
+          "prompt": "La partida acaba de empezar y alguien se descuidó. Aprovéchalo.",
+          "fen": "rnb1k1nr/1ppp1ppp/2q1p3/p3P3/3P4/BP3N2/P1P1QPPP/R3KB1R b KQkq - 1 13",
+          "last": "b4a3",
+          "line": "c6c3 e2d2 c3a1",
+          "rating": 997,
+          "set": "apertura",
+          "source": "095OH",
+          "explain": "En la apertura, las piezas sin desarrollar y el rey en el centro crean blancos fáciles. Mira siempre jaques, capturas y amenazas. Al final de la línea has ganado 5 puntos de material."
+        }
+      ]
+    },
+    {
+      "id": "ajeu4l4",
+      "title": "Errores que se castigan rápido",
+      "icon": "bolt",
+      "summary": [
+        "f2 y f7 son los puntos más débiles: al principio solo los defiende el rey.",
+        "Ante una amenaza temprana, mira qué ataca antes de desarrollar.",
+        "Los trucos rápidos fallan si el rival los conoce."
+      ],
+      "steps": [
+        {
+          "id": "ajeu4l4i1",
+          "type": "info",
+          "title": "El punto débil",
+          "body": "Al comenzar, **f7** (y f2) solo está defendido por el rey. Muchos ataques rápidos apuntan ahí.\n\nEl más famoso junta **dama y alfil** contra f7. Conviene conocerlo, sobre todo para no caer.",
+          "board": {
+            "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+            "arrows": [
+              ["h5", "f7", "bad"],
+              ["c4", "f7", "bad"]
+            ]
+          }
+        },
+        {
+          "id": "ajeu4l4e1",
+          "type": "line",
+          "prompt": "Las negras no vieron la amenaza. Castígalo.",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+          "line": "h5f7",
+          "goal": "mate",
+          "explain": "La dama captura en f7 defendida por el alfil de c4. El rey no puede comérsela ni escapar."
+        },
+        {
+          "id": "ajeu4l4e2",
+          "type": "plan",
+          "prompt": "Ahora defiendes tú. Las blancas amenazan mate en f7. ¿Qué haces?",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "orient": "b",
+          "options": ["g6: tapa la línea de la dama y la ataca", "Cf6: desarrolla y ataca a la dama", "a6: prepara el avance en la banda"],
+          "answer": 0,
+          "arrows": [[["g7", "g6"]], [["g8", "f6"]], [["a7", "a6"]]],
+          "explain": "Con g6 la dama tiene que irse y f7 queda a salvo. Cf6 parece natural, pero permite mate en f7: primero se atiende la amenaza."
+        },
+        {
+          "id": "ajeu4l4e3",
+          "type": "line",
+          "prompt": "Las blancas abrieron su propio rey. Castígalo con negras.",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+          "line": "d8h4",
+          "goal": "mate",
+          "explain": "Es el mate más corto que existe. Al mover los peones de f y g, las blancas abrieron la diagonal hacia su rey."
+        },
+        {
+          "id": "ajeu4l4e4",
+          "type": "tf",
+          "statement": "El ataque rápido de dama y alfil contra f7 gana siempre.",
+          "answer": false,
+          "explain": "Si el rival se defiende bien, la dama tendrá que retroceder y él ganará tiempos de desarrollo."
+        },
+        {
+          "id": "ajeu4l4e5",
+          "type": "mc",
+          "prompt": "Tu rival hace una jugada rara en la apertura. ¿Qué haces primero?",
+          "options": ["Mirar qué amenaza", "Atacar de inmediato con la dama", "Copiar su jugada", "Seguir tu plan sin mirar"],
+          "answer": 0,
+          "explain": "Primero comprueba si hay jaque, captura o amenaza. Si no la hay, sigue con centro, desarrollo y enroque."
+        },
+        {
+          "id": "ajeu4l4e6",
+          "type": "line",
+          "prompt": "La partida acaba de empezar y alguien se descuidó. Aprovéchalo.",
+          "fen": "r1bqkb1r/1p1npp1p/p2p1np1/6B1/2PN4/3BP3/PP3PPP/RN1QK2R b KQkq - 0 8",
+          "last": "c2c4",
+          "line": "d8a5 b1c3 a5g5",
+          "rating": 1080,
+          "set": "apertura",
+          "source": "00xsd",
+          "explain": "En la apertura, las piezas sin desarrollar y el rey en el centro crean blancos fáciles. Mira siempre jaques, capturas y amenazas. Al final de la línea has ganado 3 puntos de material."
+        }
+      ]
+    }
+  ]
+}

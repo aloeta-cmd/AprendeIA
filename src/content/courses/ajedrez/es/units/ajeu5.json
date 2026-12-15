@@ -1,0 +1,414 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "ajeu5",
+  "title": "Medio juego",
+  "subtitle": "Qué hacer cuando no hay táctica a la vista",
+  "badge": "Estratega",
+  "lessons": [
+    {
+      "id": "ajeu5l1",
+      "title": "Piezas buenas y piezas malas",
+      "icon": "bishop",
+      "summary": [
+        "Una pieza vale lo que controla, no solo sus puntos.",
+        "Un alfil es malo cuando sus propios peones están en casillas de su color.",
+        "Si no sabes qué jugar, mejora tu peor pieza."
+      ],
+      "steps": [
+        {
+          "id": "ajeu5l1i1",
+          "type": "info",
+          "title": "Actividad",
+          "body": "Dos alfiles valen 3 puntos, pero uno puede dominar el tablero y el otro no salir de casa.\n\nUn alfil es **malo** si sus peones están en casillas **de su mismo color**: le tapan el camino. Es **bueno** si están en el color contrario.",
+          "board": {
+            "fen": "r1b2rk1/pp3ppp/4p3/3pP3/3P4/3B4/PP3PPP/R4RK1 w - - 0 1",
+            "marks": ["c8", "d3"]
+          }
+        },
+        {
+          "id": "ajeu5l1e1",
+          "type": "mc",
+          "prompt": "En la posición, ¿qué alfil es el malo?",
+          "board": {
+            "fen": "r1b2rk1/pp3ppp/4p3/3pP3/3P4/3B4/PP3PPP/R4RK1 w - - 0 1"
+          },
+          "options": ["El negro de c8", "El blanco de d3", "Los dos son igual de malos"],
+          "answer": 0,
+          "explain": "Los peones negros de e6 y d5 están en casillas claras, las del alfil de c8, y lo encierran. Los peones blancos centrales están en oscuras: el de d3 mira libre hacia h7."
+        },
+        {
+          "id": "ajeu5l1i2",
+          "type": "info",
+          "title": "Un puesto avanzado",
+          "body": "Un **puesto avanzado** es una casilla en campo rival, defendida por un peón tuyo y que **ningún peón rival puede atacar**. Es el sitio ideal para un caballo.",
+          "board": {
+            "fen": "2r2rk1/pp3ppp/4p3/3pP3/8/2N5/PP3PPP/2R2RK1 w - - 0 1",
+            "marks": ["d6"],
+            "arrows": [["e5", "d6"]]
+          }
+        },
+        {
+          "id": "ajeu5l1e2",
+          "type": "plan",
+          "prompt": "¿Qué plan mejora más tu posición?",
+          "fen": "2r2rk1/pp3ppp/4p3/3pP3/8/2N5/PP3PPP/2R2RK1 w - - 0 1",
+          "options": ["Llevar el caballo a d6, pasando por b5", "Devolver el caballo a b1", "Mover el rey a h1"],
+          "answer": 0,
+          "arrows": [
+            [
+              ["c3", "b5"],
+              ["b5", "d6"]
+            ],
+            [["c3", "b1"]],
+            [["g1", "h1"]]
+          ],
+          "explain": "En d6 el caballo está defendido por el peón de e5 y ningún peón negro puede echarlo. Desde ahí ataca b7 y c8."
+        },
+        {
+          "id": "ajeu5l1e3",
+          "type": "mc",
+          "prompt": "Hay muchos peones bloqueados en el centro. ¿Qué pieza suele ser mejor?",
+          "options": ["El caballo, porque salta", "El alfil, porque llega lejos", "La torre, porque vale más"],
+          "answer": 0,
+          "explain": "En posiciones cerradas las líneas están tapadas y el caballo las salta. En posiciones abiertas suele mandar el alfil."
+        },
+        {
+          "id": "ajeu5l1e4",
+          "type": "line",
+          "prompt": "Una pieza rival se quedó sin salida. Atrápala.",
+          "fen": "3B4/1p3kpp/p1p3b1/3p4/1P1P1PP1/2P2K2/1P6/8 w - - 5 38",
+          "last": "f6f7",
+          "line": "f4f5 g6f5 g4f5",
+          "rating": 754,
+          "set": "atrapada",
+          "source": "5C2Ku",
+          "explain": "Una pieza con pocas casillas de salida es un blanco: si las controlas todas, cae. Al final de la línea has ganado 2 puntos de material."
+        },
+        {
+          "id": "ajeu5l1e5",
+          "type": "line",
+          "prompt": "Una pieza rival se quedó sin salida. Atrápala.",
+          "fen": "6k1/5p2/p4p1p/4p3/1PN5/Pr3N1P/2r3P1/2K5 w - - 0 34",
+          "last": "c3c2",
+          "line": "c1c2 b3f3 g2f3",
+          "rating": 857,
+          "set": "atrapada",
+          "source": "BTsmo",
+          "explain": "Una pieza con pocas casillas de salida es un blanco: si las controlas todas, cae. Al final de la línea has ganado 7 puntos de material."
+        },
+        {
+          "id": "ajeu5l1e6",
+          "type": "tf",
+          "statement": "Si no ves ninguna táctica, un buen plan es mejorar tu pieza menos activa.",
+          "answer": true,
+          "explain": "Es un método sencillo y muy fiable: busca la pieza que menos hace y llévala a una casilla mejor."
+        }
+      ]
+    },
+    {
+      "id": "ajeu5l2",
+      "title": "La estructura de peones",
+      "icon": "layers",
+      "summary": [
+        "Pasado: ningún peón rival puede frenarlo ni capturarlo.",
+        "Aislado: no tiene peones vecinos que lo defiendan.",
+        "Doblados: dos en la misma columna, que se estorban."
+      ],
+      "steps": [
+        {
+          "id": "ajeu5l2i1",
+          "type": "info",
+          "title": "El esqueleto",
+          "body": "Los peones no retroceden, así que su forma marca el plan:\n\n- **Pasado**: sin peones rivales delante ni en las columnas vecinas. Es una fuerza: quiere coronar.\n- **Aislado**: sin peones propios en las columnas vecinas. Lo tienen que defender las piezas.\n- **Doblados**: dos en la misma columna.",
+          "board": {
+            "fen": "6k1/pp3ppp/8/3P4/8/8/PP3PPP/6K1 w - - 0 1",
+            "marks": ["d5"],
+            "arrows": [["d5", "d8"]]
+          }
+        },
+        {
+          "id": "ajeu5l2e1",
+          "type": "mc",
+          "prompt": "¿Cuál de estos peones blancos es un peón pasado?",
+          "board": {
+            "fen": "6k1/pp3ppp/8/3P4/8/8/PP3PPP/6K1 w - - 0 1"
+          },
+          "options": ["d5", "a2", "b2", "g2"],
+          "answer": 0,
+          "explain": "Ningún peón negro está en las columnas c, d o e, así que nadie puede frenarlo salvo las piezas."
+        },
+        {
+          "id": "ajeu5l2e2",
+          "type": "mc",
+          "prompt": "¿Qué peón negro está aislado?",
+          "board": {
+            "fen": "r4rk1/pp3ppp/4bn2/3p4/8/2N2N2/PP3PPP/R4RK1 w - - 0 1"
+          },
+          "options": ["d5", "a7", "b7", "g7"],
+          "answer": 0,
+          "explain": "No hay peones negros en c ni en e: si atacas d5, solo podrán defenderlo las piezas."
+        },
+        {
+          "id": "ajeu5l2e3",
+          "type": "plan",
+          "prompt": "¿Cómo juegas contra el peón aislado de d5?",
+          "fen": "r4rk1/pp3ppp/4bn2/3p4/8/2N2N2/PP3PPP/R4RK1 w - - 0 1",
+          "options": ["Bloquearlo con un caballo en d4", "Capturarlo ya con el caballo", "Avanzar los peones del enroque"],
+          "answer": 0,
+          "arrows": [
+            [["f3", "d4"]],
+            [["c3", "d5"]],
+            [
+              ["g2", "g4"],
+              ["h2", "h4"]
+            ]
+          ],
+          "explain": "El caballo en d4 frena al peón y ningún peón puede echarlo. Capturar ahora pierde: d5 está defendido dos veces."
+        },
+        {
+          "id": "ajeu5l2e4",
+          "type": "tf",
+          "statement": "Los peones doblados son siempre un error grave.",
+          "answer": false,
+          "explain": "Son una debilidad, pero a cambio suelen abrir una columna para la torre. Depende de la posición."
+        },
+        {
+          "id": "ajeu5l2e5",
+          "type": "line",
+          "prompt": "Los reyes están lejos. Abre paso a un peón: entrega uno para coronar otro.",
+          "fen": "8/ppp5/8/PPP5/8/7k/8/7K w - - 0 1",
+          "line": "b5b6 a7b6 c5c6 b7c6 a5a6",
+          "goal": "idea",
+          "explain": "Primero b6 y después c6: cada entrega aparta un peón rival. El de a queda libre y corona. Si hubieran capturado con el de c, la ruptura sería a6."
+        },
+        {
+          "id": "ajeu5l2e6",
+          "type": "match",
+          "prompt": "Empareja cada peón con su plan.",
+          "pairs": [
+            ["Pasado propio", "Avanzarlo con apoyo"],
+            ["Pasado rival", "Bloquearlo con una pieza"],
+            ["Aislado rival", "Atacarlo con varias piezas"]
+          ],
+          "explain": "La estructura no da la jugada exacta, pero sí la dirección."
+        }
+      ]
+    },
+    {
+      "id": "ajeu5l3",
+      "title": "Columnas abiertas y torres",
+      "icon": "rook",
+      "summary": [
+        "Las torres necesitan columnas sin peones.",
+        "En la séptima fila atacan los peones que no se movieron.",
+        "Dos torres en la misma columna se defienden y empujan juntas."
+      ],
+      "steps": [
+        {
+          "id": "ajeu5l3i1",
+          "type": "info",
+          "title": "Abrir el juego a las torres",
+          "body": "Una columna es **abierta** si no tiene peones y **semiabierta** si solo tiene peones rivales.\n\nColoca ahí tus torres. El objetivo es entrar en la **séptima fila**, donde suelen quedar peones sin mover.",
+          "board": {
+            "fen": "6k1/pp3p1p/6p1/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+            "arrows": [["d1", "d7", "ok"]],
+            "marks": ["a7", "b7", "f7", "h7"]
+          }
+        },
+        {
+          "id": "ajeu5l3e1",
+          "type": "line",
+          "prompt": "Lleva la torre a la séptima fila.",
+          "fen": "6k1/pp3p1p/6p1/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+          "line": "d1d7",
+          "goal": "idea",
+          "explain": "Desde d7 ataca b7 y encierra al rey en la última fila. Las negras tendrán que defenderse."
+        },
+        {
+          "id": "ajeu5l3e2",
+          "type": "classify",
+          "prompt": "¿Qué tipo de columna es cada una para las blancas?",
+          "categories": ["Abierta", "Semiabierta", "Cerrada"],
+          "items": [
+            {
+              "text": "Sin peones de ningún color",
+              "cat": 0
+            },
+            {
+              "text": "Solo con un peón negro",
+              "cat": 1
+            },
+            {
+              "text": "Con un peón blanco y uno negro",
+              "cat": 2
+            }
+          ],
+          "explain": "En la semiabierta, tu torre presiona directamente el peón rival."
+        },
+        {
+          "id": "ajeu5l3e3",
+          "type": "plan",
+          "prompt": "¿Dónde van las torres blancas?",
+          "fen": "r4rk1/pp3ppp/2p5/8/8/2P5/PP3PPP/R4RK1 w - - 0 1",
+          "options": ["A las columnas abiertas: d1 y e1", "A b1 y c1, detrás de sus peones", "Se quedan donde están"],
+          "answer": 0,
+          "arrows": [
+            [
+              ["a1", "d1"],
+              ["f1", "e1"]
+            ],
+            [
+              ["a1", "b1"],
+              ["f1", "c1"]
+            ],
+            []
+          ],
+          "explain": "En d y e no hay peones: es por donde se puede entrar. Detrás de sus propios peones, las torres no harían nada."
+        },
+        {
+          "id": "ajeu5l3e4",
+          "type": "mc",
+          "prompt": "Tienes una torre en una columna abierta y el rival también. ¿Qué refuerza tu control?",
+          "options": ["Doblar las torres en esa columna", "Mover la torre a otra columna cerrada", "Cambiar un caballo", "Avanzar el rey"],
+          "answer": 0,
+          "explain": "Con dos torres en la misma columna, si una captura o es capturada, la otra sigue ahí."
+        },
+        {
+          "id": "ajeu5l3e5",
+          "type": "line",
+          "prompt": "Hay material mal defendido. Encuentra cómo ganarlo.",
+          "fen": "8/1PK5/8/4pk2/8/2r5/6p1/2R5 w - - 2 47",
+          "last": "b3c3",
+          "line": "c1c3 g2g1q b7b8q",
+          "rating": 1029,
+          "set": "colgada",
+          "source": "0HGzz",
+          "explain": "Antes de mover, cuenta quién ataca y quién defiende cada pieza: lo que está mal defendido se puede ganar. Al final de la línea has ganado 5 puntos de material."
+        },
+        {
+          "id": "ajeu5l3e6",
+          "type": "line",
+          "prompt": "Hay material mal defendido. Encuentra cómo ganarlo.",
+          "fen": "2k4r/1pq2p2/p1pbpQr1/P4p1p/2P5/8/1PP2PP1/3RR2K w - - 4 27",
+          "last": "g8g6",
+          "line": "f6h8 c7d8 h8d8",
+          "rating": 1099,
+          "set": "colgada",
+          "source": "05nFU",
+          "explain": "Antes de mover, cuenta quién ataca y quién defiende cada pieza: lo que está mal defendido se puede ganar. Al final de la línea has ganado 14 puntos de material."
+        },
+        {
+          "id": "ajeu5l3e7",
+          "type": "tf",
+          "statement": "Una torre en la séptima fila suele limitar también al rey rival.",
+          "answer": true,
+          "explain": "Si el rey está en la octava fila, la torre no lo deja subir. A veces eso prepara un mate."
+        }
+      ]
+    },
+    {
+      "id": "ajeu5l4",
+      "title": "Cómo elegir una jugada",
+      "icon": "search",
+      "summary": [
+        "Antes de mover: ¿qué amenaza mi rival?",
+        "Mira jaques, capturas y amenazas, en ese orden.",
+        "Con ventaja de material, cambiar piezas suele acercarte a la victoria."
+      ],
+      "steps": [
+        {
+          "id": "ajeu5l4i1",
+          "type": "info",
+          "title": "Una rutina de cuatro pasos",
+          "body": "1. ¿Qué **quiere** la última jugada de mi rival?\n2. ¿Hay **jaques, capturas o amenazas** para mí?\n3. Si no, ¿cuál es mi **peor pieza** y cómo la mejoro?\n4. Antes de soltar la pieza: ¿**dejo algo colgado**?\n\nEl cuarto paso evita la mayoría de las derrotas."
+        },
+        {
+          "id": "ajeu5l4e1",
+          "type": "order",
+          "prompt": "Ordena la rutina antes de mover.",
+          "items": [
+            "Ver qué amenaza el rival",
+            "Buscar jaques, capturas y amenazas propias",
+            "Si no hay táctica, elegir un plan",
+            "Comprobar que la jugada no deja nada colgado"
+          ],
+          "explain": "Primero el peligro, luego la oportunidad, después el plan y al final la revisión."
+        },
+        {
+          "id": "ajeu5l4e2",
+          "type": "mc",
+          "prompt": "Tienes una torre de más. ¿Qué te conviene en general?",
+          "options": ["Cambiar piezas, pero conservar peones", "Cambiar peones y conservar piezas", "Evitar cualquier cambio", "Atacar sin mirar el material"],
+          "answer": 0,
+          "explain": "Con menos piezas, tu ventaja pesa más y el rival tiene menos recursos. Los peones se conservan porque pueden coronar."
+        },
+        {
+          "id": "ajeu5l4e3",
+          "type": "material",
+          "prompt": "¿Quién tiene más material, y por cuánto?",
+          "fen": "6k1/4qppp/8/8/8/8/5PPP/2RR2K1 w - - 0 1",
+          "answer": 1,
+          "explain": "Dos torres suman 10 y la dama vale 9: las blancas tienen 1 punto más."
+        },
+        {
+          "id": "ajeu5l4e4",
+          "type": "tf",
+          "statement": "Puedo capturar el peón de b7 con la dama sin peligro.",
+          "board": {
+            "fen": "1r4k1/pp3ppp/8/8/8/1Q6/P4PPP/6K1 w - - 0 1"
+          },
+          "answer": false,
+          "explain": "La torre de b8 defiende el peón: perderías la dama por un peón."
+        },
+        {
+          "id": "ajeu5l4e5",
+          "type": "line",
+          "prompt": "Sin pistas: encuentra la mejor jugada.",
+          "fen": "r3k2r/pR3ppp/4pb2/3N4/8/8/P4PPP/4R1K1 w kq - 1 21",
+          "last": "e7f6",
+          "line": "d5c7 e8f8 c7a8",
+          "rating": 1141,
+          "set": "horquilla",
+          "source": "01GXf",
+          "explain": "Con Cc7+, el caballo ataca dos objetivos a la vez: el rey de e8 y la torre de a8. En una sola jugada es difícil salvar ambos. Al final de la línea has ganado 5 puntos de material."
+        },
+        {
+          "id": "ajeu5l4e6",
+          "type": "line",
+          "prompt": "Sin pistas: encuentra la mejor jugada.",
+          "fen": "8/8/1kb3R1/6Bp/4pp1P/2K2P2/6r1/8 w - - 0 38",
+          "last": "a4c6",
+          "line": "g5d8 b6b7 g6g2",
+          "rating": 1121,
+          "set": "descubierto",
+          "source": "02ejp",
+          "explain": "Al jugar Ad8+, la pieza que se mueve abre la línea de la torre de g6, que ahora ataca la torre de g2. Son dos amenazas en una jugada. Al final de la línea has ganado 5 puntos de material."
+        },
+        {
+          "id": "ajeu5l4e7",
+          "type": "line",
+          "prompt": "Sin pistas: encuentra la mejor jugada.",
+          "fen": "3rk2r/pp2bppp/2pQ4/2Bn4/6P1/3P4/PPP4P/1K2R1Nq w k - 4 20",
+          "last": "a8d8",
+          "line": "e1e7 d5e7 d6e7",
+          "rating": 1157,
+          "set": "mate2",
+          "source": "01NfS",
+          "explain": "Después de Txe7+, el mate llega responda lo que responda el rival. Dxe7# es jaque mate: el rey no tiene casillas de escape, y nadie puede capturar ni tapar el jaque."
+        },
+        {
+          "id": "ajeu5l4e8",
+          "type": "line",
+          "prompt": "Sin pistas: encuentra la mejor jugada.",
+          "fen": "1r3r2/Q1qk3p/2pp1npb/2p2P2/8/2N5/PP3PPP/4RRK1 w - - 1 20",
+          "last": "d8c7",
+          "line": "e1e7 d7e7 a7c7",
+          "rating": 1180,
+          "set": "desviacion",
+          "source": "00d9q",
+          "explain": "Una pieza rival tenía un trabajo importante (defender algo o estar en buena casilla). Al obligarla a moverse, deja de hacerlo. Al final de la línea has ganado 4 puntos de material."
+        }
+      ]
+    }
+  ]
+}

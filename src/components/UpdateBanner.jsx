@@ -10,7 +10,14 @@ export function UpdateBanner({ quiet = false }) {
   useEffect(() => {
     if (!('serviceWorker' in navigator) || import.meta.env.DEV) return;
     let reloading = false;
+    // En la primera visita el service worker toma el control sin que haya versión nueva: recargar ahí
+    // interrumpiría la bienvenida o la lección a medias.
+    let controlled = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!controlled) {
+        controlled = true;
+        return;
+      }
       if (reloading) return;
       reloading = true;
       location.reload();

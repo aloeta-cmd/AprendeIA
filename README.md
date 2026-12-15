@@ -28,7 +28,7 @@ npm run mascot -- <carpeta>   # regenera mascota e iconos desde los renders de B
 
 ## En resumen
 
-- **Cursos**: Inteligencia Artificial (11 unidades), Finanzas personales y Pensamiento crítico (2 unidades cada uno). Para añadir uno, ver [docs/CURSOS.md](docs/CURSOS.md).
+- **Cursos**: Inteligencia Artificial (11 unidades), Finanzas personales y Pensamiento crítico (2 unidades cada uno) y Ajedrez (6 unidades y puzzles por tema). Créditos en [CREDITOS.md](CREDITOS.md). Para añadir uno, ver [docs/CURSOS.md](docs/CURSOS.md).
 - **Contenido** en `src/content/courses/<curso>/<idioma>/units/*.json`, validado por esquemas JSON. Se carga por unidad, bajo demanda.
 - **Marca** configurable en `brand.config.json` (nombre, mascota, colores, ruta).
 - **Recordatorios** de racha sin servidor (notificaciones, sincronización periódica, calendario); el push real está descrito en [docs/PUSH.md](docs/PUSH.md).

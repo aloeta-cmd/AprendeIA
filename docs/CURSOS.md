@@ -81,6 +81,18 @@ Las pruebas validan, entre otras cosas, que:
 
 Con eso, el curso aparece en el selector (pestaña «Camino» → «Cambiar»), en la bienvenida, con su logro por unidad y su logro «Maestría: <curso>».
 
+## Cursos con tablero de ajedrez
+
+Cualquier `info`, `mc` o `tf` puede llevar un tablero: `"board": { "fen": "…", "marks": ["e4"], "arrows": [["e2", "e4"]] }`. Además hay cinco ejercicios con tablero:
+
+- **`dests`** — marcar las casillas a las que puede ir `piece` (`answer`: casillas).
+- **`line`** — encontrar la jugada, de 1 a 3 (`line`: jugadas UCI con las respuestas del rival intercaladas). `accept` añade otras últimas jugadas igual de buenas; los mates se aceptan siempre. `goal` dice cómo lo comprueban las pruebas: `mate`, `gain` (material), `kpk` (rey y peón, resuelto por completo), `table` (contrastado a mano con las tablas de finales de Lichess) o `idea` (solo se comprueba que sea legal; la unicidad la da el enunciado).
+- **`status`** — jaque, mate, ahogado o nada.
+- **`material`** — puntos de las blancas menos los de las negras.
+- **`plan`** — como `mc`, con las flechas de cada opción en `arrows`.
+
+`tests/chess.test.js` comprueba cada posición y cada respuesta con el motor de reglas. Los puzzles sueltos viven en `courses/ajedrez/puzzles/` y se regeneran con `scripts/extract-puzzles.mjs`; esa extracción no quita los que ya usan las lecciones, pero las pruebas avisan si alguno se repite.
+
 ## Rigor del contenido
 
 Antes de publicar, revisa:

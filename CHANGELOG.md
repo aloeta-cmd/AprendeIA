@@ -2,6 +2,22 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.3.0] — 2026-12-15 · Curso de ajedrez
+
+### Añadido
+
+- **Curso nuevo: Ajedrez**, 6 unidades y 28 lecciones, de las reglas a los finales esenciales.
+- **Tablero propio**: arrastrar, tocar-tocar o teclado; flechas, casillas destacadas, coordenadas, giro, animación y sonido opcional. Piezas dibujadas para la app.
+- **Cinco ejercicios nuevos**: mueve la pieza, encuentra la jugada (el rival responde solo), ¿jaque, mate o ahogado?, cuenta el material y elige el plan.
+- **Puzzles por tema**: unos 1.850 de partidas reales (Lichess, CC0) en 13 temas, en series de 8 que se ajustan a tu nivel. No gastan energía. Los que fallas o resuelves con pista vuelven en el repaso.
+- El tablero y los puzzles se descargan solo al usarlos y funcionan sin conexión.
+- Créditos y licencias en `CREDITOS.md`.
+
+### Corregido
+
+- En la primera visita la app podía recargarse sola a media bienvenida, al terminar de prepararse el modo sin conexión.
+- El modo sin conexión ya no depende de las cabeceras `Vary` del servidor.
+
 ## [1.2.0] — 2026-12-14 · Pingüino explorador
 
 ### Añadido

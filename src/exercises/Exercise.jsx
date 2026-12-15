@@ -14,7 +14,8 @@ import { GradientSim } from '../sims/Gradient.jsx';
 import { TokenizerSim } from '../sims/Tokenizer.jsx';
 import { AttentionSim } from '../sims/Attention.jsx';
 import { t } from '../i18n/index.js';
-import { GRADED_TYPES } from '../content/types.js';
+import { CHESS_TYPES, GRADED_TYPES } from '../content/types.js';
+import { Chess } from '../chess/lazy.jsx';
 import { TopPSim } from '../sims/TopP.jsx';
 import { Spot } from './Spot.jsx';
 import { OverfitSim } from '../sims/Overfit.jsx';
@@ -73,6 +74,14 @@ export function isComplete(ex, v) {
       return true;
     case 'spot':
       return Array.isArray(v) && v.length > 0;
+    case 'plan':
+      return typeof v === 'number';
+    case 'dests':
+      return !!v?.squares.length;
+    case 'status':
+      return !!v;
+    case 'material':
+      return !!v && (v.side === '=' || v.by > 0);
     default:
       return false;
   }
@@ -80,6 +89,15 @@ export function isComplete(ex, v) {
 
 export function Exercise(props) {
   const { ex } = props;
+  if (CHESS_TYPES.includes(ex.type)) return <Chess {...props} />;
+  // Preguntas normales con un tablero que mirar.
+  if (ex.board)
+    return (
+      <>
+        <Chess part="Diagram" {...ex.board} />
+        <Exercise {...props} ex={{ ...ex, board: undefined }} />
+      </>
+    );
   switch (ex.type) {
     case 'mc':
       return <MultipleChoice {...props} />;

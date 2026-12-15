@@ -1,0 +1,103 @@
+// Textos del ajedrez. Van aparte de src/i18n para no engordar la carga inicial: solo se descargan con el tablero.
+import { lang } from '../i18n/index.js';
+
+export const TEXT = {
+  es: {
+    piece: {
+      p: { w: 'peón blanco', b: 'peón negro', the: 'el peón' },
+      n: { w: 'caballo blanco', b: 'caballo negro', the: 'el caballo' },
+      b: { w: 'alfil blanco', b: 'alfil negro', the: 'el alfil' },
+      r: { w: 'torre blanca', b: 'torre negra', the: 'la torre' },
+      q: { w: 'dama blanca', b: 'dama negra', the: 'la dama' },
+      k: { w: 'rey blanco', b: 'rey negro', the: 'el rey' },
+    },
+    board: {
+      label: 'Tablero de ajedrez. Muévete con las flechas y elige con Enter.',
+      flip: 'Girar el tablero',
+      promote: 'Elige la pieza de coronación',
+      inCheck: 'en jaque',
+      dest: 'puedes ir aquí',
+      moved: 'Última jugada: {san}',
+    },
+    mark: { ok: 'correcta', bad: 'incorrecta', miss: 'te faltó', hi: 'destacada', hint: 'pista: mueve esta pieza' },
+    turn: { w: 'Juegan las blancas', b: 'Juegan las negras' },
+    line: { hint: 'Pista', hinted: 'Mueve la pieza marcada', yours: '¡Bien! Sigue: aún hay una jugada más' },
+    dests: { none: 'Toca todas las casillas a las que puede ir', n: 'Casillas marcadas: {n}' },
+    status: { check: 'Jaque', mate: 'Jaque mate', stalemate: 'Ahogado (tablas)', none: 'Nada de eso' },
+    material: { w: 'Blancas', b: 'Negras', even: 'Igual', ahead: '¿Quién tiene más material?', by: '¿Por cuánto?', pts: 'puntos', less: 'Menos', more: 'Más' },
+    why: {
+      mate: '{san} es jaque mate: el rey no tiene casillas de escape, y nadie puede capturar ni tapar el jaque.',
+      forced: 'Tras {san}, el rival solo tiene una respuesta legal; por eso el mate es forzado.',
+      forcedAny: 'Después de {san}, el mate llega responda lo que responda el rival.',
+      fork: 'Con {san}, {piece} ataca dos objetivos a la vez: {a} y {b}. En una sola jugada es difícil salvar ambos.',
+      pin: 'Hay una clavada: detrás de {pinned}, en la misma línea, está {behind}. Si se aparta de esa línea, deja expuesto lo que hay detrás.',
+      skewer: 'Con {san}, {piece} ataca primero {front}; cuando se aparta, cae {behind}, que estaba detrás.',
+      discovered: 'Al jugar {san}, la pieza que se mueve abre la línea de {slider}, que ahora ataca {target}. Son dos amenazas en una jugada.',
+      gain: 'Al final de la línea has ganado {n} puntos de material.',
+      and: ' y ',
+      at: '{piece} de {sq}',
+    },
+    pz: {
+      title: 'Puzzles',
+      lead: 'Elige un tema. Cada serie trae {n} posiciones de partidas reales, ajustadas a tu nivel.',
+      level: 'nivel',
+      solved: '{n} resueltos',
+      fresh: 'Sin empezar',
+      done: 'Serie terminada',
+      src: 'Puzzles de la base abierta de Lichess (CC0). La puntuación de cada uno también viene de allí.',
+      licenses: 'Licencias',
+      free: 'Practicar aquí no gasta energía.',
+    },
+  },
+  en: {
+    piece: {
+      p: { w: 'white pawn', b: 'black pawn', the: 'the pawn' },
+      n: { w: 'white knight', b: 'black knight', the: 'the knight' },
+      b: { w: 'white bishop', b: 'black bishop', the: 'the bishop' },
+      r: { w: 'white rook', b: 'black rook', the: 'the rook' },
+      q: { w: 'white queen', b: 'black queen', the: 'the queen' },
+      k: { w: 'white king', b: 'black king', the: 'the king' },
+    },
+    board: {
+      label: 'Chess board. Move with the arrow keys and choose with Enter.',
+      flip: 'Flip the board',
+      promote: 'Choose the promotion piece',
+      inCheck: 'in check',
+      dest: 'you can go here',
+      moved: 'Last move: {san}',
+    },
+    mark: { ok: 'correct', bad: 'incorrect', miss: 'you missed it', hi: 'highlighted', hint: 'hint: move this piece' },
+    turn: { w: 'White to move', b: 'Black to move' },
+    line: { hint: 'Hint', hinted: 'Move the highlighted piece', yours: 'Good! Keep going: one more move' },
+    dests: { none: 'Tap every square it can go to', n: 'Squares marked: {n}' },
+    status: { check: 'Check', mate: 'Checkmate', stalemate: 'Stalemate (draw)', none: 'None of these' },
+    material: { w: 'White', b: 'Black', even: 'Equal', ahead: 'Who has more material?', by: 'By how much?', pts: 'points', less: 'Less', more: 'More' },
+    why: {
+      mate: '{san} is checkmate: the king has no escape squares, and nothing can capture or block the check.',
+      forced: 'After {san} the opponent has only one legal reply, so the mate is forced.',
+      forcedAny: 'After {san}, mate follows whatever the opponent replies.',
+      fork: 'With {san}, {piece} attacks two targets at once: {a} and {b}. It is hard to save both in one move.',
+      pin: 'There is a pin: behind {pinned}, on the same line, stands {behind}. If it leaves that line, what is behind gets exposed.',
+      skewer: 'With {san}, {piece} first attacks {front}; when it steps aside, {behind} behind it falls.',
+      discovered: 'By playing {san}, the moving piece opens the line of {slider}, which now attacks {target}. Two threats in one move.',
+      gain: 'By the end of the line you have won {n} points of material.',
+      and: ' and ',
+      at: '{piece} on {sq}',
+    },
+    pz: {
+      title: 'Puzzles',
+      lead: 'Pick a theme. Each set has {n} positions from real games, matched to your level.',
+      level: 'level',
+      solved: '{n} solved',
+      fresh: 'Not started',
+      done: 'Set finished',
+      src: 'Puzzles from the open Lichess database (CC0). Each puzzle’s rating also comes from there.',
+      licenses: 'Licences',
+      free: 'Practising here costs no energy.',
+    },
+  },
+};
+
+const find = (loc, key) => key.split('.').reduce((o, k) => o?.[k], TEXT[loc]);
+/** Texto de ajedrez en el idioma activo (o el indicado). */
+export const c = (key, vars = {}, loc = lang) => (find(loc, key) ?? find('es', key) ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? `{${k}}`);

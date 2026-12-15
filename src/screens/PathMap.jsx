@@ -189,6 +189,16 @@ export function PathMap({ state, now }) {
         {msg}
       </p>
 
+      {course.practice && (
+        <a class="practice-card" href={`#/${course.practice}`}>
+          <Icon name="target" />
+          <span>
+            <b>{t(`practice.${course.practice}.title`)}</b>
+            {t(`practice.${course.practice}.body`)}
+          </span>
+          <Icon name="play" solid />
+        </a>
+      )}
       {past.length > 0 && (
         <details class="past">
           <summary>

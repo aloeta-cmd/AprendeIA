@@ -17,6 +17,7 @@ import { Profile } from './screens/Profile.jsx';
 import { Stats } from './screens/Stats.jsx';
 import { Onboarding } from './screens/Onboarding.jsx';
 import { Courses } from './screens/Courses.jsx';
+import { Puzzles } from './chess/PuzzlesRoute.jsx';
 import { Streak } from './screens/Streak.jsx';
 
 function TopBar({ state, now, home }) {
@@ -135,6 +136,15 @@ export function App() {
     );
   }
 
+  const series = path.match(/^\/puzzles\/([a-z0-9]+)$/);
+  if (series) {
+    return (
+      <>
+        <Puzzles set={series[1]} state={state} />
+        <UpdateBanner quiet />
+      </>
+    );
+  }
   if (path === '/racha') {
     return (
       <>
@@ -149,6 +159,7 @@ export function App() {
   if (path === '/repaso') screen = <Review />;
   else if (path === '/progreso') screen = <Stats state={state} now={now} />;
   else if (path === '/perfil') screen = <Profile state={state} now={now} />;
+  else if (path === '/puzzles') screen = <Puzzles state={state} />;
   else if (path === '/cursos') screen = <Courses state={state} />;
   else screen = <PathMap state={state} now={now} />;
 
