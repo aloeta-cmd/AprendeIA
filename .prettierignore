@@ -10,3 +10,5 @@ src/styles.css
 # Maquetas y tipografías de trabajo (viven en la rama de conceptos).
 docs/conceptos/
 src/trading/trading.css
+src/aws/aws.css
+src/exercises/calc.css

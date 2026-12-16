@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { placementTiers, tierQuestions } from '../src/lib/placement.js';
 import { buildChart } from '../src/trading/market.js';
 import { solved, TRADING_SIMS } from '../src/trading/solve.js';
+import { costSolved } from '../src/aws/prices.js';
 
 const URL_BASE = process.argv[2] || process.env.SMOKE_URL || 'http://localhost:4391/AprendeIA/';
 const PORT = 9300 + Math.floor(Math.random() * 600);
@@ -147,7 +148,7 @@ async function answer(s, ui) {
       await sleep(80);
     }
   else if (s.type === 'spot') for (const x of s.segments.filter((y) => y.wrong)) await ev(`$click(${q(x.text.trim())}, '.lesson-body button')`);
-  else if (s.type === 'calc')
+  else if (s.type === 'calc' || s.type === 'cost')
     await ev(
       `(() => { const i = document.querySelector('.tc-input input'); i.value = ${q(String(s.answer).replace('.', ','))}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`,
     );
@@ -167,6 +168,37 @@ async function answer(s, ui) {
     let x = lo;
     while (x < hi && !solved(s, x)) x += inc;
     await ev(`(() => { const i = document.querySelector('input[type=range]'); i.value = ${x}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  } else if (s.type === 'policy') {
+    for (const i of s.answer.actions) await ev(`$click(${q(s.actions[i])}, '.aw-policy fieldset .aw-chip')`);
+    await ev(`$click(${q(s.resources[s.answer.resource])}, '.aw-policy [role=radio]')`);
+    if (s.conditions) await ev(`$click(${q(s.conditions[s.answer.condition].label)}, '.aw-policy [role=radio]')`);
+  } else if (s.type === 'vpc') {
+    for (const it of s.items) {
+      await ev(`document.querySelector('.aw-tray [data-piece="${it.res}"]').click()`);
+      await sleep(40);
+      await ev(`document.querySelector('.aw-drop[data-zone="${it.zone}"]').click()`);
+      await sleep(40);
+    }
+  } else if (s.type === 'tfplan') {
+    if (s.ask === 'destroyed') for (const i of s.answer) await ev(`document.querySelector('[data-res="${i}"]').click()`);
+    else
+      for (const [i, n] of s.answer.entries())
+        for (let k = 0; k < n; k++) {
+          await ev(`document.querySelector('[data-more="${i}"]').click()`);
+          await sleep(30);
+        }
+  } else if (s.type === 'sim' && s.sim === 'awscost') {
+    // La primera combinación de controles que cumple el objetivo, puesta control a control.
+    const states = Object.entries(s.range).reduce(
+      (acc, [k, [lo, hi, inc = 1]]) => acc.flatMap((o) => Array.from({ length: Math.round((hi - lo) / inc) + 1 }, (_, i) => ({ ...o, [k]: lo + i * inc }))),
+      [{}],
+    );
+    for (const [k, v] of Object.entries(states.find((x) => costSolved(s, x)))) {
+      await ev(
+        `(() => { const c = document.querySelector('[data-control="${k}"]'); const i = c.querySelector('input'); if (!i) return c.querySelector('[data-value="${v}"]').click(); i.value = ${v}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`,
+      );
+      await sleep(40);
+    }
   } else throw new Error('Tipo no soportado en la prueba de humo: ' + s.type);
 }
 
@@ -587,6 +619,59 @@ check(await ev(`navigator.serviceWorker.ready.then((r) => !!r.active)`), 'el ser
         await ev(`document.querySelector('.lesson-foot .btn').click()`);
         await waitFor(`document.querySelector('.feedback')`);
         if (!(await ev(`document.querySelector('.feedback').classList.contains('ok')`))) bad.push(`${s.id}: la respuesta correcta no se acepta`);
+      }
+      await ev(`document.querySelector('.feedback .btn, .lesson-foot .btn').click()`);
+      await sleep(60);
+    }
+    await waitFor(`document.querySelector('.result')`);
+    check(!bad.length, `lección «${l.title}» completa${bad.length ? ': ' + bad.join(' · ') : ''}`);
+  }
+  check(errors.length === 0, 'sin errores en la consola' + (errors.length ? ': ' + errors.join(' | ').slice(0, 300) : ''));
+}
+
+// AWS: lecciones enteras con sus ejercicios interactivos. AWS=todo recorre las 35; CAPTURAS=<carpeta> guarda cada paso.
+{
+  console.log('\n— AWS —');
+  errors.length = 0;
+  const ui = JSON.parse(readFileSync(new URL('../src/i18n/es.json', import.meta.url)));
+  const unitOf = (n) => JSON.parse(readFileSync(new URL(`../src/content/courses/aws/es/units/awsu${n}.json`, import.meta.url)));
+  const lessons = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => unitOf(n).lessons);
+  const some = ['awsu2l3', 'awsu3l2', 'awsu5l3', 'awsu6l2'];
+  check(!(await ev(`performance.getEntriesByType('resource').some((r) => /\\/aws/.test(r.name))`)), 'el material de AWS no se descarga hasta abrir el curso');
+  await ev(
+    `(() => { const k = 'aprendeia:progress:v1'; const s = JSON.parse(localStorage.getItem(k)); s.currentCourse = 'aws'; s.placements.aws = { unit: 'awsu8' }; s.hearts = { hearts: 5, lastRegen: Date.now() }; for (const l of ${JSON.stringify(lessons.map((l) => l.id))}) s.completed[l] = { bestAccuracy: 1, times: 1 }; localStorage.setItem(k, JSON.stringify(s)); location.hash = '/'; })()`,
+  );
+  await send('Page.reload');
+  await waitFor(`document.querySelector('.course-notice')?.textContent.includes('us-east-2')`);
+  check(true, 'el mapa del curso avisa de la fecha de los precios');
+  for (const l of lessons.filter((x) => process.env.AWS === 'todo' || some.includes(x.id))) {
+    await ev(`location.hash = '/leccion/${l.id}'`);
+    await waitFor(`document.querySelector('.lesson-body h2')`);
+    await ev(HELPERS);
+    const bad = [];
+    const snap = async (name) => {
+      if (!process.env.CAPTURAS) return;
+      await sleep(250);
+      const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+      writeFileSync(`${process.env.CAPTURAS}/${name}.png`, Buffer.from(r.result.data, 'base64'));
+    };
+    for (const s of l.steps) {
+      if (s.figure) await waitFor(`document.querySelector('.aw-fig')`);
+      if (s.code) await waitFor(`document.querySelector('.aw-code')`);
+      if (['policy', 'vpc', 'tfplan', 'cost'].includes(s.type)) await waitFor(`document.querySelector('.aw-policy, .aw-net, .aw-tf, .aw-cost')`);
+      const wide = `[...document.querySelectorAll('.lesson-body *')].some((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.sr-only'))`;
+      if (await ev(`document.documentElement.scrollWidth > innerWidth + 1 || ${wide}`)) bad.push(`${s.id}: se sale de la pantalla`);
+      if (s.type === 'info') await snap(s.id);
+      else {
+        await answer(s, ui);
+        await snap(s.id);
+        await ev(`document.querySelector('.lesson-foot .btn').click()`);
+        await waitFor(`document.querySelector('.feedback')`);
+        if (!(await ev(`document.querySelector('.feedback').classList.contains('ok')`))) bad.push(`${s.id}: la respuesta correcta no se acepta`);
+        if (['policy', 'vpc'].includes(s.type)) {
+          if (process.env.CAPTURAS) await sleep(500);
+          await snap(`${s.id}-ok`);
+        }
       }
       await ev(`document.querySelector('.feedback .btn, .lesson-foot .btn').click()`);
       await sleep(60);

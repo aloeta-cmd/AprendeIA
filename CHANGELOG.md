@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.7.0] — 2026-12-15 · AWS en la nube
+
+### Añadido
+
+- Curso **AWS en la nube**: 8 unidades, 35 lecciones y 200 ejercicios. Fundamentos, identidad, redes, cómputo y datos, contenedores (ECR, ECS y EKS), infraestructura como código, IA con Bedrock y costos.
+- Ejercicios nuevos: armar una política IAM y ver qué permite, colocar piezas en una red, leer un plan de Terraform y calcular lo que cuesta un servicio.
+- Calculadora de la factura: qué pasa si olvidas un clúster de EKS un mes, o si lo destruyes al terminar.
+- Fragmentos de código en las lecciones, y `código` dentro del texto.
+- Precios de us-east-2 con su fecha, a la vista en el curso. Fuentes en `docs/fuentes-aws.md`.
+
+### Arreglado
+
+- El pingüino animado daba un error en la consola si se salía de la pantalla justo cuando iba a aparecer.
+
 ## [1.6.1] — 2026-12-15 · Más ligera
 
 ### Cambiado

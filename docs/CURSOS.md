@@ -113,6 +113,18 @@ node scripts/verify-chess.mjs informe cache.jsonl      # añade --retirar para q
 
 Un curso puede llevar `notice` en su `course.json`: un aviso que se ve siempre en su camino. Las fuentes de las cifras del curso de trading están en [fuentes-trading.md](fuentes-trading.md).
 
+### Ejercicios de AWS
+
+Viven en `src/aws` y llegan con el curso (`PARTS` en `src/kits/aws.js`). Las pruebas (`tests/aws.test.js`) recalculan cada respuesta:
+
+- **`policy`** — armar una política IAM. `requests` son peticiones de prueba con lo que debería pasar; `answer` tiene que ser la única combinación que las cumple todas según `src/aws/iam.js`.
+- **`vpc`** — colocar piezas en una red. Las zonas válidas de cada una están en `src/aws/vpc.js`.
+- **`tfplan`** — leer un plan de Terraform: `count` (cuántos se crean, cambian y destruyen) o `destroyed` (cuáles dejan de existir).
+- **`cost`** — como `calc`, con los precios de `src/aws/prices.js`.
+- **`awscost`** (simulación) — calculadora de la factura con objetivo de gasto y mínimos.
+
+`info`, `mc`, `tf` y `fill` pueden llevar un fragmento en `code: { title, text }`. Las fuentes y la fecha de los precios están en [fuentes-aws.md](fuentes-aws.md). `AWS=todo node e2e/smoke.mjs` juega las 35 lecciones.
+
 `TRADING=todo node e2e/smoke.mjs` juega las 30 lecciones; con `CAPTURAS=<carpeta>` guarda una imagen de cada paso.
 
 ## Rigor del contenido

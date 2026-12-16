@@ -1,0 +1,401 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "awsu4",
+  "title": "Cómputo y datos",
+  "subtitle": "Dónde se ejecuta y dónde se guarda",
+  "badge": "Maestro de servicios",
+  "lessons": [
+    {
+      "id": "awsu4l1",
+      "title": "EC2: servidores virtuales",
+      "icon": "box",
+      "summary": [
+        "EC2 te da un servidor virtual completo.",
+        "Tú eliges tamaño, sistema y disco, y te ocupas de los parches.",
+        "Parado no cobra por cómputo, pero su disco sí."
+      ],
+      "steps": [
+        {
+          "id": "awsu4l1i1",
+          "type": "info",
+          "title": "Un servidor en un minuto",
+          "body": "**EC2** alquila servidores virtuales, llamados **instancias**. Eliges:\n\n- **AMI**: la plantilla con el sistema operativo.\n- **Tipo**: CPU y memoria, como `t3.micro`.\n- **Disco**: un volumen EBS.\n\nTienes control total, y también todo el mantenimiento."
+        },
+        {
+          "id": "awsu4l1e1",
+          "type": "match",
+          "prompt": "Empareja cada palabra de EC2.",
+          "pairs": [
+            ["Instancia", "El servidor virtual"],
+            ["AMI", "La plantilla con el sistema"],
+            ["t3.medium", "Un tipo: 2 vCPU y 4 GB"],
+            ["Volumen EBS", "El disco"]
+          ],
+          "explain": "En t3.medium, «t3» es la familia y «medium», el tamaño."
+        },
+        {
+          "id": "awsu4l1e2",
+          "type": "mc",
+          "prompt": "Paras una instancia para ahorrar. ¿Qué sigues pagando?",
+          "options": ["Su disco EBS", "La CPU", "Todo igual", "Nada en absoluto"],
+          "answer": 0,
+          "explain": "El disco sigue guardando tus datos: 0,08 $ por GB al mes con gp3. Para dejar de pagar, hay que borrarlo."
+        },
+        {
+          "id": "awsu4l1e3",
+          "type": "mc",
+          "prompt": "¿Cuándo tiene sentido EC2?",
+          "options": [
+            "Necesitas controlar el sistema operativo",
+            "Quieres ejecutar 20 líneas de código al subir un archivo",
+            "Quieres guardar fotos",
+            "No quieres cuidar servidores"
+          ],
+          "answer": 0,
+          "explain": "Control total a cambio de mantenimiento. Para lo demás suele haber algo más sencillo."
+        },
+        {
+          "id": "awsu4l1e4",
+          "type": "order",
+          "prompt": "Ordena para practicar con EC2 sin sustos.",
+          "items": ["Crear la instancia con un rol", "Conectarte y practicar", "Terminar la instancia", "Comprobar que no quedan discos ni direcciones IP"],
+          "explain": "«Terminar» borra la instancia; «parar» solo la apaga."
+        },
+        {
+          "id": "awsu4l1e5",
+          "type": "tf",
+          "statement": "En EC2, AWS actualiza por ti el sistema operativo de la instancia.",
+          "answer": false,
+          "explain": "Esa parte es tuya, según la responsabilidad compartida."
+        }
+      ]
+    },
+    {
+      "id": "awsu4l2",
+      "title": "Lambda: funciones",
+      "icon": "bolt",
+      "summary": [
+        "Lambda ejecuta una función cuando ocurre algo.",
+        "Se paga por petición y por tiempo de ejecución.",
+        "Cada ejecución tiene un límite de tiempo."
+      ],
+      "steps": [
+        {
+          "id": "awsu4l2i1",
+          "type": "info",
+          "title": "Código sin servidores",
+          "figure": "aws-compute",
+          "body": "Con **Lambda** subes una función y dices qué la despierta: una petición web, un archivo nuevo, un mensaje.\n\nSi no pasa nada, no se ejecuta y **no cobra cómputo**. Si llegan mil peticiones a la vez, crea más copias."
+        },
+        {
+          "id": "awsu4l2i2",
+          "type": "info",
+          "title": "Sus límites",
+          "body": "En diciembre de 2026:\n\n- Hasta **30 minutos** por ejecución. Muchos tutoriales dicen 15: era el límite anterior.\n- De **128 MB a 10.240 MB** de memoria. Más memoria trae más CPU.\n- La primera ejecución tras un rato parada tarda algo más: es el **arranque en frío**."
+        },
+        {
+          "id": "awsu4l2e1",
+          "type": "cost",
+          "prompt": "Una función recibe 1 millón de peticiones al mes, cada una de 200 ms con 512 MB. ¿Cuánto cuesta, sin contar el uso siempre gratuito? Redondea a centavos.",
+          "data": [
+            ["Peticiones", "0,20 $ por millón"],
+            ["Cómputo", "0,0000166667 $ por GB-segundo"],
+            ["GB-segundos", "1.000.000 × 0,2 s × 0,5 GB"]
+          ],
+          "unit": "$",
+          "answer": 1.87,
+          "tol": 0.01,
+          "formula": "lambda",
+          "args": {
+            "requests": 1000000,
+            "ms": 200,
+            "mb": 512
+          },
+          "explain": "0,20 $ de peticiones más 100.000 GB-s × 0,0000166667 = 1,67 $. En total, 1,87 $."
+        },
+        {
+          "id": "awsu4l2e2",
+          "type": "classify",
+          "prompt": "¿Encaja con Lambda?",
+          "categories": ["Encaja", "Mejor otra cosa"],
+          "items": [
+            {
+              "text": "Hacer una miniatura al subir una foto",
+              "cat": 0
+            },
+            {
+              "text": "Responder a una API con poco tráfico",
+              "cat": 0
+            },
+            {
+              "text": "Un proceso que tarda 6 horas seguidas",
+              "cat": 1
+            },
+            {
+              "text": "Una tarea corta cada noche",
+              "cat": 0
+            },
+            {
+              "text": "Un programa que exige controlar el sistema operativo",
+              "cat": 1
+            }
+          ],
+          "explain": "Corto y provocado por un evento: Lambda. Largo o con control del sistema: contenedores o EC2."
+        },
+        {
+          "id": "awsu4l2e3",
+          "type": "mc",
+          "prompt": "¿Qué es un arranque en frío?",
+          "options": [
+            "El tiempo extra al preparar una copia nueva de la función",
+            "Un fallo de refrigeración",
+            "Que la función está en otra región",
+            "El primer mes gratis"
+          ],
+          "answer": 0,
+          "explain": "Solo se nota cuando hace falta una copia nueva, no en cada petición."
+        },
+        {
+          "id": "awsu4l2e4",
+          "type": "tf",
+          "statement": "Si nadie llama a tu función en todo el mes, no pagas cómputo.",
+          "answer": true,
+          "explain": "Cobra por petición y por duración. Es justo lo contrario que un servidor encendido."
+        },
+        {
+          "id": "awsu4l2e5",
+          "type": "fill",
+          "prompt": "Lambda cobra por petición y por ___ de ejecución.",
+          "options": ["tiempo", "idioma", "archivo", "región"],
+          "answer": "tiempo",
+          "explain": "Tiempo multiplicado por memoria: los GB-segundo."
+        }
+      ]
+    },
+    {
+      "id": "awsu4l3",
+      "title": "S3: archivos",
+      "icon": "layers",
+      "summary": [
+        "S3 guarda objetos dentro de buckets; no es un disco.",
+        "Está diseñado para no perder datos: once nueves de durabilidad.",
+        "El acceso público viene bloqueado. Déjalo así."
+      ],
+      "steps": [
+        {
+          "id": "awsu4l3i1",
+          "type": "info",
+          "title": "Un almacén sin fondo",
+          "body": "**S3** guarda **objetos** (archivos) dentro de **buckets** (almacenes). Cada objeto tiene una **clave**, como `fotos/2026/gato.jpg`.\n\nEstá diseñado para una durabilidad del **99,999999999 %** y copia los datos en al menos tres zonas.\n\nNo es un disco: los objetos se suben y se bajan enteros, por la red."
+        },
+        {
+          "id": "awsu4l3e1",
+          "type": "mc",
+          "prompt": "¿Qué es «fotos/2026/gato.jpg» en S3?",
+          "options": ["La clave de un objeto", "Un bucket", "Una región", "Una carpeta real del disco"],
+          "answer": 0,
+          "explain": "Las carpetas son solo parte del nombre. La consola las dibuja para que sea cómodo."
+        },
+        {
+          "id": "awsu4l3e2",
+          "type": "cost",
+          "prompt": "Guardas 50 GB en S3 Standard todo el mes. ¿Cuánto pagas por almacenamiento?",
+          "data": [
+            ["Por GB al mes", "0,023 $"],
+            ["GB", "50"]
+          ],
+          "unit": "$",
+          "answer": 1.15,
+          "tol": 0.01,
+          "formula": "s3",
+          "args": {
+            "gb": 50
+          },
+          "explain": "50 × 0,023 = 1,15 $. Las peticiones y la descarga a internet van aparte."
+        },
+        {
+          "id": "awsu4l3e3",
+          "type": "classify",
+          "prompt": "¿Va bien en S3?",
+          "categories": ["Sí", "No"],
+          "items": [
+            {
+              "text": "Copias de seguridad",
+              "cat": 0
+            },
+            {
+              "text": "Fotos de usuarios",
+              "cat": 0
+            },
+            {
+              "text": "El disco de arranque de un servidor",
+              "cat": 1
+            },
+            {
+              "text": "Archivos de una web estática",
+              "cat": 0
+            },
+            {
+              "text": "Buscar un pedido por cliente y fecha muchas veces por segundo",
+              "cat": 1
+            }
+          ],
+          "explain": "Archivos enteros, sí. Un disco es EBS; las búsquedas rápidas, una base de datos."
+        },
+        {
+          "id": "awsu4l3e4",
+          "type": "mc",
+          "prompt": "Borras un archivo por error y quieres poder recuperarlo. ¿Qué debías tener activado?",
+          "options": ["El versionado", "El acceso público", "Otra región", "Una función Lambda"],
+          "answer": 0,
+          "explain": "Con versiones, borrar solo añade una marca y la versión anterior sigue ahí. Ocupa espacio, así que conviene una regla que limpie las antiguas."
+        },
+        {
+          "id": "awsu4l3e5",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca lo que no deberías hacer.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Notas del equipo",
+          "question": "¿Qué está mal?",
+          "segments": [
+            {
+              "text": "Activamos el versionado del bucket de copias.",
+              "wrong": false
+            },
+            {
+              "text": "Desactivamos el bloqueo de acceso público para compartir un archivo.",
+              "wrong": true,
+              "why": "Abre la puerta a todo el bucket. Comparte una URL prefirmada, que caduca."
+            },
+            {
+              "text": "El rol de la app solo puede leer su carpeta.",
+              "wrong": false
+            },
+            {
+              "text": "Guardamos las contraseñas en un bucket abierto.",
+              "wrong": true,
+              "why": "Los secretos van en un servicio para secretos, nunca en un archivo accesible."
+            }
+          ],
+          "explain": "Para compartir un archivo suelto basta una URL prefirmada."
+        }
+      ]
+    },
+    {
+      "id": "awsu4l4",
+      "title": "DynamoDB y cuándo usar cada uno",
+      "icon": "table",
+      "summary": [
+        "DynamoDB busca fichas por su clave, muy rápido y sin servidores.",
+        "RDS es mejor para relaciones y consultas SQL cambiantes.",
+        "Primero piensa en cómo vas a leer los datos; después elige."
+      ],
+      "steps": [
+        {
+          "id": "awsu4l4i1",
+          "type": "info",
+          "title": "Elegir dónde guardar",
+          "figure": "aws-data",
+          "body": "La pregunta es **cómo vas a leer** los datos.\n\n**DynamoDB** guarda fichas y las encuentra por su **clave de partición**. No hay servidor que administrar y, en modo bajo demanda, paga por lectura y escritura."
+        },
+        {
+          "id": "awsu4l4e1",
+          "type": "mc",
+          "prompt": "En DynamoDB, ¿qué hace una operación Scan?",
+          "options": ["Lee la tabla entera", "Lee una ficha por su clave", "Crea una copia", "Busca virus"],
+          "answer": 0,
+          "explain": "Por eso es lenta y cara en tablas grandes. Query usa la clave y lee solo lo necesario."
+        },
+        {
+          "id": "awsu4l4e2",
+          "type": "classify",
+          "prompt": "¿Dónde lo guardas?",
+          "categories": ["S3", "DynamoDB", "RDS"],
+          "items": [
+            {
+              "text": "Vídeos de un curso",
+              "cat": 0
+            },
+            {
+              "text": "El carrito de cada usuario, por su id",
+              "cat": 1
+            },
+            {
+              "text": "Contabilidad con muchas tablas relacionadas",
+              "cat": 2
+            },
+            {
+              "text": "Sesiones que se buscan por clave",
+              "cat": 1
+            },
+            {
+              "text": "Informes en PDF",
+              "cat": 0
+            }
+          ],
+          "explain": "Archivos, fichas por clave y tablas relacionadas."
+        },
+        {
+          "id": "awsu4l4e3",
+          "type": "match",
+          "prompt": "Empareja cada necesidad con un servicio.",
+          "pairs": [
+            ["Controlar el sistema operativo", "EC2"],
+            ["Reaccionar a un archivo nuevo", "Lambda"],
+            ["Guardar millones de archivos", "S3"],
+            ["Leer una ficha por su clave", "DynamoDB"],
+            ["Consultas SQL con relaciones", "RDS"]
+          ],
+          "explain": "Ninguno es «el mejor»: depende de la necesidad."
+        },
+        {
+          "id": "awsu4l4e4",
+          "type": "vpc",
+          "prompt": "Una aplicación en EC2 usa RDS, S3 y DynamoDB. ¿Dónde está cada pieza?",
+          "zones": ["private", "region"],
+          "items": [
+            {
+              "res": "ec2",
+              "zone": "private"
+            },
+            {
+              "res": "s3",
+              "zone": "region"
+            },
+            {
+              "res": "rds",
+              "zone": "private"
+            },
+            {
+              "res": "dynamodb",
+              "zone": "region"
+            }
+          ],
+          "explain": "EC2 y RDS viven dentro de tus subredes. S3 y DynamoDB son servicios regionales: se llega a ellos por su API."
+        },
+        {
+          "id": "awsu4l4e5",
+          "type": "mc",
+          "prompt": "¿Qué tiene que ser una buena clave de partición?",
+          "options": [
+            "Un valor con muchas opciones distintas, como el id de usuario",
+            "Siempre la misma para todas las fichas",
+            "El país, si casi todos son del mismo",
+            "Un número al azar que nadie conoce"
+          ],
+          "answer": 0,
+          "explain": "Si casi todo cae en la misma clave, esa partición se satura. Y tienes que conocerla para poder leer."
+        },
+        {
+          "id": "awsu4l4e6",
+          "type": "tf",
+          "statement": "DynamoDB es una buena opción si todavía no sabes qué consultas harás y cambiarán a menudo.",
+          "answer": false,
+          "explain": "Se diseña a partir de las consultas. Si van a cambiar mucho, SQL es más flexible."
+        }
+      ]
+    }
+  ]
+}

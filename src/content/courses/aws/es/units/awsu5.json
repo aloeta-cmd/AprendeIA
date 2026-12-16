@@ -1,0 +1,643 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "awsu5",
+  "title": "Contenedores",
+  "subtitle": "De un Dockerfile a producción con ECR, ECS y EKS",
+  "badge": "Capitán de contenedores",
+  "lessons": [
+    {
+      "id": "awsu5l1",
+      "title": "Imágenes y Dockerfile",
+      "icon": "layers",
+      "summary": [
+        "La imagen es el molde; el contenedor, una copia en marcha.",
+        "Cada instrucción que cambia archivos añade una capa, y las capas se reutilizan.",
+        "Lo que cambia poco va arriba; tu código, al final."
+      ],
+      "steps": [
+        {
+          "id": "awsu5l1i1",
+          "type": "info",
+          "title": "La misma caja en todas partes",
+          "body": "Una **imagen** lleva tu programa con todo lo que necesita. Un **contenedor** es esa imagen en marcha.\n\nAsí se ejecuta igual en tu computadora y en AWS. Se acabó el «en mi máquina funciona»."
+        },
+        {
+          "id": "awsu5l1i2",
+          "type": "info",
+          "title": "Cómo se lee un Dockerfile",
+          "code": {
+            "title": "Dockerfile",
+            "text": "FROM python:3.13-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"app.py\"]"
+          },
+          "body": "Es la receta de la imagen, paso a paso. `FROM` elige la base, `COPY` trae archivos, `RUN` ejecuta algo al construir y `CMD` dice qué arranca."
+        },
+        {
+          "id": "awsu5l1i3",
+          "type": "info",
+          "title": "Las capas",
+          "figure": "aws-layers",
+          "body": "Docker guarda el resultado de cada paso y lo **reutiliza** si nada ha cambiado. Por eso el orden importa."
+        },
+        {
+          "id": "awsu5l1e1",
+          "type": "match",
+          "prompt": "Empareja cada instrucción con lo que hace.",
+          "pairs": [
+            ["FROM", "Elige la imagen base"],
+            ["COPY", "Trae archivos a la imagen"],
+            ["RUN", "Ejecuta un comando al construir"],
+            ["CMD", "Dice qué arranca con el contenedor"]
+          ],
+          "explain": "RUN ocurre al construir; CMD, al arrancar."
+        },
+        {
+          "id": "awsu5l1e2",
+          "type": "mc",
+          "prompt": "Cambias una línea de app.py y construyes de nuevo. ¿Qué se repite?",
+          "code": {
+            "title": "Dockerfile",
+            "text": "FROM python:3.13-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"app.py\"]"
+          },
+          "options": ["Desde COPY . . en adelante", "Todo desde FROM", "Solo CMD", "Nada"],
+          "answer": 0,
+          "explain": "Las dependencias no cambiaron, así que su capa se reutiliza y la construcción tarda segundos."
+        },
+        {
+          "id": "awsu5l1e3",
+          "type": "order",
+          "prompt": "Ordena este Dockerfile para aprovechar las capas.",
+          "items": ["FROM python:3.13-slim", "COPY requirements.txt .", "RUN pip install -r requirements.txt", "COPY . .", "CMD [\"python\", \"app.py\"]"],
+          "explain": "De lo que menos cambia a lo que más."
+        },
+        {
+          "id": "awsu5l1e4",
+          "type": "classify",
+          "prompt": "¿Imagen o contenedor?",
+          "categories": ["Imagen", "Contenedor"],
+          "items": [
+            {
+              "text": "Se guarda en un registro",
+              "cat": 0
+            },
+            {
+              "text": "Está en marcha y usa memoria",
+              "cat": 1
+            },
+            {
+              "text": "Se construye con un Dockerfile",
+              "cat": 0
+            },
+            {
+              "text": "Puedes tener diez iguales a la vez",
+              "cat": 1
+            }
+          ],
+          "explain": "Una receta cocinada y guardada, frente a los platos servidos."
+        },
+        {
+          "id": "awsu5l1e5",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca lo que no debe ir en una imagen.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Contenido de la imagen",
+          "question": "¿Qué sobra?",
+          "segments": [
+            {
+              "text": "El código de la aplicación.",
+              "wrong": false
+            },
+            {
+              "text": "La contraseña de la base de datos.",
+              "wrong": true,
+              "why": "Cualquiera que descargue la imagen puede leerla. Pásala al arrancar desde un servicio de secretos."
+            },
+            {
+              "text": "Las dependencias que usa.",
+              "wrong": false
+            },
+            {
+              "text": "Las llaves de acceso de AWS.",
+              "wrong": true,
+              "why": "La tarea ya recibe un rol con credenciales temporales."
+            }
+          ],
+          "explain": "Borrar el secreto en una capa posterior no sirve: sigue en la anterior."
+        },
+        {
+          "id": "awsu5l1e6",
+          "type": "tf",
+          "statement": "Una imagen base más pequeña suele descargarse antes y tener menos vulnerabilidades.",
+          "answer": true,
+          "explain": "Menos paquetes instalados, menos que descargar y menos que actualizar."
+        }
+      ]
+    },
+    {
+      "id": "awsu5l2",
+      "title": "ECR: el registro",
+      "icon": "box",
+      "summary": [
+        "ECR guarda tus imágenes, privadas, dentro de tu cuenta.",
+        "El orden es: iniciar sesión, construir, etiquetar y subir.",
+        "El escaneo busca vulnerabilidades; el ciclo de vida borra lo viejo."
+      ],
+      "steps": [
+        {
+          "id": "awsu5l2i1",
+          "type": "info",
+          "title": "Dónde viven tus imágenes",
+          "figure": "aws-pipeline",
+          "body": "**ECR** es el registro de imágenes de AWS. Creas un **repositorio** por aplicación y subes versiones con **etiquetas**."
+        },
+        {
+          "id": "awsu5l2i2",
+          "type": "info",
+          "title": "Subir una imagen",
+          "code": {
+            "title": "Terminal",
+            "text": "CUENTA=111122223333.dkr.ecr\nECR=$CUENTA.us-east-2.amazonaws.com\n\naws ecr get-login-password \\\n  --region us-east-2 |\n  docker login --username AWS \\\n  --password-stdin $ECR\n\ndocker build -t tienda:1.4.0 .\ndocker tag tienda:1.4.0 $ECR/tienda:1.4.0\ndocker push $ECR/tienda:1.4.0"
+          },
+          "body": "El nombre completo lleva la cuenta, la región, el repositorio y la etiqueta. La sesión dura 12 horas."
+        },
+        {
+          "id": "awsu5l2e1",
+          "type": "order",
+          "prompt": "Ordena los pasos hasta tener la aplicación en marcha en ECS.",
+          "items": [
+            "docker build",
+            "docker push a ECR",
+            "Registrar la task definition con la nueva imagen",
+            "Actualizar el service",
+            "El service arranca tareas nuevas y retira las viejas"
+          ],
+          "explain": "La imagen tiene que estar en ECR antes de que la task definition la nombre."
+        },
+        {
+          "id": "awsu5l2e2",
+          "type": "mc",
+          "prompt": "El push falla con «repository does not exist». ¿Qué falta?",
+          "options": ["Crear el repositorio en ECR", "Más memoria", "Un clúster", "Cambiar el Dockerfile"],
+          "answer": 0,
+          "explain": "Por defecto hay que crear el repositorio antes. Comprueba también la región: los repositorios son regionales."
+        },
+        {
+          "id": "awsu5l2e3",
+          "type": "cost",
+          "prompt": "Guardas 12 GB de imágenes en ECR todo el mes. ¿Cuánto pagas?",
+          "data": [
+            ["Por GB al mes", "0,10 $"],
+            ["GB", "12"]
+          ],
+          "unit": "$",
+          "answer": 1.2,
+          "tol": 0.01,
+          "formula": "ecr",
+          "args": {
+            "gb": 12
+          },
+          "explain": "12 × 0,10 = 1,20 $. Poco, pero cada despliegue suma otra imagen."
+        },
+        {
+          "id": "awsu5l2e4",
+          "type": "mc",
+          "prompt": "¿Para qué sirve una política de ciclo de vida en ECR?",
+          "options": ["Para borrar solas las imágenes antiguas", "Para reiniciar contenedores", "Para escanear virus", "Para copiar a otra región"],
+          "answer": 0,
+          "explain": "Por ejemplo: «conserva las 10 últimas». Pruébala primero en vista previa: borra de verdad."
+        },
+        {
+          "id": "awsu5l2e5",
+          "type": "match",
+          "prompt": "Empareja cada función de ECR.",
+          "pairs": [
+            ["Escaneo básico", "Busca fallos en los paquetes del sistema"],
+            ["Escaneo mejorado", "Revisa también librerías, de forma continua"],
+            ["Ciclo de vida", "Borra imágenes antiguas"],
+            ["Etiquetas inmutables", "Impiden reutilizar una versión"]
+          ],
+          "explain": "El mejorado usa Amazon Inspector y tiene un costo aparte."
+        },
+        {
+          "id": "awsu5l2e6",
+          "type": "tf",
+          "statement": "Etiquetar siempre como «latest» es la mejor forma de saber qué versión está en producción.",
+          "answer": false,
+          "explain": "«latest» cambia de contenido. Usa una versión o el identificador del commit."
+        }
+      ]
+    },
+    {
+      "id": "awsu5l3",
+      "title": "ECS y Fargate",
+      "icon": "grid",
+      "summary": [
+        "La task definition es el molde; la tarea, una copia en marcha.",
+        "El service mantiene el número de tareas que pides.",
+        "Con Fargate no hay servidores; pagas vCPU y memoria por segundo."
+      ],
+      "steps": [
+        {
+          "id": "awsu5l3i1",
+          "type": "info",
+          "title": "Las piezas de ECS",
+          "figure": "aws-ecs",
+          "body": "**ECS** ejecuta contenedores en AWS. Le dices qué quieres y se encarga de mantenerlo."
+        },
+        {
+          "id": "awsu5l3i2",
+          "type": "info",
+          "title": "Fargate o EC2",
+          "body": "Las tareas necesitan un sitio donde correr.\n\n- **Fargate**: sin servidores. Pagas la CPU y la memoria de cada tarea, por segundo, con un mínimo de un minuto.\n- **EC2**: tus propias instancias. Más control, GPU y quizá menos costo si las llenas bien, pero las cuidas tú.\n\nHay también instancias administradas por ECS, un punto intermedio."
+        },
+        {
+          "id": "awsu5l3i3",
+          "type": "info",
+          "title": "Dos roles que se confunden",
+          "body": "- **Rol de ejecución**: lo usa **ECS** para arrancar la tarea: descargar la imagen y enviar los registros.\n- **Rol de tarea**: lo usa **tu código** para llamar a otros servicios.\n\nSi la imagen no baja, mira el primero. Si tu app no puede leer S3, el segundo."
+        },
+        {
+          "id": "awsu5l3e1",
+          "type": "match",
+          "prompt": "Empareja cada pieza de ECS.",
+          "pairs": [
+            ["Task definition", "El molde: imagen, CPU, memoria"],
+            ["Tarea", "Una copia en marcha"],
+            ["Service", "Mantiene el número de tareas"],
+            ["Clúster", "El grupo donde corre todo"]
+          ],
+          "explain": "Del molde a la copia, y quien vigila cuántas hay."
+        },
+        {
+          "id": "awsu5l3e2",
+          "type": "mc",
+          "prompt": "Un service pide 3 tareas y una se cae. ¿Qué pasa?",
+          "options": ["ECS arranca otra", "Quedan 2 para siempre", "Se paran todas", "Te cobra el triple"],
+          "answer": 0,
+          "explain": "El service compara lo que quieres con lo que hay y lo corrige."
+        },
+        {
+          "id": "awsu5l3e3",
+          "type": "cost",
+          "prompt": "Una tarea de Fargate usa 0,25 vCPU y 0,5 GB. ¿Cuánto cuesta 24 horas? Redondea a centavos.",
+          "data": [
+            ["vCPU por hora", "0,04048 $"],
+            ["GB por hora", "0,004445 $"],
+            ["Tarea", "0,25 vCPU y 0,5 GB"]
+          ],
+          "unit": "$",
+          "answer": 0.3,
+          "tol": 0.01,
+          "formula": "fargate",
+          "args": {
+            "vcpu": 0.25,
+            "gb": 0.5,
+            "hours": 24
+          },
+          "explain": "Por hora: 0,25 × 0,04048 + 0,5 × 0,004445 = 0,01234 $. Por 24 horas, 0,30 $."
+        },
+        {
+          "id": "awsu5l3e4",
+          "type": "cost",
+          "prompt": "Dos tareas de 1 vCPU y 2 GB, encendidas todo el mes (730 h). ¿Cuánto es? Redondea a centavos.",
+          "data": [
+            ["vCPU por hora", "0,04048 $"],
+            ["GB por hora", "0,004445 $"],
+            ["Tareas", "2 de 1 vCPU y 2 GB"]
+          ],
+          "unit": "$",
+          "answer": 72.08,
+          "tol": 0.02,
+          "formula": "fargate",
+          "args": {
+            "vcpu": 1,
+            "gb": 2,
+            "tasks": 2,
+            "hours": 730
+          },
+          "explain": "Cada tarea: 0,04048 + 2 × 0,004445 = 0,04937 $ por hora. Por 2 tareas y 730 horas, 72,08 $."
+        },
+        {
+          "id": "awsu5l3e5",
+          "type": "mc",
+          "prompt": "La tarea no arranca: «no se puede descargar la imagen de ECR». Está en una subred privada sin NAT. ¿Qué le falta?",
+          "options": ["Una salida hacia ECR: NAT o endpoints de VPC", "Más CPU", "Un dominio", "Otro service"],
+          "answer": 0,
+          "explain": "Sin NAT harían falta endpoints para ECR (api y dkr) y para S3, donde se guardan las capas."
+        },
+        {
+          "id": "awsu5l3e6",
+          "type": "classify",
+          "prompt": "¿Qué rol necesita el permiso?",
+          "categories": ["Rol de ejecución", "Rol de tarea"],
+          "items": [
+            {
+              "text": "Descargar la imagen de ECR",
+              "cat": 0
+            },
+            {
+              "text": "Enviar los registros a CloudWatch",
+              "cat": 0
+            },
+            {
+              "text": "Tu código lee un archivo de S3",
+              "cat": 1
+            },
+            {
+              "text": "Tu código escribe en DynamoDB",
+              "cat": 1
+            }
+          ],
+          "explain": "Arrancar la tarea es de ECS; lo que hace tu programa, de la tarea."
+        },
+        {
+          "id": "awsu5l3e7",
+          "type": "vpc",
+          "prompt": "Coloca las piezas de una web en ECS con Fargate.",
+          "zones": ["edge", "public", "private", "region"],
+          "items": [
+            {
+              "res": "ecr",
+              "zone": "region"
+            },
+            {
+              "res": "alb",
+              "zone": "public"
+            },
+            {
+              "res": "nat",
+              "zone": "public"
+            },
+            {
+              "res": "fargate",
+              "zone": "private"
+            },
+            {
+              "res": "igw",
+              "zone": "edge"
+            }
+          ],
+          "path": ["Internet", "Internet gateway", "ALB", "Fargate"],
+          "explain": "El balanceador y el NAT necesitan la subred pública. Las tareas quedan en la privada y ECR es un servicio de la región."
+        }
+      ]
+    },
+    {
+      "id": "awsu5l4",
+      "title": "EKS y Kubernetes",
+      "icon": "dots",
+      "summary": [
+        "En EKS, AWS lleva el plano de control; tú, las cargas.",
+        "Deployment mantiene pods; Service les da un nombre; Ingress, la entrada.",
+        "El HPA añade o quita pods según la carga."
+      ],
+      "steps": [
+        {
+          "id": "awsu5l4i1",
+          "type": "info",
+          "title": "Kubernetes administrado",
+          "figure": "aws-eks",
+          "body": "**Kubernetes** es un sistema abierto para manejar contenedores. **EKS** es Kubernetes con el plano de control a cargo de AWS.\n\nTus contenedores corren en **pods**, y los pods, en **nodos**."
+        },
+        {
+          "id": "awsu5l4i2",
+          "type": "info",
+          "title": "Objetos que verás cada día",
+          "figure": "aws-k8s",
+          "body": "En Kubernetes describes lo que quieres y el sistema trabaja para que sea verdad."
+        },
+        {
+          "id": "awsu5l4i3",
+          "type": "info",
+          "title": "Un deployment",
+          "code": {
+            "title": "tienda.yaml",
+            "text": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: tienda\nspec:\n  replicas: 3\n  selector:\n    matchLabels: { app: tienda }\n  template:\n    metadata:\n      labels: { app: tienda }\n    spec:\n      containers:\n        - name: web\n          image: 111122223333.dkr.ecr.us-east-2.amazonaws.com/tienda:1.4.0"
+          },
+          "body": "Este archivo dice: «quiero tres copias de esta imagen». Se aplica con `kubectl apply -f tienda.yaml`."
+        },
+        {
+          "id": "awsu5l4e1",
+          "type": "match",
+          "prompt": "Empareja cada objeto con su trabajo.",
+          "pairs": [
+            ["Pod", "Uno o varios contenedores juntos"],
+            ["Deployment", "Mantiene las copias y las actualiza"],
+            ["Service", "Dirección estable para los pods"],
+            ["Ingress", "Entrada web por ruta o dominio"],
+            ["HPA", "Cambia el número de pods"]
+          ],
+          "explain": "HPA: Horizontal Pod Autoscaler."
+        },
+        {
+          "id": "awsu5l4e2",
+          "type": "mc",
+          "prompt": "¿Cuántos pods habrá si borras uno a mano?",
+          "code": {
+            "title": "tienda.yaml",
+            "text": "kind: Deployment\nspec:\n  replicas: 3"
+          },
+          "options": ["Vuelve a haber 3", "Quedan 2", "Se borran todos", "Uno"],
+          "answer": 0,
+          "explain": "El Deployment ve que falta uno y lo crea."
+        },
+        {
+          "id": "awsu5l4e3",
+          "type": "mc",
+          "prompt": "El HPA aparece con la métrica «unknown» y no escala. ¿Qué revisas?",
+          "options": ["Que Metrics Server esté instalado y los pods pidan CPU", "El precio del clúster", "El Dockerfile", "El dominio"],
+          "answer": 0,
+          "explain": "El HPA necesita medir. Si escala por porcentaje de CPU, cada contenedor tiene que declarar cuánta pide (requests)."
+        },
+        {
+          "id": "awsu5l4e4",
+          "type": "tf",
+          "statement": "Un Service de Kubernetes sirve para que otros encuentren a los pods aunque cambien.",
+          "answer": true,
+          "explain": "Los pods van y vienen con direcciones nuevas. El Service mantiene un nombre fijo."
+        },
+        {
+          "id": "awsu5l4e5",
+          "type": "cost",
+          "prompt": "Olvidas un clúster de EKS encendido un mes, sin nodos. ¿Cuánto pagas?",
+          "data": [
+            ["Clúster", "0,10 $ por hora"],
+            ["Horas del mes", "730"]
+          ],
+          "unit": "$",
+          "answer": 73,
+          "tol": 0.01,
+          "formula": "eks",
+          "args": {
+            "hours": 730
+          },
+          "explain": "73 $ sin ejecutar nada. Es el olvido más caro de quien está aprendiendo."
+        },
+        {
+          "id": "awsu5l4e6",
+          "type": "cost",
+          "prompt": "¿Y si ese clúster usa una versión antigua, ya en soporte extendido?",
+          "data": [
+            ["Clúster en soporte extendido", "0,60 $ por hora"],
+            ["Horas del mes", "730"]
+          ],
+          "unit": "$",
+          "answer": 438,
+          "tol": 0.01,
+          "formula": "eks",
+          "args": {
+            "hours": 730,
+            "extended": true
+          },
+          "explain": "438 $. Cada versión tiene 14 meses de soporte estándar; después, el precio por hora se multiplica por seis."
+        },
+        {
+          "id": "awsu5l4e7",
+          "type": "order",
+          "prompt": "Ordena cómo borrar un clúster de EKS sin dejar restos que cobren.",
+          "items": [
+            "Borrar los Ingress y Services que crearon balanceadores",
+            "Borrar los grupos de nodos",
+            "Borrar el clúster",
+            "Comprobar que no quedan balanceadores, discos ni NAT"
+          ],
+          "explain": "Si borras antes el clúster, los balanceadores quedan sueltos y siguen cobrando."
+        }
+      ]
+    },
+    {
+      "id": "awsu5l5",
+      "title": "¿ECS o EKS?",
+      "icon": "split",
+      "summary": [
+        "ECS: más sencillo y muy integrado con AWS.",
+        "EKS: Kubernetes estándar, su ecosistema y portabilidad.",
+        "Elige por el equipo y sus necesidades, no por la moda."
+      ],
+      "steps": [
+        {
+          "id": "awsu5l5i1",
+          "type": "info",
+          "title": "Dos buenas respuestas",
+          "body": "- **ECS**: menos piezas que aprender, y su plano de control no cuesta.\n- **EKS**: la API de Kubernetes, sus herramientas y lo que el equipo ya sepa de ella. Pide más conocimiento y cobra por clúster.\n\nLos dos pueden usar Fargate o EC2, y las imágenes de ECR sirven para ambos."
+        },
+        {
+          "id": "awsu5l5e1",
+          "type": "classify",
+          "prompt": "¿ECS o EKS?",
+          "categories": ["ECS", "EKS"],
+          "items": [
+            {
+              "text": "Dos personas, una web y cero experiencia con Kubernetes",
+              "cat": 0
+            },
+            {
+              "text": "El equipo ya tiene todo en manifiestos de Kubernetes",
+              "cat": 1
+            },
+            {
+              "text": "Queremos la misma plataforma en AWS y en otra nube",
+              "cat": 1
+            },
+            {
+              "text": "Buscamos la menor carga de operación posible",
+              "cat": 0
+            },
+            {
+              "text": "Necesitamos herramientas que solo existen para Kubernetes",
+              "cat": 1
+            }
+          ],
+          "explain": "La experiencia del equipo y la portabilidad pesan más que el tamaño."
+        },
+        {
+          "id": "awsu5l5e2",
+          "type": "mc",
+          "prompt": "Una empresa pequeña va a publicar su primera API en contenedores. Nadie conoce Kubernetes. ¿Por dónde empezar?",
+          "options": ["ECS con Fargate", "EKS con nodos propios", "Kubernetes instalado a mano en EC2", "Un clúster por cada persona"],
+          "answer": 0,
+          "explain": "Lo más sencillo que resuelve el problema. Las imágenes servirán igual si un día pasan a EKS."
+        },
+        {
+          "id": "awsu5l5e3",
+          "type": "mc",
+          "prompt": "Un banco ya opera Kubernetes en sus centros de datos y quiere llevar parte a AWS. ¿Qué encaja mejor?",
+          "options": ["EKS", "Lambda", "ECS, reescribiendo todo", "S3"],
+          "answer": 0,
+          "explain": "Aprovecha manifiestos, herramientas y experiencia que ya tienen."
+        },
+        {
+          "id": "awsu5l5e4",
+          "type": "sim",
+          "sim": "awscost",
+          "prompt": "Un EKS de prácticas lleva todo el mes encendido. Déjalo en menos de 10 $, con sus 2 nodos y al menos 40 horas de uso.",
+          "hint": "No quites piezas: cambia cuántas horas existe.",
+          "explain": "La misma práctica cuesta 137 $ si la olvidas un mes y unos 7,50 $ si la destruyes a las 40 horas.",
+          "fixed": {
+            "eks": 1
+          },
+          "initial": {
+            "hours": 730,
+            "nodes": 2
+          },
+          "range": {
+            "hours": [10, 730, 10],
+            "nodes": [0, 4, 1]
+          },
+          "goal": {
+            "max": 10,
+            "min": {
+              "nodes": 2,
+              "hours": 40
+            }
+          }
+        },
+        {
+          "id": "awsu5l5e5",
+          "type": "sim",
+          "sim": "awscost",
+          "prompt": "Pon en marcha 2 tareas de al menos 0,5 vCPU con balanceador todo el mes, sin pasar de 65 $.",
+          "hint": "Prueba el tamaño más pequeño que cumpla y mira cada línea.",
+          "explain": "Dos tareas de 0,5 vCPU y 1 GB son 36 $. El balanceador y sus dos direcciones IPv4 suman casi 24 $.",
+          "fixed": {
+            "hours": 730
+          },
+          "initial": {
+            "tasks": 4,
+            "size": 2,
+            "alb": 1
+          },
+          "range": {
+            "tasks": [1, 6, 1],
+            "size": [0, 3, 1],
+            "alb": [0, 1]
+          },
+          "goal": {
+            "max": 65,
+            "min": {
+              "tasks": 2,
+              "size": 1,
+              "alb": 1
+            }
+          }
+        },
+        {
+          "id": "awsu5l5e6",
+          "type": "tf",
+          "statement": "Si eliges ECS y más adelante pasas a EKS, tienes que volver a construir tus imágenes.",
+          "answer": false,
+          "explain": "La imagen es la misma. Cambia cómo describes su ejecución."
+        },
+        {
+          "id": "awsu5l5e7",
+          "type": "fill",
+          "prompt": "El plano de control de EKS cuesta ___ $ por hora y clúster con soporte estándar.",
+          "options": ["0,10", "1,00", "0,01", "0"],
+          "answer": "0,10",
+          "explain": "Precio de diciembre de 2026. En ECS no hay cargo por el plano de control."
+        }
+      ]
+    }
+  ]
+}

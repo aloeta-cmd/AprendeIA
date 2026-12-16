@@ -42,7 +42,8 @@ export function Mascot({ pose = 'saluda', play, times, enter = false, size = 120
     const first = plan();
     if (enter) entered = true;
     const start = () => {
-      if (off) return;
+      // Si el componente se desmontó antes de que llegara este efecto, ya no hay dónde montarla.
+      if (off || !host.current) return;
       player.current = live.attach(host.current, first, size);
       if (enter) live.warm(['idle', 'aparece']); // la próxima vez podrá entrar saltando
     };

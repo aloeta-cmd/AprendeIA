@@ -1,0 +1,13 @@
+/* Ejercicio «Calcula»: datos y casilla para el resultado. */
+.tc-data { margin: 0 0 14px; padding: 6px 16px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+.tc-data div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; }
+.tc-data div + div { border-top: 1px solid var(--line); }
+.tc-data dt { color: var(--ink-soft); }
+.tc-data dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.tc-input { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 18px; background: var(--surface); }
+.tc-input:focus-within { border-color: var(--hero); }
+.tc-input.ok { border-color: var(--ok); }
+.tc-input.bad { border-color: var(--bad); }
+.tc-input span { color: var(--ink-soft); font-size: 0.9rem; }
+.tc-input input { flex: 1; min-width: 0; padding: 6px 0; border: 0; outline: 0; background: none; color: var(--ink); text-align: right; font: 600 1.5rem/1.2 var(--display); }
+.tc-err { min-height: 1.3em; margin: 6px 4px 0; font-size: 0.85rem; color: var(--bad); }

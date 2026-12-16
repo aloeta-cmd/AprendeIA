@@ -1,0 +1,402 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "awsu6",
+  "title": "Infraestructura como código",
+  "subtitle": "Crear, practicar y destruir con un archivo",
+  "badge": "Constructor de infraestructura",
+  "lessons": [
+    {
+      "id": "awsu6l1",
+      "title": "Terraform: el ciclo",
+      "icon": "code",
+      "summary": [
+        "Describes lo que quieres; Terraform calcula los pasos.",
+        "init, plan, apply y, al terminar de practicar, destroy.",
+        "Lee siempre el plan antes de aplicar."
+      ],
+      "steps": [
+        {
+          "id": "awsu6l1i1",
+          "type": "info",
+          "title": "Tu infraestructura en archivos",
+          "figure": "aws-tf",
+          "body": "Crear todo a mano en la consola no se puede repetir ni revisar. Con **infraestructura como código** la describes en archivos, los guardas en Git y los aplicas.\n\n**Terraform** es una de las herramientas más usadas, y funciona con AWS y con muchos otros proveedores."
+        },
+        {
+          "id": "awsu6l1i2",
+          "type": "info",
+          "title": "Un recurso",
+          "code": {
+            "title": "main.tf",
+            "text": "provider \"aws\" {\n  region = \"us-east-2\"\n}\n\nresource \"aws_s3_bucket\" \"informes\" {\n  bucket = \"informes-aprendiz-2026\"\n\n  tags = {\n    Proyecto = \"practica\"\n  }\n}"
+          },
+          "body": "Cada bloque dice qué quieres. Este crea un almacén de S3 con una etiqueta. `aws_s3_bucket` es el tipo e `informes`, el nombre con el que lo llamas en tus archivos."
+        },
+        {
+          "id": "awsu6l1e1",
+          "type": "order",
+          "prompt": "Ordena una práctica completa con Terraform.",
+          "items": ["terraform init", "terraform plan", "terraform apply", "Practicar", "terraform destroy"],
+          "explain": "init descarga los proveedores. destroy borra todo lo que creó esa configuración."
+        },
+        {
+          "id": "awsu6l1e2",
+          "type": "match",
+          "prompt": "Empareja cada comando.",
+          "pairs": [
+            ["init", "Prepara la carpeta y los proveedores"],
+            ["plan", "Muestra qué cambiaría"],
+            ["apply", "Hace los cambios"],
+            ["destroy", "Borra lo creado"]
+          ],
+          "explain": "plan no cambia nada en tu cuenta."
+        },
+        {
+          "id": "awsu6l1e3",
+          "type": "mc",
+          "prompt": "Ejecutas apply dos veces seguidas sin tocar los archivos. ¿Qué hace la segunda?",
+          "options": ["Nada: ya está como lo describes", "Crea todo otra vez", "Lo borra", "Da un error"],
+          "answer": 0,
+          "explain": "Terraform compara lo que quieres con lo que hay. Si coinciden, no hay cambios."
+        },
+        {
+          "id": "awsu6l1e4",
+          "type": "fill",
+          "prompt": "El comando que enseña los cambios sin hacerlos es terraform ___.",
+          "options": ["plan", "apply", "destroy", "init"],
+          "answer": "plan",
+          "explain": "Es tu última oportunidad de ver algo raro antes de que ocurra."
+        },
+        {
+          "id": "awsu6l1e5",
+          "type": "tf",
+          "statement": "terraform destroy borra también lo que creaste a mano en la consola.",
+          "answer": false,
+          "explain": "Solo borra lo que está en su estado. Lo creado a mano lo tienes que borrar a mano."
+        }
+      ]
+    },
+    {
+      "id": "awsu6l2",
+      "title": "Leer un plan",
+      "icon": "eye",
+      "summary": ["+ crea, ~ cambia y - destruye.", "-/+ reemplaza: destruye y vuelve a crear.", "Busca siempre «forces replacement» antes de aceptar."],
+      "steps": [
+        {
+          "id": "awsu6l2i1",
+          "type": "info",
+          "title": "Los símbolos",
+          "body": "Cada recurso del plan lleva un símbolo:\n\n- `+` se crea.\n- `~` se cambia sin borrarlo.\n- `-` se destruye.\n- `-/+` se **reemplaza**: se destruye y se crea otro.\n\nLa última línea lo resume. Un reemplazo cuenta **dos veces**: uno que se crea y uno que se destruye."
+        },
+        {
+          "id": "awsu6l2i2",
+          "type": "info",
+          "title": "El reemplazo, el más traicionero",
+          "code": {
+            "title": "terraform plan",
+            "text": "-/+ resource \"aws_db_instance\" \"pedidos\" {\n      ~ username = \"admin\" -> \"tienda\"\n          # forces replacement\n    }\n\nPlan: 1 to add, 0 to change, 1 to destroy."
+          },
+          "body": "Algunos cambios no se pueden hacer en marcha. Terraform lo avisa con **forces replacement**.\n\nEn una tarea sin datos no importa. En una **base de datos**, puedes perderlo todo."
+        },
+        {
+          "id": "awsu6l2e1",
+          "type": "tfplan",
+          "prompt": "¿Cuántos recursos se crean, cambian y destruyen?",
+          "ask": "count",
+          "resources": [
+            {
+              "op": "+",
+              "addr": "aws_s3_bucket.informes"
+            },
+            {
+              "op": "+",
+              "addr": "aws_ecr_repository.tienda"
+            },
+            {
+              "op": "~",
+              "addr": "aws_ecs_service.tienda",
+              "attrs": ["desired_count = 2 -> 3"]
+            }
+          ],
+          "answer": [2, 1, 0],
+          "explain": "Dos con + y uno con ~. Pasar de 2 a 3 tareas no destruye el service."
+        },
+        {
+          "id": "awsu6l2e2",
+          "type": "tfplan",
+          "prompt": "Ahora con un reemplazo. ¿Cuál es el resumen del plan?",
+          "ask": "count",
+          "resources": [
+            {
+              "op": "-/+",
+              "addr": "aws_db_instance.pedidos",
+              "attrs": ["username = \"admin\" -> \"tienda\"  # forces replacement"]
+            },
+            {
+              "op": "~",
+              "addr": "aws_security_group.app",
+              "attrs": ["ingress cambiado"]
+            },
+            {
+              "op": "-",
+              "addr": "aws_nat_gateway.pruebas"
+            }
+          ],
+          "answer": [1, 1, 2],
+          "explain": "El reemplazo suma uno a crear y uno a destruir; con el NAT, son dos destruidos."
+        },
+        {
+          "id": "awsu6l2e3",
+          "type": "tfplan",
+          "prompt": "Toca todos los recursos que dejarán de existir, aunque después se creen otra vez.",
+          "ask": "destroyed",
+          "resources": [
+            {
+              "op": "~",
+              "addr": "aws_ecs_service.tienda",
+              "attrs": ["desired_count = 2 -> 4"]
+            },
+            {
+              "op": "-/+",
+              "addr": "aws_db_instance.pedidos",
+              "attrs": ["engine = \"mysql\" -> \"postgres\"  # forces replacement"]
+            },
+            {
+              "op": "+",
+              "addr": "aws_s3_bucket.copias"
+            },
+            {
+              "op": "-",
+              "addr": "aws_lb.antiguo"
+            }
+          ],
+          "answer": [1, 3],
+          "explain": "La base se destruye y se crea vacía. Antes de aceptar, haz una copia o replantea el cambio."
+        },
+        {
+          "id": "awsu6l2e4",
+          "type": "mc",
+          "prompt": "Solo querías cambiar una etiqueta y el plan dice «1 to add, 0 to change, 1 to destroy». ¿Qué haces?",
+          "options": ["No aplicar y buscar qué fuerza el reemplazo", "Aplicar: será un error del resumen", "Aplicar dos veces", "Borrar el estado"],
+          "answer": 0,
+          "explain": "Cambiar una etiqueta debería ser un ~. Algo más ha cambiado."
+        },
+        {
+          "id": "awsu6l2e5",
+          "type": "match",
+          "prompt": "Empareja cada símbolo.",
+          "pairs": [
+            ["+", "Crear"],
+            ["~", "Cambiar sin borrar"],
+            ["-", "Destruir"],
+            ["-/+", "Destruir y crear otro"]
+          ],
+          "explain": "También existe +/-: crea el nuevo antes de destruir el viejo."
+        },
+        {
+          "id": "awsu6l2e6",
+          "type": "tf",
+          "statement": "Un recurso marcado con ~ conserva sus datos, porque no se vuelve a crear.",
+          "answer": true,
+          "explain": "Se modifica en su sitio. Aun así, lee qué atributo cambia: algunos tienen efecto inmediato."
+        }
+      ]
+    },
+    {
+      "id": "awsu6l3",
+      "title": "El estado",
+      "icon": "text",
+      "summary": [
+        "El estado relaciona tus archivos con los recursos reales.",
+        "Puede tener secretos en texto claro: nunca en Git.",
+        "En equipo: guardado en remoto, cifrado y con bloqueo."
+      ],
+      "steps": [
+        {
+          "id": "awsu6l3i1",
+          "type": "info",
+          "title": "La memoria de Terraform",
+          "body": "Terraform guarda en el **estado** qué creó y con qué identificador. Sin él, no sabe que ese almacén es suyo y querría crearlo de nuevo.\n\nEl estado puede contener **contraseñas en texto claro**. Trátalo como un secreto."
+        },
+        {
+          "id": "awsu6l3i2",
+          "type": "info",
+          "title": "Guardarlo en S3",
+          "code": {
+            "title": "backend.tf",
+            "text": "terraform {\n  backend \"s3\" {\n    bucket       = \"estado-aprendiz-2026\"\n    key          = \"tienda/terraform.tfstate\"\n    region       = \"us-east-2\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}"
+          },
+          "body": "En un equipo, el estado va en un sitio común, cifrado y con **bloqueo** para que dos personas no apliquen a la vez.\n\nHoy basta con S3 y `use_lockfile`. Verás ejemplos con una tabla de DynamoDB: esa forma está en retirada."
+        },
+        {
+          "id": "awsu6l3e1",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca las malas prácticas.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Cómo trabajamos",
+          "question": "¿Qué cambiarías?",
+          "segments": [
+            {
+              "text": "Guardamos los archivos .tf en Git.",
+              "wrong": false
+            },
+            {
+              "text": "Subimos también terraform.tfstate al repositorio.",
+              "wrong": true,
+              "why": "Puede llevar contraseñas en claro y provoca conflictos."
+            },
+            {
+              "text": "El estado está cifrado en S3.",
+              "wrong": false
+            },
+            {
+              "text": "Quitamos el bloqueo porque molestaba.",
+              "wrong": true,
+              "why": "Dos apply a la vez pueden corromper el estado."
+            }
+          ],
+          "explain": "Código en Git; estado en remoto."
+        },
+        {
+          "id": "awsu6l3e2",
+          "type": "mc",
+          "prompt": "Pierdes el archivo de estado y ejecutas plan. ¿Qué propone Terraform?",
+          "options": ["Crear todo como si no existiera", "Nada", "Borrarlo todo", "Pedir la contraseña raíz"],
+          "answer": 0,
+          "explain": "Los recursos siguen en AWS, pero Terraform ya no sabe que son suyos. Se pueden recuperar con import, uno a uno."
+        },
+        {
+          "id": "awsu6l3e3",
+          "type": "classify",
+          "prompt": "¿Va a Git?",
+          "categories": ["Sí", "No"],
+          "items": [
+            {
+              "text": "main.tf",
+              "cat": 0
+            },
+            {
+              "text": "terraform.tfstate",
+              "cat": 1
+            },
+            {
+              "text": ".terraform.lock.hcl",
+              "cat": 0
+            },
+            {
+              "text": "Un archivo con contraseñas",
+              "cat": 1
+            }
+          ],
+          "explain": "El archivo .terraform.lock.hcl fija las versiones de los proveedores y sí se comparte."
+        },
+        {
+          "id": "awsu6l3e4",
+          "type": "tf",
+          "statement": "El bloqueo del estado evita que dos personas apliquen cambios a la vez.",
+          "answer": true,
+          "explain": "La segunda espera o recibe un aviso."
+        },
+        {
+          "id": "awsu6l3e5",
+          "type": "mc",
+          "prompt": "Alguien cambió un security group a mano en la consola. ¿Qué mostrará el próximo plan?",
+          "options": ["Un cambio para devolverlo a lo que dicen tus archivos", "Nada", "Un error de permisos", "La destrucción de la VPC"],
+          "answer": 0,
+          "explain": "Es una desviación (drift). O lo devuelves, o llevas el cambio a los archivos."
+        }
+      ]
+    },
+    {
+      "id": "awsu6l4",
+      "title": "CloudFormation, CDK y tu rutina",
+      "icon": "loop",
+      "summary": [
+        "CloudFormation es la opción propia de AWS; CDK la genera desde código.",
+        "Terraform sirve también fuera de AWS y guarda su propio estado.",
+        "La rutina: crear, practicar, destruir y comprobar."
+      ],
+      "steps": [
+        {
+          "id": "awsu6l4i1",
+          "type": "info",
+          "title": "Tres caminos",
+          "body": "- **Terraform**: muchos proveedores. El estado lo guardas tú.\n- **CloudFormation**: plantillas de AWS en YAML o JSON. El estado lo lleva AWS, en **stacks**.\n- **CDK**: escribes en TypeScript, Python u otro lenguaje, y genera CloudFormation.\n\nCloudFormation y CDK no tienen costo con los recursos de AWS: pagas lo que crean."
+        },
+        {
+          "id": "awsu6l4e1",
+          "type": "classify",
+          "prompt": "¿Cuál describe cada frase?",
+          "categories": ["Terraform", "CloudFormation", "CDK"],
+          "items": [
+            {
+              "text": "Maneja AWS y otros proveedores en el mismo proyecto",
+              "cat": 0
+            },
+            {
+              "text": "Plantillas en YAML agrupadas en stacks",
+              "cat": 1
+            },
+            {
+              "text": "Escribes en Python y genera plantillas",
+              "cat": 2
+            },
+            {
+              "text": "Usa un archivo tfstate",
+              "cat": 0
+            },
+            {
+              "text": "Enseña los cambios con un change set",
+              "cat": 1
+            }
+          ],
+          "explain": "CDK termina siendo CloudFormation por debajo."
+        },
+        {
+          "id": "awsu6l4e2",
+          "type": "match",
+          "prompt": "Empareja lo equivalente.",
+          "pairs": [
+            ["terraform plan", "Change set de CloudFormation"],
+            ["terraform destroy", "Borrar el stack"],
+            ["Archivo .tf", "Plantilla YAML"],
+            ["Estado en S3", "Stack guardado por AWS"]
+          ],
+          "explain": "La idea es la misma: describir, revisar y aplicar."
+        },
+        {
+          "id": "awsu6l4e3",
+          "type": "order",
+          "prompt": "Ordena la rutina para practicar sin sustos.",
+          "items": ["Comprobar cuenta y región", "Leer el plan", "Aplicar y practicar", "Destruir", "Mirar en la consola que no quede nada"],
+          "explain": "El último paso es el que más dinero ahorra."
+        },
+        {
+          "id": "awsu6l4e4",
+          "type": "mc",
+          "prompt": "terraform destroy falla a mitad con un error. ¿Qué haces?",
+          "options": ["Leer el error y volver a ejecutarlo hasta que termine", "Cerrar la computadora", "Borrar el archivo de estado", "Crear otra cuenta"],
+          "answer": 0,
+          "explain": "Lo que quede sigue cobrando. Borrar el estado solo hace que Terraform se olvide de ello."
+        },
+        {
+          "id": "awsu6l4e5",
+          "type": "mc",
+          "prompt": "Tu bucket tiene archivos y destroy no consigue borrarlo. ¿Por qué?",
+          "options": ["S3 no borra un bucket con contenido", "Falta memoria", "Terraform no borra nada de S3", "El bucket está en otra zona"],
+          "answer": 0,
+          "explain": "Vacíalo antes o usa force_destroy en prácticas. Con datos de verdad, esa protección es tu amiga."
+        },
+        {
+          "id": "awsu6l4e6",
+          "type": "tf",
+          "statement": "Si destruyes la infraestructura cada tarde y la creas cada mañana, pagas solo las horas de uso.",
+          "answer": true,
+          "explain": "Es la gran ventaja para aprender: un archivo la levanta igual otra vez. Ojo: los datos que tuviera se pierden."
+        }
+      ]
+    }
+  ]
+}

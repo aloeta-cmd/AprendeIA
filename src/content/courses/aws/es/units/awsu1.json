@@ -1,0 +1,472 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "awsu1",
+  "title": "Fundamentos de la nube",
+  "subtitle": "Qué alquilas, dónde está y quién cuida qué",
+  "badge": "Primeros pasos en la nube",
+  "lessons": [
+    {
+      "id": "awsu1l1",
+      "title": "Qué es la nube",
+      "icon": "cloud",
+      "summary": [
+        "La nube es alquilar computadoras, discos y redes por el tiempo que los usas.",
+        "Se paga por uso: lo que dejas encendido sigue cobrando.",
+        "Puedes crecer y encoger en minutos, sin comprar máquinas."
+      ],
+      "steps": [
+        {
+          "id": "awsu1l1i1",
+          "type": "info",
+          "title": "Alquilar en vez de comprar",
+          "body": "Antes, para publicar una aplicación comprabas servidores y esperabas a que llegaran.\n\nEn la **nube** los alquilas: pides una máquina, la usas una hora y la devuelves. AWS es uno de los proveedores que los alquilan.\n\nEste curso te enseña a usarla **sin sustos en la factura**."
+        },
+        {
+          "id": "awsu1l1i2",
+          "type": "info",
+          "title": "Pago por uso",
+          "body": "La mayoría de los servicios cobran por una de estas medidas:\n\n- **Tiempo** encendido: una máquina, por hora o por segundo.\n- **Cantidad** guardada: un archivo, por GB al mes.\n- **Peticiones**: una función, por cada llamada.\n\nLo que cobra por tiempo **cobra aunque nadie lo use**. Ese es el origen de casi todos los sustos."
+        },
+        {
+          "id": "awsu1l1e1",
+          "type": "mc",
+          "prompt": "Dejas un servidor virtual encendido todo el fin de semana y nadie entra a tu web. ¿Qué pasa?",
+          "options": ["Pagas las horas que estuvo encendido", "No pagas: no hubo visitas", "Se apaga solo a la hora", "Pagas solo si supera el 50 % de CPU"],
+          "answer": 0,
+          "explain": "Un servidor cobra por tiempo encendido, no por visitas."
+        },
+        {
+          "id": "awsu1l1e2",
+          "type": "classify",
+          "prompt": "¿Por qué cobra cada cosa?",
+          "categories": ["Tiempo", "Cantidad guardada", "Peticiones"],
+          "items": [
+            {
+              "text": "Una máquina virtual encendida",
+              "cat": 0
+            },
+            {
+              "text": "100 GB de fotos",
+              "cat": 1
+            },
+            {
+              "text": "Una función que se ejecuta al subir una foto",
+              "cat": 2
+            },
+            {
+              "text": "Un clúster de Kubernetes",
+              "cat": 0
+            },
+            {
+              "text": "Imágenes de contenedor en un registro",
+              "cat": 1
+            }
+          ],
+          "explain": "Lo que cobra por tiempo es lo que hay que apagar al terminar."
+        },
+        {
+          "id": "awsu1l1e3",
+          "type": "cost",
+          "prompt": "Una máquina cuesta 0,0104 $ por hora. ¿Cuánto es un mes entero encendida (730 horas)? Redondea a centavos.",
+          "data": [
+            ["Precio por hora", "0,0104 $"],
+            ["Horas", "730"]
+          ],
+          "unit": "$",
+          "answer": 7.59,
+          "tol": 0.01,
+          "formula": "micro",
+          "args": {
+            "n": 1,
+            "hours": 730
+          },
+          "explain": "0,0104 × 730 = 7,59 $. Es el precio de una t3.micro con Linux en Ohio, sin contar disco ni dirección IP."
+        },
+        {
+          "id": "awsu1l1e4",
+          "type": "tf",
+          "statement": "Elasticidad significa poder añadir o quitar recursos según lo que haga falta.",
+          "answer": true,
+          "explain": "Puedes tener dos servidores por la noche y diez en hora punta, y pagar cada uno solo mientras existe."
+        },
+        {
+          "id": "awsu1l1e5",
+          "type": "mc",
+          "prompt": "¿Cuál es la ventaja principal de la nube para alguien que está aprendiendo?",
+          "options": ["Probar algo unas horas, borrarlo y pagar solo eso", "Que todo es gratis", "Que no hace falta saber de redes", "Que nunca falla"],
+          "answer": 0,
+          "explain": "Crear, practicar y destruir: esa será la rutina de todo el curso."
+        }
+      ]
+    },
+    {
+      "id": "awsu1l2",
+      "title": "Regiones y zonas",
+      "icon": "map",
+      "summary": [
+        "Una región es un lugar del mundo con varios centros de datos.",
+        "Cada región tiene al menos 3 zonas de disponibilidad, separadas entre sí.",
+        "Repartir tu aplicación en 2 o más zonas evita que una avería la tumbe."
+      ],
+      "steps": [
+        {
+          "id": "awsu1l2i1",
+          "type": "info",
+          "title": "Regiones y zonas",
+          "figure": "aws-region",
+          "body": "Una **región** es un lugar del mundo donde AWS agrupa centros de datos. Cada una tiene al menos **tres zonas de disponibilidad** (AZ): uno o más centros de datos con su propia electricidad, refrigeración y seguridad.\n\nLas zonas de una región están conectadas con una red muy rápida. Las regiones están **aisladas** unas de otras.\n\nEn este curso usamos `us-east-2`, que está en Ohio."
+        },
+        {
+          "id": "awsu1l2e1",
+          "type": "match",
+          "prompt": "Empareja cada palabra con lo que es.",
+          "pairs": [
+            ["Región", "Lugar del mundo con varias zonas"],
+            ["Zona de disponibilidad", "Uno o más centros de datos independientes"],
+            ["us-east-2", "Código de la región de Ohio"],
+            ["us-east-2a", "Una zona dentro de Ohio"]
+          ],
+          "explain": "El código de una zona es el de su región más una letra."
+        },
+        {
+          "id": "awsu1l2e2",
+          "type": "mc",
+          "prompt": "Quieres que tu web siga en pie aunque falle un centro de datos. ¿Qué haces?",
+          "options": [
+            "Repartirla en dos zonas de la misma región",
+            "Poner dos servidores en la misma zona",
+            "Elegir un servidor más grande",
+            "Hacer una copia en tu computadora"
+          ],
+          "answer": 0,
+          "explain": "Las zonas no comparten electricidad ni refrigeración. Dos servidores en la misma zona caerían juntos."
+        },
+        {
+          "id": "awsu1l2e3",
+          "type": "tf",
+          "statement": "Si guardas un archivo en una región, AWS lo copia solo a las demás.",
+          "answer": false,
+          "explain": "Los datos se quedan en la región que eliges, salvo que tú configures una copia."
+        },
+        {
+          "id": "awsu1l2e4",
+          "type": "classify",
+          "prompt": "¿Es buen motivo para elegir una región?",
+          "categories": ["Sí", "No"],
+          "items": [
+            {
+              "text": "Está cerca de quienes usan la app",
+              "cat": 0
+            },
+            {
+              "text": "La ley pide guardar los datos en un país",
+              "cat": 0
+            },
+            {
+              "text": "Tiene el servicio que necesito",
+              "cat": 0
+            },
+            {
+              "text": "Su precio es menor",
+              "cat": 0
+            },
+            {
+              "text": "Es la primera de la lista",
+              "cat": 1
+            }
+          ],
+          "explain": "Cercanía, normas, servicios disponibles y precio. No todas las regiones tienen todo ni cuestan lo mismo."
+        },
+        {
+          "id": "awsu1l2e5",
+          "type": "mc",
+          "prompt": "Creas un servidor, vuelves al día siguiente y no aparece en la consola. ¿Qué revisas primero?",
+          "options": ["La región elegida arriba a la derecha", "Si AWS lo borró", "La contraseña de la cuenta", "El tamaño del servidor"],
+          "answer": 0,
+          "explain": "La consola enseña una región cada vez. Es el despiste más común, y así se olvidan recursos que siguen cobrando."
+        }
+      ]
+    },
+    {
+      "id": "awsu1l3",
+      "title": "Responsabilidad compartida",
+      "icon": "shield",
+      "summary": [
+        "AWS cuida la nube: edificios, servidores, red y virtualización.",
+        "Tú cuidas lo que pones dentro: datos, permisos y configuración.",
+        "Cuanto más gestionado es el servicio, menos te toca, pero nunca cero."
+      ],
+      "steps": [
+        {
+          "id": "awsu1l3i1",
+          "type": "info",
+          "title": "Quién cuida qué",
+          "figure": "aws-shared",
+          "body": "AWS se encarga de la seguridad **de** la nube. Tú, de la seguridad **en** la nube.\n\nDónde está la raya depende del servicio. Con un servidor **EC2**, los parches del sistema operativo son cosa tuya. Con **S3** o **Lambda**, AWS se ocupa del sistema.\n\nTus **datos** y tus **permisos** son siempre tuyos."
+        },
+        {
+          "id": "awsu1l3e1",
+          "type": "classify",
+          "prompt": "¿A quién le toca?",
+          "categories": ["AWS", "Tú"],
+          "items": [
+            {
+              "text": "Vigilar la entrada al edificio",
+              "cat": 0
+            },
+            {
+              "text": "Cambiar un disco averiado",
+              "cat": 0
+            },
+            {
+              "text": "Decidir quién puede leer tus archivos",
+              "cat": 1
+            },
+            {
+              "text": "Actualizar el sistema de tu servidor EC2",
+              "cat": 1
+            },
+            {
+              "text": "Activar la verificación en dos pasos",
+              "cat": 1
+            }
+          ],
+          "explain": "Lo físico es de AWS. Datos, permisos y el sistema de EC2 son tuyos."
+        },
+        {
+          "id": "awsu1l3e2",
+          "type": "mc",
+          "prompt": "Alguien deja público un almacén de archivos con datos de clientes. ¿De quién es la responsabilidad?",
+          "options": ["De quien lo configuró", "De AWS, porque aloja los archivos", "De nadie: es un riesgo de la nube", "De la región elegida"],
+          "answer": 0,
+          "explain": "Los permisos son configuración del cliente. AWS bloquea el acceso público por defecto en los almacenes nuevos; alguien tuvo que abrirlo."
+        },
+        {
+          "id": "awsu1l3e3",
+          "type": "tf",
+          "statement": "Con Lambda no tienes que instalar parches del sistema operativo.",
+          "answer": true,
+          "explain": "Lambda es un servicio gestionado: del sistema se ocupa AWS. De tu código, sus librerías y sus permisos, tú."
+        },
+        {
+          "id": "awsu1l3e4",
+          "type": "fill",
+          "prompt": "AWS se encarga de la seguridad ___ la nube, y tú de la seguridad en la nube.",
+          "options": ["de", "en", "sin", "contra"],
+          "answer": "de",
+          "explain": "De la nube: la infraestructura. En la nube: lo que pones dentro."
+        },
+        {
+          "id": "awsu1l3e5",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca las frases equivocadas de este informe.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Informe de seguridad",
+          "question": "¿Qué frases están mal?",
+          "segments": [
+            {
+              "text": "AWS protege los edificios.",
+              "wrong": false
+            },
+            {
+              "text": "Como usamos AWS, no hace falta gestionar permisos.",
+              "wrong": true,
+              "why": "Los permisos son siempre responsabilidad del cliente."
+            },
+            {
+              "text": "Actualizamos el sistema de nuestros servidores EC2 cada mes.",
+              "wrong": false
+            },
+            {
+              "text": "Los datos los clasifica y protege AWS por nosotros.",
+              "wrong": true,
+              "why": "Clasificar y proteger tus datos te toca a ti."
+            }
+          ],
+          "explain": "La nube no quita la responsabilidad: la reparte."
+        }
+      ]
+    },
+    {
+      "id": "awsu1l4",
+      "title": "Consola, CLI y SDK",
+      "icon": "code",
+      "summary": [
+        "Todo en AWS es una API; consola, CLI y SDK son formas de llamarla.",
+        "La consola sirve para explorar; los comandos, para repetir sin errores.",
+        "Antes de nada: ¿quién soy y en qué región estoy?"
+      ],
+      "steps": [
+        {
+          "id": "awsu1l4i1",
+          "type": "info",
+          "title": "Cuatro puertas a lo mismo",
+          "figure": "aws-ways",
+          "body": "Debajo de todo hay una **API**. Da igual por dónde entres: la acción y los permisos son los mismos."
+        },
+        {
+          "id": "awsu1l4i2",
+          "type": "info",
+          "title": "Tu primer comando",
+          "code": {
+            "title": "Terminal",
+            "text": "aws sts get-caller-identity\n\n{\n  \"Account\": \"111122223333\",\n  \"Arn\": \"arn:aws:sts::111122223333:assumed-role/aprendiz/ana\"\n}"
+          },
+          "body": "Este comando responde a «¿quién soy?». Úsalo siempre antes de crear algo: evita trabajar en la cuenta equivocada."
+        },
+        {
+          "id": "awsu1l4e1",
+          "type": "match",
+          "prompt": "Empareja cada tarea con la mejor herramienta.",
+          "pairs": [
+            ["Ver por primera vez cómo es un servicio", "Consola"],
+            ["Repetir el mismo paso cada día", "CLI"],
+            ["Guardar un archivo desde tu aplicación", "SDK"],
+            ["Describir toda tu red en un archivo", "Infraestructura como código"]
+          ],
+          "explain": "Mirar, repetir, programar y describir."
+        },
+        {
+          "id": "awsu1l4e2",
+          "type": "mc",
+          "prompt": "¿Qué te dice este comando?",
+          "code": {
+            "title": "Terminal",
+            "text": "aws sts get-caller-identity"
+          },
+          "options": ["Con qué identidad y cuenta estás trabajando", "Cuánto has gastado", "Qué servidores hay", "Si hay internet"],
+          "answer": 0,
+          "explain": "get-caller-identity: «identidad de quien llama». Es lo primero que conviene mirar."
+        },
+        {
+          "id": "awsu1l4e3",
+          "type": "fill",
+          "prompt": "Completa: aws s3 ls ___ us-east-2",
+          "options": ["--region", "--zona", "--pais", "-x"],
+          "answer": "--region",
+          "explain": "Casi todos los comandos aceptan --region para elegir dónde actúan."
+        },
+        {
+          "id": "awsu1l4e4",
+          "type": "tf",
+          "statement": "La consola web tiene permisos distintos de los comandos para la misma persona.",
+          "answer": false,
+          "explain": "Los permisos van con la identidad, no con la herramienta."
+        },
+        {
+          "id": "awsu1l4e5",
+          "type": "mc",
+          "prompt": "¿Qué parte de este nombre dice de qué servicio es el recurso?",
+          "code": {
+            "title": "ARN",
+            "text": "arn:aws:s3:::mis-fotos"
+          },
+          "options": ["s3", "aws", "mis-fotos", "arn"],
+          "answer": 0,
+          "explain": "Un ARN es el nombre completo de un recurso: arn:aws:servicio:región:cuenta:recurso. En S3, región y cuenta van vacías."
+        }
+      ]
+    },
+    {
+      "id": "awsu1l5",
+      "title": "El plan gratuito",
+      "icon": "wallet",
+      "summary": [
+        "Cuenta nueva: 100 $ en créditos y hasta 100 $ más con actividades.",
+        "El plan gratuito dura 6 meses o hasta gastar los créditos, lo que llegue antes.",
+        "Después la cuenta se cierra: tienes 90 días para pasar al plan de pago."
+      ],
+      "steps": [
+        {
+          "id": "awsu1l5i1",
+          "type": "info",
+          "title": "Créditos y 6 meses",
+          "figure": "aws-free",
+          "body": "El plan gratuito cambió en julio de 2025. Hoy funciona así:\n\n- **100 $** en créditos al crear la cuenta y **hasta 100 $ más** al completar actividades.\n- Dura **6 meses** o hasta que se acaben los créditos.\n- Mientras estés en él, **no te cobran**.\n- Solo es para **clientes nuevos**, y algunos servicios no están incluidos."
+        },
+        {
+          "id": "awsu1l5i2",
+          "type": "info",
+          "title": "¿Y cuando se acaba?",
+          "body": "Al terminar, la cuenta **se cierra** y pierdes el acceso. AWS guarda tus datos **90 días** por si pasas al **plan de pago**. Después los borra.\n\nAdemás, más de 30 servicios tienen un uso **siempre gratuito** con límites al mes.\n\nMucho de lo que hay en internet habla del plan antiguo, el de «12 meses gratis». Las cuentas nuevas ya no lo tienen."
+        },
+        {
+          "id": "awsu1l5e1",
+          "type": "mc",
+          "prompt": "¿Cuándo termina el plan gratuito de una cuenta nueva?",
+          "options": ["A los 6 meses o al gastar los créditos, lo que ocurra antes", "A los 12 meses", "Nunca", "Al crear el primer servidor"],
+          "answer": 0,
+          "explain": "El de 12 meses era el anterior."
+        },
+        {
+          "id": "awsu1l5e2",
+          "type": "tf",
+          "statement": "Si ya tuviste una cuenta de AWS, puedes abrir otra para recibir los créditos otra vez.",
+          "answer": false,
+          "explain": "Los créditos y el plan gratuito son solo para clientes nuevos."
+        },
+        {
+          "id": "awsu1l5e3",
+          "type": "fill",
+          "prompt": "Al crear la cuenta recibes ___ $ en créditos, y puedes ganar hasta 100 $ más.",
+          "options": ["100", "50", "300", "1000"],
+          "answer": "100",
+          "explain": "En total, hasta 200 $."
+        },
+        {
+          "id": "awsu1l5e4",
+          "type": "order",
+          "prompt": "Ordena lo que le ocurre a una cuenta en el plan gratuito que nadie actualiza.",
+          "items": [
+            "Se crea y recibe 100 $ en créditos",
+            "Pasan 6 meses o se gastan los créditos",
+            "La cuenta se cierra y pierdes el acceso",
+            "A los 90 días se borra todo"
+          ],
+          "explain": "En esos 90 días puedes recuperarla pasando al plan de pago."
+        },
+        {
+          "id": "awsu1l5e5",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca los consejos que ya no valen.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Blog sobre AWS",
+          "question": "¿Qué frases están desactualizadas?",
+          "segments": [
+            {
+              "text": "Pon una alerta de gasto desde el primer día.",
+              "wrong": false
+            },
+            {
+              "text": "Tienes 12 meses gratis con cualquier cuenta nueva.",
+              "wrong": true,
+              "why": "Hoy son 6 meses o hasta gastar los créditos."
+            },
+            {
+              "text": "Revisa la fecha en que caducan tus créditos.",
+              "wrong": false
+            },
+            {
+              "text": "En el plan gratuito puedes usar todos los servicios sin excepción.",
+              "wrong": true,
+              "why": "Algunos quedan fuera hasta pasar al plan de pago."
+            }
+          ],
+          "explain": "Las condiciones cambian: mira siempre la página oficial y su fecha."
+        },
+        {
+          "id": "awsu1l5e6",
+          "type": "mc",
+          "prompt": "Pasas al plan de pago y aún te quedan 60 $ en créditos. ¿Qué ocurre?",
+          "options": ["Se aplican solos a tus facturas hasta que caduquen", "Los pierdes", "Te los devuelven en dinero", "Pasan a otra cuenta"],
+          "answer": 0,
+          "explain": "Se aplican automáticamente. La fecha de caducidad de cada crédito está en la página de facturación."
+        }
+      ]
+    }
+  ]
+}

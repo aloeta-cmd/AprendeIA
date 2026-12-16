@@ -1,0 +1,432 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "awsu3",
+  "title": "Redes en AWS",
+  "subtitle": "Qué ve internet, qué no, y cuánto cuesta",
+  "badge": "Arquitecto de redes",
+  "lessons": [
+    {
+      "id": "awsu3l1",
+      "title": "VPC y subredes",
+      "icon": "grid",
+      "summary": [
+        "Una VPC es tu red privada dentro de una región.",
+        "Una subred vive en una sola zona de disponibilidad.",
+        "Es pública si su tabla de rutas lleva al internet gateway."
+      ],
+      "steps": [
+        {
+          "id": "awsu3l1i1",
+          "type": "info",
+          "title": "Tu propia red",
+          "figure": "aws-vpc",
+          "body": "Una **VPC** es una red privada que solo tú controlas. Vive en **una región** y la divides en **subredes**, cada una en **una zona**.\n\nLas direcciones se reparten con un rango como `10.0.0.0/16`. Cuanto mayor es el número tras la barra, menos direcciones hay."
+        },
+        {
+          "id": "awsu3l1i2",
+          "type": "info",
+          "title": "¿Pública o privada?",
+          "code": {
+            "title": "Tabla de rutas de una subred pública",
+            "text": "Destino        Va a\n10.0.0.0/16    local\n0.0.0.0/0      igw-0a1b2c"
+          },
+          "body": "No es una casilla. Lo decide la **tabla de rutas** de la subred:\n\n- Si `0.0.0.0/0` (todo internet) va al **internet gateway**, la subred es **pública**.\n- Si no hay esa ruta, es **privada**."
+        },
+        {
+          "id": "awsu3l1e1",
+          "type": "match",
+          "prompt": "Empareja cada pieza con su alcance.",
+          "pairs": [
+            ["VPC", "Una región"],
+            ["Subred", "Una zona de disponibilidad"],
+            ["Tabla de rutas", "Decide por dónde sale el tráfico"],
+            ["Internet gateway", "La puerta de la VPC a internet"]
+          ],
+          "explain": "La VPC cruza todas las zonas de la región; la subred, no."
+        },
+        {
+          "id": "awsu3l1e2",
+          "type": "mc",
+          "prompt": "¿Esta subred es pública o privada?",
+          "code": {
+            "title": "Tabla de rutas",
+            "text": "Destino        Va a\n10.0.0.0/16    local"
+          },
+          "options": ["Privada: no hay ruta al internet gateway", "Pública: tiene una ruta", "Pública: usa 10.0.0.0", "No se puede saber"],
+          "answer": 0,
+          "explain": "Solo tiene la ruta local, la que comunica los recursos de la propia VPC."
+        },
+        {
+          "id": "awsu3l1e3",
+          "type": "mc",
+          "prompt": "Pones un servidor en una subred pública, pero no llega a internet por IPv4. Los firewalls lo permiten. ¿Qué falta?",
+          "options": ["Una dirección IPv4 pública", "Otra VPC", "Un NAT gateway en la subred privada", "Un balanceador"],
+          "answer": 0,
+          "explain": "Hacen falta las dos cosas: la ruta al internet gateway y una dirección pública."
+        },
+        {
+          "id": "awsu3l1e4",
+          "type": "vpc",
+          "prompt": "Coloca las piezas de una web con base de datos.",
+          "zones": ["edge", "public", "private"],
+          "items": [
+            {
+              "res": "igw",
+              "zone": "edge"
+            },
+            {
+              "res": "alb",
+              "zone": "public"
+            },
+            {
+              "res": "fargate",
+              "zone": "private"
+            },
+            {
+              "res": "rds",
+              "zone": "private"
+            }
+          ],
+          "path": ["Internet", "Internet gateway", "ALB", "Fargate", "RDS"],
+          "explain": "Solo el balanceador mira a internet. La aplicación y los datos quedan detrás."
+        },
+        {
+          "id": "awsu3l1e5",
+          "type": "fill",
+          "prompt": "En una tabla de rutas, 0.0.0.0/0 significa «___».",
+          "options": ["cualquier dirección", "ninguna", "solo la VPC", "la subred privada"],
+          "answer": "cualquier dirección",
+          "explain": "Es la ruta por defecto: se usa cuando ninguna otra más concreta encaja."
+        },
+        {
+          "id": "awsu3l1e6",
+          "type": "tf",
+          "statement": "Una subred puede abarcar dos zonas de disponibilidad.",
+          "answer": false,
+          "explain": "Cada subred está en una sola zona. Para estar en dos zonas creas dos subredes."
+        }
+      ]
+    },
+    {
+      "id": "awsu3l2",
+      "title": "El NAT y su precio",
+      "icon": "coin",
+      "summary": [
+        "El NAT deja salir a internet a lo que está en subredes privadas.",
+        "Cobra por cada hora que existe y por cada GB que pasa.",
+        "En pruebas, a veces se puede evitar; los endpoints de S3 y DynamoDB no cuestan."
+      ],
+      "steps": [
+        {
+          "id": "awsu3l2i1",
+          "type": "info",
+          "title": "Salir sin que entren",
+          "figure": "aws-nat",
+          "body": "Tu aplicación está en una subred privada y necesita descargar algo de internet. El **NAT gateway** lo hace posible: vive en una subred **pública** y saca el tráfico en su nombre.\n\nNadie de fuera puede empezar una conexión hacia dentro."
+        },
+        {
+          "id": "awsu3l2i2",
+          "type": "info",
+          "title": "Por qué cuesta",
+          "body": "El NAT gateway cobra por **dos cosas**, más su dirección pública:\n\n- **0,045 $ por hora**, aunque no pase nada.\n- **0,045 $ por GB** procesado.\n- **0,005 $ por hora** de su dirección IPv4.\n\nY para resistir la caída de una zona hace falta uno **por zona**. Es de lo primero que sorprende en una factura pequeña."
+        },
+        {
+          "id": "awsu3l2e1",
+          "type": "cost",
+          "prompt": "¿Cuánto cuesta un NAT gateway encendido todo el mes, sin contar datos ni dirección IP? Redondea a centavos.",
+          "data": [
+            ["Por hora", "0,045 $"],
+            ["Horas del mes", "730"]
+          ],
+          "unit": "$",
+          "answer": 32.85,
+          "tol": 0.01,
+          "formula": "nat",
+          "args": {
+            "hours": 730
+          },
+          "explain": "0,045 × 730 = 32,85 $. Y solo por existir."
+        },
+        {
+          "id": "awsu3l2e2",
+          "type": "cost",
+          "prompt": "Ese mismo mes pasan por él 200 GB. ¿Cuánto es en total, sin la dirección IP?",
+          "data": [
+            ["Por hora", "0,045 $ × 730 h"],
+            ["Por GB", "0,045 $ × 200 GB"]
+          ],
+          "unit": "$",
+          "answer": 41.85,
+          "tol": 0.01,
+          "formula": "nat",
+          "args": {
+            "hours": 730,
+            "gb": 200
+          },
+          "explain": "32,85 $ de tiempo más 9 $ de datos: 41,85 $. Si los datos salen a internet, se suma la transferencia."
+        },
+        {
+          "id": "awsu3l2e3",
+          "type": "sim",
+          "sim": "awscost",
+          "prompt": "Tu red de pruebas tiene 3 NAT. Deja el balanceador y al menos un NAT, sin pasar de 65 $ al mes.",
+          "hint": "Cada NAT suma 32,85 $ y además su dirección IPv4.",
+          "explain": "Tres NAT tienen sentido en producción, uno por zona. En pruebas, con uno basta, si aceptas quedarte sin salida cuando falle su zona.",
+          "fixed": {
+            "hours": 730
+          },
+          "initial": {
+            "nat": 3,
+            "alb": 1
+          },
+          "range": {
+            "nat": [0, 3, 1],
+            "alb": [0, 1]
+          },
+          "goal": {
+            "max": 65,
+            "min": {
+              "nat": 1,
+              "alb": 1
+            }
+          }
+        },
+        {
+          "id": "awsu3l2e4",
+          "type": "mc",
+          "prompt": "Tu aplicación privada lee muchos GB de S3 y todo pasa por el NAT. ¿Cómo bajas el costo?",
+          "options": ["Con un endpoint de tipo gateway para S3", "Con otro NAT", "Haciendo público el almacén", "Con un NAT más grande"],
+          "answer": 0,
+          "explain": "El tráfico a S3 deja de pasar por el NAT. Los endpoints de tipo gateway, para S3 y DynamoDB, no tienen costo."
+        },
+        {
+          "id": "awsu3l2e5",
+          "type": "tf",
+          "statement": "Un NAT gateway que no usa nadie no cuesta nada.",
+          "answer": false,
+          "explain": "Cobra por hora desde que está disponible hasta que lo borras."
+        },
+        {
+          "id": "awsu3l2e6",
+          "type": "vpc",
+          "prompt": "Un servidor privado tiene que descargar actualizaciones. Coloca las piezas.",
+          "zones": ["edge", "public", "private", "region"],
+          "items": [
+            {
+              "res": "nat",
+              "zone": "public"
+            },
+            {
+              "res": "ec2",
+              "zone": "private"
+            },
+            {
+              "res": "igw",
+              "zone": "edge"
+            },
+            {
+              "res": "s3",
+              "zone": "region"
+            }
+          ],
+          "path": ["EC2", "NAT gateway", "Internet gateway", "Internet"],
+          "explain": "El NAT va en la subred pública: necesita la ruta al internet gateway. S3 es un servicio regional, fuera de la VPC."
+        }
+      ]
+    },
+    {
+      "id": "awsu3l3",
+      "title": "Dos firewalls",
+      "icon": "shield",
+      "summary": [
+        "El security group protege un recurso y recuerda las conexiones.",
+        "La network ACL protege la subred y no recuerda nada.",
+        "Un security group puede permitir a otro en lugar de a una IP."
+      ],
+      "steps": [
+        {
+          "id": "awsu3l3i1",
+          "type": "info",
+          "title": "Security group y NACL",
+          "figure": "aws-firewalls",
+          "body": "Son dos filtros distintos. En el día a día usarás sobre todo **security groups**; las **network ACL** son una segunda barrera para toda la subred."
+        },
+        {
+          "id": "awsu3l3i2",
+          "type": "info",
+          "title": "Encadenar security groups",
+          "code": {
+            "title": "Reglas de entrada",
+            "text": "sg-alb    443   desde 0.0.0.0/0\nsg-app   8080   desde sg-alb\nsg-db    5432   desde sg-app"
+          },
+          "body": "En lugar de direcciones IP, una regla puede decir «acepta a quien tenga **este otro** security group».\n\nAsí, la base de datos solo acepta a la aplicación, y la aplicación solo al balanceador. Da igual cuántas tareas haya ni qué dirección tengan."
+        },
+        {
+          "id": "awsu3l3e1",
+          "type": "classify",
+          "prompt": "¿De cuál hablamos?",
+          "categories": ["Security group", "Network ACL"],
+          "items": [
+            {
+              "text": "Se aplica a cada recurso",
+              "cat": 0
+            },
+            {
+              "text": "Se aplica a toda la subred",
+              "cat": 1
+            },
+            {
+              "text": "Puede tener reglas que deniegan",
+              "cat": 1
+            },
+            {
+              "text": "Recuerda la conexión",
+              "cat": 0
+            },
+            {
+              "text": "Evalúa las reglas por número de orden",
+              "cat": 1
+            }
+          ],
+          "explain": "Recurso, solo permite y con memoria, frente a subred, permite y deniega y sin memoria."
+        },
+        {
+          "id": "awsu3l3e2",
+          "type": "mc",
+          "prompt": "Con estas reglas, ¿quién puede hablar con la base de datos?",
+          "code": {
+            "title": "Reglas de entrada",
+            "text": "sg-alb    443   desde 0.0.0.0/0\nsg-app   8080   desde sg-alb\nsg-db    5432   desde sg-app"
+          },
+          "options": ["Solo la aplicación", "Cualquiera en internet", "El balanceador y la aplicación", "Toda la VPC"],
+          "answer": 0,
+          "explain": "sg-db solo acepta el puerto 5432 desde sg-app."
+        },
+        {
+          "id": "awsu3l3e3",
+          "type": "tf",
+          "statement": "Si un security group permite una petición de entrada, su respuesta puede salir sin otra regla.",
+          "answer": true,
+          "explain": "Tiene memoria de la conexión (stateful). En una network ACL habría que permitir también la vuelta."
+        },
+        {
+          "id": "awsu3l3e4",
+          "type": "mc",
+          "prompt": "Quieres bloquear una dirección IP concreta para toda una subred. ¿Qué usas?",
+          "options": ["Una network ACL", "Un security group", "Un NAT gateway", "Una tabla de rutas"],
+          "answer": 0,
+          "explain": "Los security groups solo permiten; no tienen reglas para denegar."
+        },
+        {
+          "id": "awsu3l3e5",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca las reglas peligrosas.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Security groups",
+          "question": "¿Qué reglas cambiarías?",
+          "segments": [
+            {
+              "text": "Puerto 443 del balanceador, abierto a internet.",
+              "wrong": false
+            },
+            {
+              "text": "Puerto 22 de los servidores, abierto a 0.0.0.0/0.",
+              "wrong": true,
+              "why": "Cualquiera puede intentar entrar. Usa Session Manager o limita el origen."
+            },
+            {
+              "text": "Puerto 5432 de la base, solo desde la aplicación.",
+              "wrong": false
+            },
+            {
+              "text": "Todos los puertos abiertos «mientras probamos».",
+              "wrong": true,
+              "why": "Las pruebas se olvidan y se quedan así."
+            }
+          ],
+          "explain": "De cara a internet, solo el puerto de la web, y en el balanceador."
+        }
+      ]
+    },
+    {
+      "id": "awsu3l4",
+      "title": "El balanceador",
+      "icon": "split",
+      "summary": [
+        "El ALB recibe el tráfico web y lo reparte entre destinos sanos.",
+        "Puede elegir destino según la ruta o el dominio.",
+        "Necesita subredes en al menos dos zonas."
+      ],
+      "steps": [
+        {
+          "id": "awsu3l4i1",
+          "type": "info",
+          "title": "Una puerta, muchos destinos",
+          "figure": "aws-alb",
+          "body": "El **Application Load Balancer** (ALB) recibe las visitas y las reparte.\n\n- El **listener** escucha en un puerto, como el 443.\n- Las **reglas** miran la ruta o el dominio.\n- El **grupo de destino** tiene las tareas o servidores, y comprueba que estén sanos."
+        },
+        {
+          "id": "awsu3l4e1",
+          "type": "order",
+          "prompt": "Ordena el camino de una visita.",
+          "items": ["Llega al listener del balanceador", "Una regla mira la ruta", "Se elige un grupo de destino", "Responde una tarea sana"],
+          "explain": "Si una tarea deja de estar sana, el balanceador deja de enviarle visitas."
+        },
+        {
+          "id": "awsu3l4e2",
+          "type": "match",
+          "prompt": "Empareja cada pieza del ALB con su trabajo.",
+          "pairs": [
+            ["Listener", "Escucha en un puerto"],
+            ["Regla", "Decide según la ruta o el dominio"],
+            ["Grupo de destino", "Reúne las tareas que responden"],
+            ["Comprobación de salud", "Detecta las que fallan"]
+          ],
+          "explain": "Cuatro piezas, en el orden en que las recorre una visita."
+        },
+        {
+          "id": "awsu3l4e3",
+          "type": "mc",
+          "prompt": "Quieres que /api vaya a un servicio y el resto a otro. ¿Qué haces?",
+          "options": ["Dos reglas en el mismo balanceador", "Dos VPC", "Dos NAT gateways", "Un servidor más grande"],
+          "answer": 0,
+          "explain": "Un solo ALB puede repartir por ruta a varios grupos de destino. Es más barato que tener dos."
+        },
+        {
+          "id": "awsu3l4e4",
+          "type": "mc",
+          "prompt": "Todas las visitas reciben un error 503. El grupo de destino no tiene ningún destino registrado. ¿Dónde miras?",
+          "options": ["En por qué las tareas no arrancan o no se registran", "En el precio del ALB", "En la región de S3", "En el plan gratuito"],
+          "answer": 0,
+          "explain": "El balanceador funciona, pero no tiene a quién enviar las visitas."
+        },
+        {
+          "id": "awsu3l4e5",
+          "type": "cost",
+          "prompt": "¿Cuánto cuesta tener un ALB todo el mes, sin visitas ni direcciones IP? Redondea a centavos.",
+          "data": [
+            ["Por hora", "0,0225 $"],
+            ["Horas del mes", "730"]
+          ],
+          "unit": "$",
+          "answer": 16.43,
+          "tol": 0.01,
+          "formula": "alb",
+          "args": {
+            "hours": 730
+          },
+          "explain": "0,0225 × 730 = 16,43 $. Con tráfico se suman las unidades de capacidad (LCU)."
+        },
+        {
+          "id": "awsu3l4e6",
+          "type": "tf",
+          "statement": "Un ALB puede funcionar con una sola subred.",
+          "answer": false,
+          "explain": "Pide subredes de al menos dos zonas de disponibilidad."
+        }
+      ]
+    }
+  ]
+}

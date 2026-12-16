@@ -1,10 +1,10 @@
 // Ejercicios con gráfico de velas. Cada respuesta lleva `solution`: el texto para la hoja de corrección.
 import { Slider } from '../sims/Slider.jsx';
 import { Meter } from '../components/Meter.jsx';
+import { Calc } from '../exercises/Calc.jsx';
 import { Chart } from './Chart.jsx';
 import { buildChart } from './market.js';
 import { evaluate } from './solve.js';
-import { readNumber } from './number.js';
 import { g, num, short } from './text.js';
 import './trading.css';
 
@@ -132,44 +132,12 @@ function Level({ ex, value, onChange, locked, result }) {
 }
 
 /** «Calcula»: una cuenta con los datos a la vista. */
-function Calc({ ex, value, onChange, locked, result }) {
-  const text = value?.text ?? '';
-  const bad = text !== '' && !readNumber(text).length;
-  return (
-    <div class="tc-wrap">
-      {ex.chart && <Chart chart={ex.chart} />}
-      {ex.data && (
-        <dl class="tc-data">
-          {ex.data.map(([k, v]) => (
-            <div>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      <label class={`tc-input ${locked ? (result ? 'ok' : 'bad') : ''}`}>
-        <span>{g('answer')}</span>
-        <input
-          type="text"
-          inputMode="decimal"
-          autocomplete="off"
-          value={text}
-          disabled={locked}
-          aria-invalid={bad}
-          onInput={(e) => {
-            const raw = e.currentTarget.value;
-            onChange({ text: raw, values: readNumber(raw), solution: `${short(ex.answer, 4)}${ex.unit ? ` ${ex.unit}` : ''}` });
-          }}
-        />
-        {ex.unit && <b>{ex.unit}</b>}
-      </label>
-      <p class="tc-err" role="status">
-        {bad ? g('bad') : ''}
-      </p>
-    </div>
-  );
-}
+const CalcWithChart = (props) => (
+  <div class="tc-wrap">
+    {props.ex.chart && <Chart chart={props.ex.chart} />}
+    <Calc {...props} text={{ answer: g('answer'), bad: g('bad') }} solution={`${short(props.ex.answer, 4)}${props.ex.unit ? ` ${props.ex.unit}` : ''}`} />
+  </div>
+);
 
 const Check = ({ pass, children }) => (
   <li class={pass ? 'ok' : 'bad'}>
@@ -246,7 +214,7 @@ function Sim({ ex, value, onChange, locked }) {
   );
 }
 
-const KINDS = { candle: Candle, level: Level, calc: Calc, sim: Sim };
+const KINDS = { candle: Candle, level: Level, calc: CalcWithChart, sim: Sim };
 export function TradingExercise(props) {
   const K = KINDS[props.ex.type];
   return <K {...props} />;

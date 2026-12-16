@@ -259,7 +259,11 @@
     "plan": "Elige el plan",
     "candle": "Encuentra la vela",
     "level": "Marca el precio",
-    "calc": "Calcula"
+    "calc": "Calcula",
+    "policy": "Arma la política",
+    "vpc": "Coloca en la red",
+    "tfplan": "Lee el plan",
+    "cost": "Calcula el costo"
   },
   "ex": {
     "options": "Opciones",

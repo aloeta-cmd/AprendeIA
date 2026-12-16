@@ -1,0 +1,440 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "awsu8",
+  "title": "Costos y buenas prácticas",
+  "subtitle": "Que la factura no te sorprenda",
+  "badge": "Guardián de la factura",
+  "lessons": [
+    {
+      "id": "awsu8l1",
+      "title": "Budgets: tu alarma",
+      "icon": "bell",
+      "summary": [
+        "Crea un presupuesto antes que cualquier otra cosa.",
+        "Excluye los créditos, o la alarma callará mientras los gastas.",
+        "Avisa con retraso y no corta el gasto."
+      ],
+      "steps": [
+        {
+          "id": "awsu8l1i1",
+          "type": "info",
+          "title": "Tu primera tarea en AWS",
+          "figure": "aws-budget",
+          "body": "**AWS Budgets** te envía un correo cuando el gasto llega a un límite, o cuando **prevé** que llegará. Vigilar es gratis.\n\nHazlo antes de crear nada."
+        },
+        {
+          "id": "awsu8l1i2",
+          "type": "info",
+          "title": "El truco de los créditos",
+          "body": "Si tienes créditos, tu gasto neto es **0 $** y el presupuesto no avisa nunca. Un día los créditos se acaban y llega la sorpresa.\n\nAl crearlo, filtra por **tipo de cargo** y excluye **Credit** y **Refund**. Así mide lo que consumes de verdad."
+        },
+        {
+          "id": "awsu8l1e1",
+          "type": "mc",
+          "prompt": "Tienes 100 $ en créditos y un presupuesto de 10 $ con las opciones de siempre. Gastas 60 $. ¿Por qué no avisó?",
+          "options": ["Los créditos dejan el gasto neto en 0 $", "Budgets no funciona con cuentas nuevas", "Faltaba un balanceador", "Solo avisa los lunes"],
+          "answer": 0,
+          "explain": "Excluye los créditos para ver el consumo real."
+        },
+        {
+          "id": "awsu8l1e2",
+          "type": "tf",
+          "statement": "Cuando llegas al límite de un presupuesto, AWS apaga tus servidores.",
+          "answer": false,
+          "explain": "Solo avisa. Puedes configurar acciones, pero no es un tope garantizado."
+        },
+        {
+          "id": "awsu8l1e3",
+          "type": "mc",
+          "prompt": "Dejas un clúster caro encendido a las 9:00. ¿Cuándo puede llegar el aviso?",
+          "options": ["Horas después: los datos se actualizan hasta 3 veces al día", "Al instante", "Al minuto", "Solo a fin de mes"],
+          "answer": 0,
+          "explain": "Por eso la alarma no sustituye a destruir lo que no usas."
+        },
+        {
+          "id": "awsu8l1e4",
+          "type": "order",
+          "prompt": "Ordena cómo montar tu alarma.",
+          "items": [
+            "Entrar en la sección de facturación",
+            "Crear un presupuesto mensual de costo",
+            "Excluir créditos y reembolsos",
+            "Poner avisos al 50, 80 y 100 %",
+            "Escribir tu correo"
+          ],
+          "explain": "Añade un aviso por gasto previsto y sabrás antes si vas a pasarte."
+        },
+        {
+          "id": "awsu8l1e5",
+          "type": "fill",
+          "prompt": "Un aviso por gasto ___ llega antes de que hayas gastado el límite.",
+          "options": ["previsto", "real", "antiguo", "neto"],
+          "answer": "previsto",
+          "explain": "AWS calcula a qué ritmo vas. Necesita algo de historial para acertar."
+        }
+      ]
+    },
+    {
+      "id": "awsu8l2",
+      "title": "Etiquetas y Cost Explorer",
+      "icon": "filter",
+      "summary": [
+        "Una etiqueta dice de quién o para qué es cada recurso.",
+        "Para verla en la factura hay que activarla; puede tardar un día o más.",
+        "Cost Explorer responde: ¿en qué, dónde y desde cuándo?"
+      ],
+      "steps": [
+        {
+          "id": "awsu8l2i1",
+          "type": "info",
+          "title": "¿De quién es esto?",
+          "body": "Una **etiqueta** es un par de palabras pegado a un recurso, como `Proyecto = tienda`.\n\nPara agrupar la factura por etiqueta hay que **activarla** como etiqueta de asignación de costos. Tarda hasta 24 horas en aparecer y hasta otras 24 en activarse, y conviene hacerlo desde el principio."
+        },
+        {
+          "id": "awsu8l2i2",
+          "type": "info",
+          "title": "Cost Explorer",
+          "body": "Es la gráfica de tu gasto. Agrupa por **servicio**, **región** o **etiqueta**. Verlo en la consola es gratis; consultarlo por API se cobra.\n\nCuando algo no cuadre, sigue este orden: servicio, región, tipo de uso."
+        },
+        {
+          "id": "awsu8l2e1",
+          "type": "mc",
+          "prompt": "La factura sube 33 $ al mes y no sabes por qué. ¿Qué haces primero?",
+          "options": ["Agrupar por servicio en Cost Explorer", "Borrar la cuenta", "Cambiar de región", "Esperar al mes que viene"],
+          "answer": 0,
+          "explain": "Primero el servicio, después la región. 33 $ al mes es justo lo que cuesta un NAT gateway olvidado."
+        },
+        {
+          "id": "awsu8l2e2",
+          "type": "order",
+          "prompt": "Ordena la investigación de un gasto raro.",
+          "items": ["Ver qué servicio ha subido", "Ver en qué región", "Buscar el recurso por su etiqueta", "Borrarlo si nadie lo usa"],
+          "explain": "De lo general a lo concreto."
+        },
+        {
+          "id": "awsu8l2e3",
+          "type": "classify",
+          "prompt": "¿Es una buena etiqueta?",
+          "categories": ["Útil", "Poco útil"],
+          "items": [
+            {
+              "text": "Proyecto = tienda",
+              "cat": 0
+            },
+            {
+              "text": "Entorno = pruebas",
+              "cat": 0
+            },
+            {
+              "text": "Cosa = cosa",
+              "cat": 1
+            },
+            {
+              "text": "Responsable = equipo-web",
+              "cat": 0
+            },
+            {
+              "text": "Nota = borrar luego",
+              "cat": 1
+            }
+          ],
+          "explain": "Que responda a «¿para qué es?», «¿de quién?» y «¿se puede borrar?»."
+        },
+        {
+          "id": "awsu8l2e4",
+          "type": "tf",
+          "statement": "Las etiquetas se ven en la factura en cuanto las pones.",
+          "answer": false,
+          "explain": "Primero hay que activarlas, y tardan hasta un día en aparecer y otro en activarse."
+        },
+        {
+          "id": "awsu8l2e5",
+          "type": "mc",
+          "prompt": "¿Qué sitio NO conviene para datos personales?",
+          "options": ["Una etiqueta", "Una base de datos cifrada", "Un servicio de secretos", "Un bucket privado cifrado"],
+          "answer": 0,
+          "explain": "Las etiquetas aparecen en facturas e informes y las ve mucha gente."
+        }
+      ]
+    },
+    {
+      "id": "awsu8l3",
+      "title": "Lo que se olvida encendido",
+      "icon": "flame",
+      "summary": [
+        "Los sustos vienen de lo que cobra por hora: EKS, NAT, ALB y EC2.",
+        "También cobran los discos y las direcciones IPv4 sueltas.",
+        "Destruir al terminar vale más que cualquier descuento."
+      ],
+      "steps": [
+        {
+          "id": "awsu8l3i1",
+          "type": "info",
+          "title": "Los sospechosos habituales",
+          "body": "Un mes entero encendidos, en Ohio y en diciembre de 2026:\n\n- Clúster de **EKS**: 73 $.\n- **NAT gateway**: 32,85 $.\n- **ALB**: 16,43 $.\n- Una **t3.medium**: 30,37 $.\n- Una **IPv4** pública: 3,65 $.\n\nPor separado parecen poco. Juntos son una factura."
+        },
+        {
+          "id": "awsu8l3e1",
+          "type": "cost",
+          "prompt": "Olvidas un mes un clúster de EKS con 2 nodos t3.medium. Solo los nodos, sin discos, ¿cuánto suman? Redondea a centavos.",
+          "data": [
+            ["t3.medium por hora", "0,0416 $"],
+            ["Nodos", "2"],
+            ["Horas del mes", "730"]
+          ],
+          "unit": "$",
+          "answer": 60.74,
+          "tol": 0.01,
+          "formula": "nodes",
+          "args": {
+            "n": 2,
+            "hours": 730
+          },
+          "explain": "2 × 0,0416 × 730 = 60,74 $. Con los 73 $ del clúster ya van 133,74 $."
+        },
+        {
+          "id": "awsu8l3e2",
+          "type": "cost",
+          "prompt": "Dejas 3 direcciones IPv4 públicas sin usar todo el mes. ¿Cuánto es?",
+          "data": [
+            ["Por dirección y hora", "0,005 $"],
+            ["Direcciones", "3"],
+            ["Horas del mes", "730"]
+          ],
+          "unit": "$",
+          "answer": 10.95,
+          "tol": 0.01,
+          "formula": "ipv4",
+          "args": {
+            "n": 3,
+            "hours": 730
+          },
+          "explain": "3 × 0,005 × 730 = 10,95 $. Se cobran también si no las usas."
+        },
+        {
+          "id": "awsu8l3e3",
+          "type": "sim",
+          "sim": "awscost",
+          "prompt": "Esta cuenta de prácticas tiene de todo. Deja solo una tarea de Fargate todo el mes, por menos de 20 $.",
+          "hint": "Apaga lo que más cuesta: mira la barra más larga.",
+          "explain": "Para practicar con una tarea no hace falta clúster de Kubernetes, ni NAT, ni balanceador. Son 18,02 $. Si la tarea necesita salir a internet sin NAT, suma 3,65 $ de su dirección IPv4.",
+          "fixed": {
+            "hours": 730,
+            "size": 1
+          },
+          "initial": {
+            "tasks": 3,
+            "eks": 1,
+            "nat": 1,
+            "alb": 1
+          },
+          "range": {
+            "tasks": [0, 4, 1],
+            "nat": [0, 2, 1],
+            "eks": [0, 1],
+            "alb": [0, 1]
+          },
+          "goal": {
+            "max": 20,
+            "min": {
+              "tasks": 1
+            }
+          }
+        },
+        {
+          "id": "awsu8l3e4",
+          "type": "classify",
+          "prompt": "¿Cobra aunque nadie lo use?",
+          "categories": ["Sí", "No"],
+          "items": [
+            {
+              "text": "NAT gateway",
+              "cat": 0
+            },
+            {
+              "text": "Función Lambda sin llamadas",
+              "cat": 1
+            },
+            {
+              "text": "Clúster de EKS vacío",
+              "cat": 0
+            },
+            {
+              "text": "Balanceador sin visitas",
+              "cat": 0
+            },
+            {
+              "text": "Un rol de IAM",
+              "cat": 1
+            },
+            {
+              "text": "Disco EBS de una instancia parada",
+              "cat": 0
+            }
+          ],
+          "explain": "IAM no tiene costo, y Lambda solo cobra cómputo cuando se ejecuta."
+        },
+        {
+          "id": "awsu8l3e5",
+          "type": "mc",
+          "prompt": "Terminas de practicar con EKS a las 20:00 y sigues mañana. ¿Qué es lo más barato?",
+          "options": ["Destruirlo con Terraform y crearlo mañana", "Dejarlo encendido", "Parar solo los nodos", "Cerrar el navegador"],
+          "answer": 0,
+          "explain": "El plano de control cobra aunque no haya nodos. Con los archivos, mañana está igual en unos minutos."
+        },
+        {
+          "id": "awsu8l3e6",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca lo que sigue cobrando esta noche.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Notas al terminar la práctica",
+          "question": "¿Qué cobra todavía?",
+          "segments": [
+            {
+              "text": "Borré la función de prueba.",
+              "wrong": false
+            },
+            {
+              "text": "Paré el servidor, pero conservé su disco de 100 GB.",
+              "wrong": true,
+              "why": "El disco cobra por GB al mes: 8 $ con gp3."
+            },
+            {
+              "text": "El bucket está vacío.",
+              "wrong": false
+            },
+            {
+              "text": "El NAT gateway lo borro la semana que viene.",
+              "wrong": true,
+              "why": "Son 0,045 $ por hora: más de 7 $ en una semana, sin contar su IP."
+            }
+          ],
+          "explain": "Parado no es lo mismo que borrado."
+        }
+      ]
+    },
+    {
+      "id": "awsu8l4",
+      "title": "Well-Architected",
+      "icon": "trophy",
+      "summary": [
+        "Seis pilares para revisar cualquier arquitectura.",
+        "Mejorar uno puede costar en otro: decide con intención.",
+        "No es un examen: es una lista de buenas preguntas."
+      ],
+      "steps": [
+        {
+          "id": "awsu8l4i1",
+          "type": "info",
+          "title": "Seis pilares",
+          "figure": "aws-pillars",
+          "body": "El **Well-Architected Framework** de AWS reúne preguntas para revisar un sistema antes de que falle."
+        },
+        {
+          "id": "awsu8l4e1",
+          "type": "match",
+          "prompt": "Empareja cada pilar con su pregunta.",
+          "pairs": [
+            ["Seguridad", "¿Quién puede entrar?"],
+            ["Fiabilidad", "¿Se recupera de un fallo?"],
+            ["Optimización de costos", "¿Pagamos algo que no usamos?"],
+            ["Eficiencia del rendimiento", "¿Es el recurso adecuado?"],
+            ["Sostenibilidad", "¿Cuánta energía gasta?"],
+            ["Excelencia operativa", "¿Sabemos operarlo y mejorarlo?"]
+          ],
+          "explain": "Los seis pilares, en forma de pregunta."
+        },
+        {
+          "id": "awsu8l4e2",
+          "type": "classify",
+          "prompt": "¿Qué pilar mejora más?",
+          "categories": ["Seguridad", "Fiabilidad", "Costos"],
+          "items": [
+            {
+              "text": "Activar MFA",
+              "cat": 0
+            },
+            {
+              "text": "Repartir en dos zonas",
+              "cat": 1
+            },
+            {
+              "text": "Borrar discos sin usar",
+              "cat": 2
+            },
+            {
+              "text": "Mínimo privilegio",
+              "cat": 0
+            },
+            {
+              "text": "Probar que las copias se restauran",
+              "cat": 1
+            }
+          ],
+          "explain": "Una misma decisión puede tocar varios pilares."
+        },
+        {
+          "id": "awsu8l4e3",
+          "type": "mc",
+          "prompt": "Pasas de 1 a 3 NAT gateways, uno por zona. ¿Qué pilares entran en tensión?",
+          "options": ["Fiabilidad y costos", "Seguridad y sostenibilidad", "Ninguno", "Seguridad y excelencia operativa"],
+          "answer": 0,
+          "explain": "Resiste la caída de una zona, pero pagas el triple por hora. En producción suele valer la pena; en prácticas, no."
+        },
+        {
+          "id": "awsu8l4e4",
+          "type": "tf",
+          "statement": "Un sistema bien diseñado obtiene siempre la máxima nota en los seis pilares.",
+          "answer": false,
+          "explain": "Son equilibrios. Lo importante es decidirlos sabiendo lo que implica."
+        },
+        {
+          "id": "awsu8l4e5",
+          "type": "mc",
+          "prompt": "¿Cuándo conviene una revisión Well-Architected?",
+          "options": ["Al diseñar y de vez en cuando después", "Solo tras un fallo grave", "Una vez, al cerrar el proyecto", "Solo en empresas grandes"],
+          "answer": 0,
+          "explain": "Cuanto antes se ve un problema, más barato es arreglarlo."
+        },
+        {
+          "id": "awsu8l4e6",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Último repaso: toca lo que cambiarías antes de salir a producción.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Revisión final",
+          "question": "¿Qué cambiarías?",
+          "segments": [
+            {
+              "text": "Los despliegues usan OIDC, sin llaves guardadas.",
+              "wrong": false
+            },
+            {
+              "text": "La base de datos está en una subred pública.",
+              "wrong": true,
+              "why": "Debe estar en una privada y aceptar solo a la aplicación."
+            },
+            {
+              "text": "Hay un presupuesto que excluye los créditos.",
+              "wrong": false
+            },
+            {
+              "text": "Todo corre en una sola zona.",
+              "wrong": true,
+              "why": "Una avería de esa zona lo tumba entero."
+            },
+            {
+              "text": "El estado de Terraform está en el repositorio.",
+              "wrong": true,
+              "why": "Puede contener secretos: llévalo a un backend remoto y cifrado."
+            }
+          ],
+          "explain": "Si has encontrado los tres, ya miras una arquitectura con criterio."
+        }
+      ]
+    }
+  ]
+}

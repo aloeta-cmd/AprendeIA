@@ -95,7 +95,11 @@
             "plan",
             "candle",
             "level",
-            "calc"
+            "calc",
+            "policy",
+            "vpc",
+            "tfplan",
+            "cost"
           ]
         }
       },
@@ -303,6 +307,54 @@
           "then": {
             "$ref": "#/$defs/calc"
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "policy"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/policy"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "vpc"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/vpc"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "tfplan"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/tfplan"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "cost"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/cost"
+          }
         }
       ]
     },
@@ -326,6 +378,9 @@
         },
         "chart": {
           "$ref": "#/$defs/chart"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
         }
       }
     },
@@ -359,6 +414,9 @@
         },
         "chart": {
           "$ref": "#/$defs/chart"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
         }
       }
     },
@@ -382,6 +440,9 @@
         },
         "chart": {
           "$ref": "#/$defs/chart"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
         }
       }
     },
@@ -470,6 +531,9 @@
         },
         "explain": {
           "$ref": "#/$defs/text"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
         }
       }
     },
@@ -540,7 +604,8 @@
             "baserate",
             "losses",
             "leverage",
-            "smooth"
+            "smooth",
+            "awscost"
           ]
         },
         "prompt": {
@@ -1100,6 +1165,255 @@
         },
         "chart": {
           "$ref": "#/$defs/chart"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "number"
+        },
+        "tol": {
+          "type": "number"
+        },
+        "formula": {
+          "type": "string"
+        },
+        "args": {
+          "type": "object"
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "code": {
+      "description": "Código o salida de un comando (solo en cursos cuyo material incluye `code`, como el de AWS)",
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "policy": {
+      "description": "Armar una política IAM. `requests` son peticiones de prueba: tests/aws.test.js exige que `answer` sea la única combinación que las cumple todas",
+      "required": ["prompt", "actions", "resources", "requests", "answer", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["label", "json"],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/text"
+              },
+              "json": {
+                "type": ["object", "null"]
+              }
+            }
+          }
+        },
+        "requests": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["label", "action", "resource", "allow"],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/text"
+              },
+              "action": {
+                "$ref": "#/$defs/text"
+              },
+              "resource": {
+                "$ref": "#/$defs/text"
+              },
+              "context": {
+                "type": "object"
+              },
+              "allow": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "answer": {
+          "type": "object",
+          "required": ["actions", "resource"],
+          "additionalProperties": false,
+          "properties": {
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "resource": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "condition": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "vpc": {
+      "description": "Colocar piezas en un diagrama de red. Las zonas válidas están en src/aws/vpc.js",
+      "required": ["prompt", "zones", "items", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "zones": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["edge", "public", "private", "region"]
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["res", "zone"],
+            "additionalProperties": false,
+            "properties": {
+              "res": {
+                "enum": ["igw", "alb", "nat", "fargate", "ec2", "rds", "s3", "ecr", "dynamodb"]
+              },
+              "zone": {
+                "enum": ["edge", "public", "private", "region"]
+              }
+            }
+          }
+        },
+        "path": {
+          "description": "Recorrido que se enseña al acertar",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "tfplan": {
+      "description": "Leer un plan de Terraform: `count` pide cuántos se crean, cambian y destruyen; `destroyed`, qué recursos dejan de existir",
+      "required": ["prompt", "ask", "resources", "answer", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "ask": {
+          "enum": ["count", "destroyed"]
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["op", "addr"],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "enum": ["+", "~", "-", "-/+"]
+              },
+              "addr": {
+                "$ref": "#/$defs/text"
+              },
+              "attrs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          }
+        },
+        "answer": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "explain": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "cost": {
+      "description": "Escribir un costo. `formula` y `args` recalculan `answer` en las pruebas (COST en src/aws/prices.js)",
+      "required": ["prompt", "answer", "formula", "args", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": true,
+        "type": true,
+        "prompt": {
+          "$ref": "#/$defs/text"
         },
         "data": {
           "type": "array",

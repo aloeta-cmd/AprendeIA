@@ -1,0 +1,461 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "awsu7",
+  "title": "IA en AWS",
+  "subtitle": "Bedrock, RAG, agentes y AI-DLC",
+  "badge": "Piloto de IA en la nube",
+  "lessons": [
+    {
+      "id": "awsu7l1",
+      "title": "Bedrock y sus modelos",
+      "icon": "spark",
+      "summary": [
+        "Bedrock da acceso a modelos de varias empresas con una sola API.",
+        "Se paga por token de entrada y de salida; la salida cuesta más.",
+        "Prueba primero un modelo pequeño: muchas veces basta."
+      ],
+      "steps": [
+        {
+          "id": "awsu7l1i1",
+          "type": "info",
+          "title": "Modelos sin servidores",
+          "figure": "aws-converse",
+          "body": "**Amazon Bedrock** te deja usar modelos de IA de varias empresas, como Amazon o Anthropic, sin administrar máquinas.\n\nLlamas a una API y pagas por **tokens**: los trozos de texto que entran y salen. Tus permisos, como siempre, van con IAM."
+        },
+        {
+          "id": "awsu7l1i2",
+          "type": "info",
+          "title": "Cuánto cuesta un token",
+          "body": "Precios por **millón de tokens** con perfil global, consultados el 15 de diciembre de 2026:\n\n- **Nova 2 Lite**: 0,30 $ de entrada y 2,50 $ de salida.\n- **Claude Haiku 5.5**: 0,10 $ y 0,50 $.\n- **Claude Sonnet 5.5**: 2 $ y 10 $.\n\nCambian a menudo: mira siempre la página oficial."
+        },
+        {
+          "id": "awsu7l1e1",
+          "type": "cost",
+          "prompt": "Tu app hace 10.000 llamadas al mes a Nova 2 Lite, cada una con 1.000 tokens de entrada y 200 de salida. ¿Cuánto cuesta?",
+          "data": [
+            ["Entrada", "0,30 $ por millón"],
+            ["Salida", "2,50 $ por millón"],
+            ["Tokens al mes", "10 M de entrada y 2 M de salida"]
+          ],
+          "unit": "$",
+          "answer": 8,
+          "tol": 0.01,
+          "formula": "tokens",
+          "args": {
+            "calls": 10000,
+            "input": 1000,
+            "output": 200
+          },
+          "explain": "10 × 0,30 = 3 $ de entrada y 2 × 2,50 = 5 $ de salida. La salida es la sexta parte de los tokens y más de la mitad del costo."
+        },
+        {
+          "id": "awsu7l1e2",
+          "type": "mc",
+          "prompt": "Quieres gastar menos sin cambiar de modelo. ¿Qué ayuda?",
+          "options": ["Pedir respuestas más cortas y enviar solo el contexto necesario", "Llamar desde otra zona", "Usar más CPU", "Subir la temperatura"],
+          "answer": 0,
+          "explain": "Pagas por tokens: menos texto de ida y de vuelta, menos costo."
+        },
+        {
+          "id": "awsu7l1e3",
+          "type": "classify",
+          "prompt": "¿Qué modelo probarías primero?",
+          "categories": ["Uno pequeño", "Uno grande"],
+          "items": [
+            {
+              "text": "Clasificar correos en tres grupos",
+              "cat": 0
+            },
+            {
+              "text": "Analizar un contrato largo y complejo",
+              "cat": 1
+            },
+            {
+              "text": "Extraer la fecha de una factura",
+              "cat": 0
+            },
+            {
+              "text": "Planificar un cambio de código en varios pasos",
+              "cat": 1
+            }
+          ],
+          "explain": "Empieza por el pequeño, mide con ejemplos reales y sube solo si hace falta."
+        },
+        {
+          "id": "awsu7l1e4",
+          "type": "fill",
+          "prompt": "En Bedrock se paga por ___ de entrada y de salida.",
+          "options": ["tokens", "palabras", "imágenes de disco", "visitas"],
+          "answer": "tokens",
+          "explain": "Un token suele ser un trozo de palabra."
+        },
+        {
+          "id": "awsu7l1e5",
+          "type": "tf",
+          "statement": "Para usar Bedrock tienes que encender un servidor con GPU.",
+          "answer": false,
+          "explain": "Los modelos ya están en marcha. En el modo bajo demanda pagas solo cada llamada."
+        }
+      ]
+    },
+    {
+      "id": "awsu7l2",
+      "title": "Converse API y guardrails",
+      "icon": "chat",
+      "summary": [
+        "Converse usa el mismo formato para todos los modelos de conversación.",
+        "La respuesta trae cuántos tokens usaste.",
+        "Los guardrails filtran entradas y salidas, pero no sustituyen tus controles."
+      ],
+      "steps": [
+        {
+          "id": "awsu7l2i1",
+          "type": "info",
+          "title": "Una API para todos",
+          "code": {
+            "title": "Python",
+            "text": "import boto3\n\nbedrock = boto3.client(\"bedrock-runtime\", \"us-east-2\")\n\nr = bedrock.converse(\n    modelId=\"global.amazon.nova-2-lite-v1:0\",\n    messages=[{\n        \"role\": \"user\",\n        \"content\": [{\"text\": \"Resume esta nota: ...\"}],\n    }],\n    inferenceConfig={\"maxTokens\": 200},\n)\nprint(r[\"output\"][\"message\"][\"content\"][0][\"text\"])\nprint(r[\"usage\"])"
+          },
+          "body": "Con **Converse** envías una lista de mensajes y recibes la respuesta en el mismo formato, sea cual sea el modelo. Cambiar de modelo es cambiar un identificador."
+        },
+        {
+          "id": "awsu7l2i2",
+          "type": "info",
+          "title": "Guardrails",
+          "body": "Un **guardrail** revisa lo que entra y lo que sale. Puede:\n\n- Filtrar contenido dañino.\n- Bloquear **temas** que tú definas.\n- Ocultar **datos personales**.\n- Comprobar que la respuesta se apoya en las fuentes.\n\nReduce riesgos, pero no los elimina. Los permisos y la revisión humana siguen haciendo falta."
+        },
+        {
+          "id": "awsu7l2e1",
+          "type": "mc",
+          "prompt": "En este código, ¿para qué sirve maxTokens?",
+          "code": {
+            "title": "Python",
+            "text": "inferenceConfig={\"maxTokens\": 200}"
+          },
+          "options": ["Limita el largo de la respuesta", "Limita el gasto del mes", "Elige el modelo", "Cuenta los tokens de entrada"],
+          "answer": 0,
+          "explain": "También acota el costo de cada llamada. Si es muy bajo, la respuesta se corta."
+        },
+        {
+          "id": "awsu7l2e2",
+          "type": "match",
+          "prompt": "Empareja cada parte de Converse.",
+          "pairs": [
+            ["modelId", "Qué modelo responde"],
+            ["messages", "La conversación hasta ahora"],
+            ["inferenceConfig", "Largo, temperatura…"],
+            ["usage", "Tokens que se han usado"]
+          ],
+          "explain": "Guarda usage en tus registros y sabrás cuánto gasta cada función."
+        },
+        {
+          "id": "awsu7l2e3",
+          "type": "mc",
+          "prompt": "La segunda pregunta de la conversación no recuerda la primera. ¿Por qué?",
+          "options": ["No enviaste los mensajes anteriores", "El modelo está averiado", "Falta un guardrail", "La región es otra"],
+          "answer": 0,
+          "explain": "El modelo no guarda memoria entre llamadas. Cada vez envías el historial en messages."
+        },
+        {
+          "id": "awsu7l2e4",
+          "type": "classify",
+          "prompt": "¿Qué hace cada filtro del guardrail?",
+          "categories": ["Temas prohibidos", "Datos sensibles", "Apoyo en las fuentes"],
+          "items": [
+            {
+              "text": "No dar consejos médicos",
+              "cat": 0
+            },
+            {
+              "text": "Tapar números de tarjeta",
+              "cat": 1
+            },
+            {
+              "text": "Detectar una afirmación que no está en el documento",
+              "cat": 2
+            },
+            {
+              "text": "No hablar de la competencia",
+              "cat": 0
+            }
+          ],
+          "explain": "Se combinan en un mismo guardrail."
+        },
+        {
+          "id": "awsu7l2e5",
+          "type": "policy",
+          "prompt": "Una función llama con Converse, sin streaming, solo al modelo Nova 2 Lite. Dale lo justo. Converse usa el permiso InvokeModel.",
+          "actions": ["bedrock:*", "bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream", "bedrock:GetFoundationModel"],
+          "resources": ["*", "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-2-lite-v1:0", "arn:aws:bedrock:us-east-2::foundation-model/*"],
+          "requests": [
+            {
+              "label": "Llamar a Nova 2 Lite",
+              "action": "bedrock:InvokeModel",
+              "resource": "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-2-lite-v1:0",
+              "allow": true
+            },
+            {
+              "label": "Llamar a otro modelo más caro",
+              "action": "bedrock:InvokeModel",
+              "resource": "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-pro-v1:0",
+              "allow": false
+            },
+            {
+              "label": "Recibir la respuesta en streaming",
+              "action": "bedrock:InvokeModelWithResponseStream",
+              "resource": "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-2-lite-v1:0",
+              "allow": false
+            },
+            {
+              "label": "Leer la ficha del modelo",
+              "action": "bedrock:GetFoundationModel",
+              "resource": "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-2-lite-v1:0",
+              "allow": false
+            }
+          ],
+          "answer": {
+            "actions": [1],
+            "resource": 1
+          },
+          "explain": "Limitar el modelo evita que un error llame a otro más caro. Si llamas con un perfil global, como global.amazon.nova-2-lite-v1:0, hay que permitir también el perfil y el modelo en sus regiones de destino."
+        },
+        {
+          "id": "awsu7l2e6",
+          "type": "tf",
+          "statement": "Con un guardrail ya no hace falta revisar las respuestas en temas delicados.",
+          "answer": false,
+          "explain": "Es una capa más. En salud, dinero o temas legales, revisa una persona."
+        }
+      ]
+    },
+    {
+      "id": "awsu7l3",
+      "title": "RAG con Knowledge Bases",
+      "icon": "search",
+      "summary": [
+        "RAG busca en tus documentos y responde a partir de lo encontrado.",
+        "Los documentos se trocean y se convierten en vectores.",
+        "Si la búsqueda falla, la respuesta también: revisa las citas."
+      ],
+      "steps": [
+        {
+          "id": "awsu7l3i1",
+          "type": "info",
+          "title": "Responder con tus documentos",
+          "figure": "aws-rag",
+          "body": "El modelo no conoce los manuales de tu empresa. Con **RAG** primero **buscas** los fragmentos que hablan del tema y después el modelo responde **con ellos delante**.\n\n**Knowledge Bases** de Bedrock hace ese trabajo: trocea, convierte en vectores, busca y cita."
+        },
+        {
+          "id": "awsu7l3e1",
+          "type": "order",
+          "prompt": "Ordena lo que ocurre cuando alguien pregunta.",
+          "items": [
+            "La pregunta se convierte en un vector",
+            "Se buscan los fragmentos más parecidos",
+            "Se añaden a la instrucción",
+            "El modelo responde citando las fuentes"
+          ],
+          "explain": "Trocear e indexar los documentos ya se hizo antes, una sola vez."
+        },
+        {
+          "id": "awsu7l3e2",
+          "type": "mc",
+          "prompt": "La respuesta es incorrecta y las citas hablan de otra cosa. ¿Dónde está el problema?",
+          "options": ["En la búsqueda: no encontró el fragmento bueno", "En el balanceador", "En la temperatura", "En el plan gratuito"],
+          "answer": 0,
+          "explain": "Antes de cambiar de modelo, mira qué fragmentos le llegaron. Muchas veces se arregla el troceado o el documento."
+        },
+        {
+          "id": "awsu7l3e3",
+          "type": "classify",
+          "prompt": "¿RAG o basta con el modelo?",
+          "categories": ["RAG", "Solo el modelo"],
+          "items": [
+            {
+              "text": "Preguntas sobre el reglamento interno",
+              "cat": 0
+            },
+            {
+              "text": "Corregir la ortografía de un texto",
+              "cat": 1
+            },
+            {
+              "text": "Precios de tu catálogo, que cambian",
+              "cat": 0
+            },
+            {
+              "text": "Traducir un párrafo",
+              "cat": 1
+            }
+          ],
+          "explain": "RAG hace falta cuando la respuesta está en datos que el modelo no tiene."
+        },
+        {
+          "id": "awsu7l3e4",
+          "type": "match",
+          "prompt": "Empareja cada palabra.",
+          "pairs": [
+            ["Fragmento", "Trozo de un documento"],
+            ["Embedding", "Texto convertido en números"],
+            ["Base vectorial", "Encuentra los textos parecidos"],
+            ["Cita", "De qué documento salió"]
+          ],
+          "explain": "Es el vocabulario básico de cualquier sistema RAG."
+        },
+        {
+          "id": "awsu7l3e5",
+          "type": "tf",
+          "statement": "RAG elimina por completo las respuestas inventadas.",
+          "answer": false,
+          "explain": "Las reduce y permite comprobarlas. El modelo aún puede entender mal un fragmento o rellenar huecos."
+        },
+        {
+          "id": "awsu7l3e6",
+          "type": "mc",
+          "prompt": "Cambia una norma y actualizas el PDF en S3, pero la respuesta sigue siendo la antigua. ¿Qué falta?",
+          "options": ["Sincronizar la base de conocimiento", "Entrenar el modelo", "Otro clúster", "Más tokens"],
+          "answer": 0,
+          "explain": "Los vectores se crearon con el documento anterior. Hay que volver a indexar."
+        },
+        {
+          "id": "awsu7l3e7",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca los riesgos que hay que resolver antes de publicarlo.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Asistente interno",
+          "question": "¿Qué falta por resolver?",
+          "segments": [
+            {
+              "text": "El asistente muestra la fuente de cada respuesta.",
+              "wrong": false
+            },
+            {
+              "text": "Las nóminas están en la misma base que consulta toda la empresa.",
+              "wrong": true,
+              "why": "Cualquiera podría preguntar por un sueldo. Separa los datos o filtra por permisos."
+            },
+            {
+              "text": "Probamos 50 preguntas reales.",
+              "wrong": false
+            },
+            {
+              "text": "Si no encuentra nada, se lo inventa.",
+              "wrong": true,
+              "why": "Pídele que diga «no lo sé» y compruébalo en las pruebas."
+            }
+          ],
+          "explain": "El asistente enseña todo aquello a lo que tenga acceso."
+        }
+      ]
+    },
+    {
+      "id": "awsu7l4",
+      "title": "Agentes y AI-DLC",
+      "icon": "target",
+      "summary": [
+        "Un agente elige herramientas y repite hasta cumplir un objetivo.",
+        "En AWS, los agentes nuevos se construyen con AgentCore.",
+        "En AI-DLC la IA propone y las personas validan cada fase."
+      ],
+      "steps": [
+        {
+          "id": "awsu7l4i1",
+          "type": "info",
+          "title": "Del chat al agente",
+          "figure": "aws-agent",
+          "body": "Un **agente** no solo contesta: decide qué **herramienta** usar, mira el resultado y sigue hasta terminar.\n\nComo actúa, necesita límites: permisos mínimos, un máximo de pasos y aprobación humana para lo que no tiene vuelta atrás."
+        },
+        {
+          "id": "awsu7l4i2",
+          "type": "info",
+          "title": "Agentes en AWS",
+          "body": "**Amazon Bedrock AgentCore** reúne las piezas para ejecutarlos: entorno de ejecución, memoria, identidad y conexión con herramientas.\n\nMuchos tutoriales hablan de **Bedrock Agents**. Ese servicio se llama ahora *Agents Classic* y desde el 30 de julio de 2026 no admite clientes nuevos."
+        },
+        {
+          "id": "awsu7l4i3",
+          "type": "info",
+          "title": "AI-DLC: una forma de trabajar",
+          "figure": "aws-aidlc",
+          "body": "**AI-DLC** (ciclo de vida de desarrollo guiado por IA) es una metodología de AWS. La IA hace el plan, **pregunta lo que no sabe** y solo avanza cuando el equipo lo valida.\n\nLos sprints de semanas dejan paso a **bolts**, de horas o días. Las decisiones y los planes se guardan en el repositorio."
+        },
+        {
+          "id": "awsu7l4e1",
+          "type": "order",
+          "prompt": "Ordena cómo trabaja un agente.",
+          "items": ["Recibe un objetivo", "Elige una herramienta", "Tu código la ejecuta", "Mira el resultado", "Decide si sigue o termina"],
+          "explain": "Ese bucle se repite las veces que haga falta, con un máximo."
+        },
+        {
+          "id": "awsu7l4e2",
+          "type": "classify",
+          "prompt": "¿Necesita aprobación de una persona?",
+          "categories": ["Puede hacerlo solo", "Pedir aprobación"],
+          "items": [
+            {
+              "text": "Consultar el estado de un pedido",
+              "cat": 0
+            },
+            {
+              "text": "Borrar una base de datos",
+              "cat": 1
+            },
+            {
+              "text": "Enviar un pago",
+              "cat": 1
+            },
+            {
+              "text": "Buscar en la documentación",
+              "cat": 0
+            },
+            {
+              "text": "Aplicar un plan de Terraform en producción",
+              "cat": 1
+            }
+          ],
+          "explain": "Leer suele ser seguro. Borrar, pagar y publicar, no."
+        },
+        {
+          "id": "awsu7l4e3",
+          "type": "match",
+          "prompt": "Empareja cada fase de AI-DLC.",
+          "pairs": [
+            ["Inception", "Qué construir y por qué"],
+            ["Construction", "Diseño, código y pruebas"],
+            ["Operations", "Despliegue y operación"]
+          ],
+          "explain": "El equipo valida antes de pasar a la siguiente."
+        },
+        {
+          "id": "awsu7l4e4",
+          "type": "mc",
+          "prompt": "En AI-DLC, la IA no sabe si los pedidos se pueden cancelar. ¿Qué debe hacer?",
+          "options": [
+            "Preguntar al equipo y esperar su respuesta",
+            "Elegir lo más habitual sin decir nada",
+            "Dejar el código a medias",
+            "Crear las dos versiones en producción"
+          ],
+          "answer": 0,
+          "explain": "La decisión de negocio es de las personas. La IA pregunta, y la respuesta queda escrita."
+        },
+        {
+          "id": "awsu7l4e5",
+          "type": "tf",
+          "statement": "En AI-DLC la IA decide y las personas solo miran el resultado final.",
+          "answer": false,
+          "explain": "Las personas validan en cada paso. La responsabilidad sigue siendo suya."
+        },
+        {
+          "id": "awsu7l4e6",
+          "type": "mc",
+          "prompt": "Empiezas un proyecto nuevo con agentes en AWS. ¿Qué camino miras?",
+          "options": ["Amazon Bedrock AgentCore", "Bedrock Agents Classic", "Un NAT gateway", "CloudFormation"],
+          "answer": 0,
+          "explain": "El clásico ya no admite clientes nuevos."
+        }
+      ]
+    }
+  ]
+}

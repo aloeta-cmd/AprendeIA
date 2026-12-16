@@ -259,7 +259,11 @@
     "plan": "Choose the plan",
     "candle": "Find the candle",
     "level": "Mark the price",
-    "calc": "Work it out"
+    "calc": "Work it out",
+    "policy": "Build the policy",
+    "vpc": "Place it in the network",
+    "tfplan": "Read the plan",
+    "cost": "Work out the cost"
   },
   "ex": {
     "options": "Options",

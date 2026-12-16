@@ -10,7 +10,7 @@ import { getState, setState } from '../lib/store.js';
 import { Chess } from '../chess/lazy.jsx';
 import { Trading } from '../trading/lazy.jsx';
 import { Exercise, isComplete, KIND_LABEL } from '../exercises/Exercise.jsx';
-import { Figure } from '../kits/index.jsx';
+import { Figure, getPart } from '../kits/index.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Mascot, warmClips } from '../components/Mascot.jsx';
@@ -195,6 +195,7 @@ export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), d
   }
 
   const graded = isGraded(step);
+  const Code = getPart('code');
   const seed = hashString(step.id + ':' + idx);
   const isRetry = graded && attempted[step.id] && phase === 'answer' && step.type !== 'sim';
 
@@ -219,6 +220,7 @@ export function LessonPlayer({ lessonId, reviewIds, title = t('review.title'), d
               {step.title}
             </h2>
             {step.figure && <Figure name={step.figure} />}
+            {step.code && Code && <Code code={step.code} />}
             {step.board && <Chess part="Diagram" {...step.board} />}
             {step.chart && <Trading part="Figure" chart={step.chart} />}
             <Rich text={step.body} />

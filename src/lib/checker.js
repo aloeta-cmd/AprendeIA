@@ -16,6 +16,8 @@ export function normalize(s) {
 
 const isIdentity = (arr, n) => Array.isArray(arr) && arr.length === n && arr.every((v, i) => v === i);
 
+const sameSet = (a, b) => Array.isArray(a) && a.length === b.length && b.every((x) => a.includes(x));
+
 /**
  * @returns {boolean}
  */
@@ -64,7 +66,16 @@ export function checkAnswer(ex, response) {
     case 'level':
       return response.p >= ex.zone[0] && response.p <= ex.zone[1];
     case 'calc':
+    case 'cost':
       return response.values.some((v) => Math.abs(v - ex.answer) <= (ex.tol ?? 0) + 1e-9);
+    case 'policy': {
+      const { actions, resource, condition = null } = ex.answer;
+      return sameSet(response.actions, actions) && response.resource === resource && (response.condition ?? null) === condition;
+    }
+    case 'vpc':
+      return ex.items.every((it, i) => response.at[i] === it.zone);
+    case 'tfplan':
+      return ex.ask === 'count' ? ex.answer.every((n, i) => response.counts?.[i] === n) : sameSet(response.picks, ex.answer);
     default:
       return false;
   }

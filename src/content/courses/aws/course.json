@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/course.schema.json",
+  "id": "aws",
+  "idPrefix": "aws",
+  "hue": 28,
+  "icon": "cloud",
+  "title": { "es": "AWS en la nube", "en": "AWS in the cloud" },
+  "tagline": {
+    "es": "IAM, redes, contenedores, Terraform, Bedrock y costos, paso a paso",
+    "en": "IAM, networking, containers, Terraform, Bedrock and costs, step by step"
+  },
+  "notice": {
+    "es": "Precios de us-east-2 consultados el 15 de diciembre de 2026: pueden cambiar. Curso independiente, sin relación con Amazon Web Services.",
+    "en": "us-east-2 prices checked on 15 December 2026: they may change. Independent course, not affiliated with Amazon Web Services."
+  },
+  "units": [
+    { "id": "awsu1", "hue": 205 },
+    { "id": "awsu2", "hue": 340 },
+    { "id": "awsu3", "hue": 190 },
+    { "id": "awsu4", "hue": 168 },
+    { "id": "awsu5", "hue": 28 },
+    { "id": "awsu6", "hue": 262 },
+    { "id": "awsu7", "hue": 315 },
+    { "id": "awsu8", "hue": 42 }
+  ]
+}

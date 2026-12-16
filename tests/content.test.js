@@ -5,9 +5,12 @@ import { lessonsOf, unitFiles } from './helpers/content.js';
 import { checkAnswer } from '../src/lib/checker.js';
 import { boundaryAccuracy, neuronSolves, softmax, simSolved } from '../src/lib/sims.js';
 import { gdStep, initNet, loss, step } from '../src/lib/nn.js';
-import { FIGURES } from '../src/kits/ia-figures.jsx';
+import { FIGURES as IA_FIGURES } from '../src/kits/ia-figures.jsx';
+import { FIGURES as AWS_FIGURES } from '../src/kits/aws.js';
 import { TRADING_SIMS } from '../src/trading/solve.js';
 import { KERNELS } from '../src/lib/vision.js';
+
+const FIGURES = { ...IA_FIGURES, ...AWS_FIGURES };
 
 // Lecciones completas de todos los idiomas (las traducciones se validan igual que el original).
 const fullLessons = [...new Set(unitFiles.map((f) => f.locale))].flatMap((loc) => lessonsOf(loc));
@@ -203,14 +206,19 @@ describe('contenido', () => {
           ),
         ).toBe(true);
         break;
-      // Los gráficos y las cuentas de trading se comprueban en tests/trading.test.js
+      // Los gráficos y las cuentas de trading se comprueban en tests/trading.test.js; lo de AWS, en tests/aws.test.js
       case 'candle':
       case 'level':
       case 'calc':
+      case 'policy':
+      case 'vpc':
+      case 'tfplan':
+      case 'cost':
         expect(s.prompt).toBeTruthy();
         break;
       case 'sim': {
-        if (TRADING_SIMS.includes(s.sim)) break;
+        // «awscost» se resuelve en tests/aws.test.js
+        if (TRADING_SIMS.includes(s.sim) || s.sim === 'awscost') break;
         if (s.sim === 'attention') {
           for (const r of s.weights) expect(r.reduce((a, b) => a + b)).toBeCloseTo(1, 2);
           expect(s.weights).toHaveLength(s.tokens.length);

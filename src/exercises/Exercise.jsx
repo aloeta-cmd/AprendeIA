@@ -5,10 +5,10 @@ import { Fill } from './Fill.jsx';
 import { Match } from './Match.jsx';
 import { Classify } from './Classify.jsx';
 import { t } from '../i18n/index.js';
-import { CHESS_TYPES, GRADED_TYPES, TRADING_SIMS, TRADING_TYPES } from '../content/types.js';
+import { AWS_TYPES, CHESS_TYPES, GRADED_TYPES, TRADING_SIMS, TRADING_TYPES } from '../content/types.js';
 import { Chess } from '../chess/lazy.jsx';
 import { Trading } from '../trading/lazy.jsx';
-import { getSim } from '../kits/index.jsx';
+import { getPart, getSim } from '../kits/index.jsx';
 import { Spot } from './Spot.jsx';
 
 /** Etiqueta de cada tipo de ejercicio en el idioma activo. */
@@ -44,7 +44,14 @@ export function isComplete(ex, v) {
     case 'material':
       return !!v && (v.side === '=' || v.by > 0);
     case 'calc':
+    case 'cost':
       return !!v?.values.length;
+    case 'policy':
+      return !!v?.actions.length && v.resource !== null && (!ex.conditions || v.condition !== null);
+    case 'vpc':
+      return !!v && v.at.every((z) => z !== null);
+    case 'tfplan':
+      return ex.ask === 'count' ? !!v : !!v?.picks.length;
     default:
       return false;
   }
@@ -61,6 +68,19 @@ export function Exercise(props) {
         <Exercise {...props} ex={{ ...ex, chart: undefined }} />
       </>
     );
+  if (ex.code) {
+    const Code = getPart('code');
+    return (
+      <>
+        {Code && <Code code={ex.code} />}
+        <Exercise {...props} ex={{ ...ex, code: undefined }} />
+      </>
+    );
+  }
+  if (AWS_TYPES.includes(ex.type)) {
+    const Part = getPart(ex.type);
+    return Part ? <Part {...props} /> : <p>{t('ex.noSim')}</p>;
+  }
   // Preguntas normales con un tablero que mirar.
   if (ex.board)
     return (

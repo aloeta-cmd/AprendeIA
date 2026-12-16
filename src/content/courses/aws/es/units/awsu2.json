@@ -1,0 +1,627 @@
+{
+  "$schema": "../../../../schema/unit.schema.json",
+  "id": "awsu2",
+  "title": "Identidad y seguridad",
+  "subtitle": "Quién puede hacer qué, y por cuánto tiempo",
+  "badge": "Guardián de las llaves",
+  "lessons": [
+    {
+      "id": "awsu2l1",
+      "title": "Usuarios, roles y políticas",
+      "icon": "user",
+      "summary": [
+        "Una política dice qué se permite; se une a una identidad.",
+        "Un rol es una identidad que se adopta un rato, con credenciales temporales.",
+        "El usuario raíz se protege con MFA y casi nunca se usa."
+      ],
+      "steps": [
+        {
+          "id": "awsu2l1i1",
+          "type": "info",
+          "title": "IAM: quién y qué",
+          "body": "**IAM** es el servicio que decide quién puede hacer qué.\n\n- **Usuario raíz**: el dueño de la cuenta. Lo puede todo.\n- **Rol**: una identidad que una persona o un programa **adopta un rato**.\n- **Usuario de IAM**: una identidad fija, con contraseña o llaves propias.\n- **Política**: el documento con los permisos."
+        },
+        {
+          "id": "awsu2l1i2",
+          "type": "info",
+          "title": "Cómo se lee una política",
+          "code": {
+            "title": "Leer los archivos de un almacén",
+            "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::informes/*\"\n  }]\n}"
+          },
+          "body": "Cada declaración responde a cuatro preguntas: ¿permite o deniega? (**Effect**), ¿qué acciones? (**Action**), ¿sobre qué? (**Resource**) y, si hace falta, ¿en qué casos? (**Condition**)."
+        },
+        {
+          "id": "awsu2l1e1",
+          "type": "match",
+          "prompt": "Empareja cada parte de la política con su pregunta.",
+          "pairs": [
+            ["Effect", "¿Permite o deniega?"],
+            ["Action", "¿Qué operación?"],
+            ["Resource", "¿Sobre qué recurso?"],
+            ["Condition", "¿En qué casos?"]
+          ],
+          "explain": "Con estas cuatro se entiende casi cualquier política."
+        },
+        {
+          "id": "awsu2l1e2",
+          "type": "mc",
+          "prompt": "¿Qué permite esta política?",
+          "code": {
+            "title": "Política",
+            "text": "\"Effect\": \"Allow\",\n\"Action\": \"s3:GetObject\",\n\"Resource\": \"arn:aws:s3:::informes/*\""
+          },
+          "options": [
+            "Descargar cualquier archivo del almacén «informes»",
+            "Subir archivos a «informes»",
+            "Borrar el almacén «informes»",
+            "Leer todos los almacenes de la cuenta"
+          ],
+          "answer": 0,
+          "explain": "GetObject es leer un objeto, y /* significa «cualquier objeto de dentro»."
+        },
+        {
+          "id": "awsu2l1e3",
+          "type": "mc",
+          "prompt": "Tu aplicación corre en un servidor EC2 y necesita leer de S3. ¿Qué le das?",
+          "options": ["Un rol", "Las llaves del usuario raíz", "Tu contraseña", "Un almacén público"],
+          "answer": 0,
+          "explain": "El rol entrega credenciales temporales que se renuevan solas. No hay nada que guardar en el código."
+        },
+        {
+          "id": "awsu2l1e4",
+          "type": "tf",
+          "statement": "El usuario raíz es el adecuado para el trabajo de cada día.",
+          "answer": false,
+          "explain": "Solo para las pocas tareas que lo exigen. Para lo demás, un rol o una sesión con menos permisos."
+        },
+        {
+          "id": "awsu2l1e5",
+          "type": "classify",
+          "prompt": "¿Qué haces con el usuario raíz?",
+          "categories": ["Sí", "No"],
+          "items": [
+            {
+              "text": "Activarle la verificación en dos pasos",
+              "cat": 0
+            },
+            {
+              "text": "Crearle llaves de acceso",
+              "cat": 1
+            },
+            {
+              "text": "Guardar bien su contraseña",
+              "cat": 0
+            },
+            {
+              "text": "Usarlo para desplegar",
+              "cat": 1
+            },
+            {
+              "text": "Compartirlo con el equipo",
+              "cat": 1
+            }
+          ],
+          "explain": "Protegido, sin llaves y casi sin uso."
+        },
+        {
+          "id": "awsu2l1e6",
+          "type": "fill",
+          "prompt": "Una identidad que se adopta un rato y da credenciales temporales es un ___.",
+          "options": ["rol", "usuario raíz", "grupo", "almacén"],
+          "answer": "rol",
+          "explain": "Lo puede adoptar una persona, un servicio de AWS o incluso GitHub Actions."
+        }
+      ]
+    },
+    {
+      "id": "awsu2l2",
+      "title": "Cómo decide IAM",
+      "icon": "branch",
+      "summary": ["Se parte de «denegado».", "Hace falta un Allow que encaje con la acción y el recurso.", "Un Deny explícito gana siempre."],
+      "steps": [
+        {
+          "id": "awsu2l2i1",
+          "type": "info",
+          "title": "Tres preguntas, en orden",
+          "figure": "aws-eval",
+          "body": "Para cada petición, IAM reúne **todas** las políticas que se aplican y decide.\n\nEl resultado no depende del orden en que estén escritas."
+        },
+        {
+          "id": "awsu2l2e1",
+          "type": "order",
+          "prompt": "Ordena cómo se decide una petición.",
+          "items": ["Se parte de «denegado»", "Si algún Deny encaja, se deniega", "Si algún Allow encaja, se permite", "Si nada encaja, sigue denegado"],
+          "explain": "Deny explícito, después Allow y, si no hay nada, no."
+        },
+        {
+          "id": "awsu2l2e2",
+          "type": "mc",
+          "prompt": "Una identidad tiene estas dos declaraciones. ¿Puede borrar el archivo nominas/enero.pdf?",
+          "code": {
+            "title": "Políticas",
+            "text": "Allow  s3:*             en *\nDeny   s3:DeleteObject  en nominas/*"
+          },
+          "options": ["No: el Deny gana", "Sí: el Allow aparece primero", "Sí: s3:* lo incluye todo", "Depende de la región"],
+          "answer": 0,
+          "explain": "El Allow es amplio, pero un Deny que encaja decide. El orden no importa."
+        },
+        {
+          "id": "awsu2l2e3",
+          "type": "mc",
+          "prompt": "Una identidad recién creada no tiene ninguna política. ¿Qué puede hacer?",
+          "options": ["Nada, hasta que se le permita algo", "Solo leer", "Todo", "Lo mismo que quien la creó"],
+          "answer": 0,
+          "explain": "Es la denegación implícita: sin un Allow, no."
+        },
+        {
+          "id": "awsu2l2e4",
+          "type": "tf",
+          "statement": "Si una política permite una acción y otra no la menciona, la acción queda permitida.",
+          "answer": true,
+          "explain": "No mencionar no es denegar. Basta un Allow, si no hay ningún Deny. Las organizaciones pueden añadir más límites."
+        },
+        {
+          "id": "awsu2l2e5",
+          "type": "classify",
+          "prompt": "Permisos: Allow s3:GetObject en fotos/* y Deny s3:* en fotos/privadas/*. ¿Qué pasa con cada petición?",
+          "categories": ["Permitida", "Denegada"],
+          "items": [
+            {
+              "text": "Leer fotos/gato.jpg",
+              "cat": 0
+            },
+            {
+              "text": "Leer fotos/privadas/dni.jpg",
+              "cat": 1
+            },
+            {
+              "text": "Subir fotos/perro.jpg",
+              "cat": 1
+            },
+            {
+              "text": "Leer videos/boda.mp4",
+              "cat": 1
+            }
+          ],
+          "explain": "La segunda la para el Deny. La tercera y la cuarta, que nada las permite."
+        },
+        {
+          "id": "awsu2l2e6",
+          "type": "fill",
+          "prompt": "En la acción s3:Get*, el asterisco significa «___».",
+          "options": ["cualquier final", "solo uno", "ninguno", "multiplicar"],
+          "answer": "cualquier final",
+          "explain": "Incluye GetObject, GetBucketLocation y todas las que empiecen por Get. Por eso conviene usarlo con cuidado."
+        }
+      ]
+    },
+    {
+      "id": "awsu2l3",
+      "title": "Mínimo privilegio",
+      "icon": "filter",
+      "summary": [
+        "Da solo las acciones y los recursos que hacen falta.",
+        "Desconfía de los asteriscos en Action y en Resource.",
+        "Una condición puede exigir MFA, un origen o una etiqueta."
+      ],
+      "steps": [
+        {
+          "id": "awsu2l3i1",
+          "type": "info",
+          "title": "Solo lo que hace falta",
+          "body": "**Mínimo privilegio** es dar los permisos justos para la tarea. Así, si alguien roba esas credenciales o hay un error, el daño es pequeño.\n\nEmpieza con poco y añade cuando algo falle. Al revés nunca se hace: nadie vuelve a quitar lo que sobra."
+        },
+        {
+          "id": "awsu2l3e1",
+          "type": "policy",
+          "prompt": "Una aplicación muestra los informes guardados en S3. Solo los lee. Arma su política.",
+          "actions": ["s3:*", "s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+          "resources": ["*", "arn:aws:s3:::informes/*", "arn:aws:s3:::informes"],
+          "requests": [
+            {
+              "label": "Leer informes/2026.pdf",
+              "action": "s3:GetObject",
+              "resource": "arn:aws:s3:::informes/2026.pdf",
+              "allow": true
+            },
+            {
+              "label": "Subir informes/2026.pdf",
+              "action": "s3:PutObject",
+              "resource": "arn:aws:s3:::informes/2026.pdf",
+              "allow": false
+            },
+            {
+              "label": "Borrar informes/2026.pdf",
+              "action": "s3:DeleteObject",
+              "resource": "arn:aws:s3:::informes/2026.pdf",
+              "allow": false
+            },
+            {
+              "label": "Leer nominas/enero.pdf",
+              "action": "s3:GetObject",
+              "resource": "arn:aws:s3:::nominas/enero.pdf",
+              "allow": false
+            }
+          ],
+          "answer": {
+            "actions": [1],
+            "resource": 1
+          },
+          "explain": "Leer es GetObject. Y el recurso lleva /* porque los objetos están dentro del almacén: sin él, el ARN es el propio almacén."
+        },
+        {
+          "id": "awsu2l3e2",
+          "type": "policy",
+          "prompt": "Un formulario sube fotos a la carpeta «entradas» del almacén «fotos». No necesita nada más.",
+          "actions": ["s3:GetObject", "s3:DeleteObject", "s3:PutObject", "s3:*"],
+          "resources": ["arn:aws:s3:::fotos/*", "arn:aws:s3:::fotos/entradas/*", "*"],
+          "requests": [
+            {
+              "label": "Subir entradas/gato.jpg",
+              "action": "s3:PutObject",
+              "resource": "arn:aws:s3:::fotos/entradas/gato.jpg",
+              "allow": true
+            },
+            {
+              "label": "Subir publicadas/gato.jpg",
+              "action": "s3:PutObject",
+              "resource": "arn:aws:s3:::fotos/publicadas/gato.jpg",
+              "allow": false
+            },
+            {
+              "label": "Leer entradas/gato.jpg",
+              "action": "s3:GetObject",
+              "resource": "arn:aws:s3:::fotos/entradas/gato.jpg",
+              "allow": false
+            },
+            {
+              "label": "Borrar entradas/gato.jpg",
+              "action": "s3:DeleteObject",
+              "resource": "arn:aws:s3:::fotos/entradas/gato.jpg",
+              "allow": false
+            }
+          ],
+          "answer": {
+            "actions": [2],
+            "resource": 1
+          },
+          "explain": "PutObject sube. La carpeta en el recurso impide tocar las fotos ya publicadas."
+        },
+        {
+          "id": "awsu2l3e3",
+          "type": "policy",
+          "prompt": "El equipo puede borrar copias antiguas, pero solo si la persona entró con MFA.",
+          "actions": ["s3:PutObject", "s3:DeleteObject", "s3:*"],
+          "resources": ["arn:aws:s3:::copias/*", "*"],
+          "conditions": [
+            {
+              "label": "Sin condición",
+              "json": null
+            },
+            {
+              "label": "Región us-east-2",
+              "json": {
+                "StringEquals": {
+                  "aws:RequestedRegion": "us-east-2"
+                }
+              }
+            },
+            {
+              "label": "Sesión con MFA",
+              "json": {
+                "Bool": {
+                  "aws:MultiFactorAuthPresent": "true"
+                }
+              }
+            }
+          ],
+          "requests": [
+            {
+              "label": "Borrar una copia, con MFA",
+              "action": "s3:DeleteObject",
+              "resource": "arn:aws:s3:::copias/enero.zip",
+              "context": {
+                "aws:RequestedRegion": "us-east-2",
+                "aws:MultiFactorAuthPresent": "true"
+              },
+              "allow": true
+            },
+            {
+              "label": "Borrar una copia, sin MFA",
+              "action": "s3:DeleteObject",
+              "resource": "arn:aws:s3:::copias/enero.zip",
+              "context": {
+                "aws:RequestedRegion": "us-east-2",
+                "aws:MultiFactorAuthPresent": "false"
+              },
+              "allow": false
+            },
+            {
+              "label": "Subir una copia, con MFA",
+              "action": "s3:PutObject",
+              "resource": "arn:aws:s3:::copias/enero.zip",
+              "context": {
+                "aws:RequestedRegion": "us-east-2",
+                "aws:MultiFactorAuthPresent": "true"
+              },
+              "allow": false
+            },
+            {
+              "label": "Borrar un informe, con MFA",
+              "action": "s3:DeleteObject",
+              "resource": "arn:aws:s3:::informes/2026.pdf",
+              "context": {
+                "aws:RequestedRegion": "us-east-2",
+                "aws:MultiFactorAuthPresent": "true"
+              },
+              "allow": false
+            }
+          ],
+          "answer": {
+            "actions": [1],
+            "resource": 0,
+            "condition": 2
+          },
+          "explain": "La condición se suma a la acción y al recurso: tienen que cumplirse las tres cosas."
+        },
+        {
+          "id": "awsu2l3e4",
+          "type": "spot",
+          "kindLabel": "Revisa el texto",
+          "prompt": "Toca lo que rompe el mínimo privilegio.",
+          "spotHint": "Toca cada frase que lo merezca.",
+          "groupLabel": "Frases del texto",
+          "who": "Revisión de permisos",
+          "question": "¿Qué sobra?",
+          "segments": [
+            {
+              "text": "La función solo lee la tabla de pedidos.",
+              "wrong": false
+            },
+            {
+              "text": "Le damos dynamodb:* para no tener que volver a tocarlo.",
+              "wrong": true,
+              "why": "Incluye borrar la tabla. Basta con las acciones de lectura."
+            },
+            {
+              "text": "Limitamos el recurso a esa tabla.",
+              "wrong": false
+            },
+            {
+              "text": "Además le ponemos AdministratorAccess por si acaso.",
+              "wrong": true,
+              "why": "Es permiso para todo en la cuenta."
+            }
+          ],
+          "explain": "«Por si acaso» es la señal de que sobra un permiso."
+        },
+        {
+          "id": "awsu2l3e5",
+          "type": "tf",
+          "statement": "Es mejor empezar con permisos amplios y recortarlos más adelante.",
+          "answer": false,
+          "explain": "Ese «más adelante» casi nunca llega. Empieza con lo mínimo y amplía cuando haga falta."
+        }
+      ]
+    },
+    {
+      "id": "awsu2l4",
+      "title": "Credenciales temporales",
+      "icon": "clock",
+      "summary": [
+        "Las llaves de larga duración se filtran y siguen valiendo; evítalas.",
+        "STS entrega credenciales que caducan solas.",
+        "En tu computadora: aws login, sin guardar llaves."
+      ],
+      "steps": [
+        {
+          "id": "awsu2l4i1",
+          "type": "info",
+          "title": "El problema de las llaves",
+          "figure": "aws-role",
+          "body": "Una **llave de acceso** de un usuario de IAM funciona hasta que alguien la borra. Si acaba en un repositorio, cualquiera puede usarla desde cualquier sitio.\n\nLa alternativa es **STS**: entrega credenciales que **caducan** en minutos u horas."
+        },
+        {
+          "id": "awsu2l4i2",
+          "type": "info",
+          "title": "aws login",
+          "code": {
+            "title": "Terminal",
+            "text": "aws login\naws sts get-caller-identity\naws logout"
+          },
+          "body": "Para trabajar desde tu terminal, `aws login` abre el navegador, entras como en la consola y la CLI recibe credenciales temporales. Las renueva sola durante **un máximo de 12 horas**.\n\nNo hay que crear ni guardar ninguna llave."
+        },
+        {
+          "id": "awsu2l4e1",
+          "type": "mc",
+          "prompt": "Quieres usar la CLI en tu computadora. ¿Qué eliges?",
+          "options": ["aws login", "Crear llaves para el usuario raíz", "Pegar llaves en el código", "Pedirle las llaves a alguien del equipo"],
+          "answer": 0,
+          "explain": "Credenciales temporales y nada guardado a largo plazo. En empresas es habitual IAM Identity Center, con la misma idea."
+        },
+        {
+          "id": "awsu2l4e2",
+          "type": "classify",
+          "prompt": "¿Larga duración o temporal?",
+          "categories": ["Larga duración", "Temporal"],
+          "items": [
+            {
+              "text": "Llave de acceso de un usuario de IAM",
+              "cat": 0
+            },
+            {
+              "text": "Credenciales de un rol",
+              "cat": 1
+            },
+            {
+              "text": "Sesión de aws login",
+              "cat": 1
+            },
+            {
+              "text": "Contraseña del usuario raíz",
+              "cat": 0
+            }
+          ],
+          "explain": "Lo temporal caduca solo: una filtración tiene fecha de fin."
+        },
+        {
+          "id": "awsu2l4e3",
+          "type": "mc",
+          "prompt": "Descubres una llave de acceso publicada en un repositorio. ¿Qué haces primero?",
+          "options": ["Desactivarla", "Borrar el archivo y seguir", "Hacer privado el repositorio", "Esperar a ver si alguien la usa"],
+          "answer": 0,
+          "explain": "Ya puede estar copiada: hay que invalidarla. Después se revisa qué se hizo con ella y se quita del historial."
+        },
+        {
+          "id": "awsu2l4e4",
+          "type": "tf",
+          "statement": "MFA pide una segunda prueba de que eres tú, además de la contraseña.",
+          "answer": true,
+          "explain": "Por ejemplo, una clave de acceso o un código del teléfono. Actívala al menos en el usuario raíz y en las personas."
+        },
+        {
+          "id": "awsu2l4e5",
+          "type": "order",
+          "prompt": "Ordena lo que pasa cuando un servidor adopta un rol.",
+          "items": [
+            "El servidor pide el rol",
+            "STS comprueba la política de confianza",
+            "STS entrega credenciales temporales",
+            "El servidor llama a S3 con ellas"
+          ],
+          "explain": "La política de confianza dice quién puede adoptar el rol; la de permisos, qué puede hacer después."
+        },
+        {
+          "id": "awsu2l4e6",
+          "type": "fill",
+          "prompt": "El servicio que entrega credenciales temporales se llama ___.",
+          "options": ["STS", "S3", "ALB", "ECR"],
+          "answer": "STS",
+          "explain": "Security Token Service."
+        }
+      ]
+    },
+    {
+      "id": "awsu2l5",
+      "title": "GitHub Actions sin llaves",
+      "icon": "key",
+      "summary": [
+        "Con OIDC, GitHub se identifica y AWS entrega credenciales temporales.",
+        "La política de confianza debe limitar el repositorio y la rama.",
+        "Los repositorios nuevos llevan identificadores numéricos en el sub."
+      ],
+      "steps": [
+        {
+          "id": "awsu2l5i1",
+          "type": "info",
+          "title": "Desplegar sin secretos",
+          "figure": "aws-oidc",
+          "body": "Con **OIDC**, cada ejecución de GitHub Actions recibe un token firmado que dice de qué repositorio y rama viene. AWS lo comprueba y entrega credenciales temporales de un **rol**.\n\nEn GitHub no se guarda ninguna llave."
+        },
+        {
+          "id": "awsu2l5i2",
+          "type": "info",
+          "title": "La política de confianza",
+          "code": {
+            "title": "Condición del rol",
+            "text": "\"StringEquals\": {\n  \"token.actions.githubusercontent.com:aud\":\n    \"sts.amazonaws.com\",\n  \"token.actions.githubusercontent.com:sub\":\n    \"repo:ana@1234/tienda@5678:ref:refs/heads/main\"\n}"
+          },
+          "body": "El campo `sub` dice quién pide el rol. Limítalo siempre a **tu** repositorio y, mejor aún, a una rama.\n\nEn los repositorios creados después del **15 de julio de 2026**, GitHub añade números que nunca cambian. Si copias un ejemplo antiguo, no encajará."
+        },
+        {
+          "id": "awsu2l5e1",
+          "type": "order",
+          "prompt": "Ordena un despliegue desde GitHub Actions con OIDC.",
+          "items": [
+            "El flujo pide un token a GitHub",
+            "GitHub firma el token con el repositorio y la rama",
+            "AWS comprueba la firma y la condición",
+            "STS entrega credenciales temporales",
+            "El flujo sube la imagen a ECR"
+          ],
+          "explain": "Al terminar, las credenciales caducan solas."
+        },
+        {
+          "id": "awsu2l5e2",
+          "type": "mc",
+          "prompt": "¿Qué condición es la más segura para un rol que despliega a producción?",
+          "options": [
+            "Solo la rama main de tu repositorio",
+            "Cualquier repositorio de GitHub",
+            "Cualquier rama de cualquier repositorio tuyo",
+            "Ninguna: el token ya va firmado"
+          ],
+          "answer": 0,
+          "explain": "La firma demuestra que viene de GitHub, no que venga de ti. El límite lo pones tú en el sub."
+        },
+        {
+          "id": "awsu2l5e3",
+          "type": "tf",
+          "statement": "Con OIDC tienes que guardar una llave de AWS en los secretos de GitHub.",
+          "answer": false,
+          "explain": "Esa es justo la ventaja: no hay llave que guardar ni que robar."
+        },
+        {
+          "id": "awsu2l5e4",
+          "type": "mc",
+          "prompt": "Tu flujo falla al adoptar el rol. El repositorio es de agosto de 2026 y la condición dice «repo:ana/tienda:ref:refs/heads/main». ¿Qué falta?",
+          "options": ["Los identificadores numéricos del dueño y del repositorio", "Una llave de acceso", "Permisos de administrador", "Cambiar de región"],
+          "answer": 0,
+          "explain": "Los repositorios creados después del 15 de julio de 2026 usan repo:dueño@id/repositorio@id."
+        },
+        {
+          "id": "awsu2l5e5",
+          "type": "policy",
+          "prompt": "El rol de despliegue tiene que descargar la imagen «tienda» de ECR, y nada más.",
+          "actions": ["ecr:DeleteRepository", "ecr:BatchGetImage", "ecr:PutImage", "ecr:GetDownloadUrlForLayer"],
+          "resources": ["arn:aws:ecr:us-east-2:111122223333:repository/*", "arn:aws:ecr:us-east-2:111122223333:repository/tienda"],
+          "requests": [
+            {
+              "label": "Leer la imagen de tienda",
+              "action": "ecr:BatchGetImage",
+              "resource": "arn:aws:ecr:us-east-2:111122223333:repository/tienda",
+              "allow": true
+            },
+            {
+              "label": "Descargar sus capas",
+              "action": "ecr:GetDownloadUrlForLayer",
+              "resource": "arn:aws:ecr:us-east-2:111122223333:repository/tienda",
+              "allow": true
+            },
+            {
+              "label": "Subir otra imagen a tienda",
+              "action": "ecr:PutImage",
+              "resource": "arn:aws:ecr:us-east-2:111122223333:repository/tienda",
+              "allow": false
+            },
+            {
+              "label": "Borrar el repositorio",
+              "action": "ecr:DeleteRepository",
+              "resource": "arn:aws:ecr:us-east-2:111122223333:repository/tienda",
+              "allow": false
+            },
+            {
+              "label": "Leer la imagen de nominas",
+              "action": "ecr:BatchGetImage",
+              "resource": "arn:aws:ecr:us-east-2:111122223333:repository/nominas",
+              "allow": false
+            }
+          ],
+          "answer": {
+            "actions": [1, 3],
+            "resource": 1
+          },
+          "explain": "Hacen falta dos: leer la ficha de la imagen y descargar sus capas. Para iniciar sesión en ECR se añade aparte ecr:GetAuthorizationToken, que solo admite «*» como recurso."
+        },
+        {
+          "id": "awsu2l5e6",
+          "type": "tf",
+          "statement": "El aud de la condición comprueba para quién se emitió el token.",
+          "answer": true,
+          "explain": "Debe ser sts.amazonaws.com. El sub comprueba de quién viene."
+        }
+      ]
+    }
+  ]
+}

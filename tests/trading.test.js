@@ -6,7 +6,7 @@ import { afterLosses, bollinger, CALC, crossings, ema, liquidationPrice, macd, r
 import { buildCandles, buildChart } from '../src/trading/market.js';
 import { findAll, isUp, PATTERNS } from '../src/trading/patterns.js';
 import { evaluate, solved, TRADING_SIMS } from '../src/trading/solve.js';
-import { readNumber } from '../src/trading/number.js';
+import { readNumber } from '../src/lib/number.js';
 
 const close = (xs, want, d = 6) => {
   expect(xs).toHaveLength(want.length);

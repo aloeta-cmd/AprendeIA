@@ -7,6 +7,7 @@ import { crossoverStep } from './diffusion.js';
 import { fairnessReport } from './fairness.js';
 import { apiChecks } from './apicost.js';
 import { compoundChecks } from './compound.js';
+import { costSolved } from '../aws/prices.js';
 import { baseRateSolved } from './baserate.js';
 
 export const step = (z) => (z >= 0 ? 1 : 0);
@@ -168,6 +169,8 @@ export function simSolved(ex, state) {
       return Object.values(compoundChecks(ex, state)).every(Boolean);
     case 'baserate':
       return baseRateSolved(ex, state);
+    case 'awscost':
+      return costSolved(ex, state);
     // Las simulaciones de trading se evalúan al mover el control (src/trading/solve.js).
     case 'losses':
     case 'leverage':

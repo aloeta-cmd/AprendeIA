@@ -4,10 +4,12 @@ export const KITS = {
   ia: () => import('./ia.js'),
   finanzas: () => import('./finanzas.js'),
   pensamiento: () => import('./pensamiento.js'),
+  aws: () => import('./aws.js'),
 };
 
 const sims = {};
 const figures = {};
+const parts = {};
 const loading = {};
 
 /** Descarga (una sola vez) el material de un curso. */
@@ -17,6 +19,7 @@ export function loadKit(courseId) {
     (m) => {
       Object.assign(sims, m.SIMS);
       Object.assign(figures, m.FIGURES);
+      Object.assign(parts, m.PARTS);
     },
     (err) => {
       delete loading[courseId]; // se podrá reintentar
@@ -27,6 +30,8 @@ export function loadKit(courseId) {
 }
 
 export const getSim = (name) => sims[name];
+/** Tipos de ejercicio y piezas propias de un curso (p. ej. `policy` o `code`, del de AWS). */
+export const getPart = (name) => parts[name];
 
 export function Figure({ name }) {
   const F = figures[name];
