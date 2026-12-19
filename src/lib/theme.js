@@ -47,7 +47,8 @@ export function watchSystemTheme() {
 
 /**
  * Modo «lite» del paisaje: sin animaciones continuas (aurora, agua, témpanos que flotan). Se activa con «reducir
- * movimiento», con ahorro de datos o en equipos modestos (≤ 2 núcleos o ≤ 2 GB). Solo cambia el CSS (html.lite).
+ * movimiento», con ahorro de datos o en equipos modestos (≤ 2 núcleos o ≤ 2 GB). Solo cambia el CSS (html.lite);
+ * en el resto, html.live enciende esas animaciones justo después del primer pintado.
  */
 export const isLite = ({ reducedMotion = false, saveData = false, cores = 8, memory = 8 } = {}) => reducedMotion || saveData || cores <= 2 || memory <= 2;
 
@@ -60,4 +61,6 @@ export function applyLite() {
     memory: navigator.deviceMemory ?? 8,
   });
   document.documentElement.classList.toggle('lite', lite);
+  // Las animaciones continuas (témpanos que flotan, ondas, llama, aurora) arrancan después del primer pintado.
+  if (!lite) requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('live'), 200));
 }

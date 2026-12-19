@@ -142,8 +142,9 @@ function useHop(current, ref) {
     const from = prev && prev !== current && document.querySelector(`.floe[data-lesson="${prev}"]`);
     const to = document.querySelector('.floe.current');
     if (!peng || !to) return undefined;
-    const frame = requestAnimationFrame(() => hop(peng, from, to));
-    return () => cancelAnimationFrame(frame);
+    // Con un respiro: en la carga inicial no compite con el primer pintado.
+    const timer = setTimeout(() => hop(peng, from, to), 120);
+    return () => clearTimeout(timer);
   }, [current]);
 }
 

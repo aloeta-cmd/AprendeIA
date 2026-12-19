@@ -2,17 +2,20 @@
 // Día: cielo de atardecer, sol, nubes, montañas de hielo y mar. Noche: estrellas, luna, aurora y ladera nevada.
 // Las capas se mueven a distinta velocidad al desplazarse (parallax con animation-timeline, donde exista) y las
 // animaciones continuas se apagan con «reducir movimiento» y en equipos modestos (html.lite, ver main.jsx).
-// Se dibuja justo después del primer pintado (no retrasa la carga): mientras tanto se ve el cielo del fondo.
+// Se dibuja cuando la carga inicial termina (no la retrasa): mientras tanto se ve el cielo del fondo de la página.
 import { useEffect, useState } from 'preact/hooks';
+import { whenQuiet } from '../lib/quiet.js';
 
 let shown = false; // al volver a la ruta ya aparece de inmediato
 
 export function Scene() {
   const [on, setOn] = useState(shown);
   useEffect(() => {
-    if (on) return undefined;
-    const id = requestAnimationFrame(() => setOn((shown = true)));
-    return () => cancelAnimationFrame(id);
+    let alive = true;
+    if (!on) whenQuiet(() => alive && setOn((shown = true)));
+    return () => {
+      alive = false;
+    };
   }, []);
   if (!on) return null;
   return (
