@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prototipo D · Témpanos al atardecer</title>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* D · Témpanos al atardecer. Cada unidad es un archipiélago; cada lección, un témpano que flota.
+     Acento del curso AWS: ámbar cálido. Todo lo demás sale de la escena (cielo, agua, hielo). */
+  :root {
+    --acc: #f39a1e; --acc-lo: #c46e05; --acc-soft: #ffe2b0;
+    --ink: #2a2440; --ink-2: #6a5f7e; --cream: #fff8ec; --cream-lo: #efdcc0;
+    --sky1: #ffb98a; --sky2: #ffd9b0; --sky3: #ffeedd;
+    --sea1: #8fd6e2; --sea2: #4fb0c9; --sea3: #2f86a8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 390px; height: 844px; overflow: hidden; }
+  body { font: 700 15px/1.3 'Nunito', system-ui, sans-serif; color: var(--ink); background: var(--sky3); position: relative; -webkit-font-smoothing: antialiased; }
+  .d { font-family: 'Grandstander', 'Nunito', sans-serif; }
+  .abs { position: absolute; }
+
+  /* ---------- escena en capas ---------- */
+  #sky { inset: 0; background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 22%, var(--sky3) 34%); }
+  #sun { left: 250px; top: 120px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, #fff6d8 0 38%, #ffe6a8 39% 55%, transparent 56%); }
+  .cloud { animation: drift 40s linear infinite; }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-60px); } }
+  #sea { left: 0; right: 0; top: 262px; bottom: 0; background: linear-gradient(180deg, var(--sea1) 0%, var(--sea2) 30%, var(--sea3) 100%); }
+  .glint { height: 3px; border-radius: 3px; background: #ffffffaa; animation: glint 3.2s ease-in-out infinite; }
+  @keyframes glint { 0%, 100% { opacity: .15; transform: scaleX(.6); } 50% { opacity: .8; transform: scaleX(1); } }
+
+  /* ---------- barra superior: contadores como objetos ---------- */
+  .top { left: 12px; right: 12px; top: 12px; display: flex; gap: 8px; align-items: center; z-index: 20; }
+  .chip { background: var(--cream); border-radius: 20px 24px 22px 18px; box-shadow: 0 4px 0 var(--cream-lo); display: flex; align-items: center; gap: 5px; padding: 5px 9px 5px 5px; height: 44px; }
+  .chip.course { flex: 1; font: 800 14px 'Nunito'; white-space: nowrap; min-width: 0; }
+  .chip .ico { width: 34px; height: 34px; flex: none; }
+  .chip b { font: 900 19px 'Grandstander'; line-height: 1; }
+  .chip small { display: block; font-size: 10px; color: var(--ink-2); line-height: 1; margin-top: 1px; }
+
+  /* ---------- cartel de la unidad (forma blanda) ---------- */
+  .banner { left: 14px; right: 14px; top: 68px; height: 86px; z-index: 15; }
+  .banner svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .banner .txt { position: absolute; left: 18px; top: 14px; right: 104px; color: #3a2100; }
+  .banner .k { font: 800 11px 'Nunito'; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .banner h1 { font: 900 21px/1.05 'Grandstander'; margin-top: 2px; }
+  .banner .meta { position: absolute; right: 12px; top: 9px; width: 70px; text-align: center; font: 800 10.5px/1.1 'Nunito'; color: #3a2100; }
+  .ring { width: 52px; height: 52px; margin: 0 auto 2px; display: block; }
+
+  /* ---------- témpanos ---------- */
+  .floe { position: absolute; transform-origin: 50% 60%; }
+  .floe svg { overflow: visible; display: block; }
+  .bob { animation: bob 3.6s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(4px) rotate(-1deg); } }
+  .sign { position: absolute; z-index: 6; background: var(--cream); color: var(--ink); border-radius: 12px 14px 12px 10px; padding: 5px 9px; font: 800 12px/1.15 'Nunito'; box-shadow: 0 3px 0 var(--cream-lo); max-width: 132px; }
+  .sign.done { color: var(--ink-2); }
+  .sign.done::before { content: '✓ '; color: #2e9e6b; font-weight: 900; }
+  .sign.lock { background: #ffffffaa; color: #5b6d7e; box-shadow: none; }
+  .sign.cur { background: var(--acc); color: #3a2100; box-shadow: 0 4px 0 var(--acc-lo); font-size: 13px; }
+  .step { position: absolute; width: 9px; height: 6px; border-radius: 50%; background: #ffffffcc; }
+  .ripple { position: absolute; border: 2.5px solid #ffffffcc; border-radius: 50%; }
+
+  /* ---------- pingüino ---------- */
+  #peng { position: absolute; width: 118px; height: 118px; z-index: 8; transform-origin: 50% 96%; }
+  #peng video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #pshadow { position: absolute; width: 64px; height: 14px; border-radius: 50%; background: #1d5f7a2e; z-index: 7; }
+
+  /* ---------- hoja inferior y navegación ---------- */
+  nav { position: absolute; left: 10px; right: 10px; bottom: 12px; height: 66px; z-index: 30; background: var(--cream); border-radius: 26px 30px 28px 24px; box-shadow: 0 5px 0 var(--cream-lo), 0 10px 24px -8px #1d3d5a55; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; }
+  nav a { display: flex; flex-direction: column; align-items: center; gap: 1px; font: 800 11px 'Nunito'; color: var(--ink-2); position: relative; }
+  nav a svg { width: 30px; height: 30px; }
+  nav a.on { color: var(--ink); }
+  nav a.on::before { content: ''; position: absolute; inset: -6px 8px; background: var(--acc-soft); border-radius: 18px 22px 20px 16px; z-index: -1; }
+  #sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; z-index: 40; }
+  #sheet svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #sheet .in { position: absolute; left: 22px; right: 22px; top: 30px; }
+  #sheet .k { font: 800 12px 'Nunito'; color: var(--acc-lo); letter-spacing: .06em; text-transform: uppercase; }
+  #sheet h2 { font: 900 26px/1.05 'Grandstander'; margin: 4px 0 6px; }
+  #sheet p { color: var(--ink-2); font-size: 15px; }
+  .pills { display: flex; gap: 6px; margin: 12px 0 16px; }
+  .pills span { background: #fff; border-radius: 12px 14px 12px 10px; padding: 5px 10px; font: 800 12.5px 'Nunito'; box-shadow: 0 2px 0 var(--cream-lo); }
+  .go { width: 100%; height: 58px; border: 0; border-radius: 20px 24px 22px 18px; background: var(--acc); color: #3a2100; font: 900 20px 'Grandstander'; box-shadow: 0 6px 0 var(--acc-lo); }
+  #tap { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: #ffffffaa; border: 3px solid #fff; z-index: 60; opacity: 0; }
+  .bit { position: absolute; z-index: 55; }
+</style>
+</head>
+<body>
+  <!-- cielo, sol y nubes (capa lejana) -->
+  <div id="sky" class="abs"></div>
+  <div id="sun" class="abs"></div>
+  <svg class="abs cloud" style="left:20px;top:176px" width="420" height="80" viewBox="0 0 420 80" aria-hidden="true">
+    <path d="M20 60c-14 0-16-20 0-22 2-14 22-18 30-8 8-16 34-14 38 4 14-4 24 6 20 18 0 6-6 8-12 8z" fill="#fff" opacity=".85"/>
+    <path d="M250 48c-10 0-12-14 0-16 2-10 16-12 22-6 6-12 26-10 28 2 10-2 18 4 14 14-2 4-4 6-10 6z" fill="#fff" opacity=".7"/>
+  </svg>
+  <!-- montañas de hielo (capa media) -->
+  <svg id="mnt" class="abs" style="left:0;top:196px" width="390" height="72" viewBox="0 0 390 72" aria-hidden="true">
+    <path d="M0 70 30 38 52 50 92 14 128 48 160 30 196 66Z" fill="#d7d6ef"/>
+    <path d="M150 70 214 22 246 44 280 8 330 52 360 34 390 50V72H150Z" fill="#c4cbeb"/>
+    <path d="M92 14 104 26 96 28 86 22Z M280 8 292 22 282 24 272 18Z" fill="#fff"/>
+  </svg>
+  <!-- mar -->
+  <div id="sea" class="abs">
+    <div class="glint abs" style="left:40px;top:26px;width:60px"></div>
+    <div class="glint abs" style="left:230px;top:60px;width:44px;animation-delay:-1.2s"></div>
+    <div class="glint abs" style="left:310px;top:180px;width:38px;animation-delay:-2s"></div>
+    <div class="glint abs" style="left:20px;top:300px;width:50px;animation-delay:-.6s"></div>
+  </div>
+
+  <!-- barra superior -->
+  <div class="top abs">
+    <div class="chip course">
+      <svg class="ico" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="19" rx="15" ry="13" fill="var(--acc)"/><ellipse cx="17" cy="17" rx="15" ry="13" fill="#ffc35a"/><path d="M10 21a4 4 0 0 1 .4-8 5.6 5.6 0 0 1 10.6-1 4.4 4.4 0 0 1 2.6 9z" fill="#fff"/></svg>
+      AWS en la nube <span style="opacity:.5">▾</span>
+    </div>
+    <div class="chip" aria-label="Racha: 4 días">
+      <svg class="ico" id="lantern" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M12 8h10l2 4H10z" fill="#7a4a1c"/><rect x="10" y="12" width="14" height="16" rx="4" fill="#ffd57a" stroke="#7a4a1c" stroke-width="2.2"/>
+        <path id="flame" d="M17 14c3 3 4 6 2 9-1 2-5 2-6 0-2-3 0-5 4-9z" fill="#ff7a1a"/><path d="M17 18c1.4 1.6 1.6 3 .6 4.4-.6.8-2 .8-2.4 0-.8-1.4 0-2.4 1.8-4.4z" fill="#fff1a8"/>
+        <path d="M14 8c0-4 6-4 6 0" fill="none" stroke="#7a4a1c" stroke-width="2"/>
+      </svg>
+      <div><b>4</b><small>días</small></div>
+    </div>
+    <div class="chip" aria-label="Energía: 5 de 5">
+      <svg class="ico" id="fish" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M5 17c5-7 15-8 21-2l4-4v12l-4-4c-6 6-16 5-21-2z" fill="#5fb6e6" stroke="#2c6f99" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="11" cy="15.5" r="1.8" fill="#1d3550"/><path d="M15 12c2 3 2 7 0 10" stroke="#2c6f99" stroke-width="1.6" fill="none"/>
+      </svg>
+      <div><b>5</b><small>energía</small></div>
+    </div>
+  </div>
+
+  <!-- cartel de la unidad -->
+  <div class="banner abs">
+    <svg class="bg" viewBox="0 0 362 86" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M14 10C60 2 200 4 344 8c14 1 18 10 17 30 0 22-2 38-16 42-90 6-230 6-330 2C2 80 0 66 1 44 2 24 2 12 14 10Z" fill="var(--acc-lo)" transform="translate(0 5)"/>
+      <path d="M14 10C60 2 200 4 344 8c14 1 18 10 17 30 0 22-2 38-16 42-90 6-230 6-330 2C2 80 0 66 1 44 2 24 2 12 14 10Z" fill="var(--acc)"/>
+      <path d="M30 16c40-4 90-5 140-4" stroke="#ffffff80" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="txt"><div class="k">Unidad 1 · 2 de 5 témpanos</div><h1>Fundamentos de la nube</h1></div>
+    <div class="meta">
+      <svg class="ring" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="21" fill="#fff3da"/><circle cx="26" cy="26" r="21" fill="none" stroke="#ffffff66" stroke-width="7"/>
+        <circle id="goal" cx="26" cy="26" r="21" fill="none" stroke="#3a2100" stroke-width="7" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="66" transform="rotate(-90 26 26)"/>
+        <path d="M15 26c3-4 9-5 13-1l3-3v8l-3-3c-4 4-10 3-13-1z" fill="#5fb6e6"/>
+      </svg>
+      <span id="goaltxt">10 / 20 XP hoy</span>
+    </div>
+  </div>
+
+  <!-- archipiélago: se dibuja con JS (témpanos irregulares con canto) -->
+  <div id="world" class="abs" style="inset:0"></div>
+  <div id="pshadow"></div>
+  <div id="peng" role="img" aria-label="El pingüino explorador"></div>
+
+  <nav>
+    <a class="on"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 22c4-6 16-6 20 0-4 3-16 3-20 0z" fill="#bfe6f0"/><path d="M8 20c3-4 11-4 14 0" fill="#fff"/><path d="M15 6v12" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><path d="M15 6l8 3-8 3z" fill="var(--acc)"/></svg>Ruta</a>
+    <a><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="10" fill="#ffd9e4"/><path d="M9 15a6 6 0 0 1 11-3l1.5 1.5M21 15a6 6 0 0 1-11 3l-1.5-1.5" stroke="#b5476b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Repaso</a>
+    <a><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="15" width="5" height="9" rx="2" fill="#bfe6f0"/><rect x="12.5" y="9" width="5" height="15" rx="2" fill="#7cc8de"/><rect x="20" y="5" width="5" height="19" rx="2" fill="var(--acc)"/></svg>Progreso</a>
+    <a><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="11" r="5.5" fill="#cfc6ef"/><path d="M5 25c1.5-5.5 5.5-8 10-8s8.5 2.5 10 8z" fill="#cfc6ef"/></svg>Perfil</a>
+  </nav>
+
+  <!-- hoja de la lección (aparece al tocar el témpano) -->
+  <div id="sheet" aria-live="polite">
+    <svg class="bg" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 22C40 6 80 14 120 10s90-12 140-4 100 10 130 2V300H0Z" fill="var(--cream)"/>
+    </svg>
+    <div class="in">
+      <div class="k">Témpano 3 · te toca</div>
+      <h2>Responsabilidad compartida</h2>
+      <p>AWS cuida la nube; tú cuidas lo que pones dentro.</p>
+      <div class="pills"><span>6 pasos</span><span>~5 min</span><span>+10 XP</span></div>
+      <button class="go" id="go" data-replay>¡Al agua!</button>
+    </div>
+  </div>
+  <div id="tap"></div>
+
+<script src="proto.js"></script>
+<script>
+const { penguin, run, anim } = Proto;
+const $ = (s) => document.querySelector(s);
+
+// --- témpano irregular: puntos en elipse con ruido fijo, suavizados con Catmull-Rom ---
+function blob(cx, cy, rx, ry, seed) {
+  const n = 9, pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const k = 1 + 0.13 * Math.sin(seed * 3.1 + i * 2.3) + 0.06 * Math.cos(seed * 1.7 + i * 4.1);
+    pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+  }
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d + 'Z';
+}
+
+const FLOES = [
+  { x: 104, y: 318, w: 118, state: 'done', t: 'Qué es la nube', sx: 40, sy: 268 },
+  { x: 276, y: 360, w: 120, state: 'done', t: 'Regiones y zonas', sx: 262, sy: 408 },
+  { x: 140, y: 486, w: 156, state: 'cur', t: 'Responsabilidad compartida', sx: 196, sy: 470 },
+  { x: 292, y: 600, w: 118, state: 'lock', t: 'Consola, CLI y SDK', sx: 196, sy: 560 },
+  { x: 108, y: 690, w: 120, state: 'lock', t: 'El plan gratuito', sx: 150, sy: 650 },
+];
+const world = $('#world');
+const floeEls = FLOES.map((f, i) => {
+  const rx = f.w / 2, ry = f.w * 0.3, th = f.w * 0.11;
+  const top = f.state === 'lock' ? '#e4eef3' : '#f7fdff';
+  const side = f.state === 'lock' ? '#a9c9d6' : '#9fdcea';
+  const W = f.w + 30, H = ry * 2 + th + 30;
+  const el = document.createElement('div');
+  el.className = 'floe';
+  el.style.left = f.x - W / 2 + 'px';
+  el.style.top = f.y - ry - 12 + 'px';
+  el.style.zIndex = 3;
+  const c = W / 2, cy = ry + 12;
+  el.innerHTML = `<div class="bob" style="animation-delay:${-i * 0.7}s"><svg width="${W}" height="${H}">
+    <ellipse cx="${c}" cy="${cy + th + 6}" rx="${rx * 1.08}" ry="${ry * 0.8}" fill="#1d5f7a" opacity=".22"/>
+    <path d="${blob(c, cy + th, rx, ry, i + 1)}" fill="${side}"/>
+    <path d="${blob(c, cy + th * 0.55, rx, ry, i + 1)}" fill="${side}" opacity=".7"/>
+    <path d="${blob(c, cy, rx, ry, i + 1)}" fill="${top}"/>
+    <path d="${blob(c - rx * 0.15, cy - ry * 0.18, rx * 0.55, ry * 0.42, i + 4)}" fill="#fff" opacity=".9"/>
+    ${f.state === 'done' ? `<g transform="translate(${c + rx * 0.35} ${cy - 30})"><path d="M0 0v30" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/><path d="M1 1c8-3 12 4 20 1v12c-8 3-12-4-20-1z" fill="var(--acc)"/></g>` : ''}
+    ${f.state === 'lock' ? `<path d="${blob(c, cy, rx * 0.9, ry * 0.8, i + 7)}" fill="#ffffff" opacity=".55"/><g transform="translate(${c - 9} ${cy - 12})" opacity=".55"><rect x="0" y="8" width="18" height="14" rx="4" fill="#7d93a5"/><path d="M4 9V6a5 5 0 0 1 10 0v3" stroke="#7d93a5" stroke-width="3" fill="none"/></g>` : ''}
+  </svg></div>`;
+  world.append(el);
+  const s = document.createElement('div');
+  s.className = 'sign ' + f.state;
+  s.textContent = f.t;
+  s.style.left = f.sx + 'px';
+  s.style.top = f.sy + 'px';
+  world.append(s);
+  f.el = el;
+  f.sign = s;
+  return el;
+});
+
+// huellas entre el témpano 2 y el 3 (aparecen al saltar)
+const STEPS = [[252, 392], [236, 404], [222, 418], [206, 428], [192, 442], [178, 452]];
+const stepEls = STEPS.map(([x, y], i) => {
+  const s = document.createElement('div');
+  s.className = 'step';
+  s.style.left = x + (i % 2 ? 5 : -5) + 'px';
+  s.style.top = y + 'px';
+  world.append(s);
+  return s;
+});
+// huellas ya hechas entre 1 y 2
+[[136, 334], [160, 340], [186, 346], [212, 350], [236, 352]].forEach(([x, y], i) => {
+  const s = document.createElement('div');
+  s.className = 'step';
+  s.style.cssText += `left:${x}px;top:${y + (i % 2 ? 4 : -2)}px;opacity:.55`;
+  world.append(s);
+});
+
+// pingüino: empieza en el témpano 2 y salta al 3
+const P = $('#peng'), PS = $('#pshadow');
+const from = { x: 276 - 59, y: 360 - 110 }, to = { x: 140 - 59, y: 486 - 112 };
+P.style.left = from.x + 'px'; P.style.top = from.y + 'px';
+PS.style.left = 276 - 32 + 'px'; PS.style.top = 360 + 2 + 'px';
+const peng = penguin(P, [
+  { clip: 'aparece', start: 500, end: 1540, dur: 1042 },
+  { clip: 'idle', start: 1540, end: 1900, dur: 4000, loop: true },
+  { clip: 'se_anima', start: 1900, end: 3150, dur: 1250 },
+  { clip: 'idle', start: 3150, end: 6000, dur: 4000, loop: true },
+  { clip: 'celebra', start: 6000, end: 9000, dur: 2500 },
+]);
+
+const TOTAL = 8000;
+function build() {
+  const a = [];
+  // la escena se asienta (parallax): cada capa entra con distinta distancia
+  a.push(anim($('#mnt'), [{ transform: 'translateY(26px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }));
+  a.push(anim($('#sun'), [{ transform: 'translateY(40px) scale(.8)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.22,1,.36,1)' }));
+  a.push(anim($('.banner'), [{ transform: 'translateY(-30px) rotate(-3deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700, delay: 150 }));
+  FLOES.forEach((f, i) => {
+    a.push(anim(f.el, [{ transform: 'translateY(30px) scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 650, delay: 200 + i * 110 }));
+    a.push(anim(f.sign, [{ transform: 'scale(0) rotate(-8deg)' }, { transform: 'none' }], { duration: 500, delay: 500 + i * 110 }));
+  });
+  ['.top .chip:nth-child(1)', '.top .chip:nth-child(2)', '.top .chip:nth-child(3)'].forEach((s, i) =>
+    a.push(anim($(s), [{ transform: 'translateY(-20px) scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, delay: 100 + i * 80 })));
+  a.push(anim(P, [{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: 499 }));
+  a.push(anim(PS, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 400, delay: 600 }));
+  // salto en arco con aplastamiento al despegar y al caer
+  const dx = to.x - from.x, dy = to.y - from.y;
+  a.push(anim(P, [
+    { transform: 'translate(0,0) scale(1,1)', offset: 0 },
+    { transform: 'translate(0,4px) scale(1.12,.86)', offset: .18 },
+    { transform: `translate(${dx * .45}px,${dy * .1 - 70}px) scale(.94,1.08)`, offset: .55 },
+    { transform: `translate(${dx}px,${dy}px) scale(1.14,.84)`, offset: .86 },
+    { transform: `translate(${dx}px,${dy}px) scale(1,1)`, offset: 1 },
+  ], { duration: 1150, delay: 1950, easing: 'ease-in-out' }));
+  a.push(anim(PS, [
+    { transform: 'translate(0,0) scale(1)' },
+    { transform: `translate(${dx * .5}px,${dy * .5}px) scale(.4)`, offset: .55 },
+    { transform: `translate(${(140 - 276)}px,${486 - 360}px) scale(1.2)` },
+  ], { fill: 'forwards', duration: 1150, delay: 1950, easing: 'ease-in-out' }));
+  stepEls.forEach((s, i) => a.push(anim(s, [{ opacity: 0, transform: 'scale(0)' }, { opacity: .9, transform: 'none' }], { duration: 250, delay: 2050 + i * 140 })));
+  // el témpano se hunde un poco al recibirlo y sale una onda
+  a.push(anim(FLOES[2].el, [{ transform: 'none' }, { transform: 'translateY(9px) scale(1.04,.94)' }, { transform: 'translateY(-3px)' }, { transform: 'none' }], { fill: 'forwards', duration: 700, delay: 3020, easing: 'ease-out' }));
+  for (let k = 0; k < 2; k++) {
+    const r = document.createElement('div');
+    r.className = 'ripple';
+    Object.assign(r.style, { left: 140 - 80 + 'px', top: 486 - 22 + 'px', width: '160px', height: '64px', zIndex: 2 });
+    world.append(r);
+    a.push(anim(r, [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(.7)', opacity: 1, offset: .1 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 1100, delay: 3050 + k * 260, easing: 'ease-out' }));
+  }
+  // cartel actual late y queda llamando (pulso suave)
+  a.push(anim(FLOES[2].sign, [{ transform: 'none' }, { transform: 'scale(1.08) rotate(-2deg)' }, { transform: 'none' }], { fill: 'forwards', duration: 900, delay: 3400, iterations: 3, easing: 'ease-in-out' }));
+  // toque sobre el témpano → se aplasta → sube la hoja con rebote
+  const tap = $('#tap');
+  a.push(anim(tap, [
+    { left: '230px', top: '600px', opacity: 0, transform: 'scale(1)' },
+    { left: '130px', top: '470px', opacity: 1, transform: 'scale(1)', offset: .6 },
+    { left: '130px', top: '470px', opacity: 1, transform: 'scale(.7)', offset: .8 },
+    { left: '130px', top: '470px', opacity: 0, transform: 'scale(1.3)' },
+  ], { duration: 800, delay: 4000, easing: 'ease-in-out' }));
+  a.push(anim(FLOES[2].el, [{ transform: 'none' }, { transform: 'scale(.92,.88)' }, { transform: 'none' }], { fill: 'forwards', duration: 380, delay: 4500 }));
+  a.push(anim($('#sheet'), [{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }], { duration: 700, delay: 4700 }));
+  a.push(anim($('#sheet .in'), [{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, delay: 4850 }));
+  // el pingüino sube un poco para que la hoja no lo tape
+  a.push(anim($('#world'), [{ transform: 'none' }, { transform: 'translateY(-46px)' }], { duration: 700, delay: 4700, composite: 'add', easing: 'cubic-bezier(.22,1,.36,1)' }));
+  a.push(anim(P, [{ transform: 'none' }, { transform: 'translateY(-46px)' }], { duration: 700, delay: 4700, composite: 'add', easing: 'cubic-bezier(.22,1,.36,1)' }));
+  a.push(anim(PS, [{ transform: 'none' }, { transform: 'translateY(-46px)' }], { duration: 700, delay: 4700, composite: 'add', easing: 'cubic-bezier(.22,1,.36,1)' }));
+  // toque en el botón: se hunde, salen copos y peces, la meta se llena
+  a.push(anim(tap, [
+    { left: '200px', top: '820px', opacity: 0, transform: 'scale(1)' },
+    { left: '180px', top: '770px', opacity: 1, transform: 'scale(1)', offset: .6 },
+    { left: '180px', top: '770px', opacity: 1, transform: 'scale(.7)', offset: .8 },
+    { left: '180px', top: '770px', opacity: 0, transform: 'scale(1.3)' },
+  ], { fill: 'forwards', duration: 700, delay: 5500, easing: 'ease-in-out' }));
+  a.push(anim($('#go'), [{ transform: 'none', boxShadow: '0 6px 0 var(--acc-lo)' }, { transform: 'translateY(5px)', boxShadow: '0 1px 0 var(--acc-lo)' }, { transform: 'none', boxShadow: '0 6px 0 var(--acc-lo)' }], { duration: 300, delay: 5900, easing: 'ease-out' }));
+  const shapes = ['❄', '✦', '●', '❄', '✦'], cols = ['#3fa7d6', '#f39a1e', '#e0527a', '#2e9e6b', '#8b6fe0'];
+  for (let i = 0; i < 22; i++) {
+    const b = document.createElement('div');
+    b.className = 'bit';
+    b.textContent = shapes[i % 5];
+    b.style.cssText += `left:190px;top:760px;color:${cols[i % 5]};font-size:${16 + (i % 4) * 6}px`;
+    document.body.append(b);
+    const ang = -Math.PI / 2 + (i / 21 - 0.5) * 2.6, v = 190 + (i * 37) % 120;
+    const x = Math.cos(ang) * v, y = Math.sin(ang) * v;
+    a.push(anim(b, [
+      { transform: 'translate(0,0) scale(0) rotate(0)', opacity: 1 },
+      { transform: `translate(${x * .8}px,${y * .8}px) scale(1) rotate(${i * 40}deg)`, opacity: 1, offset: .55 },
+      { transform: `translate(${x}px,${y + 120}px) scale(.8) rotate(${i * 70}deg)`, opacity: 0 },
+    ], { duration: 1500, delay: 5960, easing: 'cubic-bezier(.2,.7,.3,1)' }));
+  }
+  a.push(anim($('#goal'), [{ strokeDashoffset: 66 }, { strokeDashoffset: 0 }], { duration: 900, delay: 6100, easing: 'cubic-bezier(.34,1.56,.64,1)' }));
+  a.push(anim($('.banner .meta'), [{ transform: 'none' }, { transform: 'scale(1.25) rotate(6deg)' }, { transform: 'none' }], { duration: 600, delay: 6500 }));
+  a.push(anim(P, [{ transform: 'none' }, { transform: 'translateY(-16px)' }, { transform: 'none' }], { duration: 500, delay: 6000, composite: 'add', easing: 'ease-out' }));
+  setTimeout(() => ($('#goaltxt').textContent = '20 / 20 XP ¡hecho!'), Proto.REC ? 0 : 6500);
+  return a;
+}
+run({ build, peng, total: TOTAL });
+if (Proto.REC) {
+  const s = window.__seek;
+  $('#goaltxt').textContent = '10 / 20 XP hoy';
+  window.__seek = async (t) => { $('#goaltxt').textContent = t > 6500 ? '20 / 20 XP ¡hecho!' : '10 / 20 XP hoy'; return s(t); };
+}
+// La llama del farol y el pez se mueven siempre (vida en reposo).
+anim($('#flame'), [{ transform: 'scale(1,1)' }, { transform: 'scale(.9,1.12)' }, { transform: 'scale(1.05,.95)' }, { transform: 'scale(1,1)' }], { duration: 900, iterations: Infinity, easing: 'ease-in-out' }).effect.target.style.transformOrigin = '17px 23px';
+anim($('#fish'), [{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], { duration: 1600, iterations: Infinity, easing: 'ease-in-out' });
+</script>
+</body>
+</html>

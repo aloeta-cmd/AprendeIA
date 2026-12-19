@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prototipo E · Expedición bajo la aurora</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* E · Expedición bajo la aurora. Cada unidad es una montaña; cada lección, un campamento en la ladera.
+     Modo oscuro de verdad: noche azul violeta, nieve iluminada por la luna y la luz cálida del farol (acento AWS). */
+  :root {
+    --acc: #ffb547; --acc-lo: #d07f12; --acc-glow: #ffb54766;
+    --night1: #0b0d2a; --night2: #1a1d4a; --night3: #34295e;
+    --snow: #eef1ff; --snow-side: #a7b0e0; --snow-shadow: #7d86c2;
+    --glass: #1b1f4acc; --tx: #f3f1ff; --tx2: #b9b6e0;
+    --au1: #5ef2c8; --au2: #8b7bff; --au3: #ff7ac6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 390px; height: 844px; overflow: hidden; }
+  body { font: 700 15px/1.3 'Nunito', system-ui, sans-serif; color: var(--tx); background: var(--night1); position: relative; -webkit-font-smoothing: antialiased; }
+  .abs { position: absolute; }
+  .d { font-family: 'Lilita One', 'Nunito', sans-serif; font-weight: 400; }
+
+  #sky { inset: 0; background: linear-gradient(180deg, var(--night1) 0%, var(--night2) 40%, var(--night3) 75%); }
+  .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: tw 2.4s ease-in-out infinite; }
+  @keyframes tw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  #aurora { left: -40px; top: 40px; width: 480px; height: 260px; mix-blend-mode: screen; filter: blur(6px); }
+  .band { animation: sway 7s ease-in-out infinite; transform-origin: 50% 50%; }
+  @keyframes sway { 0%, 100% { transform: translateX(0) skewX(0); } 50% { transform: translateX(-24px) skewX(-6deg); } }
+
+  /* contadores y título */
+  .top { left: 12px; right: 12px; top: 12px; display: flex; gap: 8px; z-index: 20; }
+  .chip { background: var(--glass); backdrop-filter: blur(8px); border: 1.5px solid #ffffff1f; border-radius: 22px 18px 24px 20px; height: 46px; display: flex; align-items: center; gap: 5px; padding: 4px 10px 4px 5px; }
+  .chip.course { flex: 1; font: 800 14px 'Nunito'; white-space: nowrap; }
+  .chip .ico { width: 36px; height: 36px; flex: none; }
+  .chip b { font: 400 20px/1 'Lilita One'; }
+  .chip small { display: block; font-size: 10px; color: var(--tx2); line-height: 1; }
+  .title { left: 20px; top: 70px; z-index: 20; }
+  .title small { font: 800 11px 'Nunito'; letter-spacing: .1em; text-transform: uppercase; color: var(--au1); }
+  .title h1 { font: 400 30px/1 'Lilita One'; text-shadow: 0 3px 0 #0006; margin-top: 3px; }
+
+  /* montaña y campamentos */
+  .layer { left: 0; width: 390px; }
+  .camp { position: absolute; z-index: 5; }
+  .camp svg { overflow: visible; display: block; }
+  .tag { position: absolute; z-index: 6; font: 800 12px/1.15 'Nunito'; padding: 5px 10px; border-radius: 12px 14px 12px 10px; background: var(--glass); border: 1.5px solid #ffffff22; max-width: 140px; }
+  .tag.done { color: var(--tx2); }
+  .tag.done::before { content: '✓ '; color: var(--au1); }
+  .tag.lock { color: #8a89b8; border-style: dashed; }
+  .tag.cur { background: var(--acc); color: #3a2100; border-color: transparent; box-shadow: 0 4px 0 var(--acc-lo); font-size: 13px; }
+  .glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, #ffcf7acc 0%, #ffb54755 35%, transparent 70%); z-index: 4; pointer-events: none; }
+  .print { position: absolute; width: 7px; height: 5px; border-radius: 50%; background: #c9cff5; z-index: 4; }
+  .fly { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #ffe39a; box-shadow: 0 0 8px 3px #ffcf7a99; z-index: 7; }
+
+  #peng { position: absolute; width: 112px; height: 112px; z-index: 8; transform-origin: 50% 96%; }
+  #peng video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #pglow { position: absolute; width: 170px; height: 120px; border-radius: 50%; background: radial-gradient(ellipse, #ffcf7a55 0%, transparent 65%); z-index: 7; }
+
+  /* bocadillo del pingüino (en vez de hoja inferior) */
+  #bubble { position: absolute; left: 150px; top: 300px; width: 228px; z-index: 30; transform-origin: 18% 100%; }
+  #bubble svg.bg { position: absolute; inset: -6px -6px -22px -6px; width: calc(100% + 12px); height: calc(100% + 28px); overflow: visible; }
+  #bubble .in { position: relative; padding: 14px 16px 16px; color: #2a2440; }
+  #bubble .k { font: 900 11px 'Nunito'; letter-spacing: .08em; text-transform: uppercase; color: #8a5a10; }
+  #bubble h2 { font: 400 22px/1.05 'Lilita One'; margin: 3px 0 4px; }
+  #bubble p { font: 700 13px/1.3 'Nunito'; color: #5d5675; }
+  #bubble .row { display: flex; gap: 5px; margin: 8px 0 10px; }
+  #bubble .row span { font: 800 11.5px 'Nunito'; background: #f1ecff; border-radius: 10px 12px 10px 8px; padding: 3px 8px; }
+  .go { width: 100%; height: 48px; border: 0; border-radius: 18px 22px 20px 16px; background: var(--acc); color: #3a2100; font: 400 19px 'Lilita One'; box-shadow: 0 5px 0 var(--acc-lo); }
+
+  nav { position: absolute; left: 10px; right: 10px; bottom: 12px; height: 66px; z-index: 25; background: var(--glass); backdrop-filter: blur(10px); border: 1.5px solid #ffffff1f; border-radius: 28px 24px 30px 26px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; }
+  nav a { display: flex; flex-direction: column; align-items: center; gap: 1px; font: 800 11px 'Nunito'; color: var(--tx2); position: relative; }
+  nav a svg { width: 30px; height: 30px; }
+  nav a.on { color: var(--tx); }
+  nav a.on::before { content: ''; position: absolute; inset: -6px 8px; background: #ffffff14; border-radius: 18px 22px 20px 16px; z-index: -1; }
+  #tap { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: #ffffff55; border: 3px solid #fff; z-index: 60; opacity: 0; }
+  .bit { position: absolute; z-index: 55; width: 8px; height: 8px; border-radius: 50%; }
+</style>
+</head>
+<body>
+  <div id="sky" class="abs"></div>
+  <div id="stars"></div>
+  <svg id="aurora" class="abs" viewBox="0 0 480 260" aria-hidden="true">
+    <defs>
+      <linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--au2)" stop-opacity="0"/><stop offset=".45" stop-color="var(--au2)" stop-opacity=".55"/><stop offset="1" stop-color="var(--au1)" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--au3)" stop-opacity="0"/><stop offset=".5" stop-color="var(--au3)" stop-opacity=".35"/><stop offset="1" stop-color="var(--au2)" stop-opacity=".7"/></linearGradient>
+    </defs>
+    <g class="band"><path d="M0 150C60 90 120 170 190 120s120-40 180 10 80 30 110 0V200C420 230 360 170 300 190s-110 50-170 20S40 160 0 210Z" fill="url(#ga)"/></g>
+    <g class="band" style="animation-duration:9s;animation-delay:-3s"><path d="M30 90C90 50 150 110 220 70s110-30 160 0 60 20 100-10V130C430 160 380 110 320 130s-100 30-160 10S70 100 30 140Z" fill="url(#gb)"/></g>
+  </svg>
+
+  <!-- capas de montañas (parallax) -->
+  <svg id="far" class="abs layer" style="top:236px" height="200" viewBox="0 0 390 200" aria-hidden="true">
+    <path d="M0 120 60 60 110 100 170 30 230 90 290 50 390 110V200H0Z" fill="#2b2c63"/>
+    <path d="M170 30 186 48 176 50 160 44Z M60 60 72 72 62 74 52 70Z" fill="#8f93d6" opacity=".6"/>
+  </svg>
+  <svg id="mid" class="abs layer" style="top:178px" height="666" viewBox="0 0 390 666" aria-hidden="true">
+    <defs><linearGradient id="snow" x1="0" x2="1"><stop offset="0" stop-color="#cfd6fb"/><stop offset=".55" stop-color="#b7bff0"/><stop offset="1" stop-color="#8c95cf"/></linearGradient></defs>
+    <path d="M-20 666V170C30 140 70 90 120 70c30-12 60-50 86-60 22-8 40 20 60 40 40 40 90 60 140 110V666Z" fill="url(#snow)"/>
+    <path d="M206 10c22-8 40 20 60 40 40 40 90 60 140 110V666H300C320 500 260 380 300 260 320 190 250 120 206 10Z" fill="#7f88c6" opacity=".55"/>
+    <path id="trail" d="M104 544C180 540 270 500 282 448S150 360 142 322 280 250 282 206 140 150 130 122 220 70 240 52" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>
+  </svg>
+
+  <div class="top abs">
+    <div class="chip course">
+      <svg class="ico" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="20" r="15" fill="var(--acc-lo)"/><circle cx="18" cy="18" r="15" fill="var(--acc)"/><path d="M11 22a4 4 0 0 1 .4-8 5.6 5.6 0 0 1 10.6-1 4.4 4.4 0 0 1 2.6 9z" fill="#fff"/></svg>
+      AWS en la nube <span style="opacity:.5">▾</span>
+    </div>
+    <div class="chip"><svg class="ico" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="20" r="14" fill="#ffb54733"/>
+      <path d="M13 9h10l2 4H11z" fill="#c98a4a"/><rect x="11" y="13" width="14" height="16" rx="4" fill="#ffe3a0" stroke="#c98a4a" stroke-width="2.2"/>
+      <path id="flame" d="M18 15c3 3 4 6 2 9-1 2-5 2-6 0-2-3 0-5 4-9z" fill="#ff8a1a"/><path d="M15 9c0-4 6-4 6 0" fill="none" stroke="#c98a4a" stroke-width="2"/></svg>
+      <div><b>4</b><small>días</small></div></div>
+    <div class="chip"><svg class="ico" id="fish" viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M5 18c5-7 15-8 21-2l4-4v12l-4-4c-6 6-16 5-21-2z" fill="#7ad0ff" stroke="#bfe8ff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="11" cy="16.5" r="1.8" fill="#14204a"/></svg>
+      <div><b>5</b><small>energía</small></div></div>
+  </div>
+  <div class="title abs">
+    <small>Unidad 1 · Montaña de 5 campamentos</small>
+    <h1>Fundamentos de la nube</h1>
+  </div>
+
+  <div id="world"></div>
+  <div id="pglow"></div>
+  <div id="peng" role="img" aria-label="El pingüino explorador"></div>
+
+  <!-- brújula = meta del día -->
+  <div id="compass" class="abs" style="left:300px;top:126px;z-index:20;text-align:center;width:76px">
+    <svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true">
+      <circle cx="31" cy="33" r="27" fill="#8c6a2e"/><circle cx="31" cy="31" r="27" fill="#e9c77d"/><circle cx="31" cy="31" r="21" fill="#fff8e6"/>
+      <circle id="goal" cx="31" cy="31" r="24" fill="none" stroke="var(--acc-lo)" stroke-width="5" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="75" transform="rotate(-90 31 31)"/>
+      <g id="needle" style="transform-origin:31px 31px"><path d="M31 14l5 17h-10z" fill="#e2503c"/><path d="M31 48l5-17h-10z" fill="#5d6aa8"/></g><circle cx="31" cy="31" r="3" fill="#2a2440"/>
+    </svg>
+    <div id="goaltxt" style="font:800 11px 'Nunito';color:var(--tx2)">10 / 20 XP</div>
+  </div>
+
+  <div id="bubble" aria-live="polite">
+    <svg class="bg" viewBox="0 0 254 250" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M18 8C80 2 180 4 238 10c12 2 16 10 16 26 0 60 2 130-2 170-2 14-8 18-22 20-60 4-120 4-160 2L30 248l6-22c-20 0-30-4-32-18C0 150 0 80 2 30 3 14 8 9 18 8Z" fill="#fffdf6"/>
+    </svg>
+    <div class="in">
+      <div class="k">Campamento 3 · te toca</div>
+      <h2>Responsabilidad compartida</h2>
+      <p>AWS cuida la nube; tú cuidas lo que pones dentro.</p>
+      <div class="row"><span>6 pasos</span><span>~5 min</span><span>+10 XP</span></div>
+      <button class="go" id="go" data-replay>¡A subir!</button>
+    </div>
+  </div>
+
+  <nav>
+    <a class="on"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 25 12 10l5 7 3-4 7 12z" fill="#b7bff0"/><path d="M12 10l2.4 3.6-2.4 1-2.4-1z" fill="#fff"/><path d="M20 7v9" stroke="#fff" stroke-width="2"/><path d="M20 7l6 2.4-6 2.4z" fill="var(--acc)"/></svg>Ruta</a>
+    <a><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="10" fill="#ff7ac633"/><path d="M9 15a6 6 0 0 1 11-3l1.5 1.5M21 15a6 6 0 0 1-11 3l-1.5-1.5" stroke="#ff9ad6" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Repaso</a>
+    <a><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="15" width="5" height="9" rx="2" fill="#5ef2c866"/><rect x="12.5" y="9" width="5" height="15" rx="2" fill="#5ef2c8aa"/><rect x="20" y="5" width="5" height="19" rx="2" fill="var(--au1)"/></svg>Progreso</a>
+    <a><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="11" r="5.5" fill="#8b7bffaa"/><path d="M5 25c1.5-5.5 5.5-8 10-8s8.5 2.5 10 8z" fill="#8b7bffaa"/></svg>Perfil</a>
+  </nav>
+  <div id="tap"></div>
+
+<script src="proto.js"></script>
+<script>
+const { penguin, run, anim } = Proto;
+const $ = (s) => document.querySelector(s);
+// estrellas fijas (posiciones deterministas)
+const st = $('#stars');
+for (let i = 0; i < 46; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.left = ((i * 83) % 386) + 'px';
+  s.style.top = ((i * 47) % 300) + 'px';
+  s.style.animationDelay = -((i * 0.37) % 2.4) + 's';
+  if (i % 5 === 0) Object.assign(s.style, { width: '4px', height: '4px' });
+  st.append(s);
+}
+
+// cornisa de nieve con volumen: forma blanda irregular (cara superior + canto)
+function ledge(w, seed, top, side) {
+  const h = w * 0.36, th = w * 0.14;
+  const p = (dy) => `M8 ${h * .55 + dy}C${w * .1} ${h * .1 + dy} ${w * .35} ${-h * .05 + dy + seed} ${w * .55} ${h * .08 + dy}S${w - 4} ${h * .15 + dy - seed} ${w - 6} ${h * .5 + dy}S${w * .7} ${h + dy} ${w * .45} ${h * .98 + dy}S6 ${h * .9 + dy} 8 ${h * .55 + dy}Z`;
+  return `<svg width="${w}" height="${h + th}" viewBox="0 0 ${w} ${h + th}">
+    <path d="${p(th)}" fill="${side}"/><path d="${p(th * .5)}" fill="${side}" opacity=".7"/><path d="${p(0)}" fill="${top}"/>
+    <path d="M${w * .2} ${h * .35}C${w * .35} ${h * .15} ${w * .55} ${h * .18} ${w * .62} ${h * .3}" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/></svg>`;
+}
+const CAMPS = [
+  { x: 104, y: 722, w: 116, st: 'done', t: 'Qué es la nube', tx: 168, ty: 704 },
+  { x: 282, y: 626, w: 116, st: 'done', t: 'Regiones y zonas', tx: 150, ty: 606 },
+  { x: 142, y: 500, w: 146, st: 'cur', t: 'Responsabilidad compartida', tx: 206, ty: 512 },
+  { x: 282, y: 384, w: 108, st: 'lock', t: 'Consola, CLI y SDK', tx: 150, ty: 366 },
+  { x: 130, y: 300, w: 100, st: 'lock', t: 'El plan gratuito', tx: 186, ty: 286 },
+];
+const world = $('#world');
+CAMPS.forEach((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'camp';
+  const lock = c.st === 'lock';
+  el.innerHTML = ledge(c.w, (i % 3) * 3, lock ? '#c3c8ee' : '#f4f6ff', lock ? '#6f78b4' : '#a2aade') +
+    (c.st === 'done' ? `<svg class="abs" style="left:${c.w * .58}px;top:-30px" width="30" height="40" viewBox="0 0 30 40"><path d="M3 38V2" stroke="#e7d3b5" stroke-width="3" stroke-linecap="round"/><path d="M4 3c8-3 12 4 20 1v12c-8 3-12-4-20-1z" fill="var(--acc)"/></svg>` : '') +
+    (lock ? `<svg class="abs" style="left:${c.w / 2 - 12}px;top:${c.w * .08}px" width="24" height="24" viewBox="0 0 24 24" opacity=".7"><rect x="4" y="10" width="16" height="12" rx="4" fill="#5b62a0"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#5b62a0" stroke-width="3" fill="none"/></svg>` : '');
+  el.style.left = c.x - c.w / 2 + 'px';
+  el.style.top = c.y - c.w * 0.18 + 'px';
+  world.append(el);
+  const t = document.createElement('div');
+  t.className = 'tag ' + c.st;
+  t.textContent = c.t;
+  t.style.left = c.tx + 'px';
+  t.style.top = c.ty + 'px';
+  world.append(t);
+  c.el = el; c.tag = t;
+});
+// cumbre con la insignia
+const sum = document.createElement('div');
+sum.className = 'camp';
+sum.style.cssText = 'left:226px;top:196px';
+sum.innerHTML = `<svg width="60" height="64" viewBox="0 0 60 64"><path d="M14 62V8" stroke="#e7d3b5" stroke-width="3.4" stroke-linecap="round"/><path d="M15 8c12-5 18 6 30 1v20c-12 5-18-6-30-1z" fill="#8b7bff"/><path d="M30 13l2.2 4.6 5 .6-3.7 3.4 1 5L30 24l-4.5 2.6 1-5-3.7-3.4 5-.6z" fill="#fff"/></svg>`;
+world.append(sum);
+const sumTag = document.createElement('div');
+sumTag.className = 'tag lock';
+sumTag.textContent = 'Cumbre: insignia';
+sumTag.style.cssText = 'left:96px;top:214px';
+world.append(sumTag);
+
+// luz del campamento actual + huellas + luciérnagas
+const glow = document.createElement('div');
+glow.className = 'glow';
+Object.assign(glow.style, { left: 142 - 130 + 'px', top: 500 - 110 + 'px', width: '260px', height: '200px' });
+world.append(glow);
+const PRINTS = [[262, 612], [246, 600], [230, 592], [214, 580], [198, 572], [184, 560], [170, 548], [158, 536]];
+const prints = PRINTS.map(([x, y], i) => {
+  const p = document.createElement('div');
+  p.className = 'print';
+  p.style.left = x + (i % 2 ? 4 : -4) + 'px';
+  p.style.top = y + 'px';
+  world.append(p);
+  return p;
+});
+const flies = Array.from({ length: 9 }, (_, i) => {
+  const f = document.createElement('div');
+  f.className = 'fly';
+  f.style.left = 100 + ((i * 23) % 90) + 'px';
+  f.style.top = 490 + ((i * 13) % 20) + 'px';
+  world.append(f);
+  return f;
+});
+
+const P = $('#peng'), PG = $('#pglow');
+const A = { x: 282 - 56, y: 626 - 106 }, B = { x: 128 - 56, y: 500 - 106 };
+P.style.left = A.x + 'px'; P.style.top = A.y + 'px';
+PG.style.left = 282 - 85 + 'px'; PG.style.top = 626 - 80 + 'px';
+const peng = penguin(P, [
+  { clip: 'aparece', start: 1050, end: 2090, dur: 1042 },
+  { clip: 'idle', start: 2090, end: 3400, dur: 4000, loop: true },
+  { clip: 'saluda', start: 3400, end: 5600, dur: 2500 },
+  { clip: 'celebra', start: 5600, end: 9000, dur: 2500 },
+]);
+
+const TOTAL = 8000;
+function build() {
+  const a = [];
+  const ease = 'cubic-bezier(.22,1,.36,1)';
+  // parallax: cada capa sube a distinta velocidad
+  a.push(anim($('#far'), [{ transform: 'translateY(40px)' }, { transform: 'none' }], { duration: 1200, easing: ease }));
+  a.push(anim($('#mid'), [{ transform: 'translateY(90px)' }, { transform: 'none' }], { duration: 1100, easing: ease }));
+  a.push(anim($('#world'), [{ transform: 'translateY(90px)' }, { transform: 'none' }], { duration: 1100, easing: ease }));
+  a.push(anim($('#aurora'), [{ opacity: 0 }, { opacity: 1 }], { duration: 1400, easing: 'ease-out' }));
+  a.push(anim($('#trail'), [{ strokeDashoffset: 300, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 1600, delay: 300, easing: ease }));
+  a.push(anim($('.title'), [{ transform: 'translateY(-14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, delay: 200 }));
+  a.push(anim($('#compass'), [{ transform: 'scale(0) rotate(-90deg)' }, { transform: 'none' }], { duration: 700, delay: 450 }));
+  a.push(anim($('#needle'), [{ transform: 'rotate(-120deg)' }, { transform: 'rotate(30deg)' }, { transform: 'rotate(-12deg)' }, { transform: 'rotate(0)' }], { duration: 1400, delay: 500, easing: 'ease-out' }));
+  CAMPS.forEach((c, i) => {
+    a.push(anim(c.el, [{ transform: 'translateY(20px) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, delay: 300 + i * 100 }));
+    a.push(anim(c.tag, [{ transform: 'scale(0)' }, { transform: 'none' }], { duration: 450, delay: 600 + i * 100 }));
+  });
+  a.push(anim(sum, [{ transform: 'translateY(-20px) scale(0)' }, { transform: 'none' }], { duration: 600, delay: 900 }));
+  a.push(anim(P, [{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: 1049 }));
+  a.push(anim(PG, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1100 }));
+  // camina hasta el campamento 3: pasitos con balanceo (waddle) y huellas
+  const dx = B.x - A.x, dy = B.y - A.y, N = 8, kf = [];
+  for (let k = 0; k <= N; k++) {
+    const f = k / N;
+    const lift = k % 2 ? -10 : 0;
+    const rot = k === N ? 0 : k % 2 ? -7 : 7;
+    kf.push({ transform: `translate(${dx * f}px,${dy * f + lift}px) rotate(${rot}deg)`, offset: f });
+  }
+  a.push(anim(P, kf, { duration: 1300, delay: 2050, easing: 'linear' }));
+  a.push(anim(PG, [{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px)` }], { duration: 1300, delay: 2050, easing: 'linear', composite: 'add' }));
+  prints.forEach((p, i) => a.push(anim(p, [{ opacity: 0, transform: 'scale(0)' }, { opacity: .85, transform: 'none' }], { duration: 200, delay: 2120 + i * 150 })));
+  // llega: el campamento se enciende y suben luciérnagas
+  a.push(anim(glow, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: .85, transform: 'scale(1)' }], { duration: 900, delay: 3200, easing: 'ease-out' }));
+  a.push(anim(CAMPS[2].el, [{ transform: 'none' }, { transform: 'translateY(4px) scale(1.04,.94)' }, { transform: 'none' }], { fill: 'forwards', duration: 500, delay: 3200 }));
+  flies.forEach((f, i) => a.push(anim(f, [
+    { transform: 'translate(0,0)', opacity: 0 },
+    { transform: `translate(${(i % 3 - 1) * 14}px,-40px)`, opacity: 1, offset: .4 },
+    { transform: `translate(${(i % 3 - 1) * -10}px,-110px)`, opacity: 0 },
+  ], { duration: 2200, delay: 3300 + i * 160, iterations: 2, easing: 'ease-in-out' })));
+  a.push(anim(CAMPS[2].tag, [{ transform: 'none' }, { transform: 'scale(1.1) rotate(2deg)' }, { transform: 'none' }], { fill: 'forwards', duration: 700, delay: 3500 }));
+  // toque en el campamento → bocadillo del pingüino con rebote
+  const tap = $('#tap');
+  a.push(anim(tap, [
+    { left: '220px', top: '640px', opacity: 0, transform: 'scale(1)' },
+    { left: '120px', top: '478px', opacity: 1, transform: 'scale(1)', offset: .6 },
+    { left: '120px', top: '478px', opacity: 1, transform: 'scale(.7)', offset: .8 },
+    { left: '120px', top: '478px', opacity: 0, transform: 'scale(1.3)' },
+  ], { duration: 800, delay: 3900, easing: 'ease-in-out' }));
+  a.push(anim(CAMPS[2].el, [{ transform: 'none' }, { transform: 'scale(.93,.9)' }, { transform: 'none' }], { fill: 'forwards', duration: 360, delay: 4400 }));
+  a.push(anim($('#bubble'), [{ transform: 'scale(0) rotate(-6deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 650, delay: 4550 }));
+  // toque en «¡A subir!»: aurora se enciende, la brújula marca la meta, celebración
+  a.push(anim(tap, [
+    { left: '300px', top: '620px', opacity: 0, transform: 'scale(1)' },
+    { left: '236px', top: '542px', opacity: 1, transform: 'scale(1)', offset: .6 },
+    { left: '236px', top: '542px', opacity: 1, transform: 'scale(.7)', offset: .8 },
+    { left: '236px', top: '542px', opacity: 0, transform: 'scale(1.3)' },
+  ], { fill: 'forwards', duration: 700, delay: 5100, easing: 'ease-in-out' }));
+  a.push(anim($('#go'), [{ transform: 'none', boxShadow: '0 5px 0 var(--acc-lo)' }, { transform: 'translateY(4px)', boxShadow: '0 1px 0 var(--acc-lo)' }, { transform: 'none', boxShadow: '0 5px 0 var(--acc-lo)' }], { duration: 300, delay: 5500, easing: 'ease-out' }));
+  a.push(anim($('#bubble'), [{ transform: 'none', opacity: 1 }, { transform: 'scale(.85) translateY(20px)', opacity: 0 }], { fill: 'forwards', duration: 400, delay: 5750, easing: 'ease-in' }));
+  a.push(anim($('#aurora'), [{ filter: 'blur(6px) brightness(1)' }, { filter: 'blur(4px) brightness(1.9) saturate(1.4)' }, { filter: 'blur(6px) brightness(1.2)' }], { duration: 1800, delay: 5650, easing: 'ease-out' }));
+  a.push(anim($('#goal'), [{ strokeDashoffset: 75 }, { strokeDashoffset: 0 }], { duration: 900, delay: 5900 }));
+  a.push(anim($('#needle'), [{ transform: 'rotate(0)' }, { transform: 'rotate(200deg)' }, { transform: 'rotate(340deg)' }, { transform: 'rotate(360deg)' }], { fill: 'forwards', duration: 1200, delay: 5900, easing: 'ease-out', composite: 'replace' }));
+  a.push(anim($('#compass'), [{ transform: 'none' }, { transform: 'scale(1.25)' }, { transform: 'none' }], { duration: 600, delay: 6500, composite: 'add' }));
+  a.push(anim(P, [{ transform: 'none' }, { transform: 'translateY(-26px) scale(1.15)' }, { transform: 'scale(1.1)' }], { duration: 700, delay: 5650, composite: 'add' }));
+  a.push(anim(PG, [{ transform: 'none' }, { transform: 'scale(1.8)' }], { duration: 900, delay: 5650, composite: 'add' }));
+  const cols = ['#5ef2c8', '#8b7bff', '#ff7ac6', '#ffb547', '#ffffff'];
+  for (let i = 0; i < 26; i++) {
+    const b = document.createElement('div');
+    b.className = 'bit';
+    const sz = 6 + (i % 4) * 3;
+    b.style.cssText += `left:128px;top:430px;width:${sz}px;height:${sz}px;background:${cols[i % 5]};box-shadow:0 0 10px 2px ${cols[i % 5]}88;border-radius:${i % 3 ? '50%' : '2px'}`;
+    document.body.append(b);
+    const ang = -Math.PI / 2 + (i / 25 - 0.5) * 3.2, v = 120 + (i * 41) % 150;
+    a.push(anim(b, [
+      { transform: 'translate(0,0) scale(0)', opacity: 1 },
+      { transform: `translate(${Math.cos(ang) * v}px,${Math.sin(ang) * v}px) scale(1) rotate(${i * 50}deg)`, opacity: 1, offset: .5 },
+      { transform: `translate(${Math.cos(ang) * v * 1.2}px,${Math.sin(ang) * v + 140}px) scale(.6)`, opacity: 0 },
+    ], { duration: 1700, delay: 5700 + (i % 4) * 40, easing: 'cubic-bezier(.2,.7,.3,1)' }));
+  }
+  return a;
+}
+run({ build, peng, total: TOTAL });
+if (Proto.REC) {
+  const s = window.__seek;
+  window.__seek = async (t) => { $('#goaltxt').textContent = t > 6300 ? '20 / 20 XP ¡meta!' : '10 / 20 XP'; return s(t); };
+} else setTimeout(() => ($('#goaltxt').textContent = '20 / 20 XP ¡meta!'), 6300);
+anim($('#flame'), [{ transform: 'scale(1,1)' }, { transform: 'scale(.9,1.12)' }, { transform: 'scale(1.05,.95)' }, { transform: 'scale(1,1)' }], { duration: 900, iterations: Infinity, easing: 'ease-in-out' });
+$('#flame').style.transformOrigin = '18px 24px';
+anim($('#fish'), [{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], { duration: 1600, iterations: Infinity, easing: 'ease-in-out' });
+</script>
+</body>
+</html>
