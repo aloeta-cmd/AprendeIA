@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { GRADED_TYPES } from '../src/content/types.js';
+import { packAccent } from '../src/lib/accent.js';
 
 const ID = 'virtual:course-index/';
 const RESOLVED = '\0' + ID;
@@ -38,6 +39,8 @@ export function buildCourseIndex(contentDir) {
       courses: courses.map((c) => ({
         id: c.id,
         hue: c.hue,
+        // Colores de acento ya calculados (contraste AA comprobado al compilar): la app no hace cuentas de color.
+        accent: packAccent(c.hue),
         icon: c.icon,
         title: pick(c.title, locale, def),
         tagline: pick(c.tagline, locale, def),

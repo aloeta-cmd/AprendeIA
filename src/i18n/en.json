@@ -14,7 +14,12 @@
     "update": "New version available",
     "updateBtn": "Update",
     "updateLater": "Later",
-    "streakOpen": "See my streak"
+    "streakOpen": "See my streak",
+    "streakUnit": {
+      "one": "day",
+      "other": "days"
+    },
+    "energyUnit": "energy"
   },
   "tabs": {
     "path": "Path",
@@ -84,12 +89,13 @@
       "other": "{n} earlier units"
     },
     "chest": {
-      "one": "{n} lesson left to open the chest",
-      "other": "{n} lessons left to open the chest"
+      "one": "{n} lesson left for the badge",
+      "other": "{n} lessons left for the badge"
     },
-    "chestOpen": "Chest open! You earned the unit badge",
+    "chestOpen": "Badge earned!",
     "lostTitle": "Our streak ended",
-    "lostBody": "Everything you learned is still here. Shall we start another?"
+    "lostBody": "Everything you learned is still here. Shall we start another?",
+    "unitOf": "Unit {n} · {done} of {total}"
   },
   "review": {
     "title": "Review",
@@ -219,9 +225,10 @@
     "theme": "Theme",
     "themes": {
       "auto": "Automatic",
-      "light": "Light",
-      "dark": "Dark"
+      "light": "Day",
+      "dark": "Night"
     },
+    "themeNote": "Day: ice floes at sunset. Night: an expedition under the aurora. Automatic follows your device's light or dark mode.",
     "achScope": "General and {course}"
   },
   "stats": {

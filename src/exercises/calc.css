@@ -9,5 +9,5 @@
 .tc-input.ok { border-color: var(--ok); }
 .tc-input.bad { border-color: var(--bad); }
 .tc-input span { color: var(--ink-soft); font-size: 0.9rem; }
-.tc-input input { flex: 1; min-width: 0; padding: 6px 0; border: 0; outline: 0; background: none; color: var(--ink); text-align: right; font: 600 1.5rem/1.2 var(--display); }
+.tc-input input { flex: 1; min-width: 0; padding: 6px 0; border: 0; outline: 0; background: none; color: var(--ink); text-align: right; font: var(--display-w) 1.5rem/1.2 var(--display); }
 .tc-err { min-height: 1.3em; margin: 6px 4px 0; font-size: 0.85rem; color: var(--bad); }

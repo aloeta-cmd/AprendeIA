@@ -177,6 +177,7 @@ export function Profile({ state, now }) {
             </button>
           ))}
         </div>
+        <p class="muted">{t('profile.themeNote')}</p>
         <p class="muted">{t('profile.local')}</p>
         <a class="about-link" href="#/acerca">
           {t('titles.about')} <Icon name="play" solid width="14" height="14" />

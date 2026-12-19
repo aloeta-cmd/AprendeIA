@@ -14,7 +14,12 @@
     "update": "Nueva versión disponible",
     "updateBtn": "Actualizar",
     "updateLater": "Más tarde",
-    "streakOpen": "Ver mi racha"
+    "streakOpen": "Ver mi racha",
+    "streakUnit": {
+      "one": "día",
+      "other": "días"
+    },
+    "energyUnit": "energía"
   },
   "tabs": {
     "path": "Ruta",
@@ -84,12 +89,13 @@
       "other": "{n} unidades anteriores"
     },
     "chest": {
-      "one": "Te falta {n} lección para abrir el cofre",
-      "other": "Te faltan {n} lecciones para abrir el cofre"
+      "one": "Te falta {n} lección para la insignia",
+      "other": "Te faltan {n} lecciones para la insignia"
     },
-    "chestOpen": "¡Cofre abierto! Ganaste la insignia de la unidad",
+    "chestOpen": "¡Insignia ganada!",
     "lostTitle": "Se nos cortó la racha",
-    "lostBody": "Pero todo lo que aprendiste sigue aquí. ¿Empezamos otra?"
+    "lostBody": "Pero todo lo que aprendiste sigue aquí. ¿Empezamos otra?",
+    "unitOf": "Unidad {n} · {done} de {total}"
   },
   "review": {
     "title": "Repaso",
@@ -219,9 +225,10 @@
     "theme": "Tema",
     "themes": {
       "auto": "Automático",
-      "light": "Claro",
-      "dark": "Oscuro"
+      "light": "Día",
+      "dark": "Noche"
     },
+    "themeNote": "Día: témpanos al atardecer. Noche: expedición bajo la aurora. Automático sigue el modo claro u oscuro de tu dispositivo.",
     "achScope": "Generales y de {course}"
   },
   "stats": {

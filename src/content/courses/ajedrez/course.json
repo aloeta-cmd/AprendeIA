@@ -2,7 +2,7 @@
   "$schema": "../../schema/course.schema.json",
   "id": "ajedrez",
   "idPrefix": "aje",
-  "hue": 212,
+  "hue": 228,
   "icon": "knight",
   "title": { "es": "Ajedrez", "en": "Chess" },
   "tagline": {

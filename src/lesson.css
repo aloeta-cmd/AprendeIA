@@ -164,7 +164,7 @@
   padding: 6px 12px;
   border-radius: 13px;
   background: var(--surface);
-  font: 600 1rem/1.1 var(--display);
+  font: var(--display-w) 1rem/1.1 var(--display);
   box-shadow: 0 3px 0 color-mix(in srgb, var(--ok) 26%, transparent);
 }
 .xp-chip svg {
@@ -410,7 +410,7 @@ input[type='range'] {
 }
 .result .stat b {
   display: block;
-  font: 600 1.6rem/1.2 var(--display);
+  font: var(--display-w) 1.6rem/1.2 var(--display);
 }
 .result .stat span {
   font-size: 0.8rem;

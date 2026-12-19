@@ -2,7 +2,7 @@
   "$schema": "../../schema/course.schema.json",
   "id": "finanzas",
   "idPrefix": "fin",
-  "hue": 168,
+  "hue": 145,
   "icon": "coin",
   "title": {
     "es": "Finanzas personales",

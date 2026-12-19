@@ -1,5 +1,6 @@
-# Fredoka (SemiBold)
+# Tipografías de titulares
 
-Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+Las dos se distribuyen bajo la SIL Open Font License, versión 1.1: https://openfontlicense.org. Los archivos son el subconjunto latino (WOFF2) que publica Google Fonts, sin otras modificaciones.
 
-Tipografía distribuida bajo la SIL Open Font License, versión 1.1: https://openfontlicense.org (texto original: http://scripts.sil.org/OFL). El archivo se incluye sin modificar.
+- **Grandstander ExtraBold** (`Grandstander-800.woff2`), tema Día. Copyright 2020 The Grandstander Project Authors (https://github.com/Etcetera-Type-Co/Grandstander).
+- **Lilita One** (`LilitaOne-400.woff2`), tema Noche. Copyright 2011 Juan Montoreano, con el nombre reservado «Lilita».

@@ -22,7 +22,7 @@
   color: var(--hero);
 }
 .tile-stat b {
-  font: 600 1.4rem/1.2 var(--display);
+  font: var(--display-w) 1.4rem/1.2 var(--display);
   font-variant-numeric: tabular-nums;
 }
 .tile-stat span {

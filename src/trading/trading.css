@@ -2,7 +2,7 @@
 .tc-wrap { --tc-up: var(--ok); --tc-dn: var(--bad); --tc-l1: var(--hero-text); --tc-l2: var(--accent-ink); margin: 0 0 12px; }
 .tc { margin: 0 0 10px; padding: 12px 10px 8px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
 .tc figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 0 4px 8px; font-size: 0.8rem; color: var(--ink-soft); }
-.tc figcaption b { font: 600 0.95rem/1.2 var(--display); color: var(--ink); }
+.tc figcaption b { font: var(--display-w) 0.95rem/1.2 var(--display); color: var(--ink); }
 .tc-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
 .tc-sim { width: 100%; font-size: 0.75rem; }
 .tc-key { width: 9px; height: 13px; border: 2px solid var(--tc-up); border-radius: 2px; }
@@ -50,10 +50,10 @@
 .tc-sw.l2 { background: var(--tc-l2); }
 .tc-sw.bb { height: 10px; background: color-mix(in srgb, var(--hero) 18%, transparent); border: 1.2px solid var(--tc-l1); }
 .tc-ctl { display: grid; grid-template-columns: 52px 1fr 52px; gap: 10px; align-items: center; min-height: 62px; text-align: center; }
-.tc-ctl > button { width: 52px; height: 52px; border: 0; border-radius: 16px; background: var(--surface); color: var(--hero-text); box-shadow: 0 4px 0 var(--line); font: 600 1.6rem/1 var(--display); cursor: pointer; }
+.tc-ctl > button { width: 52px; height: 52px; border: 0; border-radius: 16px; background: var(--surface); color: var(--hero-text); box-shadow: 0 4px 0 var(--line); font: var(--display-w) 1.6rem/1 var(--display); cursor: pointer; }
 .tc-ctl > button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
 .tc-ctl > button:disabled { opacity: 0.45; }
-.tc-ctl strong { font: 600 1.05rem/1.2 var(--display); }
+.tc-ctl strong { font: var(--display-w) 1.05rem/1.2 var(--display); }
 .tc-cells { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin-top: 3px; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 .tc-cells.four { display: grid; grid-template-columns: repeat(4, auto); gap: 8px; justify-content: space-evenly; }
 .tc-cells.four small { display: block; line-height: 1.1; }

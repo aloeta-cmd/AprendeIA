@@ -46,7 +46,7 @@
   border-radius: 19px;
   background: #fff;
   color: #0e2236;
-  font: 600 1.1rem/1.25 var(--display);
+  font: var(--display-w) 1.1rem/1.25 var(--display);
   box-shadow: 0 4px 0 rgba(10, 70, 160, 0.28);
 }
 .say::after {

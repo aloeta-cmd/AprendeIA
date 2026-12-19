@@ -2,7 +2,7 @@
   "$schema": "../../schema/course.schema.json",
   "id": "pensamiento",
   "idPrefix": "pc",
-  "hue": 20,
+  "hue": 330,
   "icon": "search",
   "title": {
     "es": "Pensamiento crítico",
