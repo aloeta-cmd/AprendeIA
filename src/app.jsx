@@ -3,17 +3,15 @@ import { currentStreak, dayKey, regenHearts } from './lib/scoring.js';
 import { dueIds } from './lib/srs.js';
 import { useNow, useStore } from './lib/store.js';
 import { useRoute } from './router.js';
-import { useEffect } from 'preact/hooks';
+import { useEffect, useLayoutEffect } from 'preact/hooks';
 import { BRAND, lang, t } from './i18n/index.js';
 import { getState, setState } from './lib/store.js';
-import { syncReminders } from './lib/notify.js';
 import { Icon } from './components/Icon.jsx';
+import { Fish, Lantern } from './components/Props.jsx';
+import { applyAccent } from './lib/paint.js';
 import { UpdateBanner } from './components/UpdateBanner.jsx';
 import { Async, lazy } from './components/Async.jsx';
 import { PathMap } from './screens/PathMap.jsx';
-import { Review } from './screens/Review.jsx';
-import { Onboarding } from './screens/Onboarding.jsx';
-import { Courses } from './screens/Courses.jsx';
 import { Play, Puzzles } from './chess/lazy.jsx';
 import { keepCourses } from './lib/offline.js';
 import { whenQuiet } from './lib/quiet.js';
@@ -28,6 +26,21 @@ const Profile = lazy(
   () => import('./screens/Profile.jsx'),
   (m) => m.Profile,
 );
+// La bienvenida solo la ve quien entra por primera vez; repaso y cursos, al tocarlos. Ninguno va en la carga inicial.
+const Onboarding = lazy(
+  () => import('./screens/Onboarding.jsx'),
+  (m) => m.Onboarding,
+);
+if (!getState().onboarded) Onboarding.warm();
+const Review = lazy(
+  () => import('./screens/Review.jsx'),
+  (m) => m.Review,
+  'loading.review',
+);
+const Courses = lazy(
+  () => import('./screens/Courses.jsx'),
+  (m) => m.Courses,
+);
 const Stats = lazy(
   () => import('./screens/Stats.jsx'),
   (m) => m.Stats,
@@ -39,7 +52,7 @@ const Streak = lazy(
 // Con margen: si se pide nada más cargar, compite con la primera imagen y el texto (el LCP empeora 0,6 s en un móvil lento).
 const WARM_MS = 2500;
 /** Con la app ya en pantalla se adelantan las pestañas y el reproductor, para que abrirlos siga siendo inmediato. */
-const warmUp = () => Promise.allSettled([loadPlayer(), Profile.warm(), Stats.warm(), Streak.warm()]);
+const warmUp = () => Promise.allSettled([loadPlayer(), Profile.warm(), Stats.warm(), Streak.warm(), Review.warm(), Courses.warm()]);
 
 function TopBar({ state, now, home }) {
   const course = getCourse(state.currentCourse) ?? getCourse('ia');
@@ -65,12 +78,20 @@ function TopBar({ state, now, home }) {
           <b>{BRAND.wordmark[1]}</b>
         </a>
       )}
-      <a class={`chip streak ${streak ? '' : 'off'}`} href="#/racha" title={t('app.streakOpen')}>
-        <Icon name="flame" solid /> {streak}
+      <a class={`chip counter streak ${streak ? '' : 'off'}`} href="#/racha" title={t('app.streakOpen')}>
+        <Lantern lit={streak > 0} />
+        <span class="count">
+          <b>{streak}</b>
+          <small aria-hidden="true">{t('app.streakUnit', { n: streak })}</small>
+        </span>
         <span class="sr-only"> {t('app.streakSr', { n: streak })}</span>
       </a>
-      <span class={`chip energy ${hearts ? '' : 'off'}`} title={nextInMs ? t('app.energyNext', { mins }) : t('app.energyFull')}>
-        <Icon name="bolt" solid /> {hearts}
+      <span class={`chip counter energy ${hearts ? '' : 'off'}`} title={nextInMs ? t('app.energyNext', { mins }) : t('app.energyFull')}>
+        <Fish full={hearts > 0} />
+        <span class="count">
+          <b>{hearts}</b>
+          <small aria-hidden="true">{nextInMs ? t('app.energyNext', { mins }) : t('app.energyUnit')}</small>
+        </span>
         <span class="sr-only">
           {' '}
           {t('app.energySr')}
@@ -121,11 +142,17 @@ export function App() {
   const state = useStore();
   const now = useNow(30000);
   const path = useRoute();
+  // El acento del curso pinta el mundo (botones, letreros, meta); se fija antes de pintar.
+  const course = getCourse(state.currentCourse) ?? getCourse('ia');
+  useLayoutEffect(() => applyAccent(course), [course]);
 
   // Recordatorio diario: se reprograma al cambiar la configuración o al practicar.
   const r = state.settings.reminder;
   useEffect(() => {
-    syncReminders(state, (d) => setState((s) => ({ ...s, settings: { ...s.settings, reminder: { ...s.settings.reminder, notifiedDay: dayKey(d) } } })));
+    // Los recordatorios no hacen falta para pintar: su código llega aparte.
+    import('./lib/notify.js').then((m) =>
+      m.syncReminders(state, (d) => setState((s) => ({ ...s, settings: { ...s.settings, reminder: { ...s.settings.reminder, notifiedDay: dayKey(d) } } }))),
+    );
   }, [r.enabled, r.time, r.notifiedDay, state.streak.lastDay, state.streak.count]);
 
   useEffect(() => {

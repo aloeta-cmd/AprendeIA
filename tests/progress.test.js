@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { calendarDays, wasActive, applyAnswer, finishSession, initialState, migrate } from '../src/lib/progress.js';
+import { calendarDays, wasActive, initialState, migrate } from '../src/lib/progress.js';
+import { applyAnswer, finishSession } from '../src/lib/session.js';
 import { dayKey, MAX_HEARTS } from '../src/lib/scoring.js';
 
 const now = new Date(2026, 5, 10, 12).getTime();

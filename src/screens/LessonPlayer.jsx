@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { getLesson, getStep, isGraded, lessonOfStep, units } from '../content/index.js';
 import { fmtPct, lang, t } from '../i18n/index.js';
 import { checkAnswer, correctAnswerText, hashString } from '../lib/checker.js';
-import { applyAnswer, finishSession } from '../lib/progress.js';
+import { applyAnswer, finishSession } from '../lib/session.js';
 import { loseHeart, playerLevel, regenHearts, XP_PER_CORRECT, XP_PER_REVIEW } from '../lib/scoring.js';
 import { play } from '../lib/sound.js';
 import { getState, setState } from '../lib/store.js';
