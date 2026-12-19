@@ -2,6 +2,24 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [semántico](https://semver.org/lang/es/).
 
+## [1.8.0] — 2026-12-19 · Mundo polar
+
+### Cambiado
+
+- **Diseño nuevo, con dos temas**: Día, «Témpanos al atardecer», y Noche, «Expedición bajo la aurora». En Perfil se elige Automático (sigue el modo claro u oscuro del dispositivo; es lo predeterminado), Día o Noche.
+- **Ruta**: cada lección es un témpano que flota (de noche, una cornisa de nieve) sobre un paisaje por capas. El pingüino está de pie en la lección de hoy, habla desde su bocadillo y salta al témpano siguiente cuando avanzas. La lección de hoy siempre queda a la vista, nunca detrás de la barra.
+- Cada curso tiene su color de acento (AWS ámbar, IA violeta, trading turquesa, finanzas esmeralda, pensamiento magenta, ajedrez índigo), con contraste AA comprobado en los dos temas.
+- Racha, energía y meta diaria son objetos con su etiqueta: un farol, un pez y un anillo.
+- Formas blandas en toda la app, botones con volumen que se hunden, hoja de corrección con borde ondulado y una celebración con rebotes y copos.
+- Titulares en Grandstander (Día) y Lilita One (Noche), más ligeras que la tipografía anterior.
+- El aviso legal de cada curso pasa al pie de la ruta.
+
+### Rendimiento y accesibilidad
+
+- JavaScript inicial: de 35,0 a 33,6 KB. La bienvenida, el repaso, los cursos y los recordatorios se descargan aparte.
+- El paisaje y las animaciones continuas llegan después de la carga. Con «reducir movimiento», ahorro de datos o un equipo modesto, el paisaje queda quieto.
+- Detrás del paisaje, la ruta sigue siendo una lista ordenada de botones, con foco visible y contraste AA en ambos temas (cubierto por pruebas).
+
 ## [1.7.0] — 2026-12-15 · AWS en la nube
 
 ### Añadido
