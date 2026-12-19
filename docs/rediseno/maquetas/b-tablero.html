@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maqueta B · Tablero polar</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Dirección B: tablero polar. Juego de mesa plano: contorno de tinta, colores de cartón, casillas numeradas. */
+  :root {
+    --bg: #f3ead8; --board: #bfe0e6; --ice: #f7fbfb; --ink: #1b2430; --ink-2: #4c5866; --card: #fffaf0;
+    --done: #f2c94c; --cur: #ef6a4c; --lock: #e3ddd0; --sea: #8cc3cf;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1a1f24; --board: #1f3a44; --ice: #2b4550; --ink: #f3ead8; --ink-2: #b4b9b9; --card: #242a30; --done: #d9b13b; --cur: #f07a5e; --lock: #2f363d; --sea: #29505c; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 390px; height: 844px; background: var(--bg); color: var(--ink); font: 15px/1.4 'Figtree', system-ui, sans-serif; position: relative; overflow: hidden; }
+  .d { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: 16px 16px 8px; }
+  .course { display: flex; align-items: center; gap: 8px; font: 800 18px 'Bricolage Grotesque'; }
+  .course i { width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 6px; background: var(--cur); display: grid; place-items: center; }
+  .course i svg { width: 16px; height: 16px; }
+  .chips { display: flex; gap: 6px; }
+  .chip { border: 2px solid var(--ink); border-radius: 8px; padding: 3px 8px; font-size: 12px; line-height: 1.1; text-align: center; background: var(--card); }
+  .chip b { display: block; font: 800 16px 'Bricolage Grotesque'; }
+
+  .title { padding: 8px 16px 10px; }
+  .title small { font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .title h1 { font: 800 28px/1.05 'Bricolage Grotesque'; letter-spacing: -.01em; }
+
+  .board { margin: 0 12px; height: 372px; border: 2px solid var(--ink); border-radius: 18px; background: var(--board); position: relative; overflow: hidden; }
+  .board svg.scene { position: absolute; inset: 0; }
+  .tile { position: absolute; width: 98px; height: 96px; border: 2px solid var(--ink); border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 8px; font: 800 22px 'Bricolage Grotesque'; }
+  .tile span { font: 600 11px/1.15 'Figtree'; }
+  .tile.done { background: var(--done); color: #1b2430; }
+  .tile.cur { background: var(--cur); color: #1b2430; box-shadow: 4px 4px 0 var(--ink); }
+  .tile.lock { background: var(--lock); color: var(--ink-2); border-style: dashed; }
+  .tile.goal { background: var(--ice); border-radius: 50%; width: 98px; height: 98px; align-items: center; justify-content: center; text-align: center; }
+  .tile .stamp { position: absolute; right: 6px; top: 6px; width: 20px; height: 20px; }
+  .token { position: absolute; width: 50px; height: 66px; }
+
+  .turn { margin: 14px 12px 0; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+  .turn small { color: var(--ink-2); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .turn h2 { font: 800 19px/1.1 'Bricolage Grotesque'; }
+  .turn p { color: var(--ink-2); font-size: 13px; }
+  .play { grid-row: 1 / 4; grid-column: 2; background: var(--ink); color: var(--bg); border: 0; border-radius: 10px; padding: 12px 14px; font: 800 15px 'Bricolage Grotesque'; }
+  .pips { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--ink-2); }
+  .pips i { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; }
+  .pips i.on { background: var(--done); }
+
+  nav { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 62px; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); display: grid; grid-template-columns: repeat(4, 1fr); }
+  nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--ink-2); border-right: 2px solid var(--ink); }
+  nav a:last-child { border-right: 0; }
+  nav a.on { background: var(--done); color: #1b2430; border-radius: 12px 0 0 12px; }
+  nav svg { width: 22px; height: 22px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="course"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1b2430" stroke-width="2.4"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></i>AWS en la nube ▾</div>
+    <div class="chips"><div class="chip"><b>4</b>días</div><div class="chip"><b>5/5</b>energía</div></div>
+  </header>
+  <div class="title">
+    <small>Tablero 1 de 8 · 2 de 5 casillas</small>
+    <h1>Fundamentos de la nube</h1>
+  </div>
+
+  <div class="board">
+    <!-- Escena: témpanos y mar, dibujada a mano en SVG (original) -->
+    <svg class="scene" viewBox="0 0 366 368" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-5 300c40-12 80 8 120-2s70-22 110-8 90 10 150-4v100H-5z" fill="var(--sea)"/>
+      <rect x="4" y="34" width="356" height="132" rx="46" fill="var(--ice)" stroke="var(--ink)" stroke-width="2" transform="rotate(-1.2 182 100)"/>
+      <rect x="6" y="194" width="354" height="128" rx="46" fill="var(--ice)" stroke="var(--ink)" stroke-width="2" transform="rotate(1 182 258)"/>
+      <path d="M110 104 l22 0 M230 104 l22 0" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M300 152c10 20 10 40 0 62" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M252 262 l-22 0 M132 262 l-20 0" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <g fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".55"><path d="M40 296c8-4 16 4 24 0M110 306c8-4 16 4 24 0M250 292c8-4 16 4 24 0"/></g>
+    </svg>
+
+    <div class="tile done" style="left:12px;top:56px">1<span>Qué es la nube</span><svg class="stamp" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#1b2430"/><path d="m6 10 3 3 5-6" stroke="#f2c94c" stroke-width="2.4" fill="none"/></svg></div>
+    <div class="tile done" style="left:132px;top:56px">2<span>Regiones y zonas</span><svg class="stamp" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#1b2430"/><path d="m6 10 3 3 5-6" stroke="#f2c94c" stroke-width="2.4" fill="none"/></svg></div>
+    <div class="tile cur" style="left:252px;top:56px">3<span>Responsabilidad compartida</span></div>
+    <div class="tile lock" style="left:252px;top:214px">4<span>Consola, CLI y SDK</span></div>
+    <div class="tile lock" style="left:132px;top:214px">5<span>El plan gratuito</span></div>
+    <div class="tile goal" style="left:14px;top:212px"><svg viewBox="0 0 24 24" width="28" height="28" fill="var(--done)" stroke="var(--ink)" stroke-width="1.8"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Insignia</span></div>
+
+    <!-- Ficha del pingüino sobre la casilla actual -->
+    <svg class="token" style="left:300px;top:8px" viewBox="0 0 50 66" aria-label="Tu ficha">
+      <ellipse cx="25" cy="60" rx="18" ry="5" fill="var(--ink)"/>
+      <path d="M25 6c-10 0-15 9-15 21 0 10 2 19 3 26 1 5 5 7 12 7s11-2 12-7c1-7 3-16 3-26C40 15 35 6 25 6Z" fill="#1b2430" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M25 24c-6 0-8 7-8 15 0 9 3 15 8 15s8-6 8-15c0-8-2-15-8-15Z" fill="#fffaf0"/>
+      <circle cx="20" cy="18" r="2.4" fill="#fffaf0"/><circle cx="30" cy="18" r="2.4" fill="#fffaf0"/>
+      <circle cx="20.5" cy="18.5" r="1.1" fill="#1b2430"/><circle cx="30.5" cy="18.5" r="1.1" fill="#1b2430"/>
+      <path d="M22 23h6l-3 4z" fill="#f2c94c"/>
+      <path d="M12 27c6 4 20 4 26 0" stroke="#8fd3c2" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="turn">
+    <small>Tu turno · casilla 3</small>
+    <h2>Responsabilidad compartida</h2>
+    <p>Quién cuida qué: AWS o tú · ~5 min · +10 XP</p>
+    <button class="play">Tirar ▸</button>
+  </div>
+  <div class="pips" style="margin:12px 16px 0">Meta de hoy&nbsp; <i class="on"></i><i class="on"></i><i></i><i></i>&nbsp; 10 de 20 XP</div>
+  <p class="pips" style="margin:6px 16px 0">Siguiente tablero: Identidad y seguridad · 5 casillas</p>
+
+  <nav>
+    <a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Tablero</a>
+    <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/></svg>Repaso</a>
+    <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>Progreso</a>
+    <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</a>
+  </nav>
+</body>
+</html>
