@@ -65,7 +65,8 @@
 html, body { margin: 0; }
 body {
   font-family: var(--font);
-  background: var(--bg);
+  /* El cielo del tema asoma arriba en todas las pantallas */
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-mid) 160px, var(--bg) 340px) no-repeat, var(--bg);
   color: var(--ink);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -314,8 +315,9 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 .option:disabled { cursor: default; }
 .option:disabled:not(.correct, .wrong) { opacity: 0.55; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
-.seg button { flex: 1; min-width: 90px; min-height: 40px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-.seg button[aria-checked='true'] { border-color: var(--hero); background: var(--hero-soft); color: var(--hero); }
+.seg button { flex: 1; min-width: 90px; min-height: 44px; border-radius: var(--radius-md); border: 2px solid var(--line); background: var(--surface); box-shadow: 0 3px 0 var(--line); font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: transform var(--dur-fast); }
+.seg button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.seg button[aria-checked='true'] { border-color: var(--acc-lo); background: var(--acc); color: var(--acc-ink); box-shadow: 0 3px 0 var(--acc-lo); }
 
 /* Resultado de la lección */
 .result { text-align: center; padding: 12px 20px 24px; }
@@ -346,6 +348,7 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 .confetti { position: absolute; inset: 0 0 auto; height: 250px; pointer-events: none; overflow: hidden; z-index: 0; }
 .confetti ~ * { position: relative; z-index: 1; }
 .confetti i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 3px; animation: fall linear forwards; }
+.confetti i.flake { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 2px #fff6; }
 @keyframes fall { 55% { opacity: 1; } to { transform: translateY(240px) rotate(540deg); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -356,7 +359,7 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 /* Accesibilidad */
 html { scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 [data-theme="dark"] .tabbar .badge { color: #06193a; }
-[data-theme="light"] [role='radio'][aria-checked='true']:not(.correct, .wrong) { color: #0b4fa6; }
+
 
 /* Estados de carga y error */
 .state-screen { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
@@ -375,7 +378,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 120px; }
 .onb-lead { font-size: var(--fs-lg); color: var(--ink-soft); margin: 0; }
 .onb-points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .onb-points li { display: flex; align-items: center; gap: var(--space-3); font-weight: 700; }
-.onb-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--hero-soft); color: var(--hero); }
+.onb-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--hero-soft); color: var(--hero-text); }
 .onb-ico svg { width: 22px; height: 22px; }
 .onb-foot { margin-top: auto; padding-top: var(--space-4); }
 .onb-steps { display: flex; gap: var(--space-2); margin: 0; }

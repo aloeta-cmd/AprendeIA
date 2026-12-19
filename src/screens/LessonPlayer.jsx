@@ -16,6 +16,7 @@ import { Badge } from '../components/Badge.jsx';
 import { Mascot, warmClips } from '../components/Mascot.jsx';
 import { Rich, plain } from '../components/Rich.jsx';
 import { Confetti } from '../components/Confetti.jsx';
+import { Fish, Lantern } from '../components/Props.jsx';
 import { ACHIEVEMENTS, achTitle } from '../lib/achievements.js';
 import { navigate } from '../router.js';
 import '../lesson.css';
@@ -326,7 +327,7 @@ function EnergyMini() {
   const { hearts } = regenHearts(s.hearts, Date.now());
   return (
     <span class="chip energy">
-      <Icon name="bolt" solid /> <span aria-hidden="true">{hearts}</span>
+      <Fish full={hearts > 0} /> <span aria-hidden="true">{hearts}</span>
       <span class="sr-only">{t('lesson.energySr', { n: hearts })}</span>
     </span>
   );
@@ -370,7 +371,7 @@ function Result({ outcome, tally, lesson, review, doneTitle, exitTo }) {
         </div>
         {outcome.streakUp && s.streak.count > 1 && (
           <div class="toast streak-up">
-            <Icon name="flame" solid /> {t('result.streakUp', { n: s.streak.count })}
+            <Lantern /> {t('result.streakUp', { n: s.streak.count })}
           </div>
         )}
         {outcome.goalJustMet && (
@@ -380,7 +381,7 @@ function Result({ outcome, tally, lesson, review, doneTitle, exitTo }) {
         )}
         {review && (
           <div class="toast">
-            <Icon name="bolt" /> {t('result.reviewEnergy')}
+            <Fish /> {t('result.reviewEnergy')}
           </div>
         )}
         {levelUp && (

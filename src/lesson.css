@@ -208,7 +208,7 @@
 }
 @keyframes sheet-in {
   from {
-    transform: translateY(46px);
+    transform: translateY(70px);
     opacity: 0;
   }
 }
@@ -270,7 +270,7 @@
   gap: 8px;
 }
 .tile .num {
-  color: var(--hero);
+  color: var(--hero-text);
   font-weight: 800;
 }
 .tile.used {
@@ -291,7 +291,7 @@
   border-bottom: 3px solid var(--hero);
   padding: 0 8px;
   text-align: center;
-  color: var(--hero);
+  color: var(--hero-text);
 }
 .blank.empty {
   color: transparent;
@@ -473,7 +473,7 @@ input[type='range'] {
   display: block;
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--hero);
+  color: var(--hero-text);
   margin-bottom: 4px;
 }
 .seg-txt {
@@ -595,7 +595,7 @@ input[type='range'] {
   background: var(--hero-soft);
 }
 .toast.level-up svg {
-  color: var(--hero);
+  color: var(--hero-text);
 }
 /* Simulaciones de los cursos de finanzas y pensamiento crítico */
 .sim .legend {
@@ -628,4 +628,80 @@ input[type='range'] {
 }
 .api-sum.three {
   grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- Mundo polar en la lección ---------- */
+/* Hoja de corrección con borde ondulado (como una ola o un banco de nieve) que entra con rebote */
+.feedback {
+  --sheet: var(--surface);
+  border-radius: 0;
+  animation: sheet-in 0.5s var(--ease-spring);
+}
+.feedback.ok {
+  --sheet: var(--ok-sheet);
+}
+.feedback.bad {
+  --sheet: var(--bad-sheet);
+}
+.feedback::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -13px;
+  height: 14px;
+  background: radial-gradient(circle at 50% 100%, var(--sheet) 13px, transparent 13.5px) -6px 0 / 34px 14px repeat-x;
+  pointer-events: none;
+}
+.with-sheet .feedback {
+  border-radius: 0;
+}
+.lesson .chip.energy .prop {
+  width: 28px;
+  height: 28px;
+}
+/* Celebración: el pingüino salta, las cifras y los avisos aparecen con rebote, uno tras otro */
+.result > .mascot,
+.unit-done {
+  animation: hop 0.9s var(--ease-spring) 0.15s both;
+}
+.result .stat {
+  border-radius: var(--radius-lg);
+  animation: pop 0.5s var(--ease-spring) both;
+}
+.result .stat:nth-child(1) {
+  animation-delay: 0.35s;
+  background: var(--acc);
+  color: var(--acc-ink);
+  box-shadow: 0 5px 0 var(--acc-lo);
+}
+.result .stat:nth-child(1) span {
+  color: var(--acc-ink);
+}
+.result .stat:nth-child(2) {
+  animation-delay: 0.45s;
+}
+.result .stat:nth-child(3) {
+  animation-delay: 0.55s;
+}
+.toast {
+  border-radius: var(--radius-lg);
+  animation: pop 0.5s var(--ease-spring) 0.7s both;
+}
+@keyframes hop {
+  0% {
+    transform: translateY(30px) scale(0.85, 1.1);
+    opacity: 0;
+  }
+  45% {
+    transform: translateY(-18px) scale(0.95, 1.06);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+}
+.lite .result > .mascot,
+.lite .unit-done {
+  animation: none;
 }

@@ -19,7 +19,7 @@
 .tile-stat svg {
   width: 20px;
   height: 20px;
-  color: var(--hero);
+  color: var(--hero-text);
 }
 .tile-stat b {
   font: var(--display-w) 1.4rem/1.2 var(--display);
