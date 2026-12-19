@@ -2,7 +2,19 @@
 // Día: cielo de atardecer, sol, nubes, montañas de hielo y mar. Noche: estrellas, luna, aurora y ladera nevada.
 // Las capas se mueven a distinta velocidad al desplazarse (parallax con animation-timeline, donde exista) y las
 // animaciones continuas se apagan con «reducir movimiento» y en equipos modestos (html.lite, ver main.jsx).
+// Se dibuja justo después del primer pintado (no retrasa la carga): mientras tanto se ve el cielo del fondo.
+import { useEffect, useState } from 'preact/hooks';
+
+let shown = false; // al volver a la ruta ya aparece de inmediato
+
 export function Scene() {
+  const [on, setOn] = useState(shown);
+  useEffect(() => {
+    if (on) return undefined;
+    const id = requestAnimationFrame(() => setOn((shown = true)));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  if (!on) return null;
   return (
     <div class="scene" aria-hidden="true">
       <div class="sky" />

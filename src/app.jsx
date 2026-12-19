@@ -3,7 +3,7 @@ import { currentStreak, dayKey, regenHearts } from './lib/scoring.js';
 import { dueIds } from './lib/srs.js';
 import { useNow, useStore } from './lib/store.js';
 import { useRoute } from './router.js';
-import { useEffect, useLayoutEffect } from 'preact/hooks';
+import { useEffect } from 'preact/hooks';
 import { BRAND, lang, t } from './i18n/index.js';
 import { getState, setState } from './lib/store.js';
 import { Icon } from './components/Icon.jsx';
@@ -142,9 +142,9 @@ export function App() {
   const state = useStore();
   const now = useNow(30000);
   const path = useRoute();
-  // El acento del curso pinta el mundo (botones, letreros, meta); se fija antes de pintar.
-  const course = getCourse(state.currentCourse) ?? getCourse('ia');
-  useLayoutEffect(() => applyAccent(course), [course]);
+  // El acento del curso pinta el mundo (botones, letreros, meta). Se fija al dibujar, antes del primer pintado y
+  // sin un segundo recálculo de estilos (applyAccent no hace nada si el curso no cambió).
+  applyAccent(getCourse(state.currentCourse) ?? getCourse('ia'));
 
   // Recordatorio diario: se reprograma al cambiar la configuración o al practicar.
   const r = state.settings.reminder;

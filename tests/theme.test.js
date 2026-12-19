@@ -92,3 +92,39 @@ describe('paisaje ligero (html.lite)', () => {
     expect(isLite({ memory: 1 })).toBe(true);
   });
 });
+
+describe('contraste AA de los textos en Día y en Noche', () => {
+  const css = read('src/styles.css');
+  const block = (sel) => new RegExp(`${sel.replace(/[[\]"=]/g, '\\$&')}\\s*\\{([^}]*)\\}`).exec(css)[1];
+  const day = block(':root');
+  const night = block(':root[data-theme="dark"]');
+  // Noche hereda de :root lo que no redefine.
+  const val = (body, name) => new RegExp(`--${name}:\\s*(#[0-9a-f]{6})\\s*;`).exec(body)?.[1] ?? new RegExp(`--${name}:\\s*(#[0-9a-f]{6})\\s*;`).exec(day)?.[1];
+  // [texto, fondo, mínimo]: 4,5 para texto normal; 3 para el anillo de foco y los iconos grandes.
+  const PAIRS = [
+    ['ink', 'bg', 4.5],
+    ['ink', 'surface', 4.5],
+    ['ink', 'surface-2', 4.5],
+    ['ink-soft', 'surface', 4.5],
+    ['ink-soft', 'bg', 4.5],
+    ['ok-ink', 'ok-sheet', 4.5],
+    ['bad', 'bad-sheet', 4.5],
+    ['ink', 'ok-sheet', 4.5],
+    ['ink', 'bad-sheet', 4.5],
+    ['done-ink', 'done', 4.5],
+    ['ice-ink', 'ice', 3],
+    ['ice-lock-ink', 'ice-lock', 3],
+    ['focus', 'bg', 3],
+    ['focus', 'surface', 3],
+  ];
+  for (const [name, body] of [
+    ['Día', day],
+    ['Noche', night],
+  ])
+    it(name, async () => {
+      const { contrast } = await import('../src/lib/accent.js');
+      for (const [fg, bg, min] of PAIRS) {
+        expect(contrast(val(body, fg), val(body, bg)), `${fg} sobre ${bg}`).toBeGreaterThanOrEqual(min);
+      }
+    });
+});

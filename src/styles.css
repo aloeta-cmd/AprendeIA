@@ -6,7 +6,7 @@
   /* Día: cielo de atardecer, mar y hielo */
   --sky-top: #ffc9a3; --sky-mid: #ffe2c4; --sky-low: #fff3e6;
   --sea-hi: #9adbe6; --sea: #55b4cc; --sea-lo: #2f86a8;
-  --ice: #f7fdff; --ice-side: #9fdcea; --ice-hi: #ffffff; --ice-lock: #e3edf2; --ice-lock-side: #a9c6d3;
+  --ice: #f7fdff; --ice-side: #9fdcea; --ice-hi: #ffffff; --ice-ink: #2f5d73; --ice-lock: #e3edf2; --ice-lock-side: #a9c6d3; --ice-lock-ink: #4f6b78;
   --scene-far: #d7d6ef; --scene-mid: #c4cbeb;
   --bg: #fff3e6; --surface: #fffbf4; --surface-2: #f6e8d4; --ink: #2a2440; --ink-soft: #5d5470; --line: #ecd6b8;
   /* Acento del curso (lo fija applyAccent; aquí el de reserva, ámbar) */
@@ -41,7 +41,7 @@
   /* Noche: cielo con aurora, nieve a la luz de la luna y luz cálida de farol (el acento) */
   --sky-top: #0b0d2a; --sky-mid: #1a1d4a; --sky-low: #34295e;
   --sea-hi: #3a3f86; --sea: #262a63; --sea-lo: #171a45;
-  --ice: #eef1ff; --ice-side: #a7b0e0; --ice-hi: #ffffff; --ice-lock: #c3c8ee; --ice-lock-side: #6f78b4;
+  --ice: #eef1ff; --ice-side: #a7b0e0; --ice-hi: #ffffff; --ice-ink: #3a3f86; --ice-lock: #c3c8ee; --ice-lock-side: #6f78b4; --ice-lock-ink: #42478a;
   --scene-far: #2b2c63; --scene-mid: #3a3d80;
   --aurora-1: #5ef2c8; --aurora-2: #8b7bff; --aurora-3: #ff7ac6;
   --bg: #12143a; --surface: #1d2150; --surface-2: #2a2f66; --ink: #f3f1ff; --ink-soft: #bcb8e4; --line: #343a7e;
@@ -172,7 +172,8 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 
 /* ---------- Ruta: el mundo polar ---------- */
 /* Paisaje fijo detrás del contenido (Scene.jsx): el contenido pasa por encima y da sensación de profundidad. */
-.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; animation: fade-in 0.45s ease-out; }
+@keyframes fade-in { from { opacity: 0; } }
 .scene .sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 170px, var(--sky-low) 300px); }
 .scene .sun { position: absolute; right: 8%; top: 150px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, #fff6d8 0 38%, #ffe6a8 39% 55%, transparent 56%); }
 .scene .clouds { position: absolute; left: 0; top: 190px; width: 110%; height: 60px; fill: #fff; opacity: 0.8; animation: drift 60s linear infinite alternate; }
@@ -218,6 +219,8 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 
 /* Cartel de la unidad: forma blanda con volumen; el de la unidad actual va en el color del curso */
 .unit { margin: 0 0 28px; }
+/* Las unidades que no son la actual no se dibujan hasta acercarse a la pantalla (carga y desplazamiento más ligeros). */
+.unit:not(.is-current) { content-visibility: auto; contain-intrinsic-size: auto 720px; }
 .banner { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 18px; border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow); }
 .banner-text { flex: 1; min-width: 0; }
 .banner h2 { margin: 2px 0 0; font-size: 1.3rem; line-height: 1.1; }
@@ -253,7 +256,7 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 .floe {
   --w: 128px; --h: 56px;
   position: absolute; left: calc(50% + var(--x) - var(--w) / 2); bottom: 22px; width: var(--w); height: var(--h);
-  display: grid; place-items: center; padding: 0; border: 0; cursor: pointer; color: var(--ink-soft);
+  display: grid; place-items: center; padding: 0; border: 0; cursor: pointer; color: var(--ice-ink);
   border-radius: 52% 48% 46% 54% / 60% 52% 48% 40%;
   background: radial-gradient(ellipse 60% 55% at 40% 34%, var(--ice-hi) 0 30%, var(--ice) 75%);
   box-shadow: 0 9px 0 var(--ice-side), 0 22px 0 -4px color-mix(in srgb, var(--sea-lo) 35%, transparent);
@@ -266,7 +269,7 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 .floe:focus-visible { border-radius: 50%; }
 .floe > svg { width: 28px; height: 28px; }
 .floe .prop.flag { position: absolute; left: 60%; bottom: 28px; width: 24px; height: 32px; }
-.floe.locked { cursor: not-allowed; color: var(--lock-ink); background: var(--ice-lock); box-shadow: 0 9px 0 var(--ice-lock-side), 0 22px 0 -4px color-mix(in srgb, var(--sea-lo) 25%, transparent); }
+.floe.locked { cursor: not-allowed; color: var(--ice-lock-ink); background: var(--ice-lock); box-shadow: 0 9px 0 var(--ice-lock-side), 0 22px 0 -4px color-mix(in srgb, var(--sea-lo) 25%, transparent); }
 .floe.current { --w: 160px; --h: 66px; }
 .floe.current::after { content: ''; position: absolute; inset: -6px -14px -18px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--ice-hi) 80%, transparent); animation: ripple 2.6s ease-out infinite; pointer-events: none; }
 @keyframes bob { 50% { transform: translateY(4px) rotate(-1deg); } }
@@ -276,7 +279,7 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 .floe-row.right .floe .sign { left: auto; right: calc(100% + 10px); max-width: min(150px, calc(50cqw + var(--x) - var(--w) / 2 - 14px)); }
 .floe.done .sign { color: var(--ink-soft); }
 .floe.done .sign::before { content: '✓ '; color: var(--ok); }
-.floe.locked .sign { color: var(--ink-soft); box-shadow: none; background: color-mix(in srgb, var(--surface) 80%, transparent); font-weight: 700; }
+.floe.locked .sign { color: var(--ink-soft); box-shadow: none; font-weight: 700; }
 .floe.current .sign, .floe-row.right .floe.current .sign { top: calc(100% + 16px); left: 50%; right: auto; transform: translateX(-50%); max-width: 240px; text-align: center; background: var(--acc); color: var(--acc-ink); box-shadow: 0 4px 0 var(--acc-lo); font-size: 0.95rem; }
 .floe .sign .go { display: block; margin-top: 2px; font: var(--display-w) 0.9rem/1.1 var(--display); }
 /* El pingüino de pie sobre el témpano actual, y su bocadillo */
@@ -290,7 +293,7 @@ h2 { font-size: 1.32rem; margin: 0.4em 0; }
 .floe-row.alone { --x: -60px; height: 200px; }
 /* Meta de la unidad: la insignia */
 .floe-row.goal { height: 120px; display: grid; justify-items: center; align-content: end; gap: 8px; padding-bottom: 8px; }
-.badge-flag { display: grid; place-items: center; width: 64px; height: 50px; border-radius: 52% 48% 46% 54% / 60% 52% 48% 40%; background: var(--ice); box-shadow: 0 8px 0 var(--ice-side); color: var(--lock-ink); }
+.badge-flag { display: grid; place-items: center; width: 64px; height: 50px; border-radius: 52% 48% 46% 54% / 60% 52% 48% 40%; background: var(--ice); box-shadow: 0 8px 0 var(--ice-side); color: var(--ice-ink); }
 .badge-flag svg { width: 28px; height: 28px; }
 .floe-row.goal.won .badge-flag { background: var(--done); color: var(--done-ink); box-shadow: 0 8px 0 var(--done-lo); animation: pop var(--dur-slow) var(--ease-spring); }
 .floe-row.goal .sign { position: static; transform: none; max-width: 260px; text-align: center; padding: 6px 12px; border-radius: var(--radius-md); background: var(--surface); box-shadow: 0 3px 0 var(--line); font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); }

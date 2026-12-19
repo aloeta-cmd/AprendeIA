@@ -1,7 +1,7 @@
 // Ruta de aprendizaje en el mundo polar. Día: cada lección es un témpano que flota en el mar al atardecer.
 // Noche: una cornisa de nieve bajo la aurora. El pingüino está de pie en la lección actual y, cuando avanzas,
 // salta desde la anterior. Detrás del paisaje, la ruta es una lista ordenada de botones (lectores de pantalla y teclado).
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { getCourse, gradedIdsOfUnit, isLessonUnlocked, nextLessonId, unitsOf } from '../content/index.js';
 import { masteryLevel, masteryOf } from '../lib/srs.js';
 import { regenHearts } from '../lib/scoring.js';
@@ -125,9 +125,12 @@ function Unit({ unit, state, placed, current, open, started, voice, goal }) {
   );
 }
 
-/** Al volver a la ruta después de avanzar, el pingüino salta desde el témpano anterior al actual. */
+/**
+ * Al volver a la ruta después de avanzar, el pingüino salta desde el témpano anterior al actual.
+ * Se mide después del primer pintado (no retrasa la carga): el pingüino espera oculto en su sitio un instante.
+ */
 function useHop(current, ref) {
-  useLayoutEffect(() => {
+  useEffect(() => {
     let prev = null;
     try {
       prev = sessionStorage.getItem(POS_KEY);
@@ -138,31 +141,36 @@ function useHop(current, ref) {
     const peng = ref.current;
     const from = prev && prev !== current && document.querySelector(`.floe[data-lesson="${prev}"]`);
     const to = document.querySelector('.floe.current');
-    if (!peng || !to) return;
-    // La lección de hoy siempre a la vista (y no detrás de la barra inferior).
-    const r = to.getBoundingClientRect();
-    if (r.bottom > innerHeight - 130 || r.top < 0) to.scrollIntoView({ block: 'center' });
-    if (!from || still() || !peng.animate) return;
-    const a = from.getBoundingClientRect();
-    const b = to.getBoundingClientRect();
-    const dx = a.left + a.width / 2 - (b.left + b.width / 2);
-    const dy = a.top - b.top;
-    peng.animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px)` },
-        { transform: `translate(${dx}px, ${dy + 4}px) scale(1.12, 0.86)`, offset: 0.15 },
-        { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 70}px) scale(0.94, 1.08)`, offset: 0.55 },
-        { transform: 'translate(0, 0) scale(1.14, 0.84)', offset: 0.86 },
-        { transform: 'none' },
-      ],
-      { duration: 1100, delay: 350, easing: 'ease-in-out', fill: 'backwards' },
-    );
-    to.animate([{ transform: 'none' }, { transform: 'translateY(8px) scale(1.04, 0.94)' }, { transform: 'none' }], {
-      duration: 600,
-      delay: 1300,
-      easing: 'ease-out',
-    });
+    if (!peng || !to) return undefined;
+    const frame = requestAnimationFrame(() => hop(peng, from, to));
+    return () => cancelAnimationFrame(frame);
   }, [current]);
+}
+
+function hop(peng, from, to) {
+  // La lección de hoy siempre a la vista (y no detrás de la barra inferior).
+  const r = to.getBoundingClientRect();
+  if (r.bottom > innerHeight - 130 || r.top < 0) to.scrollIntoView({ block: 'center' });
+  if (!from || still() || !peng.animate) return;
+  const a = from.getBoundingClientRect();
+  const b = to.getBoundingClientRect();
+  const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+  const dy = a.top - b.top;
+  peng.animate(
+    [
+      { transform: `translate(${dx}px, ${dy}px)` },
+      { transform: `translate(${dx}px, ${dy + 4}px) scale(1.12, 0.86)`, offset: 0.15 },
+      { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 70}px) scale(0.94, 1.08)`, offset: 0.55 },
+      { transform: 'translate(0, 0) scale(1.14, 0.84)', offset: 0.86 },
+      { transform: 'none' },
+    ],
+    { duration: 1100, delay: 350, easing: 'ease-in-out', fill: 'backwards' },
+  );
+  to.animate([{ transform: 'none' }, { transform: 'translateY(8px) scale(1.04, 0.94)' }, { transform: 'none' }], {
+    duration: 600,
+    delay: 1300,
+    easing: 'ease-out',
+  });
 }
 
 export function PathMap({ state, now }) {
